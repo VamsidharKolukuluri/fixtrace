@@ -99,7 +99,7 @@ bug report (title + body)
 ```bash
 git clone https://github.com/VamsidharKolukuluri/fixtrace.git && cd fixtrace
 uv sync --extra claude
-uv run pytest                      # 13 offline tests
+uv run pytest                      # 17 offline tests
 
 # Re-score everything from the committed traces (needs the vLLM history for release lookup):
 git clone --bare --filter=blob:none https://github.com/vllm-project/vllm.git data/vllm.git
@@ -108,6 +108,10 @@ uv run fixtrace report --split test
 
 # Browse the runs step by step (a single self-contained page, no network):
 uv run fixtrace serve              # prints http://127.0.0.1:8000/
+
+# The same page with a form: paste any vLLM bug report and watch the agent find the fix.
+# Needs ANTHROPIC_API_KEY in .env; one report costs about $0.001 on Haiku and takes ~7 s.
+uv run fixtrace serve --live
 
 # Run an agent yourself (needs ANTHROPIC_API_KEY in .env; --budget-usd is a hard stop):
 uv run fixtrace run --split test --model claude-haiku-5-5 --budget-usd 1

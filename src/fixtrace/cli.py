@@ -208,19 +208,32 @@ def report(split: str = "test") -> None:
 
 
 @app.command()
-def serve(split: str = "test", port: int = 8000, build_only: bool = False) -> None:
-    """Build the results page from committed files and serve it on localhost."""
+def serve(split: str = "test", port: int = 8000, build_only: bool = False, live: bool = False) -> None:
+    """Build the results page and serve it on localhost.
+
+    --live adds a form that runs the agent on a report you paste. It needs ANTHROPIC_API_KEY
+    and the vLLM history; each run costs a fraction of a cent on Haiku.
+    """
     import http.server
-    import socketserver
     from functools import partial
 
     from .site import build
 
-    page = build(ROOT, split)
-    typer.echo(f"wrote {page}")
-    if build_only:
-        return
-    handler = partial(http.server.SimpleHTTPRequestHandler, directory=str(page.parent))
-    with socketserver.TCPServer(("127.0.0.1", port), handler) as httpd:
+    if live:
+        from .backends.claude import ClaudeBackend, cost_usd
+        from .live import make_server
+
+        load_env()
+        h = history()
+        page = build(ROOT, split, live_snapshot=h.commits[-1].day)
+        httpd = make_server(page.parent, h, lambda m: ClaudeBackend(m, "medium"), cost_usd, port)
+    else:
+        page = build(ROOT, split)
+        typer.echo(f"wrote {page}")
+        if build_only:
+            return
+        handler = partial(http.server.SimpleHTTPRequestHandler, directory=str(page.parent))
+        httpd = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
+    with httpd:
         typer.echo(f"http://127.0.0.1:{httpd.server_address[1]}/  (Ctrl+C to stop)")
         httpd.serve_forever()

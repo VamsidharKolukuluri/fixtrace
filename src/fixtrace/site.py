@@ -42,12 +42,15 @@ def collect(root: Path, split: str = "test") -> dict[str, Any]:
     }
 
 
-def build(root: Path, split: str = "test") -> Path:
+def build(root: Path, split: str = "test", live_snapshot: str | None = None) -> Path:
+    """Write the page. `live_snapshot` (a date) turns on the form that posts to /api/trace."""
     data = collect(root, split)
     out = root / "build" / "site"
     out.mkdir(parents=True, exist_ok=True)
     payload = json.dumps(data).replace("</", "<\\/")
-    page = TEMPLATE.replace("__DATA__", payload).replace("__TITLE__", html.escape("fixtrace results"))
+    live = json.dumps({"snapshot": live_snapshot}) if live_snapshot else "null"
+    page = (TEMPLATE.replace("__LIVE__", live).replace("__TITLE__", html.escape("fixtrace results"))
+            .replace("__DATA__", payload))
     (out / "index.html").write_text(page)
     return out / "index.html"
 
@@ -72,12 +75,20 @@ th{font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase;lett
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
 pre{background:var(--code);padding:10px;border-radius:6px;overflow:auto;font:12px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;margin:6px 0 0;max-height:280px}
 .tag{display:inline-block;font:12px ui-monospace,Menlo,monospace;background:var(--code);padding:1px 6px;border-radius:4px}
+input,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
 select,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.mut{color:var(--mut)}.good{color:var(--ok)}.bad{color:var(--no)}
 </style></head><body><main>
 <div class="row" style="justify-content:space-between"><div><h1>fixtrace</h1>
 <p class="sub">Which pull request fixed this bug report? Results on <span id="n"></span> real vLLM reports.</p></div>
 <button id="theme" aria-label="Switch theme">Light / dark</button></div>
+<section id="live" hidden><h2>Trace a report</h2>
+<div class="card"><div class="row"><input id="lt" aria-label="Report title" placeholder="Report title" style="flex:1;min-width:240px">
+<label>Filed <input id="ld" type="date"></label>
+<label>Model <select id="lm"><option value="claude-haiku-5-5">Haiku 5.5</option><option value="claude-opus-5-5">Opus 5.5</option></select></label></div>
+<textarea id="lb" rows="7" aria-label="Report body" placeholder="Paste the bug report body" style="width:100%"></textarea>
+<div class="row" style="margin:8px 0 0"><button id="lgo">Find the fix</button><span id="ls" class="mut"></span></div></div>
+<div id="lout"></div></section>
 <h2>Systems</h2><div class="wrap"><table id="systems"></table></div>
 <h2>Paired differences (same reports)</h2><div class="wrap"><table id="pairs"></table></div>
 <h2>Step through a run</h2>
@@ -104,8 +115,18 @@ function detail(){const r=$("run").value,t=D.tasks.find(x=>x.id===sel),a=t&&D.ru
 const ok=right(r,t);let h=`<div class="card"><b>${esc(t.title)}</b><div class="mut">filed ${t.created} · true fix <span class="tag">#${t.gold_pr}</span> · first release ${esc(t.gold_release||"unreleased")}</div>
 <div style="margin-top:6px" class="${ok?"good":"bad"}">${ok?"Right":"Wrong"}: answered ${a.answer?(a.answer.pr_number==null?"no fix":"#"+a.answer.pr_number):"nothing"}${a.answer?" ("+esc(a.answer.confidence)+" confidence)":""}${a.failed?" · "+esc(a.failed):""}</div>
 ${a.answer?`<div class="mut">${esc(a.answer.reason)}</div>`:""}<details><summary class="mut">Report text</summary><pre>${esc(t.body)}</pre></details></div>`;
-a.turns.forEach((u,i)=>{h+=`<div class="card"><div class="mut">Turn ${i+1}</div>${u.text?`<div>${esc(u.text)}</div>`:""}`+u.calls.map((c,j)=>`<div style="margin-top:6px"><span class="tag">${esc(c.name)}</span> <span class="mut">${esc(JSON.stringify(c.args))}</span><pre>${esc(u.results[j]??"")}</pre></div>`).join("")+"</div>"});
-$("detail").innerHTML=h}
+$("detail").innerHTML=h+turnsHtml(a.turns)}
+function turnsHtml(turns){return turns.map((u,i)=>`<div class="card"><div class="mut">Turn ${i+1}</div>${u.text?`<div>${esc(u.text)}</div>`:""}`+u.calls.map((c,j)=>`<div style="margin-top:6px"><span class="tag">${esc(c.name)}</span> <span class="mut">${esc(JSON.stringify(c.args))}</span><pre>${esc(u.results[j]??"")}</pre></div>`).join("")+"</div>").join("")}
 $("run").onchange=()=>{sel=null;list()};$("filter").onchange=()=>{sel=null;list()};list();
+const LIVE=__LIVE__;
+if(LIVE){$("live").hidden=false;$("ld").value=LIVE.snapshot;$("lgo").onclick=async()=>{
+const title=$("lt").value.trim(),body=$("lb").value.trim();if(!title&&!body){$("ls").textContent="Enter a title or a body.";return}
+$("lgo").disabled=true;$("ls").textContent="Searching the history…";$("lout").innerHTML="";
+try{const r=await fetch("api/trace",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title,body,date:$("ld").value,model:$("lm").value})});
+const j=await r.json();if(!r.ok)throw new Error(j.error||r.statusText);const a=j.answer;
+$("ls").textContent=`${j.turns.length} turns · ${j.seconds}s · $${(j.cost_usd??0).toFixed(4)}`;
+const head=a&&a.pr_number!=null?"Fix: #"+a.pr_number+" "+esc(j.subject||"(not a commit in the indexed history)"):a?"No fix found in the search window":"No answer ("+esc(j.failed||"turn budget reached")+")";
+$("lout").innerHTML=`<div class="card"><b>${head}</b>${j.subject?`<div class="mut">first released in ${esc(j.release||"no final release yet")}</div>`:""}${a?`<div class="mut">${esc(a.confidence)} confidence: ${esc(a.reason)}</div>`:""}</div>`+turnsHtml(j.turns)}
+catch(e){$("ls").textContent="Failed: "+e.message}finally{$("lgo").disabled=false}}}
 </script></body></html>
 """
