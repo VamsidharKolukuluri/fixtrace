@@ -129,9 +129,11 @@ that merely touches the same area. You have a budget of {max_turns} turns, so su
 evidence is good. Always finish by calling `submit`."""
 
 
-def task_prompt(task: Task) -> str:
-    return (f"Bug report filed on {task.created_at[:10]}.\n\nTitle: {task.title}\n\n"
-            f"Body:\n{mask_issue(task.body, task.number)}")
+def task_prompt(task: Task, max_body_chars: int | None = None) -> str:
+    body = mask_issue(task.body, task.number)
+    if max_body_chars and len(body) > max_body_chars:
+        body = body[:max_body_chars] + "\n... (report truncated)"
+    return f"Bug report filed on {task.created_at[:10]}.\n\nTitle: {task.title}\n\nBody:\n{body}"
 
 
 def mask_issue(text: str, number: int) -> str:
@@ -139,12 +141,17 @@ def mask_issue(text: str, number: int) -> str:
     return re.sub(rf"(#|issues/|pull/){number}\b", r"\1[this-report]", text)
 
 
+def clip(text: str, max_chars: int) -> str:
+    return text if len(text) <= max_chars else text[:max_chars] + "\n... (truncated)"
+
+
 class TaskEnv:
     """Tool implementations bound to one task."""
 
-    def __init__(self, history: History, task: Task) -> None:
+    def __init__(self, history: History, task: Task, max_result_chars: int = MAX_RESULT_CHARS) -> None:
         self.h = history
         self.task = task
+        self.max_result_chars = max_result_chars
         self.lo = _ts(task.created_at) - LOOKBACK_DAYS * 86400
         self.in_window = self.h.times >= self.lo
         self.answer: dict[str, Any] | None = None
@@ -160,7 +167,7 @@ class TaskEnv:
         except TypeError as e:
             return f"Error: bad arguments for {name}: {e}"
         out = mask_issue(out, self.task.number)
-        return out if len(out) <= MAX_RESULT_CHARS else out[:MAX_RESULT_CHARS] + "\n... (truncated)"
+        return clip(out, self.max_result_chars)
 
     # -- tools ------------------------------------------------------------------------
     def _line(self, i: int) -> str:

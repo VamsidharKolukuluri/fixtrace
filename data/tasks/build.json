@@ -2,20 +2,21 @@
  "seed": 0,
  "sizes": {
   "test": {
-   "pool": 183,
+   "pool": 167,
    "sampled": 120
   },
   "train": {
-   "pool": 279,
+   "pool": 260,
    "sampled": 200
   }
  },
  "skipped": {
   "no_single_pr": 6029,
   "too_early": 2577,
-  "short_body": 0,
+  "short_body": 1,
   "commit_not_indexed": 0,
-  "pr_number_mismatch": 0
+  "pr_number_mismatch": 0,
+  "report_names_the_fix": 34
  },
  "head": "b76e2401f844857635f2662ce95b636d2cce52ac"
 }

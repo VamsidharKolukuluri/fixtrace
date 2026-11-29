@@ -88,10 +88,15 @@ def build_graph(backend: Backend, env: TaskEnv, max_turns: int = MAX_TURNS):
     return g.compile()
 
 
-def run_task(backend: Backend, history: History, task: Task, max_turns: int = MAX_TURNS) -> dict[str, Any]:
-    """Run one task and return a self-contained, replayable trace."""
-    env = TaskEnv(history, task)
-    backend.start(SYSTEM_PROMPT.format(max_turns=max_turns), TOOLS, task_prompt(task))
+def run_task(backend: Backend, history: History, task: Task, max_turns: int = MAX_TURNS,
+             max_result_chars: int | None = None, max_body_chars: int | None = None) -> dict[str, Any]:
+    """Run one task and return a self-contained, replayable trace.
+
+    The two size limits exist for small local models with short context windows; the
+    defaults (None) give the full-size tool results and report body.
+    """
+    env = TaskEnv(history, task, max_result_chars) if max_result_chars else TaskEnv(history, task)
+    backend.start(SYSTEM_PROMPT.format(max_turns=max_turns), TOOLS, task_prompt(task, max_body_chars))
     t0 = time.time()
     final = build_graph(backend, env, max_turns).invoke(
         {"turns": [], "pending": [], "note": None, "answer": None, "failed": None},
