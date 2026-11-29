@@ -1,0 +1,147 @@
+{
+ "task_id": "issue:60261",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 60514,
+  "confidence": "high",
+  "reason": "PR #60514 (\"Fall back from DeepGEMM and FlashInfer sampling when nvcc is missing\") changes is_deep_gemm_supported() in vllm/utils/deep_gemm.py to check for a usable CUDA toolkit (CUDA_HOME/nvcc) and return False otherwise, so block-FP8 selection falls through to CUTLASS. This is exactly the failure in the report. It does not clearly address the PDL log downgrade, which is a minor side point."
+ },
+ "failed": null,
+ "seconds": 6.65,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_014vfr7DGFRC9xne4eNTq3jv",
+     "name": "search_commits",
+     "args": {
+      "query": "DeepGEMM SM120 toolkit fallback CUTLASS block FP8",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01UbB4EKdubr559cQFM9dM1J",
+     "name": "search_commits",
+     "args": {
+      "query": "DeepGEMM is_deep_gemm_supported CUDA_HOME nvcc check",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 194,
+    "cache_creation_input_tokens": 2586,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_014vfr7DGFRC9xne4eNTq3jv",
+     "name": "search_commits",
+     "content": "4df80187b  2026-09-06  [Kernel] SM 12.x blockwise FP8: swizzle the CTA raster when the weight exceeds the L2 (#55180)\n69d27bf80  2026-11-04  [Fast Start] Support ModelOpt CUTLASS block FP8 cache restarts (#64119)\nf43ef1531  2026-09-06  [CI] fix pre-commit (#55630)\n1fc1e569b  2026-11-09  [CI][ROCm] Add an AMD mirror for the DeepGEMM kernels step with AITER block-FP8 tests (#66312)\n5ab4e4445  2026-10-06  [Perf][MoE] Skip padded work in block-FP8 DeepGEMM experts (#59128)\n2feae41cd  2026-11-06  [Perf][Kernel] Add the bias in the SM120 NVFP4 CUTLASS GEMM epilogue (#61821)\n30c740589  2026-10-08  [MoE] MXFP4 oracle: add CUTLASS W4A4 backend and BF16 activation fallback (#60079)\n1fde8ff7d  2026-09-29  [Bugfix] Detect the CUDA toolkit the way FlashInfer does in has_flashinfer() (#58360)\n7ecc83a98  2026-11-05  [Bugfix][DSv4.1] Declare 64-token kernel blocks for SM120 sparse backends (#60762)\n8da75d619  2026-09-18  C3x SM100 FP8 blockwise - Pad activation scales to multiple of 4 (#57377)"
+    },
+    {
+     "id": "toolu_01UbB4EKdubr559cQFM9dM1J",
+     "name": "search_commits",
+     "content": "4b6d1cc41  2026-11-06  [Bugfix] Fall back from DeepGEMM when nvcc is older than 12.9 (#60438)\nc32575477  2026-10-27  [Bugfix] Fall back from DeepGEMM and FlashInfer sampling when nvcc is missing (#60514)\nc42f5285e  2026-09-22  [Bugfix] prioritize architecture capability before DeepGEMM availability check (#58073)\nbee95149e  2026-10-15  Update DeepGEMM commit (#61744)\nf5fefbffe  2026-10-13  [Build] DeepGEMM migration to torch Stable ABI (#59482)\n78b32b3fd  2026-10-13  Revert \"[Build] DeepGEMM migration to torch Stable ABI (#59482)\" (#61510)\ncc73cca9c  2026-10-06  [Build] Migrate vendored DeepGEMM from pybind to TORCH_LIBRARY (abi3) (#48962)\nded7ae35e  2026-10-14  [Build] Update deep_gemm git tag for locality_domain update (#61491)\na4d553a46  2026-10-14  Revert \"[Build] Update deep_gemm git tag for locality_domain update\" (#61703)\n929aa2a7e  2026-09-16  [Build] Bump DeepGEMM pin to a6bbb80 (#57218)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01FZkELXEaJ3rCUiUDWqyUGn",
+     "name": "show_commit",
+     "args": {
+      "ref": "c32575477"
+     }
+    },
+    {
+     "id": "toolu_0156ybfiYjBpWJuu9GPgWg6X",
+     "name": "show_commit",
+     "args": {
+      "ref": "4b6d1cc41"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 210,
+    "cache_creation_input_tokens": 1273,
+    "cache_read_input_tokens": 2586
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01FZkELXEaJ3rCUiUDWqyUGn",
+     "name": "show_commit",
+     "content": "commit c32575477\nmerged 2026-10-27T07:23:11Z\nauthor Vadim Gimpelson\nsubject [Bugfix] Fall back from DeepGEMM and FlashInfer sampling when nvcc is missing (#60514)\n\nSigned-off-by: Vadim Gimpelson <vadim.gimpelson@gmail.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: Wei Zhao <51183510+wzhao18@users.noreply.github.com>\n\nfiles changed (4):\n  tests/utils_/test_deep_gemm_utils.py\n  tests/v1/sample/test_topk_topp_sampler.py\n  vllm/utils/deep_gemm.py\n  vllm/v1/sample/ops/topk_topp_sampler.py"
+    },
+    {
+     "id": "toolu_0156ybfiYjBpWJuu9GPgWg6X",
+     "name": "show_commit",
+     "content": "commit 4b6d1cc41\nmerged 2026-11-06T15:07:40Z\nauthor Ilyas Mallah\nsubject [Bugfix] Fall back from DeepGEMM when nvcc is older than 12.9 (#60438)\n\nSigned-off-by: Ilyas Mallah <github@ilyasm.dev>\nCo-authored-by: Wei Zhao <51183510+wzhao18@users.noreply.github.com>\nCo-authored-by: Harry Mellor <19981378+hmellor@users.noreply.github.com>\n\nfiles changed (2):\n  tests/utils_/test_deep_gemm_utils.py\n  vllm/utils/deep_gemm.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01FbJWWUwnymVTf8oTu3zdVp",
+     "name": "show_commit",
+     "args": {
+      "ref": "c32575477",
+      "diff_path": "vllm/utils/deep_gemm.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 158,
+    "cache_creation_input_tokens": 771,
+    "cache_read_input_tokens": 3859
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01FbJWWUwnymVTf8oTu3zdVp",
+     "name": "show_commit",
+     "content": "commit c32575477\nmerged 2026-10-27T07:23:11Z\nauthor Vadim Gimpelson\nsubject [Bugfix] Fall back from DeepGEMM and FlashInfer sampling when nvcc is missing (#60514)\n\nSigned-off-by: Vadim Gimpelson <vadim.gimpelson@gmail.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: Wei Zhao <51183510+wzhao18@users.noreply.github.com>\n\nfiles changed (4):\n  tests/utils_/test_deep_gemm_utils.py\n  tests/v1/sample/test_topk_topp_sampler.py\n  vllm/utils/deep_gemm.py\n  vllm/v1/sample/ops/topk_topp_sampler.py\n\ndiff of vllm/utils/deep_gemm.py:\ndiff --git a/vllm/utils/deep_gemm.py b/vllm/utils/deep_gemm.py\nindex b995d19d8..ecbeec380 100644\n--- a/vllm/utils/deep_gemm.py\n+++ b/vllm/utils/deep_gemm.py\n@@ -9,6 +9,7 @@ import contextlib\n import functools\n import importlib\n import os\n+import shutil\n from collections.abc import Callable\n from enum import Enum\n from typing import Any, NoReturn\n@@ -109,13 +110,45 @@ class DeepGemmQuantScaleFMT(Enum):\n         return cached\n \n \n+_DEFAULT_CUDA_HOME = \"/usr/local/cuda\"\n+\n+\n+def _deep_gemm_nvcc_path() -> str | None:\n+    \"\"\"Return the nvcc DeepGEMM's JIT would run, or None if it is missing.\n+\n+    Mirrors ``deep_jit::CUDA::find_cuda_toolkit()``, which DeepGEMM runs on\n+    the first use of any kernel and which asserts when the toolkit is missing.\n+    \"\"\"\n+    cuda_home = os.environ.get(\"CUDA_HOME\") or os.environ.get(\"CUDA_PATH\")\n+    if not cuda_home:\n+        nvcc = shutil.which(\"nvcc\")\n+        cuda_home = (\n+            os.path.dirname(os.path.dirname(nvcc)) if nvcc else _DEFAULT_CUDA_HOME\n+        )\n+    if not os.path.exists(cuda_home):\n+        return None\n+    nvcc = os.environ.get(\n+        \"DG_JIT_NVCC_COMPILER\", os.environ.get(\"DJ_JIT_NVCC_COMPILER\")\n+    ) or os.path.join(cuda_home, \"bin\", \"nvcc\")\n+    return shutil.which(nvcc)\n+\n+\n @functools.cache\n def is_deep_gemm_supported() -> bool:\n     \"\"\"Return `True` if DeepGEMM is supported on the current platform.\n     Currently, only Hopper and Blackwell GPUs are supported.\n     \"\"\"\n     is_supported_arch = current_platform.support_deep_gemm()\n-    return is_supported_arch and envs.VLLM_USE_DEEP_GEMM and has_deep_gemm()\n+    if not (is_supported_arch and envs.VLLM_USE_DEEP_GEMM and has_deep_gemm()):\n+        return False\n+    if _deep_gemm_nvcc_path() is None:\n+        logger.warning_once(\n+            \"DeepGEMM kernels are disabled: DeepGEMM JIT-compiles its kernels \"\n+            \"with nvcc, which is missing (CUDA_HOME, CUDA_PATH, PATH or \"\n+            \"/usr/local/cuda). Set CUDA_HOME to a CUDA toolkit to enable them.\"\n+        )\n+        return False\n+    return True\n \n \n @functools.cache\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01ChA998FEPUsZdux7fnJ5Vn",
+     "name": "submit",
+     "args": {
+      "pr_number": 60514,
+      "confidence": "high",
+      "reason": "PR #60514 (\"Fall back from DeepGEMM and FlashInfer sampling when nvcc is missing\") changes is_deep_gemm_supported() in vllm/utils/deep_gemm.py to check for a usable CUDA toolkit (CUDA_HOME/nvcc) and return False otherwise, so block-FP8 selection falls through to CUTLASS. This is exactly the failure in the report. It does not clearly address the PDL log downgrade, which is a minor side point."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 321,
+    "cache_creation_input_tokens": 1486,
+    "cache_read_input_tokens": 4630
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01ChA998FEPUsZdux7fnJ5Vn",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00132
+}

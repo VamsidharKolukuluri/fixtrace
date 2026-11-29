@@ -1,0 +1,150 @@
+{
+ "task_id": "issue:54455",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 59260,
+  "confidence": "high",
+  "reason": "The diff adds a second _warmup_kernels pass with greedy=True, using SamplingParams(temperature=0), whenever a rejection sampler exists. Its comment says greedy batches skip logits processing, so the rejection kernels see model-dtype logits instead of fp32, which is exactly the reported bug."
+ },
+ "failed": null,
+ "seconds": 15.13,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01VvsEJUngmDTDSdkL3NDf1Q",
+     "name": "search_commits",
+     "args": {
+      "query": "sampler warmup greedy",
+      "after": "2026-07-30"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 82,
+    "cache_creation_input_tokens": 3081,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01VvsEJUngmDTDSdkL3NDf1Q",
+     "name": "search_commits",
+     "content": "4c12fce79  2026-10-23  [Perf] Watermarking: skip greedy-fallback argmax when no request is greedy (#62654)\nc1407a7e8  2026-10-14  [Spec Decode][MRV2] Warm up top-k/top-p and greedy rejection kernels for speculative decoding (#59260)\n1ee7f78e8  2026-09-29  [Perf] Reduce redundant Triton sampler warmup specializations (#58605)\n21ee743f4  2026-09-23  [CI][Bugfix] Limit MRV2 sampler JIT warmup registration to ROCm (#58465)\n96e203b08  2026-09-23  [ROCm][Bugfix] Register MRV2 sampler JIT warmups (#58092)\n8c175f403  2026-10-12  [CI][ROCm] Compare greedy output only in the AITER attn+quant test (#61185)\nc8dbb1cb2  2026-10-30  [Perf][Spec Decode] Split-vocabulary Triton argmax for the DSpark greedy draft (#57770)\naed894c19  2026-09-12  [6/N][warmup][DSv4] Migrate sampling, and DFlash JIT kernels (#56323)\n7ee8a6dd0  2026-09-12  [watermarking] Dual-key gumbel-max watermarking for speculative decoding support (#56122)\n0f0b352dd  2026-11-09  [Bugfix][Spec Decode][XPU] greedy_argmax: treat NaN as -inf on the torch fallback (#64897)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01GdUNXw5jWyPJtv5kbfVxt1",
+     "name": "show_commit",
+     "args": {
+      "ref": "c1407a7e8"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 55,
+    "cache_creation_input_tokens": 621,
+    "cache_read_input_tokens": 3081
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01GdUNXw5jWyPJtv5kbfVxt1",
+     "name": "show_commit",
+     "content": "commit c1407a7e8\nmerged 2026-10-14T14:59:21-04:00\nauthor qizixi\nsubject [Spec Decode][MRV2] Warm up top-k/top-p and greedy rejection kernels for speculative decoding (#59260)\n\nSigned-off-by: zixi-qi <zixi@inferact.ai>\nCo-authored-by: Claude Opus 5.5 (1M context) <noreply@anthropic.com>\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>\n\nfiles changed (3):\n  tests/v1/worker/test_mixed_warmup_gate.py\n  vllm/v1/worker/gpu/model_runner.py\n  vllm/v1/worker/gpu/warmup.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01VDeq1khPjNCHGupmovrN4A",
+     "name": "show_commit",
+     "args": {
+      "ref": "c1407a7e8",
+      "diff_path": "vllm/v1/worker/gpu/warmup.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 149,
+    "cache_creation_input_tokens": 322,
+    "cache_read_input_tokens": 3702
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01VDeq1khPjNCHGupmovrN4A",
+     "name": "show_commit",
+     "content": "commit c1407a7e8\nmerged 2026-10-14T14:59:21-04:00\nauthor qizixi\nsubject [Spec Decode][MRV2] Warm up top-k/top-p and greedy rejection kernels for speculative decoding (#59260)\n\nSigned-off-by: zixi-qi <zixi@inferact.ai>\nCo-authored-by: Claude Opus 5.5 (1M context) <noreply@anthropic.com>\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>\n\nfiles changed (3):\n  tests/v1/worker/test_mixed_warmup_gate.py\n  vllm/v1/worker/gpu/model_runner.py\n  vllm/v1/worker/gpu/warmup.py\n\ndiff of vllm/v1/worker/gpu/warmup.py:\ndiff --git a/vllm/v1/worker/gpu/warmup.py b/vllm/v1/worker/gpu/warmup.py\nindex b81ddf6d7..541814750 100644\n--- a/vllm/v1/worker/gpu/warmup.py\n+++ b/vllm/v1/worker/gpu/warmup.py\n@@ -238,6 +238,12 @@ def warmup_kernels(\n         rejection_sampler.enable_adaptive_verification = False\n     try:\n         _warmup_kernels(model_runner, worker_execute_model, worker_sample_tokens)\n+        if rejection_sampler is not None:\n+            # Greedy batches skip logits processing, so rejection kernels\n+            # also see model-dtype logits instead of FP32.\n+            _warmup_kernels(\n+                model_runner, worker_execute_model, worker_sample_tokens, greedy=True\n+            )\n     finally:\n         model_runner.adaptive_verification = adaptive_verification\n         if adaptive_sampling:\n@@ -249,6 +255,7 @@ def _warmup_kernels(\n     model_runner: GPUModelRunner,\n     worker_execute_model: Callable[[SchedulerOutput], Any],\n     worker_sample_tokens: Callable[[GrammarOutput | None], Any],\n+    greedy: bool = False,\n ) -> None:\n     if model_runner.vllm_config.is_mm_encoder_only:\n         return\n@@ -321,7 +328,11 @@ def _warmup_kernels(\n         pooling_params = PoolingParams(task=pooling_task)\n         pooling_params.verify(model_runner.model_config)\n     else:\n-        sampling_params = SamplingParams.for_sampler_warmup()\n+        sampling_params = (\n+            SamplingParams(temperature=0)\n+            if greedy\n+            else SamplingParams.for_sampler_warmup()\n+        )\n         pooling_params = None\n \n     # Assign distinct block IDs per request per group. 0 null block, start from 1.\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01JJZpbg5hZJ1nFU6eNeBbUX",
+     "name": "search_commits",
+     "args": {
+      "query": "warmup rejection kernels dtype for_sampler_warmup",
+      "after": "2026-08-30",
+      "before": "2026-10-14"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 167,
+    "cache_creation_input_tokens": 1131,
+    "cache_read_input_tokens": 4024
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01JJZpbg5hZJ1nFU6eNeBbUX",
+     "name": "search_commits",
+     "content": "c1407a7e8  2026-10-14  [Spec Decode][MRV2] Warm up top-k/top-p and greedy rejection kernels for speculative decoding (#59260)\na8693df50  2026-09-04  [SpecDecode]Fix spec decode warmup device selection (#55245)\naed894c19  2026-09-12  [6/N][warmup][DSv4] Migrate sampling, and DFlash JIT kernels (#56323)\n7ee8a6dd0  2026-09-12  [watermarking] Dual-key gumbel-max watermarking for speculative decoding support (#56122)\ne52be1a62  2026-09-12  [9/N][warmup][DSv4] Migrate MHC TileLang kernels (#50178)\n71891bdb9  2026-09-24  [Perf] Parallelize registered CUDA Triton kernel warmup at startup (#58582)\n6865e67f0  2026-09-06  [Bugfix] Defer adaptive verification until after kernel warmup (#55455)\n3fb676bfa  2026-09-09  [ROCm][CI] Fix moe layer tests for fp8 dtype compatibility (#56106)\nd79b52b18  2026-10-12  [Misc] Consolidate csrc shared headers and prune dead code (#60721)\n3b533197a  2026-09-13  [Perf] Parallelize mHC pre-norm JIT warmup (#56683)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01134VR7cKqmT2XvyifeMUon",
+     "name": "submit",
+     "args": {
+      "pr_number": 59260,
+      "confidence": "high",
+      "reason": "The diff adds a second _warmup_kernels pass with greedy=True, using SamplingParams(temperature=0), whenever a rejection sampler exists. Its comment says greedy batches skip logits processing, so the rejection kernels see model-dtype logits instead of fp32, which is exactly the reported bug."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 593,
+    "cache_creation_input_tokens": 654,
+    "cache_read_input_tokens": 5155
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01134VR7cKqmT2XvyifeMUon",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.05321
+}

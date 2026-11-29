@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:59905",
+ "answer": {
+  "pr_number": 59935
+ },
+ "raw": " utilities to read safetensors headers so vLLM can tell which modules are actually quantized. It could also fix this, but its title is about checkpoints with nonstandard file names, and this model likely uses standard shard names.\n\nBoth merged after the report date, so either is possible.\n\nPR: 59935",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 3632,
+    "output_tokens": 1024
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.03501
+}

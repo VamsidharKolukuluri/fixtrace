@@ -1,0 +1,122 @@
+{
+ "task_id": "issue:60845",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 61284,
+  "confidence": "medium",
+  "reason": "PR #61284 disables the shared-expert auxiliary stream when fully-sharded LoRA is enabled. The report is a TP deadlock that only occurs with fully-sharded LoRA plus CUDA graphs, and it disappears without either one. A side-stream collective ordering difference across ranks would fit that pattern. I did not open the diff, so this rests on the title and the touched file."
+ },
+ "failed": null,
+ "seconds": 4.9,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01V6GsQKA2e47a2h1H1vujjZ",
+     "name": "search_commits",
+     "args": {
+      "query": "fully sharded LoRA fused MoE CUDA graph deadlock",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01G5acHYggttyaMmmGismQu4",
+     "name": "search_commits",
+     "args": {
+      "query": "fused_moe_lora fully_sharded cudagraph",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 178,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4464
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01V6GsQKA2e47a2h1H1vujjZ",
+     "name": "search_commits",
+     "content": "7bac28707  2026-10-22  [Bugfix][LoRA] Disable shared-expert aux stream with fully-sharded LoRA (#61284)\nc03d46c7a  2026-11-05  [Bugfix][LoRA] Align GPT-OSS MXFP4 LoRA TP shards with base weights (#65825)\n89f0c8c66  2026-10-26  [MoE][Model] Gemma 4: skip CUDA-graph padding rows in the routing kernel (#62525)\n2f1cb151f  2026-10-26  [Bugfix] Preserve fp16 in legacy fused MoE LoRA (#59931)\n8c60714da  2026-10-02  [Bugfix][LoRA] Fall back for high-rank MoE LoRA (#55161)\nef2f382fd  2026-10-27  [Bugfix][LoRA] Avoid double rounding in fused MoE expand (#63894)\n837e87e1c  2026-10-17  [Feature][LoRA][MoE] Expert LoRA for FlashInfer TRTLLM MXFP4 experts (#61979)\n042f30f6e  2026-10-31  [Perf][LoRA][MoE] Use the shrink/expand kernels for MoE-LoRA batches of up to 64 tokens (#64653)\n116025c68  2026-11-08  [CI][KV Connector] Shard the NIXL PD accuracy core sweep and use decode-only CUDA graphs (#66412)\n7dc44a001  2026-10-24  [Bugfix][LoRA][MoE] Process reloaded weights of LoRA-wrapped MoE layers (#63319)"
+    },
+    {
+     "id": "toolu_01G5acHYggttyaMmmGismQu4",
+     "name": "search_commits",
+     "content": "bfa7e5b7a  2026-10-12  [XPU][CI] Enable XPU graph in graph tests (#60784)\n56ca9904c  2026-09-14  [CI] Initialize ubatch runner in cudagraph unit test (#56808)\n8352b2427  2026-10-08  [Multimodal] Optimize encoder cudagraph padding logic (#58925)\n9b5c6707a  2026-10-14  [Bugfix][MRV2] Capture DCP FULL cudagraphs with KV context (#61496)\ncc5dd0a85  2026-09-11  [MRV1] Scope breakable cudagraphs to the piecewise path only (#56312)\n23110a0c9  2026-09-24  [Bugfix] Capture prefill kernels for mixed FULL graphs (#58275)\n0eea5aca8  2026-10-21  [Bugfix] Resolve eager_break_during_capture at call time, not import time (#59941)\n2142c95e6  2026-11-03  [MM] Mistral vision Encoder CG support  (#56277)\n791f92135  2026-10-13  [Attention] Set ALWAYS cudagraph support for FA4 (#60908)\nef8870b09  2026-11-05  [Bugfix][Multimodal] Encoder CUDA graph: cap each graph's frame slots at its token budget (#65761)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_013TpDnLqhXF1AC5iB6tRBPy",
+     "name": "show_commit",
+     "args": {
+      "ref": "61284"
+     }
+    },
+    {
+     "id": "toolu_01MgVHrfHSnbBQ3TunCpecFb",
+     "name": "search_commits",
+     "args": {
+      "query": "fully sharded LoRA hang tensor parallel all-gather aux stream",
+      "limit": 10,
+      "after": "2026-09-09"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 305,
+    "cache_creation_input_tokens": 1259,
+    "cache_read_input_tokens": 4464
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_013TpDnLqhXF1AC5iB6tRBPy",
+     "name": "show_commit",
+     "content": "commit 7bac28707\nmerged 2026-10-22T10:59:22+08:00\nauthor Yizheng Jiao\nsubject [Bugfix][LoRA] Disable shared-expert aux stream with fully-sharded LoRA (#61284)\n\nSigned-off-by: Yizheng Jiao <jyizheng@gmail.com>\nCo-authored-by: linitra24 <renshuang.zhou@daocloud.io>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (1):\n  vllm/model_executor/layers/fused_moe/runner/shared_experts.py"
+    },
+    {
+     "id": "toolu_01MgVHrfHSnbBQ3TunCpecFb",
+     "name": "search_commits",
+     "content": "7bac28707  2026-10-22  [Bugfix][LoRA] Disable shared-expert aux stream with fully-sharded LoRA (#61284)\n10c857426  2026-11-06  [ROCm][Perf] Use AITER's all-gather for small TP all-gathers (#63890)\n442bd00d9  2026-09-25  [Perf][Distributed] Add low-SM multimem reduce-scatter for SM100/SM103 (#55072)\n49c330739  2026-11-06  [Bugfix] Fix DP ViT all-gather dtype mismatch when the first parameter is fp32 (#65808)\n073f883b5  2026-09-15  [Perf][DSpark] Collapse DeepSeek-V4.1 draft states before SP all-gather (#56903)\nf9c9e8ac2  2026-10-05  [LoRA] Remove tensorizer (#60024)\n914d61fc5  2026-10-29  [Perf] Qwen3.5 GDN: overlap in_proj_ba with in_proj_qkvz on the aux stream (#64425)\n0d34366b1  2026-10-21  [Perf][Model] Cohere2MoE: attention/MoE dual stream, single TP all-reduce per layer, fused add + RMSNorm (#62101)\ncffc0cfa3  2026-10-16  [CI] Fix B200 FusedMoE Layer Kernels hang on NVSHMEM IB setup (#61695)\nc825e1d23  2026-10-15  [Perf] Fuse the mamba align block-table gather into one Triton kernel, 7 kernels -> 1, 6x speedup on all shapes for this kernel (#58737)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01L4iLGtZg8eeAWEg96mSh4d",
+     "name": "submit",
+     "args": {
+      "pr_number": 61284,
+      "confidence": "medium",
+      "reason": "PR #61284 disables the shared-expert auxiliary stream when fully-sharded LoRA is enabled. The report is a TP deadlock that only occurs with fully-sharded LoRA plus CUDA graphs, and it disappears without either one. A side-stream collective ordering difference across ranks would fit that pattern. I did not open the diff, so this rests on the title and the touched file."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 293,
+    "cache_creation_input_tokens": 1139,
+    "cache_read_input_tokens": 5723
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01L4iLGtZg8eeAWEg96mSh4d",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00084
+}

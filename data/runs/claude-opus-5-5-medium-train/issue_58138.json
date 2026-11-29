@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:58138",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 58143,
+  "confidence": "high",
+  "reason": "\"Preserve padding token types for cross encoders\" matches the bug exactly: when max_length padding is used, the padding positions get the wrong token_type_ids."
+ },
+ "failed": null,
+ "seconds": 3.91,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01KZeywvmbUMeiqGXXKUmC2m",
+     "name": "search_commits",
+     "args": {
+      "query": "token_type_ids padding max_length cross encoder pad_token_type_id"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 71,
+    "cache_creation_input_tokens": 2650,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01KZeywvmbUMeiqGXXKUmC2m",
+     "name": "search_commits",
+     "content": "5d5c3d7c4  2026-10-15  [Bugfix] Preserve padding token types for cross encoders (#58143)\n413ae4b16  2026-09-28  [CI] Shard (H200 MIG 35GB / MI355 DPX) Entrypoints Integration (Pooling) into named jobs (#58652)\n7e005d0f9  2026-10-22  [Model][LoRA] Enable LoRA support for BERT cross-encoders (#61279)\n9a519c058  2026-11-03  [Bugfix][Multimodal] Pad MiniMax-M3 encoder graph cu_seqlens with zero-length sequences (#65226)\n8352b2427  2026-10-08  [Multimodal] Optimize encoder cudagraph padding logic (#58925)\ne7e8deb86  2026-10-20  [Perf][Multimodal] Keep audio encoder padding masks broadcastable (#62469)\n252279314  2026-09-28  Revert \"[CI] Shard (H200 MIG 35GB / MI355 DPX) Entrypoints Integration (Pooling) into named jobs (#58652)\" (#59011)\n2743dc4f9  2026-09-17  [Feature][Multimodal] Add cross-encoder caching to Mooncake P2P (#56242)\na0f1b9ad0  2026-08-24  [CI][The Rock] Increase flex attention abs tol (#53646)\ne30bf70c5  2026-09-17  [ROCm][CI] Fix Entrypoints Integration (Pooling) tests on TheRock image (#57380)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01LcJbfEgNnMJ8KW6McZUioi",
+     "name": "submit",
+     "args": {
+      "pr_number": 58143,
+      "confidence": "high",
+      "reason": "\"Preserve padding token types for cross encoders\" matches the bug exactly: when max_length padding is used, the padding positions get the wrong token_type_ids."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 145,
+    "cache_creation_input_tokens": 615,
+    "cache_read_input_tokens": 2650
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01LcJbfEgNnMJ8KW6McZUioi",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.0212
+}

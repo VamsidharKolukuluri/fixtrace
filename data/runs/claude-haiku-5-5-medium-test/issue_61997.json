@@ -1,0 +1,108 @@
+{
+ "task_id": "issue:61997",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 62046,
+  "confidence": "high",
+  "reason": "PR #62046 \"Carry the boundary tie count across blocks in the split top-p mask kernel\" modifies vllm/v1/sample/ops/topk_topp_triton.py, matching the report's root cause (num_preceding not advanced per 8192-entry block, causing over-keeping of boundary ties)."
+ },
+ "failed": null,
+ "seconds": 3.62,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01P75EKXnev3PTWhA9tUhQeH",
+     "name": "search_commits",
+     "args": {
+      "query": "top-p mask kernel duplicate ties num_preceding block",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01CrJbKhRrRTFYfTk1HLYZYD",
+     "name": "search_commits",
+     "args": {
+      "query": "topk_topp_triton split top-p tie over-keep",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 228,
+    "cache_creation_input_tokens": 4466,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01P75EKXnev3PTWhA9tUhQeH",
+     "name": "search_commits",
+     "content": "ce49c47cb  2026-10-17  [Bugfix][Sampler] Carry the boundary tie count across blocks in the split top-p mask kernel (#62046)\n7900d2eab  2026-10-12  [Test] Accept tied tokens at the k-th value in the Triton top-k test (#60726)\na47e4a556  2026-10-01  [Doc] Score centering via top-k processed logprobs (#59361)\n852989f58  2026-10-19  [Bugfix][Sampler] Fix split top-p masking every token for huge logits (thinking_token_budget + spec decode emits token 0) (#58231)\n9ed81581a  2026-09-23  [Perf][MoE] Skip top-k slots routed to non-local experts in TritonExp\u2026 (#58051)\nd2fb35f66  2026-09-30  [CI][ROCm] Drop the duplicate OAI Triton MoE run from FP8 MoE Kernels (#59237)\ne31cf3dec  2026-10-30  [Perf][DSA] Read BF16 logits directly in persistent top-k (#64138)\nc1407a7e8  2026-10-14  [Spec Decode][MRV2] Warm up top-k/top-p and greedy rejection kernels for speculative decoding (#59260)\n4ab4404e2  2026-11-05  [CI][Kernels] Make the MiniMax-M3 decode top-k test deterministic (#65763)\n9a0f9b45d  2026-10-29  [Bugfix][Pooling] Skip weight tying for omitted LM heads (#64019)"
+    },
+    {
+     "id": "toolu_01CrJbKhRrRTFYfTk1HLYZYD",
+     "name": "search_commits",
+     "content": "ce49c47cb  2026-10-17  [Bugfix][Sampler] Carry the boundary tie count across blocks in the split top-p mask kernel (#62046)\n7900d2eab  2026-10-12  [Test] Accept tied tokens at the k-th value in the Triton top-k test (#60726)\n852989f58  2026-10-19  [Bugfix][Sampler] Fix split top-p masking every token for huge logits (thinking_token_budget + spec decode emits token 0) (#58231)\n26bfdfb6b  2026-10-01  [ROCm][Perf] Parallelise AITER MLA page-index expansion over token chunks (#57978)\n9a0f9b45d  2026-10-29  [Bugfix][Pooling] Skip weight tying for omitted LM heads (#64019)\n7b6310c10  2026-10-16  [Perf][Sampler] Speed up the small-batch split top-p pipeline (#61996)\nefb8d85f2  2026-10-07  [ROCm][CI] Add FP32 rounding slack to accuracy test near-tie upper bounds (#60292)\n83cadd65d  2026-10-01  [Bugfix] Tie lm_head.weight for Nemotron Parse when checkpoint omits it (#53020)\n775792f2d  2026-10-08  [Bugfix] Reland #53020: tie lm_head.weight for Nemotron Parse when checkpoint omits it (#60272)\n7cfd23353  2026-10-02  Revert \"[Bugfix] Tie lm_head.weight for Nemotron Parse when checkpoint omits it\" (#53020) (#59805)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017pYKTy795cyViTQZoH1Q5E",
+     "name": "show_commit",
+     "args": {
+      "ref": "62046"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 80,
+    "cache_creation_input_tokens": 1375,
+    "cache_read_input_tokens": 4466
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017pYKTy795cyViTQZoH1Q5E",
+     "name": "show_commit",
+     "content": "commit ce49c47cb\nmerged 2026-10-17T02:26:57Z\nauthor Akshat Anand\nsubject [Bugfix][Sampler] Carry the boundary tie count across blocks in the split top-p mask kernel (#62046)\n\nSigned-off-by: cipheraxat <cipheraxat@users.noreply.github.com>\nCo-authored-by: cipheraxat <cipheraxat@users.noreply.github.com>\nCo-authored-by: Bowen Wang <bowen@inferact.ai>\n\nfiles changed (2):\n  tests/v1/sample/test_topk_topp_sampler.py\n  vllm/v1/sample/ops/topk_topp_triton.py"
+    }
+   ]
+  },
+  {
+   "text": "The commit touches the same kernel file and carries the boundary tie count across blocks, which is the bug described.",
+   "calls": [
+    {
+     "id": "toolu_012zK3bAGEoNM9xNC8XcUW29",
+     "name": "submit",
+     "args": {
+      "pr_number": 62046,
+      "confidence": "high",
+      "reason": "PR #62046 \"Carry the boundary tie count across blocks in the split top-p mask kernel\" modifies vllm/v1/sample/ops/topk_topp_triton.py, matching the report's root cause (num_preceding not advanced per 8192-entry block, causing over-keeping of boundary ties)."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 229,
+    "cache_creation_input_tokens": 316,
+    "cache_read_input_tokens": 5841
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_012zK3bAGEoNM9xNC8XcUW29",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00114
+}

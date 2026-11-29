@@ -1,0 +1,108 @@
+{
+ "task_id": "issue:60691",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 60759,
+  "confidence": "high",
+  "reason": "PR #60759 (commit ff5a91a45, merged 2026-10-15) is titled exactly as the report, and it modifies vllm/model_executor/model_loader/runai_streamer_loader.py plus the model-owned hook in interfaces.py, with tests for the RunAI loader. It follows #60152, which the report cites as the default-loader shard filter."
+ },
+ "failed": null,
+ "seconds": 4.46,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01RHJGbig1GYrCTHGizyuJRN",
+     "name": "search_commits",
+     "args": {
+      "query": "RunAI model streamer filter safetensors files unused checkpoint weight MTP",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_018VRwRk1EtzKVn2dsqBYmpr",
+     "name": "search_commits",
+     "args": {
+      "query": "is_unused_checkpoint_weight filter_safetensors_files_by_weight_name",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 275,
+    "cache_creation_input_tokens": 2905,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01RHJGbig1GYrCTHGizyuJRN",
+     "name": "search_commits",
+     "content": "ff5a91a45  2026-10-15  [Feature][Model Loader] Apply model-owned MTP shard selection to RunAI ModelStreamer (#60759)\ne572e02d2  2026-10-07  [UX] Skip checkpoint shards an MTP head does not load  (#60152)\nb2094acc8  2026-11-06  [feature] shuffle safetensor weight files (#42837)\nc83935b30  2026-10-07  [Bugfix][Model Loader] Support reload_weights with runai_streamer load format (#58124)\n814301b26  2026-10-08  [Bugfix][Quant] Read safetensors headers of checkpoints with other file names (#60411)\n2f8c84003  2026-11-05  [Perf][Model Loader] Make the EP weight filter EPLB-aware (#64187)\n7c9a2fa2b  2026-11-09  [CI][ROCm] Run EP Weight Filter with EPLB on MI355 (#66306)\n1291bdb85  2026-09-24  [EPD][Model Loader] Skip language-model checkpoint shards for `--mm-encoder-only` (#58086)\n50f622bdc  2026-10-31  Skip redundant weight tensor clones for loaders that yield owned tensors (#63174)\n344fcc252  2026-09-24  [Bugfix] Resolve the Hub revision once per repo (#56092)"
+    },
+    {
+     "id": "toolu_018VRwRk1EtzKVn2dsqBYmpr",
+     "name": "search_commits",
+     "content": "No commits match (searched 4065 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "The first result's subject matches the report's title exactly. I'll check that commit to confirm it touches the RunAI loader.",
+   "calls": [
+    {
+     "id": "toolu_01Eqwuj96HokwTaA21xHvFx9",
+     "name": "show_commit",
+     "args": {
+      "ref": "ff5a91a45"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 94,
+    "cache_creation_input_tokens": 822,
+    "cache_read_input_tokens": 2905
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Eqwuj96HokwTaA21xHvFx9",
+     "name": "show_commit",
+     "content": "commit ff5a91a45\nmerged 2026-10-15T12:23:11+08:00\nauthor Haiyu Zuo\nsubject [Feature][Model Loader] Apply model-owned MTP shard selection to RunAI ModelStreamer (#60759)\n\nSigned-off-by: \u6d69\u97f5 <zuohaiyu.zhy@alibaba-inc.com>\nCo-authored-by: Kevin H. Luu <khluu000@gmail.com>\n\nfiles changed (6):\n  docs/models/extensions/runai_model_streamer.md\n  tests/model_executor/model_loader/runai_streamer_loader/test_runai_model_streamer_loader.py\n  tests/models/test_language_model_cache_is_weak.py\n  vllm/model_executor/model_loader/runai_streamer_loader.py\n  vllm/model_executor/models/interfaces.py\n  vllm/model_executor/models/interfaces_base.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01DAp9ja4TtX25F9rF4NJb77",
+     "name": "submit",
+     "args": {
+      "pr_number": 60759,
+      "confidence": "high",
+      "reason": "PR #60759 (commit ff5a91a45, merged 2026-10-15) is titled exactly as the report, and it modifies vllm/model_executor/model_loader/runai_streamer_loader.py plus the model-owned hook in interfaces.py, with tests for the RunAI loader. It follows #60152, which the report cites as the default-loader shard filter."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 213,
+    "cache_creation_input_tokens": 409,
+    "cache_read_input_tokens": 3727
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01DAp9ja4TtX25F9rF4NJb77",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00088
+}

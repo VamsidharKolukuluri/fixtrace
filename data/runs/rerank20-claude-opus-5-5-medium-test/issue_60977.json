@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:60977",
+ "answer": {
+  "pr_number": 60978
+ },
+ "raw": "ation uses `hidden_size`/`embedding_size` (512). The model's real output width is `text_config.embedding_dim` (768). #64885 looks related, but it only turns on Matryoshka support by default, which the reporter had already done with `hf_overrides`, so it wouldn't fix the wrong upper bound.\n\nPR: 60978",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 4244,
+    "output_tokens": 360
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.02418
+}

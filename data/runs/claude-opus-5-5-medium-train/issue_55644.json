@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:55644",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 55647,
+  "confidence": "high",
+  "reason": "The subject says it fixes exactly this mismatch: for GLM-5.3-Flash, the video placeholder timestamps now come from the pixel path's frame sampler. It was merged after the report."
+ },
+ "failed": null,
+ "seconds": 3.39,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_013sweK82XbDhi51UeS9V7H5",
+     "name": "search_commits",
+     "args": {
+      "query": "glm5next video placeholder timestamps frame sampling",
+      "after": "2026-08-08"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 91,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4601
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_013sweK82XbDhi51UeS9V7H5",
+     "name": "search_commits",
+     "content": "65ed0a264  2026-09-29  [Bugfix][GLM-5.3-Flash] Take video placeholder timestamps from the pixel path's frame sampler (#55647)\n9b2aef512  2026-08-20  [Bugfix] Video loading: sample over presentable frames, not header sample count (MP4 edit-list trims) (#48608)\nd7aa93b37  2026-10-26  [Rust Frontend] Update multimodal video frames sampling API (#63661)\n9f3644bbd  2026-11-10  [Bugfix][Model] MiMo-V2 omni: label video grids with the sampled frames' media time (#66201)\n295ac4e52  2026-09-11  [Bugfix][Multimodal] Parse decoded video frame lists as a single video (#55326)\n3f1b04e04  2026-10-18  [Bugfix] Fix Opencv video backend frames count missing for WebM video inputs (#61759)\n84530eb23  2026-08-16  [Bugfix][Multimodal] Keep Gemma 4 video frame counts on CPU (#52441)\nc81ace185  2026-09-04  [Perf] Read VidCom2 frame budgets once (#55331)\nea723c81c  2026-09-14  [Security] Cap Qwen-VL video sampling knobs (#56729)\na17e79abd  2026-10-30  [EPD] Metadata-only image and video inputs for GLM-5.3-Flash (#64071)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_012cfig67Gn15w2kmKyvEw8N",
+     "name": "submit",
+     "args": {
+      "pr_number": 55647,
+      "confidence": "high",
+      "reason": "The subject says it fixes exactly this mismatch: for GLM-5.3-Flash, the video placeholder timestamps now come from the pixel path's frame sampler. It was merged after the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 157,
+    "cache_creation_input_tokens": 594,
+    "cache_read_input_tokens": 4601
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_012cfig67Gn15w2kmKyvEw8N",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00979
+}

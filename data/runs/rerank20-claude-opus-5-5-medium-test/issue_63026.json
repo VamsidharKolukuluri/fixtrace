@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:63026",
+ "answer": {
+  "pr_number": null
+ },
+ "raw": "didates fixes this bug. The suspected cause is in `vllm/distributed/device_communicators/shm_broadcast.py`, and no listed commit touches that file. The closest misses are the DeepEP all2all change (#59844) and the GPU sampler warm-up memory fix (#62560), which address unrelated code paths.\n\nPR: none",
+ "gold_in_candidates": false,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 4286,
+    "output_tokens": 188
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.0209
+}

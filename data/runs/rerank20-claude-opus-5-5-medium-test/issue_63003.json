@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:63003",
+ "answer": {
+  "pr_number": 63017
+ },
+ "raw": "on point the bug report asks for. It touches `mrope_vit_setup.py`, the vision tower, and the platform plugin tests, and it landed on 2026-10-24, two days after the report. This would let the Ascend backend supply its own 16-token block size instead of monkey-patching the upstream wrapper.\n\nPR: 63017",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 3992,
+    "output_tokens": 141
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.01879
+}

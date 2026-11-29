@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:58695",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 58709,
+  "confidence": "high",
+  "reason": "The subject of commit 60932a640, \"Preserve literal values in Guidance disable_additional_properties\" (merged 2026-10-05, after the report), describes exactly this bug: const and enum literals being rewritten. I matched it on the title and did not open the diff."
+ },
+ "failed": null,
+ "seconds": 4.75,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01XY7nsPrwt2L7FJZGjDXy6t",
+     "name": "search_commits",
+     "args": {
+      "query": "guidance additionalProperties const enum walker",
+      "after": "2026-08-26"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 87,
+    "cache_creation_input_tokens": 4072,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01XY7nsPrwt2L7FJZGjDXy6t",
+     "name": "search_commits",
+     "content": "f43e4c39e  2026-10-09  [Structured Output] Allow propertyNames with additionalProperties on xgrammar (#57594)\n60932a640  2026-10-05  [Bugfix][Structured Output] Preserve literal values in Guidance disable_additional_properties (#58709)\n4593e73c8  2026-11-06  [Bugfix][Structured Output] Handle EOS in speculative Guidance batches (#65710)\nad8a6065f  2026-10-09  [Bugfix] Validate guidance tokenizer compatibility before EngineCore (#52298)\nd169c5a90  2026-10-07  [Docs] Add disagg PD flow-example guidance to /pr-checklist skill (#60111)\n252be28c1  2026-10-15  [Frontend] Replace return_mm_kwargs with an mm_payload enum on render requests (#61427)\nc55e15a44  2026-09-09  [Structured Output] Keep invalid structured-output requests from stopping the engine (#51450)\n1fc9d008e  2026-11-03  [Bugfix][Tool Parser] Keep raw text for string parameters with union/enum/$ref schemas (Muse, MiniCPM5, Poolside) (#64518)\n13058ef4d  2026-10-22  [Core][Rust Frontend] Report structured-output compile failures as validation errors (#62872)\n983b7e28c  2026-09-10  [Bugfix] Avoid MistralCommonBackend for HF tokenizers (#54192)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01CksPPQq6ncg1x6FYVMxcnL",
+     "name": "submit",
+     "args": {
+      "pr_number": 58709,
+      "confidence": "high",
+      "reason": "The subject of commit 60932a640, \"Preserve literal values in Guidance disable_additional_properties\" (merged 2026-10-05, after the report), describes exactly this bug: const and enum literals being rewritten. I matched it on the title and did not open the diff."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 179,
+    "cache_creation_input_tokens": 607,
+    "cache_read_input_tokens": 4072
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01CksPPQq6ncg1x6FYVMxcnL",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02955
+}

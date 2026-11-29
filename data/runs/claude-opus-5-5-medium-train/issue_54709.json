@@ -1,0 +1,106 @@
+{
+ "task_id": "issue:54709",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 60234,
+  "confidence": "high",
+  "reason": "PR #60234 \"Allow pipeline parallelism for Qwen4Exp PLE models and their MTP drafter\" changes config.py, qwen4_exp nvidia/model_state.py and nvidia/mtp.py, the files behind both blockers in the report. Matched on title and file list; the diff was not opened."
+ },
+ "failed": null,
+ "seconds": 7.52,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01GR23FDKZEB85gwKMMmAGtZ",
+     "name": "search_commits",
+     "args": {
+      "query": "Qwen4Exp PLE pipeline parallel"
+     }
+    },
+    {
+     "id": "toolu_01Jp6dZGUdx9WbLVG8yYugHn",
+     "name": "search_commits",
+     "args": {
+      "query": "qwen4_exp mtp is_first_rank intermediate_tensors"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 133,
+    "cache_creation_input_tokens": 4173,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01GR23FDKZEB85gwKMMmAGtZ",
+     "name": "search_commits",
+     "content": "5c1eb11cb  2026-10-27  [Bugfix] Allow pipeline parallelism for Qwen4Exp PLE models and their MTP drafter (#60234)\n4d7230955  2026-11-05  [Perf][Qwen4Exp] Route the PLE shard copy through copy_weight_ (#65692)\n28e605fb3  2026-09-05  [Bugfix][Qwen4Exp] fix state index strides in fused PLE conv (#55375)\n3116c5d06  2026-09-09  [Qwen4Exp] Support UVA PLE-offload and Engram tensor parallelism (#54371)\n4f52fa35e  2026-10-05  [Bugfix] Fix Qwen4Exp PLE embedding rejecting INC (AutoRound) checkpoints (#59990)\nedca360f1  2026-10-05  [Bugfix][Qwen4Exp] Load PLE tables unquantized under Quark checkpoints (#59443)\n48d8880d0  2026-09-25  [Bugfix][Qwen4Exp] Keep pinned PLE prefetch ids out of the CUDA graph pool (#58489)\n931a0d5ba  2026-11-10  [Model][Core] Share the CPU-offloaded Qwen4Exp PLE table across co-located DP replicas (#60390)\n58f245c69  2026-10-31  [Kernel] Qwen4Exp: compute HyperConnection and PLE gate row offsets in int64 (#64820)\nf870b9297  2026-09-02  [Qwen3.8-Flash-Next] Fuse Qwen4Exp PLE kernels (#54517)"
+    },
+    {
+     "id": "toolu_01Jp6dZGUdx9WbLVG8yYugHn",
+     "name": "search_commits",
+     "content": "1c0d20791  2026-08-03  [Bugfix] Default Gemma3 Model intermediate_tensors to None (#50777)\ne378275a8  2026-09-19  [Model] Pass intermediate_tensors to the model when capturing CUDA gr\u2026 (#57745)\n924707f1b  2026-09-27  [CI] Split (H200 MIG 35GB) Spec Decode Speculators + MTP into 4 named jobs (#57237)\n76081b9ee  2026-10-16  [Bugfix][Model] Honor quantization config in Inkling MTP (#61921)\n276db94fb  2026-09-22  [Bugfix][Model][Spec Decode] Defer disposable GLM MTP head (#55442)\n87deddc7a  2026-09-02  [CI][Spec Decode] Add MTP placeholder-token regression coverage (#54893)\ndd5f5eebd  2026-10-30  [Bugfix] Fix multi-layer MTP module selection for Qwen3.5 and Qwen3-Next (#62111)\n33c50587d  2026-08-05  [ROCm] Restore Inkling MTP backend parity (#50806)\n29b6280ec  2026-11-10  [Bugfix][GLM-5.3] Build the MTP eh_proj low-latency GEMM plan (#65704)\ne572e02d2  2026-10-07  [UX] Skip checkpoint shards an MTP head does not load  (#60152)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_015PXRZ3AWPBFfZ4nNWDmcTx",
+     "name": "show_commit",
+     "args": {
+      "ref": "60234"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 50,
+    "cache_creation_input_tokens": 1248,
+    "cache_read_input_tokens": 4173
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_015PXRZ3AWPBFfZ4nNWDmcTx",
+     "name": "show_commit",
+     "content": "commit 5c1eb11cb\nmerged 2026-10-27T08:37:20Z\nauthor Vadim Gimpelson\nsubject [Bugfix] Allow pipeline parallelism for Qwen4Exp PLE models and their MTP drafter (#60234)\n\nSigned-off-by: Vadim Gimpelson <vadim.gimpelson@gmail.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: Thien Tran <gau.nernst@yahoo.com.sg>\n\nfiles changed (10):\n  tests/models/qwen4_exp/test_config.py\n  tests/v1/core/test_kv_cache_planning.py\n  vllm/model_executor/models/config.py\n  vllm/models/qwen4_exp/amd/model.py\n  vllm/models/qwen4_exp/amd/model_state.py\n  vllm/models/qwen4_exp/amd/mtp.py\n  vllm/models/qwen4_exp/nvidia/model.py\n  vllm/models/qwen4_exp/nvidia/model_state.py\n  vllm/models/qwen4_exp/nvidia/mtp.py\n  vllm/v1/core/kv_cache_planning.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_019xdxPDuEgDZNQy4nmXVzp1",
+     "name": "submit",
+     "args": {
+      "pr_number": 60234,
+      "confidence": "high",
+      "reason": "PR #60234 \"Allow pipeline parallelism for Qwen4Exp PLE models and their MTP drafter\" changes config.py, qwen4_exp nvidia/model_state.py and nvidia/mtp.py, the files behind both blockers in the report. Matched on title and file list; the diff was not opened."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 522,
+    "cache_creation_input_tokens": 468,
+    "cache_read_input_tokens": 5421
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_019xdxPDuEgDZNQy4nmXVzp1",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.0455
+}

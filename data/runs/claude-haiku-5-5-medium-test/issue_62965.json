@@ -1,0 +1,82 @@
+{
+ "task_id": "issue:62965",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 63155,
+  "confidence": "high",
+  "reason": "Commit 274a5e19a \"[Perf][DSv4.1] Capture the decoder replay graphs on the model graphs' stream (#63155)\" matches the report exactly: it passes the model graphs' capture stream to the DeepSeek-V4.1 decoder replay graph capture so both share the graph pool, which is the change the issue proposes."
+ },
+ "failed": null,
+ "seconds": 3.27,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01K8i6GqiWrMatXZov5UnPeF",
+     "name": "search_commits",
+     "args": {
+      "query": "decoder replay cudagraph graph pool stream capture",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01KireRcG49jB8bsD69pHc94",
+     "name": "search_commits",
+     "args": {
+      "query": "share graph capture stream inner cudagraphs memory",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 240,
+    "cache_creation_input_tokens": 4002,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01K8i6GqiWrMatXZov5UnPeF",
+     "name": "search_commits",
+     "content": "274a5e19a  2026-10-27  [Perf][DSv4.1] Capture the decoder replay graphs on the model graphs' stream (#63155)\n23110a0c9  2026-09-24  [Bugfix] Capture prefill kernels for mixed FULL graphs (#58275)\n04730e827  2026-09-24  [DFlash] Capture the context K/V precompute in the draft CUDA graph (#57632)\nabf98672c  2026-11-03  [Core][CUDA Graph] Separate prefill (token) and decode (request) CUDA graph capture sizes (#63406)\neb2901b73  2026-10-05  [Perf][DSv4.1] Run decoder replay layers in CUDA graphs and trim in PIECEWISE graphs (#59532)\n02d8a94e6  2026-10-07  [CI][ROCm] Skip DSv4.1 decoder replay graph test on ROCm (#60378)\n45fc9fd04  2026-11-03  [Bugfix][MM] Keep FlashInfer cu_seqlens halves aligned in Qwen3-VL encoder CUDA graph replay (#64984)\nd2c5f9ad5  2026-11-08  [Multimodal][Bugfix] Fix Step3-VL encoder output aliasing and guard shared CUDA graph capture buffers (#65351)\n71f9a7492  2026-10-07  [CI][ROCm] Re-enable the DSv4.1 decoder replay graph test on ROCm (#60392)\n155d23cb0  2026-10-04  [Bugfix][XPU] Make DeepSeek V4 FP8 sparse decode graph-capturable (#59159)"
+    },
+    {
+     "id": "toolu_01KireRcG49jB8bsD69pHc94",
+     "name": "search_commits",
+     "content": "d2c5f9ad5  2026-11-08  [Multimodal][Bugfix] Fix Step3-VL encoder output aliasing and guard shared CUDA graph capture buffers (#65351)\n5b7742a13  2026-10-27  [Bugfix][MRV2] Release the warmup memory cached on the capture streams (#63154)\nebc97ad8d  2026-11-08  [Multimodal] Refactor encoder cuda graph to support share graph buffer reuse (#65084)\n23110a0c9  2026-09-24  [Bugfix] Capture prefill kernels for mixed FULL graphs (#58275)\nb18775f89  2026-11-02  [Core][MRV2] Warm up the sampler after CUDA graph capture to stop memory growth under load (#62560)\n274a5e19a  2026-10-27  [Perf][DSv4.1] Capture the decoder replay graphs on the model graphs' stream (#63155)\n7128f568a  2026-10-26  [Bugfix][MRV2] Reserve encoder graph memory without decoder graphs (#58243)\n04730e827  2026-09-24  [DFlash] Capture the context K/V precompute in the draft CUDA graph (#57632)\nbfa7e5b7a  2026-10-12  [XPU][CI] Enable XPU graph in graph tests (#60784)\n5e56e9af2  2026-10-04  [Feature] Release the CUDA graph pool on sleep (#59160)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01AsmGLccSyWqnZWLPp94eZW",
+     "name": "submit",
+     "args": {
+      "pr_number": 63155,
+      "confidence": "high",
+      "reason": "Commit 274a5e19a \"[Perf][DSv4.1] Capture the decoder replay graphs on the model graphs' stream (#63155)\" matches the report exactly: it passes the model graphs' capture stream to the DeepSeek-V4.1 decoder replay graph capture so both share the graph pool, which is the change the issue proposes."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 280,
+    "cache_creation_input_tokens": 1369,
+    "cache_read_input_tokens": 4002
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01AsmGLccSyWqnZWLPp94eZW",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00097
+}

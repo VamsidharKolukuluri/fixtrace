@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:55592",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 55596,
+  "confidence": "high",
+  "reason": "Commit \"[Bugfix][Responses API] Preserve built-in tool output call IDs\" directly matches the report."
+ },
+ "failed": null,
+ "seconds": 3.08,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01KkzAQfiS4ZXVvhPY9Q5yZH",
+     "name": "search_commits",
+     "args": {
+      "query": "preserve call_id built-in tool function_call_output ParsableContext",
+      "after": "2026-08-07"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 95,
+    "cache_creation_input_tokens": 2384,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01KkzAQfiS4ZXVvhPY9Q5yZH",
+     "name": "search_commits",
+     "content": "0755e69e7  2026-09-29  [Bugfix][Responses API] Preserve built-in tool output call IDs (#55596)\n751ac8d64  2026-10-23  [Frontend] Enforce max_tool_calls for Responses built-in tools (#47112)\n44302539f  2026-10-23  [Bugfix][Tool Parser] Preserve large integer tool arguments (#55743)\ncfa9f96f5  2026-10-31  [Bugfix][Tool Parser] Preserve whitespace in HYV4 argument names (#61542)\nb44895cf9  2026-09-24  [CPU] Use pre-built triton (#58140)\nf18e29834  2026-08-27  [Bugfix] Preserve parallel HY-V3 calls delivered in one streaming delta (#53965)\n39724758e  2026-09-25  [Bugfix] GLM-5.3-Flash: launch the kpool paged MQA logits in the varlen mode its schedule was built with (#55270)\ne5d33a36e  2026-10-02  [Bugfix][Rust Frontend] Preserve whitespace in GLM string arguments (#59654)\nc9331d806  2026-08-25  [CI] Preserve Rust Docker cache across commits (#53290)\n6ba10507e  2026-11-04  [Bugfix][Multimodal] Don't validate model-built dummy inputs against mm limits (#65689)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_0133k9M7KDjJs4N5uVXUYs4Q",
+     "name": "submit",
+     "args": {
+      "pr_number": 55596,
+      "confidence": "high",
+      "reason": "Commit \"[Bugfix][Responses API] Preserve built-in tool output call IDs\" directly matches the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 132,
+    "cache_creation_input_tokens": 580,
+    "cache_read_input_tokens": 2384
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0133k9M7KDjJs4N5uVXUYs4Q",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.01986
+}

@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:59292",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 59293,
+  "confidence": "high",
+  "reason": "The commit subject matches the root cause exactly: it qualifies Transformers-backend attention layer names with the model prefix, for spec decode."
+ },
+ "failed": null,
+ "seconds": 3.9,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_012EFTrUnkisXshUBRo4cfNg",
+     "name": "search_commits",
+     "args": {
+      "query": "Transformers backend attention layer name prefix draft model duplicate",
+      "after": "2026-09-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 94,
+    "cache_creation_input_tokens": 3066,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_012EFTrUnkisXshUBRo4cfNg",
+     "name": "search_commits",
+     "content": "af2a582d5  2026-10-02  [Bugfix][Spec Decode] Qualify Transformers backend attention layer names with the model prefix (#59293)\n7841981e7  2026-11-09  [Transformers backend] Support LoRA on lm_head and on any input embedding name (#66413)\n6ba5dbeeb  2026-10-28  [Model] Support MTP drafts in the Transformers modeling backend (#61270)\n9b34fec74  2026-11-04  [Bugfix][ROCm][Qwen4Exp] Remap Quark layer names for the MTP draft model (#61770)\n59519ec0e  2026-11-04  [Bugfix][Spec Decode] Keep SW draft block a divisor of the primary block (#60252)\nd8fad9202  2026-10-31  [Bugfix][Spec Decode] Honor draft moe/attention backend overrides for MRV2 standalone draft model (#64751)\nd88181250  2026-09-24  [Chore] Use Transformers v5 names and drop redundant processor `use_fast` (#58550)\n814301b26  2026-10-08  [Bugfix][Quant] Read safetensors headers of checkpoints with other file names (#60411)\nfa2881ed1  2026-10-25  [CI][Benchmarks] Fix attention smoke test backend names and failure exit status (#63177)\nd6d5412ca  2026-10-21  [XPU][Attention] Route multimodal prefix masks through the Triton/FlashAttention composite (#62014)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01EtniKwVTLp1NeeBLSzhDzT",
+     "name": "submit",
+     "args": {
+      "pr_number": 59293,
+      "confidence": "high",
+      "reason": "The commit subject matches the root cause exactly: it qualifies Transformers-backend attention layer names with the model prefix, for spec decode."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 139,
+    "cache_creation_input_tokens": 616,
+    "cache_read_input_tokens": 3066
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01EtniKwVTLp1NeeBLSzhDzT",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02371
+}

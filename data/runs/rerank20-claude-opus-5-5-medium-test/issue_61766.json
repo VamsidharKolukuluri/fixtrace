@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:61766",
+ "answer": {
+  "pr_number": 61809
+ },
+ "raw": "PR #61809, \"Validate draft-token capacity in forward benchmark\", is the fix. It matches the report directly: it adds draft-capacity validation to the forward benchmark's `main.py` and updates `test_forward_cli.py`.\n\nPR: 61809",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 5087,
+    "output_tokens": 87
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.02209
+}

@@ -1,0 +1,109 @@
+{
+ "task_id": "issue:60304",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 60309,
+  "confidence": "high",
+  "reason": "Commit 43b4aaea3 (#60309), merged 2026-10-07, \"Return 4xx for client errors in /cohere/v2/chat\", changes vllm/entrypoints/cohere/api_router.py and adds tests in tests/entrypoints/cohere/test_api_router.py, directly addressing the handlers' blanket HTTP 500 response for request-caused exceptions."
+ },
+ "failed": null,
+ "seconds": 4.2,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_018GszKh29FS4zH1FH8Zx8SC",
+     "name": "search_commits",
+     "args": {
+      "query": "cohere api router HTTP 500 create_error_response",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01DRYb7qMpB47w1nxmyoa6C5",
+     "name": "search_commits",
+     "args": {
+      "query": "cohere v2 chat invalid request 400",
+      "path": "vllm/entrypoints/cohere",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 256,
+    "cache_creation_input_tokens": 2934,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_018GszKh29FS4zH1FH8Zx8SC",
+     "name": "search_commits",
+     "content": "43b4aaea3  2026-10-07  [Bugfix][Frontend] Return 4xx for client errors in /cohere/v2/chat (#60309)\n5af272e53  2026-10-22  [Bugfix][Pooling] Fix HTTP 500 from max_tokens_per_doc when the query\u2026 (#61871)\na9e90b9d1  2026-10-15  [Bugfix][Frontend] Reject Cohere REQUIRED tool choice without tools (#61825)\nd9a543c50  2026-10-13  [Bugfix][Frontend] Forward --enable-log-outputs to the Cohere Chat v2 (#61089)\n114abd1c1  2026-09-09  [Bugfix][Frontend] Reject unsupported Responses API input items with 400 instead of 500 (#55974)\n1f5514ec4  2026-10-21  [Bugfix][Rust Frontend] Fix HTTP 500 on long conversations: fuel-limit only request templates (#62374)\n713ec0765  2026-09-30  [Frontend][RL] Track HTTP weight operation outcomes and concurrency (#55781)\ndd5e75449  2026-10-24  [Profiling] Add support for profile_prefix payload in HTTP /start_profile endpoint (#51974)\n18c8a65ed  2026-10-05  [BugFix][Frontend] Pass reasoning_ended through render \u2192 generate (#60059) (#60062)\n05a303fdc  2026-10-27  [Core][Frontend] Process checkpoint lifecycle with HTTP prepare/status/resume (#62570)"
+    },
+    {
+     "id": "toolu_01DRYb7qMpB47w1nxmyoa6C5",
+     "name": "search_commits",
+     "content": "ef014bdf0  2026-10-07  [Bugfix][Frontend] Return logprobs in Cohere Chat v2 responses (#59072)\ne73fa0098  2026-10-14  [Bugfix][Frontend] Apply the JSON schema in Cohere Chat v2 response_format (#60586)\n43b4aaea3  2026-10-07  [Bugfix][Frontend] Return 4xx for client errors in /cohere/v2/chat (#60309)\nd9a543c50  2026-10-13  [Bugfix][Frontend] Forward --enable-log-outputs to the Cohere Chat v2 (#61089)\n4ebf61ebd  2026-09-09  [Cohere] Bound remaining request priorities to the MessagePack int64 range (#56146)\n5be4266f5  2026-10-17  [Bugfix][Frontend] Preserve Cohere and Anthropic streaming errors (#61947)\n756794a9a  2026-09-12  [Frontend] create unified Cohere parser (#56392)\n669f85e68  2026-10-13  [Misc] Break chat_utils into more maintainable modules. (#60972)\na9e90b9d1  2026-10-15  [Bugfix][Frontend] Reject Cohere REQUIRED tool choice without tools (#61825)\n18c8a65ed  2026-10-05  [BugFix][Frontend] Pass reasoning_ended through render \u2192 generate (#60059) (#60062)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017G4599rBNze6h566ybtfTZ",
+     "name": "show_commit",
+     "args": {
+      "ref": "43b4aaea3"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 120,
+    "cache_creation_input_tokens": 1353,
+    "cache_read_input_tokens": 2934
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017G4599rBNze6h566ybtfTZ",
+     "name": "show_commit",
+     "content": "commit 43b4aaea3\nmerged 2026-10-07T04:55:34Z\nauthor Sriraj\nsubject [Bugfix][Frontend] Return 4xx for client errors in /cohere/v2/chat (#60309)\n\nSigned-off-by: sricursion <sricursion@gmail.com>\nCo-authored-by: Claude <noreply@anthropic.com>\n\nfiles changed (2):\n  tests/entrypoints/cohere/test_api_router.py\n  vllm/entrypoints/cohere/api_router.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01XWiQ7JnPd27EZeRzyvWwVM",
+     "name": "submit",
+     "args": {
+      "pr_number": 60309,
+      "confidence": "high",
+      "reason": "Commit 43b4aaea3 (#60309), merged 2026-10-07, \"Return 4xx for client errors in /cohere/v2/chat\", changes vllm/entrypoints/cohere/api_router.py and adds tests in tests/entrypoints/cohere/test_api_router.py, directly addressing the handlers' blanket HTTP 500 response for request-caused exceptions."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 223,
+    "cache_creation_input_tokens": 300,
+    "cache_read_input_tokens": 4287
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01XWiQ7JnPd27EZeRzyvWwVM",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00095
+}

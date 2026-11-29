@@ -1,0 +1,108 @@
+{
+ "task_id": "issue:62554",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 62555,
+  "confidence": "high",
+  "reason": "PR #62555 \"Fix cross-stream reuse of packed NCCL receive buffers\" modifies vllm/distributed/weight_transfer/packed_tensor.py (the packed NCCL consumer whose per-pack torch.empty buffers the report says get reused while a layerwise replay still reads them) and adds a packed_tensor test. Merged 2026-10-22, within the window after the report date."
+ },
+ "failed": null,
+ "seconds": 4.41,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01WVjFXNzPG1kLAocqLFfe2w",
+     "name": "search_commits",
+     "args": {
+      "query": "packed NCCL broadcast consumer buffer reuse layerwise reload race",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01CF4p7Fi4sEzfBZf2EP4E4t",
+     "name": "search_commits",
+     "args": {
+      "query": "packed_tensor record_stream receive buffer",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 228,
+    "cache_creation_input_tokens": 3941,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01WVjFXNzPG1kLAocqLFfe2w",
+     "name": "search_commits",
+     "content": "c723f6d3e  2026-10-22  [Bugfix][RL] Fix cross-stream reuse of packed NCCL receive buffers (#62555)\n1e10a92d1  2026-10-27  [Bugfix][ROCm] Wait on per-slot events in packed NCCL consumer (#63833)\nfce64bc5c  2026-10-20  [RL] Send NCCL weight metadata once and reuse it (#35911)\n74f4404f5  2026-10-12  [Bugfix][Distributed] Own SHM out-of-band buffers before releasing read slots (#61000)\nd254f6a9b  2026-11-06  [RL][Model Loader] Load plan: plan_loads and TraceTensor (#65235)\nebc97ad8d  2026-11-08  [Multimodal] Refactor encoder cuda graph to support share graph buffer reuse (#65084)\n4611c2c3d  2026-10-08  [BugFix][DiffusionGemma][CPU] Copy async output snapshots instead of aliasing reused buffers (#59829)\n57ab2f35a  2026-10-25  [Hardware] Use accelerator APIs in weight transfer (#63457)\nb5755c3ba  2026-10-31  [RL][Model Loader] Direct weight reload: write checkpoint tensors into the live model (#64336)\n51ae6f4da  2026-11-06  [Model Loader] One finish for every update path; drop refresh_derived_weights (#65914)"
+    },
+    {
+     "id": "toolu_01CF4p7Fi4sEzfBZf2EP4E4t",
+     "name": "search_commits",
+     "content": "c723f6d3e  2026-10-22  [Bugfix][RL] Fix cross-stream reuse of packed NCCL receive buffers (#62555)\nb43366fa4  2026-11-04  [Bugfix][NIXL] Fix host-buffer h2d sync overwriting received KV (#60181)\n7268f6e38  2026-09-21  [Security] Prefer fresh multimodal payloads over a stale receiver cache (#57833)\n5555a2d8f  2026-10-13  [Bugfix][Model] Fix EXAONE-4.5 image inputs: ViT received un-normalised pixels (#61104)\n101269e80  2026-11-04  [Bugfix][Model Loader] Reject stacked weights that received only some shards (#63752)\n83ed0c7c0  2026-10-09  [Bugfix][NIXL] Fix receive post-process for different P/D block sizes (#58860)\n34ac4f96a  2026-10-20  [Bugfix][KV Connector][Mooncake] Wait for all peers before completing failed receives to avoid potential KV block write-after-free (#62282)\n78e2f7960  2026-10-26  [Perf][MRV2] Stage buffer contents by reference and copy straight into UVA (#63633)\n8cc9aa5ad  2026-09-28  [Bugfix][Model] Gemma4: register aliased embedding scalars as buffers (#54213)\ned871c91c  2026-10-18  [Bugfix][DSv4.1] Keep the Engram all-to-all buffers in one allocator (#62269)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01AaGbZ7Jmn8azZr9t5Ne1V6",
+     "name": "show_commit",
+     "args": {
+      "ref": "c723f6d3e"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 137,
+    "cache_creation_input_tokens": 1323,
+    "cache_read_input_tokens": 3941
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01AaGbZ7Jmn8azZr9t5Ne1V6",
+     "name": "show_commit",
+     "content": "commit c723f6d3e\nmerged 2026-10-22T16:06:20Z\nauthor dharak-cohere\nsubject [Bugfix][RL] Fix cross-stream reuse of packed NCCL receive buffers (#62555)\n\nSigned-off-by: Dharak Kharod <dharak.kharod@cohere.com>\nCo-authored-by: Mohit Kulkarni <mohit.kulkarni@cohere.com>\nCo-authored-by: Cursor <cursoragent@cursor.com>\nCo-authored-by: aoshen02 <aoshen@inferact.ai>\n\nfiles changed (2):\n  tests/distributed/test_packed_tensor.py\n  vllm/distributed/weight_transfer/packed_tensor.py"
+    }
+   ]
+  },
+  {
+   "text": "The commit matches the report: it changes `packed_tensor.py`, the file where the consumer's receive buffers are allocated, and adds a test for it.",
+   "calls": [
+    {
+     "id": "toolu_01M4vimeSvJxrAg9K7dyTRmj",
+     "name": "submit",
+     "args": {
+      "pr_number": 62555,
+      "confidence": "high",
+      "reason": "PR #62555 \"Fix cross-stream reuse of packed NCCL receive buffers\" modifies vllm/distributed/weight_transfer/packed_tensor.py (the packed NCCL consumer whose per-pack torch.empty buffers the report says get reused while a layerwise replay still reads them) and adds a packed_tensor test. Merged 2026-10-22, within the window after the report date."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 275,
+    "cache_creation_input_tokens": 392,
+    "cache_read_input_tokens": 5264
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01M4vimeSvJxrAg9K7dyTRmj",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00112
+}

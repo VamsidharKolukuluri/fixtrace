@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:56832",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 60219,
+  "confidence": "high",
+  "reason": "The commit title says unquantized MoE layers now fall back to auto when --moe-backend is marlin. It changes the unquantized MoE backend selection code, which matches the ValueError raised for the unquantized MTP draft MoE."
+ },
+ "failed": null,
+ "seconds": 9.01,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Ujxp2qzjcadjudW4B5ivMG",
+     "name": "search_commits",
+     "args": {
+      "query": "moe_backend marlin unquantized draft model speculative",
+      "after": "2026-08-15"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 91,
+    "cache_creation_input_tokens": 2646,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Ujxp2qzjcadjudW4B5ivMG",
+     "name": "search_commits",
+     "content": "9c2d21046  2026-09-08  [Bugfix][Spec Decode] Honour the draft's moe_backend on Model Runner V2 (#54788)\n183625d4f  2026-10-13  [Bugfix] Fall back to auto for unquantized MoE layers when --moe-backend is marlin (#60219)\nbca7bea24  2026-08-18  Remove VLLM_TEST_FORCE_FP8_MARLIN to replace with linear_backend/moe_backend (#52182)\nf7adac322  2026-11-10  [Bugfix][Spec Decode] Keep nested-config and YaRN drafts within their rotary cache (#63432)\n083fbac02  2026-11-09  [Bugfix][Spec Decode] Propagate rope hf_overrides to MTP draft (#58094)\n37cf71255  2026-10-23  [Spec Decode] Keep drafters within their rotary cache on the V2 model runner (#63251)\nef42093a3  2026-09-28  [Model Runner V2][Spec Decode] Support spec decode with draft model (#43091)\nfe4df3df0  2026-10-12  [Bugfix][GLM-5.3-Flash] Restore MTP index sharing across draft iterations (#61079)\n6df7adc17  2026-08-20  [Bugfix][GDN] Reset speculative decode count for an empty draft schedule (#53077)\n2b08392a5  2026-10-27  [Bugfix][Spec Decode] Apply the draft max_model_len limit before model config hooks (#63853)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_019VB5FrAWFhcqy8LJLnZCqe",
+     "name": "show_commit",
+     "args": {
+      "ref": "60219"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 50,
+    "cache_creation_input_tokens": 625,
+    "cache_read_input_tokens": 2646
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_019VB5FrAWFhcqy8LJLnZCqe",
+     "name": "show_commit",
+     "content": "commit 183625d4f\nmerged 2026-10-13T08:48:13Z\nauthor Vadim Gimpelson\nsubject [Bugfix] Fall back to auto for unquantized MoE layers when --moe-backend is marlin (#60219)\n\nSigned-off-by: Vadim Gimpelson <vadim.gimpelson@gmail.com>\nCo-authored-by: Claude <noreply@anthropic.com>\n\nfiles changed (2):\n  tests/kernels/moe/test_unquantized_backend_selection.py\n  vllm/model_executor/layers/fused_moe/oracle/unquantized.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_013cViktu5PBh2GXFGf27gZJ",
+     "name": "submit",
+     "args": {
+      "pr_number": 60219,
+      "confidence": "high",
+      "reason": "The commit title says unquantized MoE layers now fall back to auto when --moe-backend is marlin. It changes the unquantized MoE backend selection code, which matches the ValueError raised for the unquantized MTP draft MoE."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 598,
+    "cache_creation_input_tokens": 259,
+    "cache_read_input_tokens": 3271
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_013cViktu5PBh2GXFGf27gZJ",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03365
+}

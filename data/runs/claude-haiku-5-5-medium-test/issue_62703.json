@@ -1,0 +1,135 @@
+{
+ "task_id": "issue:62703",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 62704,
+  "confidence": "high",
+  "reason": "PR #62704 (commit 49dbf7c44) adds SyntaxError to the except clause in ImageMediaIO.load_bytes (vllm/multimodal/media/image.py), wrapping it in a ValueError(\"Failed to load image: ...\") so it maps to HTTP 400 instead of 500. This is exactly the root cause described in the report."
+ },
+ "failed": null,
+ "seconds": 5.34,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Q3RB9jMEitruHEjmj7yWRd",
+     "name": "search_commits",
+     "args": {
+      "query": "broken PNG SyntaxError image load_bytes",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01JCm2HPionZZ9MGcugvd9CQ",
+     "name": "search_commits",
+     "args": {
+      "query": "Failed to load image DecompressionBombError",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 166,
+    "cache_creation_input_tokens": 2818,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Q3RB9jMEitruHEjmj7yWRd",
+     "name": "search_commits",
+     "content": "49dbf7c44  2026-10-22  [Bugfix][Multimodal] Return 400 for structurally-corrupted PNG images (#62704)\n2268d83bd  2026-10-16  [Bugfix][Multimodal] Honor RGB PNG transparency when loading images (#61986)\n64a48b19b  2026-09-22  [CI] Emit a kernel symbol map from the csrc build (opt-in, for test selection) (#58097)\n69d54eb07  2026-10-12  [Docs] Fix broken llm-d.ai links on the llm-d integration page (#61022)\n3cd3a7ad1  2026-11-06  [Doc][Bugfix] Fix strict docs build broken by subclassing mocked torch classes (#66062)\n47232f3c7  2026-10-14  [Bugfix][CI] Fix renderers tests broken by tool name removal from warn logs (#61652)\nd6b696d60  2026-11-10  [CI] Prebuild mamba-ssm and causal-conv1d from pinned commits in a torch-keyed test-image stage (#58795)\ncf0e7c7e5  2026-11-05  [Doc][Bugfix] Fix strict docs build broken by unresolved autorefs (#66044)\n9fe1cbd46  2026-09-21  [Docker] Use zstd for CI images and offer a Docker Hub variant (#55608)\n36d4ef654  2026-10-28  [CI] Import the merge-base commit's image cache in PR builds (#64387)"
+    },
+    {
+     "id": "toolu_01JCm2HPionZZ9MGcugvd9CQ",
+     "name": "search_commits",
+     "content": "bc3afc409  2026-10-23  [CI][ROCm] Fail the AITER nightly overlay on wheels ci_base cannot load (#63242)\n2268d83bd  2026-10-16  [Bugfix][Multimodal] Honor RGB PNG transparency when loading images (#61986)\n90c4a1a73  2026-10-21  [Bugfix] Preserve image normalization constants during dummy loading (#62767)\n16777da34  2026-10-29  [Bugfix][KV Offload][P2P] Fail a timed-out load at once, defer releasing its slots (#64256)\n963399729  2026-10-26  [KV Offload][P2P] Fail faster: per-mode load timeout, shorter abort-ack and lookup timeouts (#63781)\n83db1ab49  2026-10-19  [Bugfix][LoRA] Keep failed activations retryable (#61618)\neb703fbb3  2026-10-26  [BugFix] [Build] Fix for where setup.py fails with MAX_JOBS invalid literal error (#45188)\nbafb26366  2026-10-17  [Bugfix][Benchmarks] Name the real cause when the /tokenize alignment probe fails (#59888)\n947dd62c0  2026-10-07  [CI] Fix failing test_deepseek_v4_rocm_dspark* tests (#60462)\n3b05805d4  2026-10-19  [Misc] Fix failing weight cache RoPE test on main (#62508)"
+    }
+   ]
+  },
+  {
+   "text": "The top hit, #62704, looks like the direct match. Let me verify its diff.",
+   "calls": [
+    {
+     "id": "toolu_01NMpv82CM7dBmAZCfPkQCo7",
+     "name": "show_commit",
+     "args": {
+      "ref": "49dbf7c44"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 82,
+    "cache_creation_input_tokens": 1240,
+    "cache_read_input_tokens": 2818
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01NMpv82CM7dBmAZCfPkQCo7",
+     "name": "show_commit",
+     "content": "commit 49dbf7c44\nmerged 2026-10-22T06:57:08Z\nauthor navyblueglove\nsubject [Bugfix][Multimodal] Return 400 for structurally-corrupted PNG images (#62704)\n\nSigned-off-by: Reda Maizate <reda.maizate@gmail.com>\nCo-authored-by: GLM-5.3 (OpenCode) <noreply@opencode.ai>\n\nfiles changed (2):\n  tests/multimodal/media/test_image.py\n  vllm/multimodal/media/image.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01LoimLAgA2dPGLUNxEzFHjs",
+     "name": "show_commit",
+     "args": {
+      "ref": "49dbf7c44",
+      "diff_path": "vllm/multimodal/media/image.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 92,
+    "cache_creation_input_tokens": 268,
+    "cache_read_input_tokens": 4058
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01LoimLAgA2dPGLUNxEzFHjs",
+     "name": "show_commit",
+     "content": "commit 49dbf7c44\nmerged 2026-10-22T06:57:08Z\nauthor navyblueglove\nsubject [Bugfix][Multimodal] Return 400 for structurally-corrupted PNG images (#62704)\n\nSigned-off-by: Reda Maizate <reda.maizate@gmail.com>\nCo-authored-by: GLM-5.3 (OpenCode) <noreply@opencode.ai>\n\nfiles changed (2):\n  tests/multimodal/media/test_image.py\n  vllm/multimodal/media/image.py\n\ndiff of vllm/multimodal/media/image.py:\ndiff --git a/vllm/multimodal/media/image.py b/vllm/multimodal/media/image.py\nindex 5dbd6e938..1fcac244e 100644\n--- a/vllm/multimodal/media/image.py\n+++ b/vllm/multimodal/media/image.py\n@@ -94,7 +94,8 @@ class ImageMediaIO(MediaIO[Image.Image]):\n             image = normalize_image(image)\n             image.load()\n             converted = self._convert_image_mode(image)\n-        except (OSError, Image.UnidentifiedImageError) as e:\n+        # Pillow raises SyntaxError (not OSError) for broken PNG chunks.\n+        except (OSError, Image.UnidentifiedImageError, SyntaxError) as e:\n             raise ValueError(f\"Failed to load image: {e}\") from e\n \n         io_config = None\n"
+    }
+   ]
+  },
+  {
+   "text": "The diff matches the report's root cause: `SyntaxError` from Pillow's broken-PNG chunk check is now caught in `ImageMediaIO.load_bytes` and re-raised as a `ValueError`, which becomes a 400.",
+   "calls": [
+    {
+     "id": "toolu_0159eS5Aq2vh9jvDi3F2kYEb",
+     "name": "submit",
+     "args": {
+      "pr_number": 62704,
+      "confidence": "high",
+      "reason": "PR #62704 (commit 49dbf7c44) adds SyntaxError to the except clause in ImageMediaIO.load_bytes (vllm/multimodal/media/image.py), wrapping it in a ValueError(\"Failed to load image: ...\") so it maps to HTTP 400 instead of 500. This is exactly the root cause described in the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 290,
+    "cache_creation_input_tokens": 593,
+    "cache_read_input_tokens": 4326
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0159eS5Aq2vh9jvDi3F2kYEb",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00104
+}

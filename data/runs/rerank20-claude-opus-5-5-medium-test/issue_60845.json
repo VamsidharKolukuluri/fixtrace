@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:60845",
+ "answer": {
+  "pr_number": 61235
+ },
+ "raw": "all-gather counts, and a size mismatch is a classic cause of a cross-rank hang.\n- **Gap:** I can't see why the bug would appear only with CUDA graphs. Graph-capture padding might be involved.\n- **Others ruled out:** no other candidate touches fully-sharded LoRA or the fused-MoE LoRA path.\n\nPR: 61235",
+ "gold_in_candidates": false,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 5375,
+    "output_tokens": 572
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.03294
+}

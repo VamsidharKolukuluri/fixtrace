@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:64758",
+ "answer": {
+  "pr_number": 64759
+ },
+ "raw": "e fix. The report traces the bad outputs to two kernels: a FlashKDA prefill kernel that spreads one request's NaN to others in the batch, and a suspected race in FlashMLA's SM90 decode kernel. That commit, dated after the report, pins both FlashKDA and FlashMLA to versions with NaN fixes.\n\nPR: 64759",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 5349,
+    "output_tokens": 167
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.02474
+}

@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:57955",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 57957,
+  "confidence": "high",
+  "reason": "The commit \"[Core][Logging] Fix JSON logging process decoration\" was merged on 2026-09-25, just after the report was filed. Its title matches the bug: decorate_logs corrupting JSON output. I did not open the diff."
+ },
+ "failed": null,
+ "seconds": 5.09,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01ES7zyfhRXmPUEEXjuXzUaK",
+     "name": "search_commits",
+     "args": {
+      "query": "decorate_logs JSON log record process name"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 60,
+    "cache_creation_input_tokens": 2375,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01ES7zyfhRXmPUEEXjuXzUaK",
+     "name": "search_commits",
+     "content": "a44d7b515  2026-09-25  [Core][Logging] Fix JSON logging process decoration (#57957)\nd7f5722d7  2026-09-28  [Bugfix][Logging] Preserve application log record factories (#58747)\nf83ea61cf  2026-09-25  [Benchmark] Record model_id in bench latency/throughput --output-json (#58112)\nbf6c80c7e  2026-10-14  [Misc] Remove tool name from warn logs (#59294)\n29773c722  2026-09-30  [Observability] log sub process killing in process manager force kill (#52314)\ne423d3572  2026-11-04  [Rust][Benchmark] Record ramp-up runs in the result JSON and filename (#64308)\n28282ffe3  2026-09-24  [Feature][Frontend] Request JSON body debug logging on `--enable-log-requests` flag (#58163)\n47232f3c7  2026-10-14  [Bugfix][CI] Fix renderers tests broken by tool name removal from warn logs (#61652)\n91fcec123  2026-10-01  [Core][Logging] Add built-in JSON formatter (#58739)\n055539017  2026-11-09  [XPU] All-to-all Expert-Parallellism backend for batched MoE (#46871)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017WdxsW4rif8N5D7ZXCExN6",
+     "name": "submit",
+     "args": {
+      "pr_number": 57957,
+      "confidence": "high",
+      "reason": "The commit \"[Core][Logging] Fix JSON logging process decoration\" was merged on 2026-09-25, just after the report was filed. Its title matches the bug: decorate_logs corrupting JSON output. I did not open the diff."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 388,
+    "cache_creation_input_tokens": 501,
+    "cache_read_input_tokens": 2375
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017WdxsW4rif8N5D7ZXCExN6",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02384
+}

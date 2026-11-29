@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:59605",
+ "answer": {
+  "pr_number": 59632
+ },
+ "raw": "sks for an SM12x entry in `_gemm_plans()` keyed by TP2 local shapes, and #59632 adds exactly that to `vllm/models/qwen4_exp/nvidia/low_latency_gemm.py`.\n\n- **#59753** covers only TP=1, not the TP2 setup in the report.\n- **#61437** comes later and adds only the merged QSA projection plans.\n\nPR: 59632",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 4643,
+    "output_tokens": 321
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.02499
+}

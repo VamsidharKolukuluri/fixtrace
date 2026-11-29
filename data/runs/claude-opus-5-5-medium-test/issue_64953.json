@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:64953",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 65127,
+  "confidence": "high",
+  "reason": "The commit \"Validate global model seed range\" was merged on 2026-11-03, two days after the report, and it matches the request for a config-time check on ModelConfig.seed."
+ },
+ "failed": null,
+ "seconds": 5.12,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017HQAVxYz6hZ5tMM8Fh2CH9",
+     "name": "search_commits",
+     "args": {
+      "query": "validate seed non-negative ModelConfig",
+      "after": "2026-10-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 87,
+    "cache_creation_input_tokens": 3818,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017HQAVxYz6hZ5tMM8Fh2CH9",
+     "name": "search_commits",
+     "content": "82a48b7c1  2026-11-03  [Bugfix] Validate global model seed range (#65127)\n194da61de  2026-10-08  [Bugfix] Reject negative --device-ids indices instead of selecting the wrong device (#49053)\n9bd5c2a05  2026-10-23  [Bugfix][DSv4.1] Seed the -1 sentinel in the prefill sparse index workspace (#60613)\n3d6853b32  2026-10-07  [Bugfix] Seed hybrid mamba state index with mamba_block_size on prefix-cache hits (#55601)\n6e4efafc6  2026-10-02  [Model] Migrate GPT-NeoX, Phi, Seed-OSS and Jais2 to the Transformers modeling backend (#59701)\n75e3b17c0  2026-10-09  [Frontend] Add cache salt support to generative scoring (#60841)\n94a29d316  2026-10-25  [Fast Start] Add daemon-to-daemon warmup cache seeding for Preload (#63088)\n0d96fb658  2026-11-10  [Fast Start] Seed compiled caches through the D2D transport (#63753)\n18c19eaf2  2026-10-09  [Frontend] Add cache salt and tracing to structured decisions (#60786)\n47e2b610b  2026-10-22  [Bugfix][Core] Validate prompt token ids when skip_tokenizer_init is set (#62911)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01C5K2m2cjxRusWPZAADRKtb",
+     "name": "submit",
+     "args": {
+      "pr_number": 65127,
+      "confidence": "high",
+      "reason": "The commit \"Validate global model seed range\" was merged on 2026-11-03, two days after the report, and it matches the request for a config-time check on ModelConfig.seed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 148,
+    "cache_creation_input_tokens": 584,
+    "cache_read_input_tokens": 3818
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01C5K2m2cjxRusWPZAADRKtb",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.0275
+}

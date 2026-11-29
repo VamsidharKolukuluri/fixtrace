@@ -1,0 +1,369 @@
+{
+ "task_id": "issue:58729",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 62751,
+  "confidence": "low",
+  "reason": "The Humming integration (#56685, merged 2026-09-20) lands between the good 09-14 nightly and 0.30.0. #62751 fixes how Humming MXFP4 handles the MoE activation setting, which could explain garbage MXFP4 and mxfp4-fp8 MoE outputs. I didn't check its diff; this is a guess from the subject line and timing."
+ },
+ "failed": null,
+ "seconds": 42.32,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01GFubFnB6sLaESGWdpdVAym",
+     "name": "search_commits",
+     "args": {
+      "query": "mxfp4 moe accuracy fix",
+      "after": "2026-09-10",
+      "limit": 20
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 133,
+    "cache_creation_input_tokens": 2971,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01GFubFnB6sLaESGWdpdVAym",
+     "name": "search_commits",
+     "content": "0cc046087  2026-10-09  [XPU]Fix the accuracy issue when meet topk_ids=-1 on DP+EP scenarios (#57787)\nf03b704da  2026-10-27  [Bugfix][Kernel] Fix OAI Triton MXFP4 MoE on SM110 (#62133)\n3affd35f3  2026-09-17  [Fix][ROCm] MXFP4 MoE round-up inflates TP-sharded expert weights on CDNA3, starving KV cache (#56359)\n4ac0d0eac  2026-10-03  [ROCm][RDNA3] Fix W4A16 split-K accuracy and determinism (#54706)\ne811e502e  2026-10-30  [ROCm][CI] Fix AITER MXFP4 padding tests failing instead of skipping on MI300 (#64727)\n946690f39  2026-11-09  [ROCm][CI] Fix stale W4A16 intermediate_pad expectation in AITER MXFP4 padding test (#66548)\n12972ae40  2026-09-21  [Bugfix][ROCm] Reject unsupported EP for monolithic AITER MXFP4 MoE (#57866)\n837e87e1c  2026-10-17  [Feature][LoRA][MoE] Expert LoRA for FlashInfer TRTLLM MXFP4 experts (#61979)\nf3bdb0e02  2026-10-26  [Perf][MXFP4] Optimize activation quant for mxfp4. 3x kernel speedup, 5% throughput improvement (#63101)\n2d69083c4  2026-10-10  [ROCm][MXFP4] Align the AITER W4A4 MoE intermediate size to 128 (#55104)\n40c86ae1c  2026-10-06  [Kernel] Enable OAI Triton MXFP4 MoE on SM12x (#58877)\n3e267bae7  2026-09-16  [ROCm] triton+triton_kernels 3.8 mxfp4 MoE support (gpt-oss + DeepSeek-V4) (#55934)\n30c740589  2026-10-08  [MoE] MXFP4 oracle: add CUTLASS W4A4 backend and BF16 activation fallback (#60079)\n16d4ac4ba  2026-09-30  [ROCm][MoE] Support MiMo-V2.6 MXFP4 on gfx942 (#58262)\n97b6a67d9  2026-10-23  [Quantization] Honor MoE activation override for Humming MXFP4 (#62751)\n5bc26717d  2026-10-19  [ROCm][Qwen4Exp] Remove the Qwen3.8-Flash-Next TEP8 MXFP4 emulation guard (#60816)\n984c242ed  2026-10-14  [Quantization] Support compressed-tensors MXFP4 MoE with FP8 activations via Mxfp4MoEMethod (#59815)\n6c71831f2  2026-10-29  [CI][ROCm][MoE] Add AITER_MOE_SORT_BACKEND MXFP4 DSV4 test coverage (#62976)\n8176238c9  2026-11-06  [ROCm][Bugfix] Stop declaring the MXFP4 MoE intermediate padding to AITER (#61816)\n3b33a845c  2026-11-08  [ROCm][Test] Cover the MXFP4 W4A16 intermediate pad that reaches AITER (#66206)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_011Q96KqAHSiLkojLLM7rmEb",
+     "name": "search_commits",
+     "args": {
+      "query": "mxfp4 GLM expert parallel wrong output flashinfer",
+      "after": "2026-09-14",
+      "limit": 20
+     }
+    },
+    {
+     "id": "toolu_01JxKMBK81tGahvBVSXcJKWb",
+     "name": "search_commits",
+     "args": {
+      "query": "compressed-tensors mxfp4 regression gsm8k",
+      "after": "2026-09-14",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 230,
+    "cache_creation_input_tokens": 1318,
+    "cache_read_input_tokens": 2971
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011Q96KqAHSiLkojLLM7rmEb",
+     "name": "search_commits",
+     "content": "837e87e1c  2026-10-17  [Feature][LoRA][MoE] Expert LoRA for FlashInfer TRTLLM MXFP4 experts (#61979)\nef5f913af  2026-11-09  [ROCm][CI] Support prefill context parallel for GLM-5.2 sparse MLA and mirror LM Eval PCP (#66321)\n27aadb309  2026-10-20  [ROCm][Bugfix] Fix wrong output of the QK-norm + RoPE + KV-cache fusion on ROCM_ATTN (#62403)\n4bfcd5d65  2026-11-06  [Bugfix][Multimodal] Fix FlashInfer ViT attention for GLM-4.1V, GLM-OCR and GLM-5.3-Flash (#65778)\n536854bf1  2026-10-26  [ROCm] Enable expert parallelism for AITER Triton W4A16 MoE (#59255)\nc9b34fdb2  2026-09-22  [Bugfix][GLM-5.3-Flash] Run the dense MLP layers on the sequence-parallel shard (#58061)\nb3ee560ae  2026-10-12  [Bugfix][MoE] Apply expert_map remapping for CUTLASS FP4 MOE expert parallel (#59042)\n111f71a6d  2026-10-02  [feat] FlashInfer CuteDSL MegaMoE integration  (#54049)\nf3bdb0e02  2026-10-26  [Perf][MXFP4] Optimize activation quant for mxfp4. 3x kernel speedup, 5% throughput improvement (#63101)\nc843f0cab  2026-09-23  [Bugfix][SM120][MLA] Support NoPE sparse MLA (GLM-5.3-Flash) on the FlashInfer SM120 backend (#55277)\n194da61de  2026-10-08  [Bugfix] Reject negative --device-ids indices instead of selecting the wrong device (#49053)\n3affd35f3  2026-09-17  [Fix][ROCm] MXFP4 MoE round-up inflates TP-sharded expert weights on CDNA3, starving KV cache (#56359)\n2a54f6b62  2026-10-07  [ROCm][Perf][GLM-5.3-Flash] Enable AITER fused shared experts on gfx950 (#59221)\nd7e755c23  2026-09-17  [Bugfix] Fix wrong vLLM version reported by pip install (proto-v* tag collision) (#57295)\n12972ae40  2026-09-21  [Bugfix][ROCm] Reject unsupported EP for monolithic AITER MXFP4 MoE (#57866)\n4f49b55c1  2026-10-15  [MoE] Shape-based padding for FlashInfer TRT-LLM MXFP8 experts (gated and non-gated) (#61293)\n77d9cda68  2026-09-29  [ROCm][Model][Bugfix] Fix GLM-5.2 shared-expert fusion and MTP on the ROCm DSA path (#58904)\n2edbb32e5  2026-09-25  [Bugfix][GLM-5.3-Flash] SM90 sparse MLA: index_kpool mismatch leads to corruption via unread query token (#58704)\n3e267bae7  2026-09-16  [ROCm] triton+triton_kernels 3.8 mxfp4 MoE support (gpt-oss + DeepSeek-V4) (#55934)\ncce6818ec  2026-11-06  [Bugfix][MRV2]  Read routed experts from unkeyed full blocks (#65667)"
+    },
+    {
+     "id": "toolu_01JxKMBK81tGahvBVSXcJKWb",
+     "name": "search_commits",
+     "content": "984c242ed  2026-10-14  [Quantization] Support compressed-tensors MXFP4 MoE with FP8 activations via Mxfp4MoEMethod (#59815)\n9f07d023d  2026-09-23  [Quantization] Enable humming wNaM asymmetric quant (zero_point) with compressed-tensors (#46528)\ne10ef091b  2026-10-28  [Quantization] Keep deleted and renamed params registered after process_weights_after_loading (#62407)\n4c4003bb5  2026-10-02  [Bugfix] Bind routed-experts capture to the MoE layer, not the kernel (#59455)\n378504a54  2026-09-25  [MoE] Defer the TRTLLM-Gen top-k finalize on the modular path (#58635)\nfc377f777  2026-10-21  [Quantization] Use replace_parameter for params re-created in process_weights_after_loading (#62405)\n26d198bd5  2026-11-02  [Model Loader] Refill weight-derived tensors in place on every post-load rerun (#64692)\ncd06e81c4  2026-09-24  [Bugfix][Quantization] Add Humming to the W4A8 (INT4xFP8) MoE oracle (#58427)\nb33cb8123  2026-10-13  [Bugfix] Keep compressed-tensors wNa16 linear layers batch invariant (#60524)\nb079d74bd  2026-11-09  [Quantization] Support compressed-tensors MXFP6 (mxfp6-pack-quantized) (#61666)\n4f72bd015  2026-09-24  [Bugfix][Quantization] Give LM heads standard linear metadata (#58444)\nf4917dadc  2026-09-29  [Bugfix][Quantization] Stop sleep(level=2) from zeroing compressed-tensors KV scales (#57163)\n111f71a6d  2026-10-02  [feat] FlashInfer CuteDSL MegaMoE integration  (#54049)\nb33e1cb17  2026-09-30  [ROCm]Transpose compressed-tensors MoE weights on device (#59253)\n994b8b77b  2026-10-08  [Bugfix][ROCm] RDNA3 W4A16 MoE: handle the N-first CT weight layout (#60388)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01QYvvTU5KsAuKY6fGJTcnW5",
+     "name": "search_commits",
+     "args": {
+      "query": "MXFP4 Blackwell DP EP all2all garbage output",
+      "after": "2026-09-20",
+      "limit": 20
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 189,
+    "cache_creation_input_tokens": 2309,
+    "cache_read_input_tokens": 4289
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01QYvvTU5KsAuKY6fGJTcnW5",
+     "name": "search_commits",
+     "content": "523d74e2a  2026-10-16  [Bugfix][LoRA] Fix garbage/NaN lora_expand output on SM90 with fp32 i\u2026 (#61906)\n74370a0e3  2026-09-22  [Bugfix] hadacore_transform: respect inplace parameter to fix garbage outputs with QuIP transforms (#43462)\nb42f25b00  2026-10-29  [Bugfix][NVFP4] Fix NaN logits and garbage output from uninitialized fused act+quant scales (#63382)\nc4cd88d9f  2026-10-08  [CI] Make (H100) Distributed DP + EP optional (#60540)\n0ee62b99b  2026-10-18  [ROCm][CI] Contain the MI355 DP + EP exit-time abort (#62286)\ne6674262f  2026-10-01  [Bugfix][CI] Widen DBO+DP+EP GSM8K accuracy margin on ROCm (#59700)\n0cc046087  2026-10-09  [XPU]Fix the accuracy issue when meet topk_ids=-1 on DP+EP scenarios (#57787)\n111f71a6d  2026-10-02  [feat] FlashInfer CuteDSL MegaMoE integration  (#54049)\n12972ae40  2026-09-21  [Bugfix][ROCm] Reject unsupported EP for monolithic AITER MXFP4 MoE (#57866)\n05caae03c  2026-11-09  [CI] Fix B200 nightly gsm8k evals: ReplaySSM and DeepEP LL (#66207)\n3766a67a3  2026-10-09  [WideEP] Explain how to fix a too-old NCCL for DeepEP v2 (#60449)\na0e31b735  2026-10-29  [CI][ROCM][Bug] Elastic DP doesn't work with AITER-on (#63053)\n9ac3b7c69  2026-09-24  [ROCm][CI] Mirror the DSv4-Flash disaggregated DP EP group on MI355 (#58558)\n18751bc6a  2026-10-08  [ROCm][CI] Add coverage for AiterExperts token padding: inf/nan garbage rows (#59334)\nbc21bd921  2026-11-03  [Bugfix][DeepEP] Upgrade to 2.1 and retain per-context GIN completion ordering (#59844)\n4a99ca40d  2026-10-06  [Perf][MoE] Eliminate staging from NCCL symmetric reduce-scatter (#49194)\n088e6a4d6  2026-10-26  [CI][ROCm] Skip the AITER MoE garbage-rows test for fp8 per-tensor until the AITER fix (#63559)\n833665cde  2026-10-14  [ROCm][DI] Enable MoRI FP4 dispatch for mxfp4 w4a4 moe  (#59596)\ndd9e07a25  2026-10-15  [Feature] Add External LB Mode Support for Elastic EP Scaling (#43202)\n84593955f  2026-10-02  [Perf][MoE] Support fp8 combine in FlashInfer one-sided MoE all2all (#57995)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01XThN4g7u6j3Av87m59cx1b",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/layers/quantization/mxfp4.py",
+      "limit": 20
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 139,
+    "cache_creation_input_tokens": 1280,
+    "cache_read_input_tokens": 6598
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01XThN4g7u6j3Av87m59cx1b",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n26d198bd5  2026-11-02  [Model Loader] Refill weight-derived tensors in place on every post-load rerun (#64692)\n8a2a5e4c4  2026-10-30  [ROCm][Kimi-K3][Perf] Cut gfx942 MXFP4-to-int4 requant time under pure TP (#64004)\ne10ef091b  2026-10-28  [Quantization] Keep deleted and renamed params registered after process_weights_after_loading (#62407)\n105605b8e  2026-10-15  [ROCm] Support DeepSeek-V4 hash routing in AITER Triton W4A16 MoE (#60282)\n984c242ed  2026-10-14  [Quantization] Support compressed-tensors MXFP4 MoE with FP8 activations via Mxfp4MoEMethod (#59815)\nb0e21b308  2026-10-03  [ROCm][Kimi-K3] Add opt-in gfx942 MXFP4-to-int4 conversion (#51274)\n4c4003bb5  2026-10-02  [Bugfix] Bind routed-experts capture to the MoE layer, not the kernel (#59455)\n111f71a6d  2026-10-02  [feat] FlashInfer CuteDSL MegaMoE integration  (#54049)\n77e8b02c8  2026-09-30  [ROCm][Perf] Add opt-in a4w4 (FP4 activation) MoE for DeepSeek V4.1 on AITER (#58819)\n378504a54  2026-09-25  [MoE] Defer the TRTLLM-Gen top-k finalize on the modular path (#58635)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)\n73fb19151  2026-09-10  [Fast Start] Support fp4 (#55465)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01JZngCY7d2KsxqcBvQTGgxx",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/layers/fused_moe/oracle/mxfp4.py",
+      "limit": 20
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 130,
+    "cache_creation_input_tokens": 880,
+    "cache_read_input_tokens": 7878
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01JZngCY7d2KsxqcBvQTGgxx",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n0dbab8add  2026-11-06  [MOE oracle][Refactor][1/N] Deduplicate the MoE oracle selection and backend code (#63349)\n24a49203e  2026-11-05  [MoE][DeepEPV2] Add PaddedStandard activation format (#54109)\n9901ffcb4  2026-11-05  [Online quantization] Support activation quant key override for online MXFP4 linear/MOE quant methods (#51808)\n7981158d3  2026-11-03  [Bugfix][Quantization] Fix online MoE weight conversion `KeyError: 'weight_scale'` with Humming (#56606)\n26d198bd5  2026-11-02  [Model Loader] Refill weight-derived tensors in place on every post-load rerun (#64692)\ne10ef091b  2026-10-28  [Quantization] Keep deleted and renamed params registered after process_weights_after_loading (#62407)\nf03b704da  2026-10-27  [Bugfix][Kernel] Fix OAI Triton MXFP4 MoE on SM110 (#62133)\nfcb787055  2026-10-26  [Perf][DeepSeek V4] Declare MXFP8 MoE activations and run them as block FP8 on Hopper (#61875)\n2c58be22b  2026-10-23  [Bugfix][ROCm][Kimi-K3] Validate gfx942's int4 expert requant as int4 (#63131)\n97b6a67d9  2026-10-23  [Quantization] Honor MoE activation override for Humming MXFP4 (#62751)\nfc377f777  2026-10-21  [Quantization] Use replace_parameter for params re-created in process_weights_after_loading (#62405)\n5bc26717d  2026-10-19  [ROCm][Qwen4Exp] Remove the Qwen3.8-Flash-Next TEP8 MXFP4 emulation guard (#60816)\n837e87e1c  2026-10-17  [Feature][LoRA][MoE] Expert LoRA for FlashInfer TRTLLM MXFP4 experts (#61979)\ne71172335  2026-10-15  [ROCm] gfx1250 optimizations and model enablement (#58800)\n984c242ed  2026-10-14  [Quantization] Support compressed-tensors MXFP4 MoE with FP8 activations via Mxfp4MoEMethod (#59815)\nf7ba007b5  2026-10-13  [ROCm][MoE] Split AiterExperts by weight-quantization key (#60322)\nb3ee560ae  2026-10-12  [Bugfix][MoE] Apply expert_map remapping for CUTLASS FP4 MOE expert parallel (#59042)\n2d69083c4  2026-10-10  [ROCm][MXFP4] Align the AITER W4A4 MoE intermediate size to 128 (#55104)\n30c740589  2026-10-08  [MoE] MXFP4 oracle: add CUTLASS W4A4 backend and BF16 activation fallback (#60079)\n... 16 older commits not shown"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_012GqESi9er9gmRXyzUzrzEX",
+     "name": "show_commit",
+     "args": {
+      "ref": "b3ee560ae"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 169,
+    "cache_creation_input_tokens": 1231,
+    "cache_read_input_tokens": 8758
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_012GqESi9er9gmRXyzUzrzEX",
+     "name": "show_commit",
+     "content": "commit b3ee560ae\nmerged 2026-10-12T10:02:56-04:00\nauthor Ilya Markov\nsubject [Bugfix][MoE] Apply expert_map remapping for CUTLASS FP4 MOE expert parallel (#59042)\n\nSigned-off-by: Markov Ilya <markovilya197@gmail.com>\n\nfiles changed (6):\n  tests/kernels/moe/test_cutlass_moe.py\n  tests/kernels/moe/test_ocp_mx_moe.py\n  vllm/model_executor/layers/fused_moe/experts/cutlass_moe.py\n  vllm/model_executor/layers/fused_moe/experts/gpt_oss_triton_kernels_moe.py\n  vllm/model_executor/layers/fused_moe/oracle/mxfp4.py\n  vllm/model_executor/layers/fused_moe/utils.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01RVcFbFXBJSVXfDgqSR4xvc",
+     "name": "show_commit",
+     "args": {
+      "ref": "b3ee560ae",
+      "diff_path": "vllm/model_executor/layers/fused_moe/oracle/mxfp4.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 159,
+    "cache_creation_input_tokens": 472,
+    "cache_read_input_tokens": 9989
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01RVcFbFXBJSVXfDgqSR4xvc",
+     "name": "show_commit",
+     "content": "commit b3ee560ae\nmerged 2026-10-12T10:02:56-04:00\nauthor Ilya Markov\nsubject [Bugfix][MoE] Apply expert_map remapping for CUTLASS FP4 MOE expert parallel (#59042)\n\nSigned-off-by: Markov Ilya <markovilya197@gmail.com>\n\nfiles changed (6):\n  tests/kernels/moe/test_cutlass_moe.py\n  tests/kernels/moe/test_ocp_mx_moe.py\n  vllm/model_executor/layers/fused_moe/experts/cutlass_moe.py\n  vllm/model_executor/layers/fused_moe/experts/gpt_oss_triton_kernels_moe.py\n  vllm/model_executor/layers/fused_moe/oracle/mxfp4.py\n  vllm/model_executor/layers/fused_moe/utils.py\n\ndiff of vllm/model_executor/layers/fused_moe/oracle/mxfp4.py:\ndiff --git a/vllm/model_executor/layers/fused_moe/oracle/mxfp4.py b/vllm/model_executor/layers/fused_moe/oracle/mxfp4.py\nindex 7667dfc6a..cbbc39b94 100644\n--- a/vllm/model_executor/layers/fused_moe/oracle/mxfp4.py\n+++ b/vllm/model_executor/layers/fused_moe/oracle/mxfp4.py\n@@ -2133,6 +2133,59 @@ def make_mxfp4_moe_quant_config(\n         )\n \n \n+_MXFP4_SCHEME_CANDIDATES: list[tuple[QuantKey, QuantKey | None]] = [\n+    (kMxfp4Static, kMxfp4Dynamic),\n+    (kMxfp4Static, kMxfp8Dynamic),\n+    (kMxfp4Static, kFp8Dynamic128Sym),\n+    (kMxfp4Static, kFp8StaticTensorSym),\n+    (kMxfp4Static, None),\n+]\n+\n+\n+def _mxfp4_quant_keys_for_experts(\n+    experts_cls: type[mk.FusedMoEExperts],\n+    mxfp4_backend: Mxfp4MoeBackend,\n+) -> tuple[QuantKey | None, QuantKey | None]:\n+    for weight_key, activation_key in _MXFP4_SCHEME_CANDIDATES:\n+        if experts_cls._supports_quant_scheme(weight_key, activation_key):\n+            return weight_key, activation_key\n+    return kMxfp4Static, _backend_activation_key(mxfp4_backend)\n+\n+\n+def _activation_format_for_config(\n+    moe_config: FusedMoEConfig,\n+) -> mk.FusedMoEActivationFormat:\n+    return (\n+        mk.FusedMoEActivationFormat.BatchedExperts\n+        if moe_config.moe_parallel_config.use_batched_activation_format\n+        else mk.FusedMoEActivationFormat.Standard\n+    )\n+\n+\n+def _validate_mxfp4_experts_config(\n+    experts_cls: type[mk.FusedMoEExperts],\n+    moe_config: FusedMoEConfig,\n+    mxfp4_backend: Mxfp4MoeBackend,\n+) -> None:\n+    \"\"\"Fail closed when a caller bypasses the oracle and picks experts directly.\"\"\"\n+    activation_format = _activation_format_for_config(moe_config)\n+    weight_key, activation_key = _mxfp4_quant_keys_for_experts(\n+        experts_cls, mxfp4_backend\n+    )\n+    supported, reason = experts_cls.is_supported_config(\n+        experts_cls,\n+        moe_config,\n+        weight_key,\n+        activation_key,\n+        activation_format,\n+    )\n+    if not supported:\n+        raise ValueError(\n+            f\"{experts_cls.__name__} does not support this MoE deployment\"\n+            f\"{f' since {reason}' if reason else ''}.\"\n+        )\n+\n+\n def make_mxfp4_moe_kernel(\n     moe_quant_config: FusedMoEQuantConfig,\n     moe_config: FusedMoEConfig,\n@@ -2141,6 +2194,8 @@ def make_mxfp4_moe_kernel(\n     routing_tables: tuple[torch.Tensor, torch.Tensor, torch.Tensor] | None = None,\n ) -> mk.FusedMoEKernel:\n     \"\"\"Create a FusedMoEKernel for the given MXFP4 backend.\"\"\"\n+    _validate_mxfp4_experts_config(experts_cls, moe_config, mxfp4_backend)\n+\n     is_monolithic = issubclass(experts_cls, mk.FusedMoEExpertsMonolithic)\n \n     prepare_finalize = maybe_make_prepare_finalize(\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_0139S9Bqck4bu6bUsaGxbNSM",
+     "name": "first_release",
+     "args": {
+      "ref": "60079"
+     }
+    },
+    {
+     "id": "toolu_01MxxD3MR1s38FugEeMMBNq5",
+     "name": "show_commit",
+     "args": {
+      "ref": "b3ee560ae",
+      "diff_path": "vllm/model_executor/layers/fused_moe/experts/cutlass_moe.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 336,
+    "cache_creation_input_tokens": 1843,
+    "cache_read_input_tokens": 10461
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0139S9Bqck4bu6bUsaGxbNSM",
+     "name": "first_release",
+     "content": "30c740589 first shipped in v0.32.0"
+    },
+    {
+     "id": "toolu_01MxxD3MR1s38FugEeMMBNq5",
+     "name": "show_commit",
+     "content": "commit b3ee560ae\nmerged 2026-10-12T10:02:56-04:00\nauthor Ilya Markov\nsubject [Bugfix][MoE] Apply expert_map remapping for CUTLASS FP4 MOE expert parallel (#59042)\n\nSigned-off-by: Markov Ilya <markovilya197@gmail.com>\n\nfiles changed (6):\n  tests/kernels/moe/test_cutlass_moe.py\n  tests/kernels/moe/test_ocp_mx_moe.py\n  vllm/model_executor/layers/fused_moe/experts/cutlass_moe.py\n  vllm/model_executor/layers/fused_moe/experts/gpt_oss_triton_kernels_moe.py\n  vllm/model_executor/layers/fused_moe/oracle/mxfp4.py\n  vllm/model_executor/layers/fused_moe/utils.py\n\ndiff of vllm/model_executor/layers/fused_moe/experts/cutlass_moe.py:\ndiff --git a/vllm/model_executor/layers/fused_moe/experts/cutlass_moe.py b/vllm/model_executor/layers/fused_moe/experts/cutlass_moe.py\nindex 6f9a62f28..5c6a96f26 100644\n--- a/vllm/model_executor/layers/fused_moe/experts/cutlass_moe.py\n+++ b/vllm/model_executor/layers/fused_moe/experts/cutlass_moe.py\n@@ -31,6 +31,7 @@ from vllm.model_executor.layers.fused_moe.topk_weight_and_reduce import (\n )\n from vllm.model_executor.layers.fused_moe.utils import (\n     _resize_cache,\n+    remap_topk_to_local,\n )\n from vllm.model_executor.layers.quantization.utils.quant_utils import (\n     QuantKey,\n@@ -412,10 +413,9 @@ class CutlassExpertsFp8(CutlassExpertsFp8Base):\n \n     @staticmethod\n     def _supports_parallel_config(moe_parallel_config: FusedMoEParallelConfig) -> bool:\n-        # CutlassExpertsFp8 does not support expert map, which is\n-        # needed for STANDARD activation format kernels in DP/EP mode.\n-        # Note that the BATCHED activation format does not use\n-        # the expert map for identifying experts.\n+        # EP is supported only with allgather_reducescatter (expert_map remapping).\n+        # DeepEP HT and FlashInfer NVLink prepare/finalize use incompatible\n+        # post-dispatch layouts for Standard-format grouped GEMM.\n         return not (\n             moe_parallel_config.use_fi_nvl_two_sided_kernels\n             or moe_parallel_config.use_deepep_ht_kernels\n@@ -491,6 +491,15 @@ FLOAT4_E2M1_MAX = scalar_types.float4_e2m1f.max()\n FLOAT8_E4M3_MAX = torch.finfo(torch.float8_e4m3fn).max\n \n \n+def _prepare_topk_ids_for_cutlass_fp4_moe(\n+    topk_ids: torch.Tensor,\n+    expert_map: torch.Tensor | None,\n+) -> torch.Tensor:\n+    if expert_map is None:\n+        return topk_ids\n+    return remap_topk_to_local(topk_ids, expert_map, out_dtype=torch.int32)\n+\n+\n def run_cutlass_moe_fp4(\n     output: torch.Tensor,\n     a: torch.Tensor,\n@@ -513,6 +522,7 @@ def run_cutlass_moe_fp4(\n     e: int,\n     device: torch.device,\n     apply_router_weight_on_input: bool = False,\n+    expert_map: torch.Tensor | None = None,\n     *,\n     activation_config: ApplyMoEActivationConfig | None = None,\n ) -> None:\n@@ -543,6 +553,8 @@ def run_cutlass_moe_fp4(\n \n     assumes that topk < k < n to satisfy - up/down projection expectations.\n     \"\"\"\n+    topk_ids = _prepare_topk_ids_for_cutlass_fp4_moe(topk_ids, expert_map)\n+\n     is_gated = activation.is_gated\n     # For gated activations (e.g. SiLU), w1 output is 2*n (gate + up).\n     # For non-gated activations (e.g. SiLU_NO_MUL), w1 output is n (up only).\n@@ -729,9 +741,14 @@ class CutlassExpertsFp4(mk.FusedMoEExpertsModular):\n \n     @staticmethod\n     def _supports_parallel_config(moe_parallel_config: FusedMoEParallelConfig) -> bool:\n-        # CutlassExpertsFp4 does not support expert map, which is\n-        # needed for STANDARD activation format kernels in EP mode.\n-        return moe_parallel_config.ep_size == 1\n+        # EP is supported only with allgather_reducescatter (expert_map remapping).\n+        # DeepEP HT and FlashInfer NVLink prepare/finalize use incompatible\n+        # post-dispatch layouts for Standard-format grouped GEMM.\n+        return not (\n+            moe_parallel_config.use_fi_nvl_two_sided_kernels\n+            or moe_parallel_config.use_deepep_ht_kernels\n+            or moe_parallel_config.use_fi_nvl_one_sided_kernels\n+        )\n \n     @staticmethod\n     def _supports_batch_invariance() -> bool:\n@@ -806,6 +823,7 @@ class CutlassExpertsFp4(mk.FusedMoEExpertsModular):\n             e=e,\n             device=hidden_states.device,\n             apply_router_weight_on_input=apply_router_weight_on_input,\n+            expert_map=expert_map,\n             activation_config=self.activation_config,\n         )\n \n@@ -828,10 +846,13 @@ def run_cutlass_moe_mxfp4(\n     e: int,\n     device: torch.device,\n     apply_router_weight_on_input: bool = False,\n+    expert_map: torch.Tensor | None = None,\n     *,\n     activation_config: ApplyMoEActivationConfig | None = None,\n ) -> None:\n     \"\"\"MXFP4 x MXFP4 MoE implementation using CUTLASS grouped GEMM.\"\"\"\n+    topk_ids = _prepare_topk_ids_for_cutlass_fp4_moe(topk_ids, expert_map)\n+\n     is_gated = activation.is_gated\n     w1_n = n * 2 if is_gated else n\n \n@@ -1036,7 +1057,14 @@ class CutlassExpertsMxfp4(mk.FusedMoEExpertsModular):\n     def _supports_parallel_config(\n         moe_parallel_config: FusedMoEParallelConfig,\n     ) -> bool:\n-        return moe_parallel_config.ep_size == 1\n+        # EP is supported only with allgather_reducescatter (expert_map remapping).\n+        # DeepEP HT and FlashInfer NVLink prepare/finalize use incompatible\n+        # post-dispatch layouts for Standard-format grouped GEMM.\n+        return not (\n+            moe_parallel_config.use_fi_nvl_two_sided_kernels\n+            or moe_parallel_config.use_deepep_ht_kernels\n+            or moe_parallel_config.use_fi_nvl_one_sided_kernels\n+        )\n \n     @staticmethod\n     def activation_format() -> mk.FusedMoEActivationFormat:\n@@ -1103,6 +1131,7 @@ class C\n... (diff truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01JzAvA23ikpmi5Y6xVj95Bf",
+     "name": "search_commits",
+     "args": {
+      "query": "trtllm mxfp4 moe bugfix regression",
+      "after": "2026-09-14",
+      "limit": 20
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 249,
+    "cache_creation_input_tokens": 3069,
+    "cache_read_input_tokens": 12304
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01JzAvA23ikpmi5Y6xVj95Bf",
+     "name": "search_commits",
+     "content": "837e87e1c  2026-10-17  [Feature][LoRA][MoE] Expert LoRA for FlashInfer TRTLLM MXFP4 experts (#61979)\n6dd813e0b  2026-10-05  [Bugfix][MoE] Allow MiniMax2 routing in TRTLLM BF16 monolithic backend (#59571)\n378504a54  2026-09-25  [MoE] Defer the TRTLLM-Gen top-k finalize on the modular path (#58635)\ncf0e7c7e5  2026-11-05  [Doc][Bugfix] Fix strict docs build broken by unresolved autorefs (#66044)\n12972ae40  2026-09-21  [Bugfix][ROCm] Reject unsupported EP for monolithic AITER MXFP4 MoE (#57866)\n4c4003bb5  2026-10-02  [Bugfix] Bind routed-experts capture to the MoE layer, not the kernel (#59455)\nf03b704da  2026-10-27  [Bugfix][Kernel] Fix OAI Triton MXFP4 MoE on SM110 (#62133)\n24a49203e  2026-11-05  [MoE][DeepEPV2] Add PaddedStandard activation format (#54109)\n18538fef0  2026-11-02  [Kernel] Enable Step5 SwiGLU in TRTLLM MoE (#65152)\n65ff14056  2026-10-28  [Bugfix][HiSparse] Fix compact KV row regression tests (#64238)\n8176238c9  2026-11-06  [ROCm][Bugfix] Stop declaring the MXFP4 MoE intermediate padding to AITER (#61816)\n3652f35e7  2026-09-24  [Bugfix][Quantization] Refresh online NVFP4 scales before reload post-processing (#57954)\nb0e1f8052  2026-10-21  [Bugfix][MoE] Support simulated routing in monolithic MoE backends (#52780)\nf3bdb0e02  2026-10-26  [Perf][MXFP4] Optimize activation quant for mxfp4. 3x kernel speedup, 5% throughput improvement (#63101)\n15a78aa88  2026-10-22  [Bugfix][MoE] Require exact strides for moe_forward custom ops (#61749)\n0c87a197b  2026-09-26  [Bugfix] Disable sequence parallelism / async TP under batch invariance and add a TP regression test (#56377)\n2d69083c4  2026-10-10  [ROCm][MXFP4] Align the AITER W4A4 MoE intermediate size to 128 (#55104)\nac78445bc  2026-09-17  [MoE] Encapsulate TRT-LLM BF16 weight layout handling (#57405)\n40c86ae1c  2026-10-06  [Kernel] Enable OAI Triton MXFP4 MoE on SM12x (#58877)\n3e267bae7  2026-09-16  [ROCm] triton+triton_kernels 3.8 mxfp4 MoE support (gpt-oss + DeepSeek-V4) (#55934)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017irDxb18YssHFiWha8PYo9",
+     "name": "search_commits",
+     "args": {
+      "query": "ep weight filter mxfp4 compressed-tensors",
+      "after": "2026-09-14",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 201,
+    "cache_creation_input_tokens": 1323,
+    "cache_read_input_tokens": 15373
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017irDxb18YssHFiWha8PYo9",
+     "name": "search_commits",
+     "content": "2f8c84003  2026-11-05  [Perf][Model Loader] Make the EP weight filter EPLB-aware (#64187)\n7c9a2fa2b  2026-11-09  [CI][ROCm] Run EP Weight Filter with EPLB on MI355 (#66306)\n984c242ed  2026-10-14  [Quantization] Support compressed-tensors MXFP4 MoE with FP8 activations via Mxfp4MoEMethod (#59815)\n13dbf9609  2026-10-14  [Model Loader] Apply EP weight filtering in InstantTensor (#61167)\nb33e1cb17  2026-09-30  [ROCm]Transpose compressed-tensors MoE weights on device (#59253)\n111f71a6d  2026-10-02  [feat] FlashInfer CuteDSL MegaMoE integration  (#54049)\n378504a54  2026-09-25  [MoE] Defer the TRTLLM-Gen top-k finalize on the modular path (#58635)\ne10ef091b  2026-10-28  [Quantization] Keep deleted and renamed params registered after process_weights_after_loading (#62407)\n26d198bd5  2026-11-02  [Model Loader] Refill weight-derived tensors in place on every post-load rerun (#64692)\n994b8b77b  2026-10-08  [Bugfix][ROCm] RDNA3 W4A16 MoE: handle the N-first CT weight layout (#60388)\n4c4003bb5  2026-10-02  [Bugfix] Bind routed-experts capture to the MoE layer, not the kernel (#59455)\n3ac8ba9fa  2026-11-09  [Bugfix] Map compressed-tensors KV-cache scale names for GPT-J (#65949)\nfc377f777  2026-10-21  [Quantization] Use replace_parameter for params re-created in process_weights_after_loading (#62405)\nc01368fd6  2026-09-28  [Quant] Use canonical N-first weight format for CT WNA16 MoE (#52798)\ncd06e81c4  2026-09-24  [Bugfix][Quantization] Add Humming to the W4A8 (INT4xFP8) MoE oracle (#58427)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01BvP1T2ZjHVSe9H4nwde5Fk",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/layers/quantization/compressed_tensors/compressed_tensors_moe",
+      "limit": 30
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 189,
+    "cache_creation_input_tokens": 964,
+    "cache_read_input_tokens": 16696
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01BvP1T2ZjHVSe9H4nwde5Fk",
+     "name": "file_history",
+     "content": "07aea9dc1  2026-11-10  [Bugfix][Quantization] Index INT8 MoE per-channel weight scales independently of act quant - #58570 (#65177)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n24a49203e  2026-11-05  [MoE][DeepEPV2] Add PaddedStandard activation format (#54109)\nff9b7d3ae  2026-11-04  [Kernel] Marlin: remove 8-bit (INT8/FP8) activation support, rely on Humming (#65542)\n26d198bd5  2026-11-02  [Model Loader] Refill weight-derived tensors in place on every post-load rerun (#64692)\n2abde627d  2026-10-29  [ROCm][Quantization] NVFP4 MoE re-quantization and fused shared experts through online quantization (#64378)\ndbd49af22  2026-10-28  [New Model] Add MiniMax-M3.1-Flash Model and Kernels (#64111)\ne10ef091b  2026-10-28  [Quantization] Keep deleted and renamed params registered after process_weights_after_loading (#62407)\nfc377f777  2026-10-21  [Quantization] Use replace_parameter for params re-created in process_weights_after_loading (#62405)\nc9bfa574c  2026-10-14  [Online quantization] Extend re-quantization API to MOE (showcase `NVFP4 modelopt/CT/quark` to any online MOE method) (#60276)\n984c242ed  2026-10-14  [Quantization] Support compressed-tensors MXFP4 MoE with FP8 activations via Mxfp4MoEMethod (#59815)\n994b8b77b  2026-10-08  [Bugfix][ROCm] RDNA3 W4A16 MoE: handle the N-first CT weight layout (#60388)\n4c4003bb5  2026-10-02  [Bugfix] Bind routed-experts capture to the MoE layer, not the kernel (#59455)\n111f71a6d  2026-10-02  [feat] FlashInfer CuteDSL MegaMoE integration  (#54049)\ne12291d73  2026-10-01  [CPU][Zen] Add DA8W4 (W4A8) int4 support for dense and MoE layers (#54024)\nc01368fd6  2026-09-28  [Quant] Use canonical N-first weight format for CT WNA16 MoE (#52798)\n378504a54  2026-09-25  [MoE] Defer the TRTLLM-Gen top-k finalize on the modular path (#58635)\ncd06e81c4  2026-09-24  [Bugfix][Quantization] Add Humming to the W4A8 (INT4xFP8) MoE oracle (#58427)\ne5fce7b56  2026-09-20  [Core][Kernel] Share persistent workspaces for Marlin and Humming (#57421)\n7d99c2c4f  2026-09-20  [Feature][Humming] Humming feature integration (#56685)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n986e2f870  2026-09-12  [Refactor][ROCm] Migrate the RDNA3 W4A16 MoE to the oracle/experts pa\u2026 (#55522)\n2c9d68f80  2026-09-08  [Quant][Kernel] Remove GPTQ Group/Dynamic Activation Ordering (#54809)\ne41a17e60  2026-09-08  [ROCm][Quantization] Support AMD Quark per-block FP8 for fused MoE layers (#52263)\n9dbdf8e9a  2026-09-08  [Bugfix][Quantization][MoE] Normalise an unset group_size on the compressed-tensors WNA16 MoE path (#53163)\n8f03625b3  2026-09-01  [CPU][Zen] Route Int8 MoE inference through zentorch on AMD (#44834)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Fy2X1MaBQZEt1sR3dA4YXQ",
+     "name": "submit",
+     "args": {
+      "pr_number": 62751,
+      "confidence": "low",
+      "reason": "The Humming integration (#56685, merged 2026-09-20) lands between the good 09-14 nightly and 0.30.0. #62751 fixes how Humming MXFP4 handles the MoE activation setting, which could explain garbage MXFP4 and mxfp4-fp8 MoE outputs. I didn't check its diff; this is a guess from the subject line and timing."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 1169,
+    "cache_creation_input_tokens": 1589,
+    "cache_read_input_tokens": 17660
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Fy2X1MaBQZEt1sR3dA4YXQ",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.18481
+}

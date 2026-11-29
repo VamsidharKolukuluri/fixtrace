@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:63811",
+ "answer": {
+  "pr_number": null
+ },
+ "raw": " **#64897 (NaN treated as -inf):** It changes the XPU torch fallback of `greedy_argmax`. The report is on H100 with the Gumbel sampler, and the change would not remove the source of the NaNs anyway.\n- **Earlier commits:** These were already in the reporter's build, which still had the bug.\n\nPR: none",
+ "gold_in_candidates": false,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 5270,
+    "output_tokens": 575
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.03258
+}

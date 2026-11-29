@@ -1,0 +1,135 @@
+{
+ "task_id": "issue:59920",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 59931,
+  "confidence": "high",
+  "reason": "PR #59931 changes the legacy _fused_moe_lora_kernel in fused_moe_lora_op.py so the tl.dot operands are cast to a_ptr.dtype.element_ty instead of hardcoded tl.bfloat16, matching the report's suggested fix and keeping ROCm operand-type matching."
+ },
+ "failed": null,
+ "seconds": 5.69,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01CwBmBiRNocemCh4FFHnp6W",
+     "name": "search_commits",
+     "args": {
+      "query": "fused_moe_lora bfloat16 cast dot",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01YFRBdGuMXcDgA4EtZtEzDs",
+     "name": "search_commits",
+     "args": {
+      "query": "fused moe lora kernel fp16 precision",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 168,
+    "cache_creation_input_tokens": 2602,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01CwBmBiRNocemCh4FFHnp6W",
+     "name": "search_commits",
+     "content": "ae66f9a97  2026-09-30  [Hardware][PowerPC] Prioritize bfloat16 for auto dtype on PowerPC (#58528)\n0c90804c0  2026-09-20  [Bugfix] DiffusionGemma: cast the self-conditioning soft embed to the buffer dtype (#57462)\n48f17b77b  2026-10-15  [Bugfix] Reject mismatched float16/bfloat16 KV cache dtype (#60885)\nd9f94a98b  2026-11-10  [Bugfix][Model] Avoid host synchronization in dots.ocr vision encoder (#66390)\nea8052b0f  2026-11-04  [Rust Frontend] Accept Python underscore and dotted flag forms under vllm-rs serve (#65370)\nb65f94500  2026-11-08  [Bugfix][Model] Fix dots_ocr vision tower QKV split for TP > 1 (#64543)\nc0ba7e01f  2026-10-24  [Perf][ROCm][Kernel] Add W4A8 int8-dot MXFP4 GEMV for RDNA3/RDNA3.5 d\u2026 (#60413)\n9d4d9aa5b  2026-09-14  [LoRA][Refactor] Unify multimodal LoRA token count hooks (#55071)\na686c8e1b  2026-10-12  [Triton] Migrate Triton kernels off tl.make_block_ptr for triton-main compat (#60502)\nd79b52b18  2026-10-12  [Misc] Consolidate csrc shared headers and prune dead code (#60721)"
+    },
+    {
+     "id": "toolu_01YFRBdGuMXcDgA4EtZtEzDs",
+     "name": "search_commits",
+     "content": "2f1cb151f  2026-10-26  [Bugfix] Preserve fp16 in legacy fused MoE LoRA (#59931)\n96bbaa300  2026-10-23  [ROCm][RDNA][Perf] W4A16: packed fp16 prefill dequant and tiles for gfx1151 (#60644)\n042f30f6e  2026-10-31  [Perf][LoRA][MoE] Use the shrink/expand kernels for MoE-LoRA batches of up to 64 tokens (#64653)\n34b495a4d  2026-11-10  [Bugfix][MoE] Only divide shared expert output in FP16 for models that compensate (#65842)\n8c60714da  2026-10-02  [Bugfix][LoRA] Fall back for high-rank MoE LoRA (#55161)\n837e87e1c  2026-10-17  [Feature][LoRA][MoE] Expert LoRA for FlashInfer TRTLLM MXFP4 experts (#61979)\nef2f382fd  2026-10-27  [Bugfix][LoRA] Avoid double rounding in fused MoE expand (#63894)\n7dc44a001  2026-10-24  [Bugfix][LoRA][MoE] Process reloaded weights of LoRA-wrapped MoE layers (#63319)\ncd1effa2e  2026-11-03  [Bugfix][LoRA][XPU] Skip MoE-LoRA shrink/expand when no LoRA is active (#65051)\nac78445bc  2026-09-17  [MoE] Encapsulate TRT-LLM BF16 weight layout handling (#57405)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_013rjo6uYjQxYbW6m3ptCuUB",
+     "name": "show_commit",
+     "args": {
+      "ref": "2f1cb151f"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 153,
+    "cache_creation_input_tokens": 1328,
+    "cache_read_input_tokens": 2602
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_013rjo6uYjQxYbW6m3ptCuUB",
+     "name": "show_commit",
+     "content": "commit 2f1cb151f\nmerged 2026-10-26T21:45:35+08:00\nauthor sudhanshu shukla\nsubject [Bugfix] Preserve fp16 in legacy fused MoE LoRA (#59931)\n\nSigned-off-by: sudhanshu shukla <sudhanshu112233shukla@users.noreply.github.com>\nCo-authored-by: sudhanshu shukla <sudhanshu112233shukla@users.noreply.github.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (2):\n  tests/lora/test_fused_moe_lora_kernel.py\n  vllm/lora/ops/triton_ops/fused_moe_lora_op.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01UmJPyVryD1EkRAr3zmCM7w",
+     "name": "show_commit",
+     "args": {
+      "ref": "2f1cb151f",
+      "diff_path": "vllm/lora/ops/triton_ops/fused_moe_lora_op.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 106,
+    "cache_creation_input_tokens": 404,
+    "cache_read_input_tokens": 3930
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01UmJPyVryD1EkRAr3zmCM7w",
+     "name": "show_commit",
+     "content": "commit 2f1cb151f\nmerged 2026-10-26T21:45:35+08:00\nauthor sudhanshu shukla\nsubject [Bugfix] Preserve fp16 in legacy fused MoE LoRA (#59931)\n\nSigned-off-by: sudhanshu shukla <sudhanshu112233shukla@users.noreply.github.com>\nCo-authored-by: sudhanshu shukla <sudhanshu112233shukla@users.noreply.github.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (2):\n  tests/lora/test_fused_moe_lora_kernel.py\n  vllm/lora/ops/triton_ops/fused_moe_lora_op.py\n\ndiff of vllm/lora/ops/triton_ops/fused_moe_lora_op.py:\ndiff --git a/vllm/lora/ops/triton_ops/fused_moe_lora_op.py b/vllm/lora/ops/triton_ops/fused_moe_lora_op.py\nindex 18bef4406..09336c355 100644\n--- a/vllm/lora/ops/triton_ops/fused_moe_lora_op.py\n+++ b/vllm/lora/ops/triton_ops/fused_moe_lora_op.py\n@@ -1131,11 +1131,13 @@ def _fused_moe_lora_kernel(\n             )\n             a_ptrs += BLOCK_SIZE_K * SPLIT_K * stride_ak\n \n-        # Cast operands to matching dtype for tl.dot. On ROCm, Triton's\n-        # compiler may infer different types for a and b when merging\n-        # if/else branches (TMA desc path returns fp32, tl.load returns\n-        # the pointer's element type).\n-        accumulator += tl.dot(a.to(tl.bfloat16), b.to(tl.bfloat16))\n+        # Cast operands to the input dtype for tl.dot. On ROCm, Triton's\n+        # compiler may infer different types for a and b when merging if/else\n+        # branches (TMA desc path returns fp32, tl.load returns the pointer's\n+        # element type). Casting to bfloat16 here silently changes fp16 LoRA\n+        # operands and can produce incorrect results.\n+        dot_dtype = a_ptr.dtype.element_ty\n+        accumulator += tl.dot(a.to(dot_dtype), b.to(dot_dtype))\n \n     if MUL_ROUTED_WEIGHT:\n         moe_weight = tl.load(topk_weights_ptr + offs_token, mask=token_mask, other=0.0)\n"
+    }
+   ]
+  },
+  {
+   "text": "The commit replaces the hardcoded `tl.bfloat16` cast in the legacy kernel with the pointer's element type, which is the fix the report proposes.",
+   "calls": [
+    {
+     "id": "toolu_01VCnHTdvJKWaXyG2kaBZxTF",
+     "name": "submit",
+     "args": {
+      "pr_number": 59931,
+      "confidence": "high",
+      "reason": "PR #59931 changes the legacy _fused_moe_lora_kernel in fused_moe_lora_op.py so the tl.dot operands are cast to a_ptr.dtype.element_ty instead of hardcoded tl.bfloat16, matching the report's suggested fix and keeping ROCm operand-type matching."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 254,
+    "cache_creation_input_tokens": 998,
+    "cache_read_input_tokens": 4334
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01VCnHTdvJKWaXyG2kaBZxTF",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00112
+}

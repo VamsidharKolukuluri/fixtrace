@@ -1,0 +1,418 @@
+{
+ "task_id": "issue:59642",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 55601,
+  "confidence": "low",
+  "reason": "Best available candidate, not verified against the symptom. The report shows 100% external prefix-cache hits on the decode instance with mamba_cache_mode align, and #55601 (merged 2026-10-07) fixes the hybrid mamba state index on prefix-cache hits in the Model Runner V2 mamba_hybrid state path. I did not confirm that the bug reproduces through this code path, and the report's runner version is unclear. Other candidates I considered (#55055, #55390, #62317, #56734) fit less well."
+ },
+ "failed": null,
+ "seconds": 24.15,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01GJH3oXDnQ34k2YBJbpeynf",
+     "name": "search_commits",
+     "args": {
+      "query": "MTP acceptance rate zero disaggregated NixlConnector remote KV load speculative",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_0195MVUmURN9mNdeaYpnEFNP",
+     "name": "search_commits",
+     "args": {
+      "query": "mamba align speculative decoding KV connector remote prefill state",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 267,
+    "cache_creation_input_tokens": 3153,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01GJH3oXDnQ34k2YBJbpeynf",
+     "name": "search_commits",
+     "content": "70eaf457c  2026-11-03  [Bugfix][CI] Keep the chat template on NixlConnector PD + SD acceptance prompts (#65428)\n2c7ee8722  2026-09-14  [Bugfix][Mooncake] Report failed remote KV loads to the scheduler (#50984)\nd3a323093  2026-11-04  [Bugfix] Fix DFlash draft acceptance of 0 with FULL CUDA graphs (#64059)\n4a0b90a7b  2026-11-04  [CI] Shard Spec Decode AL MTP automatically and split its Gemma4 test by dataset (#64561)\n44e70e086  2026-11-03  [Spec Decode] Support XPress + Acceptance Estimator (#65175)\n038cb14bd  2026-09-19  [CI][Bugfix] Correct the Laguna DFlash acceptance-length reference (#57647)\n4a806d08e  2026-09-07  [Bugfix] OffloadingConnector: stop zeroing offload hits under MTP/EAGLE spec decode (#52771)\nce9467b75  2026-10-22  [Core] Add XPress speculative decoding method (#54448)\nc15672cfb  2026-10-02  [Security] Accept zero-sum DeepSeek-OCR pixel tensors (#59417)\n6c3d9816a  2026-09-16  [BugFix][KV Connector] Fix Deadlock with KVConnector + MTP under KV Pressure (#57104)"
+    },
+    {
+     "id": "toolu_0195MVUmURN9mNdeaYpnEFNP",
+     "name": "search_commits",
+     "content": "01abe975b  2026-10-10  [Bugfix][KV Connector] Fix speculative block reservations across KV cache groups (#59880)\n7342dc031  2026-10-13  [MoRIIO] Require pending remote prefill for READ cache hits (#60638)\n2f7f05c25  2026-10-08  [Bugfix][MoRIIO] Prevent remote KV reload after decoder preemption (#53250)\n5118d990f  2026-10-28  [Bugfix][Spec Decode] Align adaptive draft prefill graph padding (#62796)\n10cc2f6ae  2026-10-10  [Bugfix] Bound GDN speculative decode query widths (#55504)\n8a26869bc  2026-10-07  [Bugfix] Index Mamba align state copies by request slot in MRV2 (#60210)\n6c3d9816a  2026-09-16  [BugFix][KV Connector] Fix Deadlock with KVConnector + MTP under KV Pressure (#57104)\n0bfeb8d0e  2026-10-22  [Bugfix][Spec Decode] DFlash/DSpark no longer drop the last prefix-cache block (mamba align context recompute) (#54163)\naa738c38c  2026-10-29  [KV Connector][Mooncake] Renew prefill KV leases from the decoder (#64193)\n2c7ee8722  2026-09-14  [Bugfix][Mooncake] Report failed remote KV loads to the scheduler (#50984)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01PFFc5khN3ep63Wm6sbGHwV",
+     "name": "search_commits",
+     "args": {
+      "query": "MTP draft state after remote KV load decode instance first step",
+      "after": "2026-09-01",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_018vZz5aYGCF6YcH9RnyKWrD",
+     "name": "search_commits",
+     "args": {
+      "query": "Qwen3-Next MTP speculative acceptance zero",
+      "after": "2026-09-01",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 364,
+    "cache_creation_input_tokens": 1344,
+    "cache_read_input_tokens": 3153
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01PFFc5khN3ep63Wm6sbGHwV",
+     "name": "search_commits",
+     "content": "2f7f05c25  2026-10-08  [Bugfix][MoRIIO] Prevent remote KV reload after decoder preemption (#53250)\ndc74b8cbb  2026-11-09  [Core] Add max_async_kv_loads_per_step to cap new async KV loads per step (#61725)\n039ea8266  2026-09-06  [Core] Sync DP state on the first step of a wave (#52957)\n85c1f58d5  2026-09-15  [BugFix][Model Runner V2][Spec Decode] Fix decode instance's multi-layer MTP kv caches during P/D (#55055)\nd2983f2f1  2026-09-21  [Bugfix][Spec Decode] Stop dummy draft decode steps from writing KV through stale block-table rows (#56734)\n2c7ee8722  2026-09-14  [Bugfix][Mooncake] Report failed remote KV loads to the scheduler (#50984)\nd48202060  2026-10-28  [Bugfix][Core] Defer async KV loads on HiSparse decoders until in-flight steps finish (#63827)\n7b8706230  2026-10-28  [Bugfix][Spec Decode] Honor standalone draft load config (#61699)\ndd5299b11  2026-11-10  [Bugfix][Core] Re-prepare model state after extensible KV cache extension (Kimi-K3 AMD specialized decode) (#66370)\n35d6fb318  2026-09-29  [Perf][Spec Decode] Enable fused multi-step draft decode for FlashInfer trtllm-gen (#58371)"
+    },
+    {
+     "id": "toolu_018vZz5aYGCF6YcH9RnyKWrD",
+     "name": "search_commits",
+     "content": "dd5f5eebd  2026-10-30  [Bugfix] Fix multi-layer MTP module selection for Qwen3.5 and Qwen3-Next (#62111)\nb339d75a4  2026-09-07  [Bugfix][Spec Decode] Resolve n_predict from text_config for Qwen3.5 multimodal MTP (#55369)\nc15672cfb  2026-10-02  [Security] Accept zero-sum DeepSeek-OCR pixel tensors (#59417)\n5314c5828  2026-10-27  [ROCm][Recipe] Qwen3.8-Flash-Next: add MI355X Quark MXFP4 variant (TP1/TP2) (#63332)\n44e70e086  2026-11-03  [Spec Decode] Support XPress + Acceptance Estimator (#65175)\n8fae0ff58  2026-10-23  [Frontend] Accept images on /v1/systemone for multimodal next-token models (#62181)\n924707f1b  2026-09-27  [CI] Split (H200 MIG 35GB) Spec Decode Speculators + MTP into 4 named jobs (#57237)\ne572e02d2  2026-10-07  [UX] Skip checkpoint shards an MTP head does not load  (#60152)\nf870b9297  2026-09-02  [Qwen3.8-Flash-Next] Fuse Qwen4Exp PLE kernels (#54517)\ne90b608c4  2026-09-01  [CI] Split nightly MTP acceptance tests (#52353)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017AHMDYNVwo7hRsDhreSBgC",
+     "name": "show_commit",
+     "args": {
+      "ref": "85c1f58d5"
+     }
+    },
+    {
+     "id": "toolu_0161qiMniJrzjmTQUvBFWjj4",
+     "name": "show_commit",
+     "args": {
+      "ref": "dd5f5eebd"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 301,
+    "cache_creation_input_tokens": 1483,
+    "cache_read_input_tokens": 4497
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017AHMDYNVwo7hRsDhreSBgC",
+     "name": "show_commit",
+     "content": "commit 85c1f58d5\nmerged 2026-09-15T17:31:25-07:00\nauthor Giancarlo Delfin\nsubject [BugFix][Model Runner V2][Spec Decode] Fix decode instance's multi-layer MTP kv caches during P/D (#55055)\n\nSigned-off-by: Giancarlo Delfin <gdelfin@inferact.ai>\n\nfiles changed (7):\n  tests/v1/kv_connector/unit/test_nixl_push_connector.py\n  tests/v1/kv_connector/unit/utils.py\n  vllm/config/vllm.py\n  vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_scheduler.py\n  vllm/v1/core/kv_cache_utils.py\n  vllm/v1/core/sched/scheduler.py\n  vllm/v1/worker/gpu/model_runner.py"
+    },
+    {
+     "id": "toolu_0161qiMniJrzjmTQUvBFWjj4",
+     "name": "show_commit",
+     "content": "commit dd5f5eebd\nmerged 2026-10-30T18:08:28-05:00\nauthor Spandan Tiwari\nsubject [Bugfix] Fix multi-layer MTP module selection for Qwen3.5 and Qwen3-Next (#62111)\n\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\nCo-authored-by: Shanshan Shen <467638484@qq.com>\n\nfiles changed (9):\n  .buildkite/test_areas/spec_decode.yaml\n  tests/model_executor/layers/test_fused_shared_expert.py\n  tests/models/test_qwen3_5_mtp_config.py\n  tests/v1/e2e/spec_decode/mtp/qwen3_5/test_mtp.py\n  vllm/config/speculative.py\n  vllm/model_executor/models/qwen3_5_mtp.py\n  vllm/model_executor/models/qwen3_next_mtp.py\n  vllm/models/qwen3_5/nvidia/mtp.py\n  vllm/v1/worker/gpu/spec_decode/multi_module_mtp/speculator.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_016TkdiBGvqaa3RPU4A9fVPt",
+     "name": "search_commits",
+     "args": {
+      "query": "NIXL transfer MTP drafter kv cache groups decode instance zero acceptance",
+      "after": "2026-09-01",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01Lk5QNJurz36B7PouFN8nfj",
+     "name": "show_commit",
+     "args": {
+      "ref": "d2983f2f1"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 398,
+    "cache_creation_input_tokens": 1060,
+    "cache_read_input_tokens": 5980
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_016TkdiBGvqaa3RPU4A9fVPt",
+     "name": "search_commits",
+     "content": "85c1f58d5  2026-09-15  [BugFix][Model Runner V2][Spec Decode] Fix decode instance's multi-layer MTP kv caches during P/D (#55055)\n47de9d4d0  2026-10-01  [KV Connector][NIXL] Coalesce host-buffer KV copies across cache groups (#54483)\n4a806d08e  2026-09-07  [Bugfix] OffloadingConnector: stop zeroing offload hits under MTP/EAGLE spec decode (#52771)\n4ddc7aa40  2026-10-27  [KV Connector][NIXL] Read only a group's own regions in hybrid SSM transfers (#62317)\n0bce411a0  2026-09-22  [Bugfix] Annotate MTP draft KV cache groups positionally on the hybrid grouping path (#55390)\n8278030eb  2026-11-02  [Bugfix][Core] Keep KV cache zeroing for mixed-precision UniformTypeKVCacheSpecs groups (#64472)\nf6877f563  2026-09-28  [Bugfix][Spec Decode] Implement get_top_tokens() on the ROCm DeepSeek V4 MTP drafter (#57568)\n3bc521d9e  2026-10-27  [Bugfix][HiSparse][KV Connector] Fix DecodeBenchConnector crash on bounded KV cache groups (#61543)\nc3de0b37e  2026-10-17  [Core][Spec Decode] Replace EAGLE group heuristics with explicit draft-layer tags (#61455)\n381c61e00  2026-09-14  [Bugfix][NIXL] Report a full prefix cache hit as finished (#56640)"
+    },
+    {
+     "id": "toolu_01Lk5QNJurz36B7PouFN8nfj",
+     "name": "show_commit",
+     "content": "commit d2983f2f1\nmerged 2026-09-21T01:06:25Z\nauthor Yifan Qiao\nsubject [Bugfix][Spec Decode] Stop dummy draft decode steps from writing KV through stale block-table rows (#56734)\n\nSigned-off-by: Yifan Qiao <yifanqiao@inferact.ai>\nCo-authored-by: Claude Fable 5.1 <noreply@anthropic.com>\n\nfiles changed (5):\n  tests/v1/worker/test_gpu_block_table.py\n  vllm/v1/worker/gpu/block_table.py\n  vllm/v1/worker/gpu/spec_decode/autoregressive/speculator.py\n  vllm/v1/worker/gpu/spec_decode/multi_module_mtp/speculator.py\n  vllm/v1/worker/gpu/spec_decode/speculator.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_019Pj6DjeAvrP8DwcvrGxeVJ",
+     "name": "show_commit",
+     "args": {
+      "ref": "0bce411a0"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 206,
+    "cache_creation_input_tokens": 1331,
+    "cache_read_input_tokens": 7040
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_019Pj6DjeAvrP8DwcvrGxeVJ",
+     "name": "show_commit",
+     "content": "commit 0bce411a0\nmerged 2026-09-22T00:31:26Z\nauthor Navjot Singh\nsubject [Bugfix] Annotate MTP draft KV cache groups positionally on the hybrid grouping path (#55390)\n\nSigned-off-by: Navjot Singh <navjot.singh@shopify.com>\nCo-authored-by: Codex <noreply@openai.com>\n\nfiles changed (2):\n  tests/v1/core/test_kv_cache_utils.py\n  vllm/v1/core/kv_cache_utils.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01HHeuGv2xNJu1qAsokAxaun",
+     "name": "search_commits",
+     "args": {
+      "query": "MTP draft KV cache groups hybrid mamba align NIXL P/D acceptance",
+      "after": "2026-09-20",
+      "before": "2026-10-31",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 151,
+    "cache_creation_input_tokens": 392,
+    "cache_read_input_tokens": 8371
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01HHeuGv2xNJu1qAsokAxaun",
+     "name": "search_commits",
+     "content": "0bce411a0  2026-09-22  [Bugfix] Annotate MTP draft KV cache groups positionally on the hybrid grouping path (#55390)\nff305934f  2026-10-13  [Tests][Mamba] Wait for accepted counts in fake MTP proposer (#61342)\n4ddc7aa40  2026-10-27  [KV Connector][NIXL] Read only a group's own regions in hybrid SSM transfers (#62317)\n47de9d4d0  2026-10-01  [KV Connector][NIXL] Coalesce host-buffer KV copies across cache groups (#54483)\nc3de0b37e  2026-10-17  [Core][Spec Decode] Replace EAGLE group heuristics with explicit draft-layer tags (#61455)\nd5051abaf  2026-09-24  [Bugfix][Mamba] Restore prompt-tail prefix-cache hits with MTP (#58368)\n3d6853b32  2026-10-07  [Bugfix] Seed hybrid mamba state index with mamba_block_size on prefix-cache hits (#55601)\n7e583e615  2026-09-30  [Bugfix][Core] Fix mamba prefill checkpoint block reservation and prompt-end eviction in align mode (#59175)\n8a26869bc  2026-10-07  [Bugfix] Index Mamba align state copies by request slot in MRV2 (#60210)\ncb6458c5c  2026-10-01  [Core] Remove deprecated mamba_cache_mode \"all\" (#58997)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01QGKmk7r8MJqKq14yy59XSG",
+     "name": "show_commit",
+     "args": {
+      "ref": "4ddc7aa40"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 190,
+    "cache_creation_input_tokens": 679,
+    "cache_read_input_tokens": 8763
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01QGKmk7r8MJqKq14yy59XSG",
+     "name": "show_commit",
+     "content": "commit 4ddc7aa40\nmerged 2026-10-27T19:02:22+01:00\nauthor Nicol\u00f2 Lucchesi\nsubject [KV Connector][NIXL] Read only a group's own regions in hybrid SSM transfers (#62317)\n\nSigned-off-by: NickLucche <nicolo.lucchesi@mistral.ai>\n\nfiles changed (3):\n  tests/v1/kv_connector/unit/test_nixl_connector_hma.py\n  tests/v1/kv_connector/unit/test_nixl_desc_geometry.py\n  vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01HpiyDtjSM77Jj32m1wxWs5",
+     "name": "show_commit",
+     "args": {
+      "ref": "62317",
+      "diff_path": "vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 107,
+    "cache_creation_input_tokens": 416,
+    "cache_read_input_tokens": 9442
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01HpiyDtjSM77Jj32m1wxWs5",
+     "name": "show_commit",
+     "content": "commit 4ddc7aa40\nmerged 2026-10-27T19:02:22+01:00\nauthor Nicol\u00f2 Lucchesi\nsubject [KV Connector][NIXL] Read only a group's own regions in hybrid SSM transfers (#62317)\n\nSigned-off-by: NickLucche <nicolo.lucchesi@mistral.ai>\n\nfiles changed (3):\n  tests/v1/kv_connector/unit/test_nixl_connector_hma.py\n  tests/v1/kv_connector/unit/test_nixl_desc_geometry.py\n  vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py\n\ndiff of vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py:\ndiff --git a/vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py b/vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py\nindex 37075775b..ffd75e2d3 100644\n--- a/vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py\n+++ b/vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py\n@@ -239,13 +239,17 @@ class NixlBaseConnectorWorker:\n         for i, group in enumerate(block_ids):\n             group_arr = np.asarray(group, dtype=np.int32)\n             spec_type = self._group_spec_types[i]\n+            # Hybrid regions are keyed by base address, so some hold only\n+            # another group's layers (e.g. KDA-only or scratch-only tensors).\n+            # Reading them for this group would only re-read aliased bytes.\n+            group_regions = (\n+                self._group_region_indices[i] if self._group_region_indices else None\n+            )\n             if _is_attention_spec(spec_type):\n-                # A scratch cache lives only in its own regions; every other\n-                # attention group spans all of them.\n                 fa_region_ids = (\n-                    np.asarray(self._scratch_region_indices, dtype=np.int32)\n-                    if spec_type is CircularBufferSpec\n-                    else np.arange(self.num_regions, dtype=np.int32)\n+                    np.arange(self.num_regions, dtype=np.int32)\n+                    if group_regions is None\n+                    else np.asarray(group_regions, dtype=np.int32)\n                 )[:, None]\n                 all_descs.append(\n                     (fa_region_ids * num_blocks + group_arr[None, :]).ravel()\n@@ -258,11 +262,23 @@ class NixlBaseConnectorWorker:\n                 # num_fa_descs offset must be computed per-engine since\n                 # P and D can have different num_blocks (and thus\n                 # different FA desc counts).\n-                ssm_region_ids = (\n-                    np.arange(num_ssm_regions, num_ssm_regions + 1, dtype=np.int32)\n-                    if i == self._ple_group_index\n-                    else np.arange(num_ssm_regions, dtype=np.int32)\n-                )[:, None]\n+                if i == self._ple_group_index:\n+                    ssm_region_ids = np.arange(\n+                        num_ssm_regions, num_ssm_regions + 1, dtype=np.int32\n+                    )\n+                elif group_regions is None:\n+                    ssm_region_ids = np.arange(num_ssm_regions, dtype=np.int32)\n+                else:\n+                    # Each SSM layer owns ssm_regions_per_layer consecutive\n+                    # descs, in _ssm_region_indices order.\n+                    ssm_slots = np.flatnonzero(\n+                        np.isin(self._ssm_region_indices, group_regions)\n+                    ).astype(np.int32)\n+                    ssm_region_ids = (\n+                        ssm_slots[:, None] * ssm_regions_per_layer\n+                        + np.arange(ssm_regions_per_layer, dtype=np.int32)\n+                    ).ravel()\n+                ssm_region_ids = ssm_region_ids[:, None]\n                 all_descs.append(\n                     (\n                         ssm_region_ids * logical_blocks\n@@ -1000,10 +1016,10 @@ class NixlBaseConnectorWorker:\n         self._region_is_mla = list[bool]()\n         self._head_sharded_draft_regions = set[int]()\n         self._ssm_region_indices = list[int]()\n-        # Regions holding a scratch cache (the CSA compressor circular buffer).\n-        # Tracked explicitly because a scratch page shares its address with the\n-        # page it overlays, so its regions cannot be recovered from spec type.\n-        self._scratch_region_indices = list[int]()\n+        # Per transfer group, the regions holding its layers (None: all). Tracked\n+        # explicitly because aliased layers share a region keyed by address, so\n+        # e.g. a scratch page lands in the region of the page it overlays.\n+        self._group_region_indices = list[list[int] | None]()\n         self._ple_region_index: int | None = None\n         # Page length of the PLE short-conv state; its region may be shared with\n         # pages of a different (smaller) size, so it cannot use the region's.\n@@ -1542,7 +1558,7 @@ class NixlBaseConnectorWorker:\n         region_mem_types: list[str] = []\n         seen_base_addresses: list[int] = []\n         self._ssm_region_indices = []\n-        self._scratch_region_indices = []\n+        region_groups: list[set[int]] = []\n         self._ple_block_len = None\n         self._ple_region_index = None\n \n@@ -1754,12 +1770,14 @@ class NixlBaseConnectorWorker:\n                         self.region_num_blocks[region_index] = num_blocks\n                     if self.region_group_ids[region_index] != group_id:\n                         self.region_group_ids[region_index] = _SHARED_REGION_GROUP_ID\n+                    region_groups[region_index].add(group_id)\n                 else:\n                     region_index = len(seen_base_addresses)\n                     seen_base_a\n... (diff truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01R8w3cRekyGrfXrXV5yAxqY",
+     "name": "search_commits",
+     "args": {
+      "query": "qwen4_exp MTP speculative decoding disaggregated",
+      "after": "2026-09-15",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01WV4bsR2Ruyzw2Wc3CaHyoW",
+     "name": "search_commits",
+     "args": {
+      "query": "Qwen3.8 Flash-Next acceptance rate fix",
+      "after": "2026-10-01",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 393,
+    "cache_creation_input_tokens": 2226,
+    "cache_read_input_tokens": 9858
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01R8w3cRekyGrfXrXV5yAxqY",
+     "name": "search_commits",
+     "content": "e7a5bdb45  2026-10-16  [ROCm][CI] Move Spec Decode Speculators + MTP to MI355 (#62053)\n083fbac02  2026-11-09  [Bugfix][Spec Decode] Propagate rope hf_overrides to MTP draft (#58094)\n924707f1b  2026-09-27  [CI] Split (H200 MIG 35GB) Spec Decode Speculators + MTP into 4 named jobs (#57237)\nc4fc3c7d3  2026-10-01  [Bugfix][Spec Decode] Per-module LM heads for multi-layer MTP on Model Runner V2 (#58921)\nee2f3cdf1  2026-09-24  [Bugfix][Spec Decode] Separate DSpark width from MTP stage validation (#54631)\n62966a7e0  2026-11-03  [Bugfix][Spec Decode] Align speculator hidden norm in GLM-4.5/4.6 MoE and GLM-OCR MTP with GLM5Next to recycle post-final-hidden. (#62234)\ndd5f5eebd  2026-10-30  [Bugfix] Fix multi-layer MTP module selection for Qwen3.5 and Qwen3-Next (#62111)\n6ee9be6b3  2026-10-07  [Spec Decode] Rename AR speculators to StandaloneAR / TargetDependentAR (#60335)\ne4294144a  2026-10-02  [Perf] Keep non-speculative GDN decode on the standard path (#59735)\nf352490fc  2026-11-03  [MRV2][Spec Decode] Refactor AR speculators and enable CUDA Graph for draft model (#60989)"
+    },
+    {
+     "id": "toolu_01WV4bsR2Ruyzw2Wc3CaHyoW",
+     "name": "search_commits",
+     "content": "5314c5828  2026-10-27  [ROCm][Recipe] Qwen3.8-Flash-Next: add MI355X Quark MXFP4 variant (TP1/TP2) (#63332)\na91a1d06b  2026-10-27  [Bugfix][Model] Qwen3.8-Flash-Next: load checkpoints with quantized q/k/v and a BF16 QSA indexer (#62318)\nd3a323093  2026-11-04  [Bugfix] Fix DFlash draft acceptance of 0 with FULL CUDA graphs (#64059)\ndd5f5eebd  2026-10-30  [Bugfix] Fix multi-layer MTP module selection for Qwen3.5 and Qwen3-Next (#62111)\n44e70e086  2026-11-03  [Spec Decode] Support XPress + Acceptance Estimator (#65175)\n5bc26717d  2026-10-19  [ROCm][Qwen4Exp] Remove the Qwen3.8-Flash-Next TEP8 MXFP4 emulation guard (#60816)\n8fae0ff58  2026-10-23  [Frontend] Accept images on /v1/systemone for multimodal next-token models (#62181)\nc9578f10a  2026-10-01  [Qwen3.8-Flash-Next] Fuse main QK-norm/RoPE/gate and KV-cache write into the QSA pre-indexer launch (#57097)\nce9467b75  2026-10-22  [Core] Add XPress speculative decoding method (#54448)\n494663940  2026-10-18  [Qwen4Exp] Clean up HC and PLE implementations for Qwen3.8-Flash-Next (#61454)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01U8HJFzTCtn7c7tXbzsoWUr",
+     "name": "search_commits",
+     "args": {
+      "query": "speculative decoding first step after KV load from remote prefill draft tokens rejection sampler",
+      "after": "2026-09-20",
+      "limit": 12
+     }
+    },
+    {
+     "id": "toolu_01V9JGzA78KSvNNow5RGdEJd",
+     "name": "show_commit",
+     "args": {
+      "ref": "c9578f10a"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 461,
+    "cache_creation_input_tokens": 1612,
+    "cache_read_input_tokens": 12084
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01U8HJFzTCtn7c7tXbzsoWUr",
+     "name": "search_commits",
+     "content": "c1dc2e9cf  2026-10-19  [Spec Decode][ROCm] Add FLy: entropy-gated deferred verification for draft-model speculative decoding (#53987)\nd2983f2f1  2026-09-21  [Bugfix][Spec Decode] Stop dummy draft decode steps from writing KV through stale block-table rows (#56734)\ndc74b8cbb  2026-11-09  [Core] Add max_async_kv_loads_per_step to cap new async KV loads per step (#61725)\nfedbc3b56  2026-09-28  [Bugfix][MRV2][Spec Decode] Reject draft slots that were never proposed (#58784)\n663e53564  2026-10-16  [Perf][Spec Decode] Skip bonus-logit reduction for short drafts in rejection sampling (#61451)\n26cbb47d4  2026-10-26  [Spec Decode][Sampling] Batch-sharded draft logits (#63554)\n66875d312  2026-10-29  [Spec Decode] Batch-sharded draft logits refactor (#64356)\n2f7f05c25  2026-10-08  [Bugfix][MoRIIO] Prevent remote KV reload after decoder preemption (#53250)\na512f0e72  2026-11-04  [Perf][Spec Decode] Skip vocab blocks with no target token in the resample kernel (#65100)\n4e304b4d1  2026-10-20  [CI] Move Multimodal Processor, KV Connectors, LoRA, Spec Decode Draft and three more steps from fixed to automatic shards (#62084)\nec5ef92c8  2026-10-01  [Rust Frontend] Anchor tokens after pending UTF-8 bytes at their own first byte (#58357)\nd295942d0  2026-10-29  [Spec Decode] Support trace replay with speculative decoding (#63275)"
+    },
+    {
+     "id": "toolu_01V9JGzA78KSvNNow5RGdEJd",
+     "name": "show_commit",
+     "content": "commit c9578f10a\nmerged 2026-10-01T14:21:06+08:00\nauthor Shuolei Wang\nsubject [Qwen3.8-Flash-Next] Fuse main QK-norm/RoPE/gate and KV-cache write into the QSA pre-indexer launch (#57097)\n\nSigned-off-by: Shuolei Wang <shuoleiwang123@gmail.com>\nSigned-off-by: Thien <thien@inferact.ai>\nCo-authored-by: Thien <thien@inferact.ai>\n\nfiles changed (6):\n  .buildkite/test_areas/models_basic.yaml\n  tests/models/qwen4_exp/test_qsa_prepare.py\n  tests/models/qwen4_exp/test_qsa_reference.py\n  vllm/models/qwen4_exp/nvidia/indexer_qsa.py\n  vllm/models/qwen4_exp/nvidia/ops/qsa_prepare.py\n  vllm/models/qwen4_exp/nvidia/qsa.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01TuPukRTzXEusEEVpfe2Nxm",
+     "name": "show_commit",
+     "args": {
+      "ref": "3d6853b32"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 650,
+    "cache_creation_input_tokens": 1505,
+    "cache_read_input_tokens": 13696
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01TuPukRTzXEusEEVpfe2Nxm",
+     "name": "show_commit",
+     "content": "commit 3d6853b32\nmerged 2026-10-07T17:09:50Z\nauthor pondzikk\nsubject [Bugfix] Seed hybrid mamba state index with mamba_block_size on prefix-cache hits (#55601)\n\nSigned-off-by: pondzikk <pondzik@gmail.com>\nSigned-off-by: zjy0516 <riverclouds.zhu@qq.com>\nCo-authored-by: Claude Fable 5.1 <noreply@anthropic.com>\nCo-authored-by: zjy0516 <riverclouds.zhu@qq.com>\nCo-authored-by: ptorsten <1652174+ptorsten@users.noreply.github.com>\n\nfiles changed (2):\n  tests/v1/worker/test_mamba_hybrid_model_state.py\n  vllm/v1/worker/gpu/model_states/mamba_hybrid.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01DaDPWs6ss5h1a2x3VBjY2G",
+     "name": "submit",
+     "args": {
+      "pr_number": 55601,
+      "confidence": "low",
+      "reason": "Best available candidate, not verified against the symptom. The report shows 100% external prefix-cache hits on the decode instance with mamba_cache_mode align, and #55601 (merged 2026-10-07) fixes the hybrid mamba state index on prefix-cache hits in the Model Runner V2 mamba_hybrid state path. I did not confirm that the bug reproduces through this code path, and the report's runner version is unclear. Other candidates I considered (#55055, #55390, #62317, #56734) fit less well."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 403,
+    "cache_creation_input_tokens": 974,
+    "cache_read_input_tokens": 15201
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01DaDPWs6ss5h1a2x3VBjY2G",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00495
+}

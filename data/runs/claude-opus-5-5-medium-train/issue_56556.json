@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:56556",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 59061,
+  "confidence": "high",
+  "reason": "Commit subject \"Flag multi-branch allOf as unsupported for xgrammar\" exactly matches the reported gap in has_xgrammar_unsupported_json_features."
+ },
+ "failed": null,
+ "seconds": 5.2,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01QRDXRaW8bVtTaVpkzaY71S",
+     "name": "search_commits",
+     "args": {
+      "query": "xgrammar allOf unsupported json features",
+      "after": "2026-08-13"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 87,
+    "cache_creation_input_tokens": 2780,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01QRDXRaW8bVtTaVpkzaY71S",
+     "name": "search_commits",
+     "content": "049507aa7  2026-10-06  [Bugfix][Structured Output] Flag multi-branch allOf as unsupported for xgrammar (#59061)\n3c84ad13e  2026-09-21  [Bugfix] Fix xgrammar feature gate bypass when JSON Schema type is a list (#48416)\n818f70c29  2026-10-13  [Bugfix] Mask special added tokens in xgrammar JSON, regex and EBNF grammars (#60749)\ncd10ed6f9  2026-09-15  [feature] [xgrammar] support `patternProperties`/`propertyNames`/`unevaluatedProperties` kw for object types (#42904)\n87228cff0  2026-09-30  [Rust Frontend] Replay roundtrip output grammars through XGrammar (#59143)\n1944a235a  2026-10-31  [Config] Move V2-only checks into V1 model runner unsupported features (#64830)\nf43e4c39e  2026-10-09  [Structured Output] Allow propertyNames with additionalProperties on xgrammar (#57594)\n73c742b09  2026-10-08  [Bugfix] Make disable_any_whitespace actually disable whitespace on xgrammar (#58067)\n28282ffe3  2026-09-24  [Feature][Frontend] Request JSON body debug logging on `--enable-log-requests` flag (#58163)\n12f64b39d  2026-08-18  [Bugfix][Structured Output] Stop XGrammar token batches at termination (#52805)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Ep2h5ZuKK3dED8c8NKWEpa",
+     "name": "submit",
+     "args": {
+      "pr_number": 59061,
+      "confidence": "high",
+      "reason": "Commit subject \"Flag multi-branch allOf as unsupported for xgrammar\" exactly matches the reported gap in has_xgrammar_unsupported_json_features."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 245,
+    "cache_creation_input_tokens": 610,
+    "cache_read_input_tokens": 2780
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Ep2h5ZuKK3dED8c8NKWEpa",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02417
+}

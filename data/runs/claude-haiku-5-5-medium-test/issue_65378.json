@@ -1,0 +1,107 @@
+{
+ "task_id": "issue:65378",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 65413,
+  "confidence": "high",
+  "reason": "PR #65413 \"Size the extensible KV cache from UMA-corrected free memory\" was merged 2026-11-03, the report's filing date, and changes vllm/utils/mem_utils.py and vllm/v1/worker/extensible_kv_cache.py, the exact files the report identifies as using raw cudaMemGetInfo on integrated GPUs. I did not open the diff, so the match rests on the title and file list."
+ },
+ "failed": null,
+ "seconds": 4.08,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01MGdBu8FEV7KMixiEtyXRmr",
+     "name": "search_commits",
+     "args": {
+      "query": "extensible KV cache integrated GPU UMA free memory psutil",
+      "after": "2026-10-01"
+     }
+    },
+    {
+     "id": "toolu_01EH6758YnS3wXq34rLpD8uy",
+     "name": "search_commits",
+     "args": {
+      "query": "device_free_memory mem_utils integrated GPU extensible kv cache"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 212,
+    "cache_creation_input_tokens": 3715,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01MGdBu8FEV7KMixiEtyXRmr",
+     "name": "search_commits",
+     "content": "260b0c6d7  2026-11-03  [Bugfix] Size the extensible KV cache from UMA-corrected free memory (#65413)\nfd0c471b3  2026-11-08  [Bugfix][ROCm] Size the extensible KV cache from exact VRAM use, not 2 MB-rounded free memory (#63401)\na8e96e18b  2026-11-06  [Bugfix] Fix startup illegal memory access from unaligned extensible KV cache segments (#65554)\nd7aa780f1  2026-11-04  [Bugfix][CUDA] Use CUDA memory accounting for integrated GPUs on WSL (#64782)\n8cf127736  2026-11-03  [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\ne161a0798  2026-10-08  [Perf][Core] Reduce free KV cache queue overhead (#60269)\nbb86df34d  2026-11-03  [Bugfix][ROCm] Raise the extensible KV cache margin floor to 3 GiB (#65418)\n8ba4fe5f1  2026-11-03  [HiSparse] Support the extensible KV cache (#65214)\n3204273e8  2026-11-06  [Bugfix][KV Cache] Re-fit `--max-model-len auto` after the extensible KV cache shrinks (#65463)\nc6f6e6a98  2026-10-27  [GLM5.3 Perf] Enable dspark fp8 kv cache for draft model, 5.38 GB GPU Memory saved per rank (#63841)"
+    },
+    {
+     "id": "toolu_01EH6758YnS3wXq34rLpD8uy",
+     "name": "search_commits",
+     "content": "a8e96e18b  2026-11-06  [Bugfix] Fix startup illegal memory access from unaligned extensible KV cache segments (#65554)\n8cf127736  2026-11-03  [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\nfd0c471b3  2026-11-08  [Bugfix][ROCm] Size the extensible KV cache from exact VRAM use, not 2 MB-rounded free memory (#63401)\nbb86df34d  2026-11-03  [Bugfix][ROCm] Raise the extensible KV cache margin floor to 3 GiB (#65418)\n8ba4fe5f1  2026-11-03  [HiSparse] Support the extensible KV cache (#65214)\n3204273e8  2026-11-06  [Bugfix][KV Cache] Re-fit `--max-model-len auto` after the extensible KV cache shrinks (#65463)\nd7aa780f1  2026-11-04  [Bugfix][CUDA] Use CUDA memory accounting for integrated GPUs on WSL (#64782)\n260b0c6d7  2026-11-03  [Bugfix] Size the extensible KV cache from UMA-corrected free memory (#65413)\n0b5a44fe0  2026-11-03  [Bugfix][KV Connector] Mooncake store: register the committed blocks of an extensible KV cache (#65331)\ndd5299b11  2026-11-10  [Bugfix][Core] Re-prepare model state after extensible KV cache extension (Kimi-K3 AMD specialized decode) (#66370)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_014y1Qd9bYzN9L1TeYZUgZvy",
+     "name": "show_commit",
+     "args": {
+      "ref": "260b0c6d7"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 78,
+    "cache_creation_input_tokens": 1354,
+    "cache_read_input_tokens": 3715
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_014y1Qd9bYzN9L1TeYZUgZvy",
+     "name": "show_commit",
+     "content": "commit 260b0c6d7\nmerged 2026-11-03T23:57:42Z\nauthor Alberto Massidda\nsubject [Bugfix] Size the extensible KV cache from UMA-corrected free memory (#65413)\n\nSigned-off-by: Alberto Massidda <amassidda@nvidia.com>\nSigned-off-by: Nick Hill <nickhill123@gmail.com>\nCo-authored-by: Alberto Massidda <amassidda@nvidia.com>\nCo-authored-by: Claude Fable 5.1 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (6):\n  tests/utils_/test_mem_utils.py\n  tests/v1/worker/test_extensible_kv_cache.py\n  vllm/platforms/cuda.py\n  vllm/platforms/interface.py\n  vllm/utils/mem_utils.py\n  vllm/v1/worker/extensible_kv_cache.py"
+    }
+   ]
+  },
+  {
+   "text": "The commit #65413 touches exactly the files the report names (`mem_utils.py` and `extensible_kv_cache.py`), and its title matches the UMA free-memory correction the report proposes.",
+   "calls": [
+    {
+     "id": "toolu_01ERZx9fdJqrdykqznC6Wcx1",
+     "name": "submit",
+     "args": {
+      "pr_number": 65413,
+      "confidence": "high",
+      "reason": "PR #65413 \"Size the extensible KV cache from UMA-corrected free memory\" was merged 2026-11-03, the report's filing date, and changes vllm/utils/mem_utils.py and vllm/v1/worker/extensible_kv_cache.py, the exact files the report identifies as using raw cudaMemGetInfo on integrated GPUs. I did not open the diff, so the match rests on the title and file list."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 297,
+    "cache_creation_input_tokens": 420,
+    "cache_read_input_tokens": 5069
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01ERZx9fdJqrdykqznC6Wcx1",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00107
+}

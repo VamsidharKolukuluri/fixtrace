@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:54828",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 55084,
+  "confidence": "high",
+  "reason": "Its title, \"[Frontend] Add per-request metrics to Responses API\", matches the feature request exactly, and it was merged after the report (2026-09-16). I didn't check its diff."
+ },
+ "failed": null,
+ "seconds": 4.76,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01WANo8ep5eXJkiSGbJbRfva",
+     "name": "search_commits",
+     "args": {
+      "query": "per-request timing metrics Responses API",
+      "after": "2026-08-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 85,
+    "cache_creation_input_tokens": 2584,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01WANo8ep5eXJkiSGbJbRfva",
+     "name": "search_commits",
+     "content": "fbf2c5e8b  2026-09-16  [Frontend] Add per-request metrics to Responses API (#55084)\n0673de980  2026-09-16  [Rust Frontend][Metrics] Add per-request preemption histogram (#57033)\n7cfb97e33  2026-08-20  [Frontend][Core][Spec Decode] Per-request acceptance stats in OpenAI API responses (#48915)\nb6761e8de  2026-09-25  [Bugfix] Default missing detail for Responses API input images (#57241)\naf7f9488c  2026-09-28  [Benchmark] Add Responses API backend to vllm bench serve (#54628)\n2ddde19e8  2026-10-08  [Frontend] Support min_p in the Responses API (#48084)\ne5f3d08d7  2026-09-29  [Frontend][RL] Align sleep-mode API responses and operation metrics (#52864)\n10e6a7f21  2026-09-20  [Frontend] Expose per-request spec decode metrics in generate API (#43310)\n055f150df  2026-09-25  [Perf][Rust Frontend] Make histogram observations lock-free (#58574)\nf5cda48c9  2026-10-12  [Bugfix][Rust Frontend] Export corrupted request metric (#59937)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017wKomuFMXMe3eLpKtQ8coa",
+     "name": "submit",
+     "args": {
+      "pr_number": 55084,
+      "confidence": "high",
+      "reason": "Its title, \"[Frontend] Add per-request metrics to Responses API\", matches the feature request exactly, and it was merged after the report (2026-09-16). I didn't check its diff."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 307,
+    "cache_creation_input_tokens": 532,
+    "cache_read_input_tokens": 2584
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017wKomuFMXMe3eLpKtQ8coa",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02396
+}

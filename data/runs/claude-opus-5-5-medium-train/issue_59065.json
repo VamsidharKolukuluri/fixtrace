@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:59065",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 59392,
+  "confidence": "high",
+  "reason": "Title \"Fix FlashInfer MLA DCP decode on ragged spec-decode batches\" matches the report exactly. It changes flashinfer_mla.py (where the forward_mqa DCP branch fails) and adds a DCP test."
+ },
+ "failed": null,
+ "seconds": 9.37,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01LXHMoBuDxez4VQgH4c9j5B",
+     "name": "search_commits",
+     "args": {
+      "query": "FlashInfer MLA DCP uneven query spec decode",
+      "after": "2026-08-29"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 93,
+    "cache_creation_input_tokens": 4572,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01LXHMoBuDxez4VQgH4c9j5B",
+     "name": "search_commits",
+     "content": "8697bbae4  2026-10-27  [Bugfix][Attention] Fix FlashInfer MLA DCP decode on ragged spec-decode batches (#59392)\n71e932063  2026-10-22  [Attention] Decode FlashInfer spec queries with fa2 on pre-SM90 GPUs (#60532)\n2edbb32e5  2026-09-25  [Bugfix][GLM-5.3-Flash] SM90 sparse MLA: index_kpool mismatch leads to corruption via unread query token (#58704)\n88aa0d287  2026-09-22  [Spec decode] Support variable-length decode for Kimi-K3 adaptive ver (#52988)\n234234374  2026-10-07  [ROCm][DCP] Default MLA DCP verify to the round-robin asm decode where it applies (#59965)\n4b839c337  2026-09-11  [Attention] Extend XQA decode support on SM90 (#50439)\nc4d424c2e  2026-09-22  [Bugfix][Spec Decode] Cap DFlash/DSpark profiling query batch (#56448)\nc26819871  2026-09-08  [Bugfix][Spec Decode] Preserve target parallel config (DCP) for DSpark (#55472)\nc4f54cf5b  2026-10-31  [Bugfix][ROCm] Size AITER MLA persistent metadata for every decode query length (#63116)\na1f51a022  2026-10-14  [ROCm][MLA] Route gfx942 DCP causal multi-token verify to Triton split-KV decode (#58555)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_015mxTdEc3c6n2aw21HE4mhd",
+     "name": "show_commit",
+     "args": {
+      "ref": "8697bbae4"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 54,
+    "cache_creation_input_tokens": 637,
+    "cache_read_input_tokens": 4572
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_015mxTdEc3c6n2aw21HE4mhd",
+     "name": "show_commit",
+     "content": "commit 8697bbae4\nmerged 2026-10-27T16:59:59-07:00\nauthor Jiangyun Zhu\nsubject [Bugfix][Attention] Fix FlashInfer MLA DCP decode on ragged spec-decode batches (#59392)\n\nSigned-off-by: zjy0516 <riverclouds.zhu@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: Kevin H. Luu <khluu000@gmail.com>\nCo-authored-by: Pavani Majety <pmajety@nvidia.com>\n\nfiles changed (2):\n  tests/v1/attention/test_flashinfer_mla_dcp.py\n  vllm/v1/attention/backends/mla/flashinfer_mla.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Sc1EjpAvedT76YFBifxJJo",
+     "name": "submit",
+     "args": {
+      "pr_number": 59392,
+      "confidence": "high",
+      "reason": "Title \"Fix FlashInfer MLA DCP decode on ragged spec-decode batches\" matches the report exactly. It changes flashinfer_mla.py (where the forward_mqa DCP branch fails) and adds a DCP test."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 484,
+    "cache_creation_input_tokens": 331,
+    "cache_read_input_tokens": 5209
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Sc1EjpAvedT76YFBifxJJo",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.04231
+}

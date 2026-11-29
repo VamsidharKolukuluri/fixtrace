@@ -1,0 +1,109 @@
+{
+ "task_id": "issue:63026",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 63165,
+  "confidence": "high",
+  "reason": "The report says busy readers (frequent successful reads in SpinCondition/record_read) never service the local SHM notify SUB socket, so libzmq command mailboxes accumulate. PR #63165 \"[Bugfix] shm_broadcast: poll the notify socket from busy readers\" changes SpinCondition.record_read in shm_broadcast.py to periodically poll and drain the notify socket, directly addressing this mechanism."
+ },
+ "failed": null,
+ "seconds": 4.95,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_016zAcjdx2a4MCPW4p4qSm8g",
+     "name": "search_commits",
+     "args": {
+      "query": "shm broadcast notification socket busy loop memory growth",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01PLvmxhgn7YfzeSNxdMAC48",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/distributed/device_communicators/shm_broadcast.py",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 249,
+    "cache_creation_input_tokens": 3838,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_016zAcjdx2a4MCPW4p4qSm8g",
+     "name": "search_commits",
+     "content": "83c078d95  2026-10-23  [Bugfix] shm_broadcast: poll the notify socket from busy readers (#63165)\na6b39f026  2026-10-09  [Bugfix] Clean up async client sockets after event loop closure (#57757)\n04b02fc8a  2026-10-09  [Core] shm tensor arena for efficient cpu->gpu worker broadcast (#51207)\n74f4404f5  2026-10-12  [Bugfix][Distributed] Own SHM out-of-band buffers before releasing read slots (#61000)\nb18775f89  2026-11-02  [Core][MRV2] Warm up the sampler after CUDA graph capture to stop memory growth under load (#62560)\n9bbc58156  2026-10-08  [Bugfix] Close MessageQueue zmq resources via finalizer to avoid exit (#60472)\nebac032b9  2026-11-04  [Core] Cheapen the spin while waiting for model output (#65773)\ncbc77173e  2026-11-04  [Core] Handle new requests and aborts while waiting for model output (#65466)\n3d5625cc3  2026-09-30  [Security] Authenticate shared-memory multimodal cache handles (#59357)\nfb3fec970  2026-10-15  [Bugfix][Kernel] silu_and_mul_quant: run the vectorized loop (#61716)"
+    },
+    {
+     "id": "toolu_01PLvmxhgn7YfzeSNxdMAC48",
+     "name": "file_history",
+     "content": "690364833  2026-11-07  [Misc] Bump ruff to v0.17.2 and enable UP032, UP042, B007, F403 and F405 (#64528)\nebac032b9  2026-11-04  [Core] Cheapen the spin while waiting for model output (#65773)\ncbc77173e  2026-11-04  [Core] Handle new requests and aborts while waiting for model output (#65466)\n83c078d95  2026-10-23  [Bugfix] shm_broadcast: poll the notify socket from busy readers (#63165)\n1c8799197  2026-10-21  [Feat][Frontend] Add Watchdog for Engine and Worker Monitoring (#55700)\n74f4404f5  2026-10-12  [Bugfix][Distributed] Own SHM out-of-band buffers before releasing read slots (#61000)\n04b02fc8a  2026-10-09  [Core] shm tensor arena for efficient cpu->gpu worker broadcast (#51207)\n9bbc58156  2026-10-08  [Bugfix] Close MessageQueue zmq resources via finalizer to avoid exit (#60472)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01JixGLu7MPJNxK8ADsYcq6H",
+     "name": "show_commit",
+     "args": {
+      "ref": "83c078d95",
+      "diff_path": "vllm/distributed/device_communicators/shm_broadcast.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 160,
+    "cache_creation_input_tokens": 1158,
+    "cache_read_input_tokens": 3838
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01JixGLu7MPJNxK8ADsYcq6H",
+     "name": "show_commit",
+     "content": "commit 83c078d95\nmerged 2026-10-23T04:58:34Z\nauthor Jiangyun Zhu\nsubject [Bugfix] shm_broadcast: poll the notify socket from busy readers (#63165)\n\nSigned-off-by: zjy0516 <riverclouds.zhu@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\nfiles changed (2):\n  tests/distributed/test_shm_broadcast.py\n  vllm/distributed/device_communicators/shm_broadcast.py\n\ndiff of vllm/distributed/device_communicators/shm_broadcast.py:\ndiff --git a/vllm/distributed/device_communicators/shm_broadcast.py b/vllm/distributed/device_communicators/shm_broadcast.py\nindex fcdd9376c..1c007b2cd 100644\n--- a/vllm/distributed/device_communicators/shm_broadcast.py\n+++ b/vllm/distributed/device_communicators/shm_broadcast.py\n@@ -69,6 +69,10 @@ VLLM_RINGBUFFER_WARNING_INTERVAL = envs.VLLM_RINGBUFFER_WARNING_INTERVAL\n # written-flag. Bounds lost-notify recovery latency to ~5s while the periodic\n # wakeup stays negligible (one flag check per reader every 5s).\n SHM_READER_RECHECK_INTERVAL_MS = 5000\n+# How often a busy reader polls its notify socket. CONFLATE keeps one message,\n+# but libzmq still queues an internal command per notification until the socket\n+# is polled, so a reader that never goes idle would grow without bound.\n+SHM_NOTIFY_POLL_INTERVAL_S = 2.0\n \n \n from_bytes_big = functools.partial(int.from_bytes, byteorder=\"big\")\n@@ -141,6 +145,8 @@ class SpinCondition:\n         if is_reader:\n             # Time of last shm buffer read\n             self.last_read = time.monotonic()\n+            # Time a busy reader last polled the notify socket\n+            self.last_notify_poll = self.last_read\n \n             # Time to keep busy-looping on the shm buffer before going idle\n             self.busy_loop_s = busy_loop_s\n@@ -183,6 +189,12 @@ class SpinCondition:\n \n     def record_read(self):\n         self.last_read = time.monotonic()\n+        if self.last_read - self.last_notify_poll >= SHM_NOTIFY_POLL_INTERVAL_S:\n+            self.last_notify_poll = self.last_read\n+            # poll() makes libzmq process the queued commands; a bare recv()\n+            # returns the pending message without doing so.\n+            if self.local_notify_socket.poll(timeout=0):\n+                self.local_notify_socket.recv(flags=zmq.NOBLOCK, copy=False)\n \n     def cancel(self):\n         # Sends cancellation ping that will cause the reader to wake up.\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_015hySXqjx47vGUUdpVNU3Ks",
+     "name": "submit",
+     "args": {
+      "pr_number": 63165,
+      "confidence": "high",
+      "reason": "The report says busy readers (frequent successful reads in SpinCondition/record_read) never service the local SHM notify SUB socket, so libzmq command mailboxes accumulate. PR #63165 \"[Bugfix] shm_broadcast: poll the notify socket from busy readers\" changes SpinCondition.record_read in shm_broadcast.py to periodically poll and drain the notify socket, directly addressing this mechanism."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 235,
+    "cache_creation_input_tokens": 1203,
+    "cache_read_input_tokens": 4996
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_015hySXqjx47vGUUdpVNU3Ks",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00119
+}

@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:63130",
+ "answer": {
+  "pr_number": 63137
+ },
+ "raw": "ntend] Accept duplicate reasoning aliases in chat messages\", matches the bug directly. It changes the Rust message types in `utils/types.rs` so that a message carrying both `reasoning` and `reasoning_content` is no longer rejected as a duplicate field. It also lands after the report date.\n\nPR: 63137",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 5019,
+    "output_tokens": 119
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.02246
+}

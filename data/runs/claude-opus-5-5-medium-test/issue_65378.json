@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:65378",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 65413,
+  "confidence": "high",
+  "reason": "The commit subject is \"Size the extensible KV cache from UMA-corrected free memory\", which describes this exact bug, and it was merged on the day the report was filed."
+ },
+ "failed": null,
+ "seconds": 3.89,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_018TN6q5oDCfdSRi17UToGKf",
+     "name": "search_commits",
+     "args": {
+      "query": "extensible KV cache integrated GPU UMA free memory",
+      "after": "2026-10-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 92,
+    "cache_creation_input_tokens": 3715,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_018TN6q5oDCfdSRi17UToGKf",
+     "name": "search_commits",
+     "content": "260b0c6d7  2026-11-03  [Bugfix] Size the extensible KV cache from UMA-corrected free memory (#65413)\nfd0c471b3  2026-11-08  [Bugfix][ROCm] Size the extensible KV cache from exact VRAM use, not 2 MB-rounded free memory (#63401)\na8e96e18b  2026-11-06  [Bugfix] Fix startup illegal memory access from unaligned extensible KV cache segments (#65554)\nd7aa780f1  2026-11-04  [Bugfix][CUDA] Use CUDA memory accounting for integrated GPUs on WSL (#64782)\n8cf127736  2026-11-03  [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\ne161a0798  2026-10-08  [Perf][Core] Reduce free KV cache queue overhead (#60269)\nbb86df34d  2026-11-03  [Bugfix][ROCm] Raise the extensible KV cache margin floor to 3 GiB (#65418)\n8ba4fe5f1  2026-11-03  [HiSparse] Support the extensible KV cache (#65214)\n3204273e8  2026-11-06  [Bugfix][KV Cache] Re-fit `--max-model-len auto` after the extensible KV cache shrinks (#65463)\nc6f6e6a98  2026-10-27  [GLM5.3 Perf] Enable dspark fp8 kv cache for draft model, 5.38 GB GPU Memory saved per rank (#63841)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01NRd6v9uLwZf1JmpWpwLCFF",
+     "name": "submit",
+     "args": {
+      "pr_number": 65413,
+      "confidence": "high",
+      "reason": "The commit subject is \"Size the extensible KV cache from UMA-corrected free memory\", which describes this exact bug, and it was merged on the day the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 146,
+    "cache_creation_input_tokens": 634,
+    "cache_read_input_tokens": 3715
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01NRd6v9uLwZf1JmpWpwLCFF",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02727
+}

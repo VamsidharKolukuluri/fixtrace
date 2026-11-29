@@ -1,0 +1,106 @@
+{
+ "task_id": "issue:60344",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 60359,
+  "confidence": "high",
+  "reason": "PR #60359 \"Reject unsupported regex inside groups\" changes vllm/v1/structured_output/backend_outlines.py and its test file, matching the report: unsupported regex features (\\b, backreferences) inside SUBPATTERN groups were accepted by validate_regex_is_buildable."
+ },
+ "failed": null,
+ "seconds": 3.65,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017Qbkf6NfehWimKQu5mhWjX",
+     "name": "search_commits",
+     "args": {
+      "query": "validate_regex_is_buildable outlines unsupported SUBPATTERN"
+     }
+    },
+    {
+     "id": "toolu_01DCGKc6kufQUUiS25hmNVim",
+     "name": "search_commits",
+     "args": {
+      "query": "_check_unsupported backend_outlines regex"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 132,
+    "cache_creation_input_tokens": 2244,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017Qbkf6NfehWimKQu5mhWjX",
+     "name": "search_commits",
+     "content": "28d76f3ba  2026-10-09  [Bugfix][Structured Output] Reject unsupported regex inside groups (#60359)\na811738a6  2026-09-24  [Bugfix] Accept EOS after grammar finish in outlines backend; reject json_object at validation (#57743)\n36f94d5fe  2026-09-24  [Bugfix][Outlines] Fix EOS termination and unconstrained masks after rejected drafts (#58612)\ne0cb3efce  2026-10-09  [Bugfix][Structured Output] Decode choice specs as JSON in outlines and LMFE (#60748)\na5603f21a  2026-09-24  [Rust Frontend] Recognize new frontend-owned serve args as unsupported or no-op (#58330)\n195bc9c4a  2026-09-07  [CI][ROCm] Temporarily skip unsupported HY-V4 initialization (#55653)\nd8588b71f  2026-11-05  [XPU] skipp unsupported test cases in CI (#65805)\n6b6bf6b3c  2026-09-16  [Bugfix] Remove unsupported comma-separated detailed trace values (#55702)\n114abd1c1  2026-09-09  [Bugfix][Frontend] Reject unsupported Responses API input items with 400 instead of 500 (#55974)\n9e3e37cb3  2026-10-08  [TEST][XPU][CI] disable tests of unsupported quantization (#60383)"
+    },
+    {
+     "id": "toolu_01DCGKc6kufQUUiS25hmNVim",
+     "name": "search_commits",
+     "content": "28d76f3ba  2026-10-09  [Bugfix][Structured Output] Reject unsupported regex inside groups (#60359)\n818f70c29  2026-10-13  [Bugfix] Mask special added tokens in xgrammar JSON, regex and EBNF grammars (#60749)"
+    }
+   ]
+  },
+  {
+   "text": "The first result, #60359, matches the report directly. I'll check its files to confirm.",
+   "calls": [
+    {
+     "id": "toolu_017ctVD4WooXWFZwtv23rTCC",
+     "name": "show_commit",
+     "args": {
+      "ref": "28d76f3ba"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 82,
+    "cache_creation_input_tokens": 790,
+    "cache_read_input_tokens": 2244
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017ctVD4WooXWFZwtv23rTCC",
+     "name": "show_commit",
+     "content": "commit 28d76f3ba\nmerged 2026-10-09T14:16:13+03:00\nauthor Shreyansh Jain\nsubject [Bugfix][Structured Output] Reject unsupported regex inside groups (#60359)\n\nSigned-off-by: Shreyansh Jain <shreyanshjain646@gmail.com>\nSigned-off-by: Artem Perevedentsev <aperevedents@nvidia.com>\nCo-authored-by: Artem Perevedentsev <aperevedents@nvidia.com>\n\nfiles changed (2):\n  tests/v1/structured_output/test_backend_outlines.py\n  vllm/v1/structured_output/backend_outlines.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017mMnnYtXVSuRdpvGvD6VbQ",
+     "name": "submit",
+     "args": {
+      "pr_number": 60359,
+      "confidence": "high",
+      "reason": "PR #60359 \"Reject unsupported regex inside groups\" changes vllm/v1/structured_output/backend_outlines.py and its test file, matching the report: unsupported regex features (\\b, backreferences) inside SUBPATTERN groups were accepted by validate_regex_is_buildable."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 192,
+    "cache_creation_input_tokens": 314,
+    "cache_read_input_tokens": 3034
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017mMnnYtXVSuRdpvGvD6VbQ",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00068
+}

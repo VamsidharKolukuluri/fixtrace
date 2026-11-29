@@ -1,0 +1,162 @@
+{
+ "task_id": "issue:59905",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 59935,
+  "confidence": "medium",
+  "reason": "PR #59935 (\"[Bugfix][Gemma4] Quantize audio towers independently\") changes gemma4_mm.py so the audio tower's quantization is decided by its own dimensions instead of reusing the vision tower's decision, which is the code path behind the audio_tower GPTQ load error. I did not reproduce the failure, and no later fix turned up in the searches."
+ },
+ "failed": null,
+ "seconds": 8.37,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01UrkKPDUD6FPuf4ew4uRAs5",
+     "name": "search_commits",
+     "args": {
+      "query": "Gemma 4 audio tower quantization AutoRound GPTQ",
+      "after": "2026-08-01"
+     }
+    },
+    {
+     "id": "toolu_01D5PNmQaUN3WkWk1fnPZMn8",
+     "name": "search_commits",
+     "args": {
+      "query": "gemma4 audio_tower quantization exclude"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 157,
+    "cache_creation_input_tokens": 3010,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01UrkKPDUD6FPuf4ew4uRAs5",
+     "name": "search_commits",
+     "content": "d39c2fb05  2026-10-14  [Bugfix][Gemma4] Quantize audio towers independently (#59935)\ndfe4a3025  2026-11-02  [Model] Nemotron-3.5-Transcribe: pack the audio tower's valid frames for MMEncoderAttention (#64944)\n294fbb4f5  2026-09-07  add 2/3/5/6/7 CUDA support in AutoRound format (#52890)\n2b50973f4  2026-10-19  [Quantization][Autoround][ARK] Add ARK W4A16(moe) Support (#50396)\n625d2d74e  2026-11-04  [Feature][Quantization] Support AWQ/GPTQ Marlin cache restarts (#64182)\n57371c4e2  2026-11-02  [Bugfix] Keep GPTQ linear layers batch invariant (#60479)\n268e54951  2026-10-22  [Bugfix][Model] Fix Gemma 4 image/audio placeholder strings (#61196)\n1e47ec00d  2026-09-15  [Bugfix][Gemma 4] Don't read fft_length when profiling unified audio (#56721)\n9b2937052  2026-09-28  [Bugfix] Fix moe_wna16 w13 zero-point shard split for 8-bit asym GPTQ MoE (#58950)\n814301b26  2026-10-08  [Bugfix][Quant] Read safetensors headers of checkpoints with other file names (#60411)"
+    },
+    {
+     "id": "toolu_01D5PNmQaUN3WkWk1fnPZMn8",
+     "name": "search_commits",
+     "content": "d39c2fb05  2026-10-14  [Bugfix][Gemma4] Quantize audio towers independently (#59935)\n86564975c  2026-11-06  [Bugfix] Fix Gemma 4 vision crash with online FP8 quantization (#64168)\n6ad2e06c4  2026-10-06  fix: exclude flashinfer-jit-cache from wheel install_requires (#60052)\n8321d1119  2026-10-28  [CI] Exclude nvidia-cuda-cccl from the ROCm test lockfile (#64302)\n5acd95906  2026-09-09  [Bugfix] Exclude DP token padding from draft attention metadata (#55458)\n44dd18fe0  2026-09-18  [Model][Gemma4] Load Weights with AutoWeightsLoader (#55911)\n000a53c27  2026-11-09  [Bugfix][Qwen4Exp] Exclude the HC padding shard from the loaded-shard check (#66461)\n83c9a547b  2026-10-18  [CI][Release] Fix release wheel builds: stop excluding tracked recipes/ from Docker context (#62221)\n71294c2e9  2026-10-26  [Bugfix][KV Offload][P2P] Exclude rc_gda lanes from the P2P NIXL agent (#63498)\ndf417f780  2026-10-07  [Bugfix][MoRIIO] Exclude synchronous READ destinations from KV zeroing (#59164)"
+    }
+   ]
+  },
+  {
+   "text": "The top hit, #59935 \"Quantize audio towers independently\", looks like a direct match. I'll check what it changes.",
+   "calls": [
+    {
+     "id": "toolu_01NBqbhRdk5ze4kcc5dfBZ3G",
+     "name": "show_commit",
+     "args": {
+      "ref": "d39c2fb05"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 171,
+    "cache_creation_input_tokens": 1221,
+    "cache_read_input_tokens": 3010
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01NBqbhRdk5ze4kcc5dfBZ3G",
+     "name": "show_commit",
+     "content": "commit d39c2fb05\nmerged 2026-10-14T11:27:44Z\nauthor sudhanshu shukla\nsubject [Bugfix][Gemma4] Quantize audio towers independently (#59935)\n\nSigned-off-by: sudhanshu shukla <sudhanshu112233shukla@users.noreply.github.com>\nSigned-off-by: Isotr0py <Isotr0py@outlook.com>\nCo-authored-by: sudhanshu shukla <sudhanshu112233shukla@users.noreply.github.com>\nCo-authored-by: Isotr0py <Isotr0py@outlook.com>\n\nfiles changed (1):\n  vllm/model_executor/models/gemma4_mm.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01CwSop593cx8RVzeUPht1KE",
+     "name": "show_commit",
+     "args": {
+      "ref": "d39c2fb05",
+      "diff_path": "vllm/model_executor/models/gemma4_mm.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 98,
+    "cache_creation_input_tokens": 414,
+    "cache_read_input_tokens": 4231
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01CwSop593cx8RVzeUPht1KE",
+     "name": "show_commit",
+     "content": "commit d39c2fb05\nmerged 2026-10-14T11:27:44Z\nauthor sudhanshu shukla\nsubject [Bugfix][Gemma4] Quantize audio towers independently (#59935)\n\nSigned-off-by: sudhanshu shukla <sudhanshu112233shukla@users.noreply.github.com>\nSigned-off-by: Isotr0py <Isotr0py@outlook.com>\nCo-authored-by: sudhanshu shukla <sudhanshu112233shukla@users.noreply.github.com>\nCo-authored-by: Isotr0py <Isotr0py@outlook.com>\n\nfiles changed (1):\n  vllm/model_executor/models/gemma4_mm.py\n\ndiff of vllm/model_executor/models/gemma4_mm.py:\ndiff --git a/vllm/model_executor/models/gemma4_mm.py b/vllm/model_executor/models/gemma4_mm.py\nindex 204db6ce8..08aaaeeb8 100644\n--- a/vllm/model_executor/models/gemma4_mm.py\n+++ b/vllm/model_executor/models/gemma4_mm.py\n@@ -98,6 +98,28 @@ if TYPE_CHECKING:\n \n logger = init_logger(__name__)\n \n+\n+def _get_tower_quant_config(\n+    tower_config: Any,\n+    quant_config: \"QuantizationConfig | None\",\n+) -> \"QuantizationConfig | None\":\n+    # BNB/torchao/compressed-tensors handle arbitrary sizes; other methods\n+    # (Marlin, FP8, \u2026) require dimensions divisible by 64.\n+    # TODO(mgoin): remove this by fixing kernel padding.\n+    if quant_config and quant_config.get_name() in [\n+        \"bitsandbytes\",\n+        \"torchao\",\n+        \"compressed-tensors\",\n+    ]:\n+        return quant_config\n+    # The audio config has no intermediate_size; treat it as always divisible.\n+    intermediate_size = getattr(tower_config, \"intermediate_size\", None)\n+    quantizable = tower_config.hidden_size % 64 == 0 and (\n+        intermediate_size is None or intermediate_size % 64 == 0\n+    )\n+    return quant_config if quantizable else None\n+\n+\n # Video constants \u2014 match transformers Gemma4VideoProcessor defaults.\n _SUPPORTED_SOFT_TOKENS = (70, 140, 280, 560, 1120)\n _VIDEO_MAX_SOFT_TOKENS = 70  # soft tokens per video frame (vs 280 for images)\n@@ -1071,25 +1093,9 @@ class Gemma4ForConditionalGeneration(\n             lora_config is not None and lora_config.enable_tower_connector_lora\n         )\n \n-        # Only quantize towers when the quant method supports their\n-        # dimensions.  BNB/torchao handle arbitrary sizes; other methods\n-        # (Marlin, FP8, \u2026) require dimensions divisible by 64, which\n-        # the vision tower (intermediate_size=4304) does not satisfy.\n-        # TODO(mgoin): remove this by fixing kernel padding.\n-        tower_quant: QuantizationConfig | None\n-        if quant_config and quant_config.get_name() in [\n-            \"bitsandbytes\",\n-            \"torchao\",\n-            \"compressed-tensors\",\n-        ]:\n-            tower_quant = quant_config\n-        else:\n-            vision_cfg = config.vision_config\n-            quantizable = (\n-                vision_cfg.hidden_size % 64 == 0\n-                and vision_cfg.intermediate_size % 64 == 0\n-            )\n-            tower_quant = quant_config if quantizable else None\n+        # Apply the dimension check independently because the vision and audio\n+        # towers do not necessarily have the same hidden and intermediate sizes.\n+        vision_tower_quant = _get_tower_quant_config(config.vision_config, quant_config)\n \n         # ---- Vision tower (shared by image and video) ----\n         with self._mark_tower_model(vllm_config, {\"image\", \"video\"}):\n@@ -1097,18 +1103,21 @@ class Gemma4ForConditionalGeneration(\n             self.embed_vision = Gemma4MultimodalEmbedder(\n                 config.vision_config,\n                 config.text_config,\n-                quant_config=tower_quant,\n+                quant_config=vision_tower_quant,\n                 prefix=maybe_prefix(prefix, \"embed_vision\"),\n             )\n             recursive_replace_linear(\n                 self.vision_tower,\n-                tower_quant,\n+                vision_tower_quant,\n                 prefix=maybe_prefix(prefix, \"vision_tower\"),\n             )\n \n         # ---- Audio tower (variants with audio_config) ----\n         self.embed_audio: Gemma4MultimodalEmbedder | None\n         if config.audio_config is not None:\n+            audio_tower_quant = _get_tower_quant_config(\n+                config.audio_config, quant_config\n+            )\n             with self._mark_tower_model(vllm_config, \"audio\"):\n                 self.audio_tower = AutoModel.from_config(config=config.audio_config)\n                 # AutoModel.from_config does NOT call post_init(),\n@@ -1119,12 +1128,12 @@ class Gemma4ForConditionalGeneration(\n                 self.embed_audio = Gemma4MultimodalEmbedder(\n                     config.audio_config,\n                     config.text_config,\n-                    quant_config=tower_quant,\n+                    quant_config=audio_tower_quant,\n                     prefix=maybe_prefix(prefix, \"embed_audio\"),\n                 )\n                 recursive_replace_linear(\n                     self.audio_tower,\n-                    tower_quant,\n+                    audio_tower_quant,\n                     prefix=maybe_prefix(prefix, \"audio_tower\"),\n                 )\n         else:\n"
+    }
+   ]
+  },
+  {
+   "text": "This commit changes how the audio tower's quantization is decided in `gemma4_mm.py`, which is the path in the traceback. I'll run one more search for a follow-up fix before deciding.",
+   "calls": [
+    {
+     "id": "toolu_01TkwgpnPezWAo8HYAcnDFYw",
+     "name": "search_commits",
+     "args": {
+      "query": "Gemma4 audio tower GPTQ qweight load weight",
+      "after": "2026-10-01",
+      "limit": 8
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 629,
+    "cache_creation_input_tokens": 2144,
+    "cache_read_input_tokens": 4645
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01TkwgpnPezWAo8HYAcnDFYw",
+     "name": "search_commits",
+     "content": "d39c2fb05  2026-10-14  [Bugfix][Gemma4] Quantize audio towers independently (#59935)\n3f0bcc3d2  2026-11-04  [Bugfix] Fix GPTQ checkpoint loading for PLaMo3 (#62836)\ndfe4a3025  2026-11-02  [Model] Nemotron-3.5-Transcribe: pack the audio tower's valid frames for MMEncoderAttention (#64944)\n268e54951  2026-10-22  [Bugfix][Model] Fix Gemma 4 image/audio placeholder strings (#61196)\nef42b4385  2026-10-11  [Bugfix] Reclaim cached GPU memory during weight loading (#57516)\nbf4b3b5cb  2026-10-27  [CI][CPU] Initialize DFlash test FC after loading weights (#63973)\n9a648b464  2026-10-14  [ROCm][Kimi-K3] Don't read W_UK_T before weight loading in the MLA wrapper (#61654)\n9353ea5fd  2026-10-21  [Bugfix][XPU] Fix INC ARK weight loading for small TP shards (#61354)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01FY3o4VHrArAZNeHHahwhw2",
+     "name": "submit",
+     "args": {
+      "pr_number": 59935,
+      "confidence": "medium",
+      "reason": "PR #59935 (\"[Bugfix][Gemma4] Quantize audio towers independently\") changes gemma4_mm.py so the audio tower's quantization is decided by its own dimensions instead of reusing the vision tower's decision, which is the code path behind the audio_tower GPTQ load error. I did not reproduce the failure, and no later fix turned up in the searches."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 218,
+    "cache_creation_input_tokens": 1039,
+    "cache_read_input_tokens": 6789
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01FY3o4VHrArAZNeHHahwhw2",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.0018
+}

@@ -1,0 +1,121 @@
+{
+ "task_id": "issue:63759",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 63761,
+  "confidence": "high",
+  "reason": "PR #63761 \"Fix int32 token offset overflows in Qwen3.5 attention and GDN prefill kernels\" touches fused_qk_norm_rope.py, mamba/checkpoint.py, and fused_gdn_prefill_post_conv.py, which are exactly the three kernels in the report, and adds int64-offset tests for them."
+ },
+ "failed": null,
+ "seconds": 4.41,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01HfA4pox5BqXqeebLmAsd1P",
+     "name": "search_commits",
+     "args": {
+      "query": "int64 token offset overflow Triton kernel int32",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_019oQRQ1YN1Zroiok5tsQAoY",
+     "name": "search_commits",
+     "args": {
+      "query": "fused_qk_norm_rope gate int64 offsets",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_013z8tGKCPwKry7uQ9iNXwWR",
+     "name": "search_commits",
+     "args": {
+      "query": "store_cache_checkpoints_kernel overflow",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 279,
+    "cache_creation_input_tokens": 4600,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01HfA4pox5BqXqeebLmAsd1P",
+     "name": "search_commits",
+     "content": "2f6f7861b  2026-10-30  [Bugfix] Fix int32 token offset overflows in Qwen3.5 attention and GDN prefill kernels (#63761)\n689effee6  2026-10-18  [Bugfix][Attention] Fix Triton MLA decode int32 overflow and logits workspace accounting (#61938)\n283d76d56  2026-10-07  [Bugfix] Widen ep_gather output offset to int64 (#58373)\ned7ae705a  2026-10-09  [Bugfix][MRV2] Use int64 index mappings to fix row-offset overflow (#60736)\n58f245c69  2026-10-31  [Kernel] Qwen4Exp: compute HyperConnection and PLE gate row offsets in int64 (#64820)\n96a6a37e8  2026-11-05  [ROCm][Build][2/5] Speed up ROCm build: split the topk softplus-sqrt instantiations per dtype (#62717)\nf81a414fa  2026-10-30  [Bugfix][ROCm] Use 64-bit row offsets in the Triton W4A16 GEMM (#63054)\n26cc01901  2026-10-22  [Bugfix][Frontend] Keep completion derender stream logprob offsets aligned with tokens (#62163)\n33a73daf1  2026-10-26  [2/N][Bugfix] Make persistent TopK exact on candidate overflow (#62936)\n612e92801  2026-10-20  [Bugfix] Make cooperative TopK exact on candidate overflow (#59645)"
+    },
+    {
+     "id": "toolu_019oQRQ1YN1Zroiok5tsQAoY",
+     "name": "search_commits",
+     "content": "58f245c69  2026-10-31  [Kernel] Qwen4Exp: compute HyperConnection and PLE gate row offsets in int64 (#64820)\n283d76d56  2026-10-07  [Bugfix] Widen ep_gather output offset to int64 (#58373)\ned7ae705a  2026-10-09  [Bugfix][MRV2] Use int64 index mappings to fix row-offset overflow (#60736)\n2f6f7861b  2026-10-30  [Bugfix] Fix int32 token offset overflows in Qwen3.5 attention and GDN prefill kernels (#63761)\n53624fc95  2026-10-30  [Perf][DSv4.1] Bump FlashMLA to pass int64 positions to MegaAttn (#61971)\n96a6a37e8  2026-11-05  [ROCm][Build][2/5] Speed up ROCm build: split the topk softplus-sqrt instantiations per dtype (#62717)\n44198f577  2026-10-03  [Bugfix][Model] Fix M-RoPE offset double-count in Qwen3-Omni (#58890)\n29e58d1bb  2026-11-04  [Bugfix][Attention] Keep FlashInfer TRTLLM prefill query offsets in a persistent buffer (#65598)\n7691ff6e5  2026-11-10  [ROCm][DSv4.1] Avoid runtime JIT for offset combine_topk_swa_indices inputs (#64001)\nf81a414fa  2026-10-30  [Bugfix][ROCm] Use 64-bit row offsets in the Triton W4A16 GEMM (#63054)"
+    },
+    {
+     "id": "toolu_013z8tGKCPwKry7uQ9iNXwWR",
+     "name": "search_commits",
+     "content": "33a73daf1  2026-10-26  [2/N][Bugfix] Make persistent TopK exact on candidate overflow (#62936)\n612e92801  2026-10-20  [Bugfix] Make cooperative TopK exact on candidate overflow (#59645)\n689effee6  2026-10-18  [Bugfix][Attention] Fix Triton MLA decode int32 overflow and logits workspace accounting (#61938)\n11558e37e  2026-11-04  [Perf][Kernel] Let cooperative_topk read the BF16 indexer logits (#62172)\na900ac810  2026-11-03  [Compile] Fix compile warning topk `csrc/topk_histogram_4096_overflow.cuh` (#65185)\ne31cf3dec  2026-10-30  [Perf][DSA] Read BF16 logits directly in persistent top-k (#64138)\ned7ae705a  2026-10-09  [Bugfix][MRV2] Use int64 index mappings to fix row-offset overflow (#60736)\n2f6f7861b  2026-10-30  [Bugfix] Fix int32 token offset overflows in Qwen3.5 attention and GDN prefill kernels (#63761)\n9ad002988  2026-11-09  [ROCm][Kernel] Support persistent_topk on ROCm (#63847)\n42dbe4578  2026-09-28  [Core] Rework scheduler `skipped_waiting` queue (#58947)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01YWPVxpgPbjmR4nonXmKErb",
+     "name": "show_commit",
+     "args": {
+      "ref": "2f6f7861b"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 145,
+    "cache_creation_input_tokens": 1949,
+    "cache_read_input_tokens": 4600
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01YWPVxpgPbjmR4nonXmKErb",
+     "name": "show_commit",
+     "content": "commit 2f6f7861b\nmerged 2026-10-30T13:27:50-07:00\nauthor simon-veitner-redhat\nsubject [Bugfix] Fix int32 token offset overflows in Qwen3.5 attention and GDN prefill kernels (#63761)\n\nSigned-off-by: Simon Veitner <sveitner@redhat.com>\nCo-authored-by: Claude Opus 5.5 (1M context) <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\nCo-authored-by: Roberto L. Castro <38211239+LopezCastroRoberto@users.noreply.github.com>\n\nfiles changed (12):\n  .buildkite/test_areas/kernels.yaml\n  tests/kernels/fla/test_chunk_int64_offsets.py\n  tests/kernels/fla/test_fla_layernorm_guard.py\n  tests/kernels/fla/test_fused_gdn_post_conv.py\n  tests/kernels/mamba/test_checkpoint_exporter.py\n  tests/kernels/test_fused_qk_norm_rope_gate.py\n  vllm/model_executor/layers/fused_qk_norm_rope.py\n  vllm/model_executor/layers/mamba/checkpoint.py\n  vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py\n  vllm/third_party/flash_linear_attention/ops/fused_gdn_prefill_post_conv.py\n  vllm/third_party/flash_linear_attention/ops/layernorm_guard.py\n  vllm/third_party/flash_linear_attention/ops/solve_tril.py"
+    }
+   ]
+  },
+  {
+   "text": "The commit covers all three kernels named in the report (the attention kernel in `fused_qk_norm_rope.py`, the checkpoint kernel in `mamba/checkpoint.py`, and the post-conv kernel in `fused_gdn_prefill_post_conv.py`), so I'm submitting it.",
+   "calls": [
+    {
+     "id": "toolu_01MtSWvLWteWxPHVQtwxdzpF",
+     "name": "submit",
+     "args": {
+      "pr_number": 63761,
+      "confidence": "high",
+      "reason": "PR #63761 \"Fix int32 token offset overflows in Qwen3.5 attention and GDN prefill kernels\" touches fused_qk_norm_rope.py, mamba/checkpoint.py, and fused_gdn_prefill_post_conv.py, which are exactly the three kernels in the report, and adds int64-offset tests for them."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 311,
+    "cache_creation_input_tokens": 717,
+    "cache_read_input_tokens": 6549
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01MtSWvLWteWxPHVQtwxdzpF",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00139
+}

@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:55600",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 55601,
+  "confidence": "high",
+  "reason": "The commit subject is \"Seed hybrid mamba state index with mamba_block_size on prefix-cache hits\", which is exactly the one-line change in mamba_hybrid.py that the report proposes."
+ },
+ "failed": null,
+ "seconds": 4.51,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01LVqYM9Uvgzpd1t1yFR1qVJ",
+     "name": "search_commits",
+     "args": {
+      "query": "mamba hybrid add_request mamba_block_size prefix cache",
+      "path": "mamba_hybrid"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 97,
+    "cache_creation_input_tokens": 4051,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01LVqYM9Uvgzpd1t1yFR1qVJ",
+     "name": "search_commits",
+     "content": "3d6853b32  2026-10-07  [Bugfix] Seed hybrid mamba state index with mamba_block_size on prefix-cache hits (#55601)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\n7dbd0a8d2  2026-09-24  [Bugfix][MRV2] Treat padded prompt tails as spec-decode rows for hybrid models (#58434)\ndb1a63c17  2026-11-09  [Bugfix][MRV2] Build multimodal prefix-LM attention ranges on every PP stage (#65996)\n10cc2f6ae  2026-10-10  [Bugfix] Bound GDN speculative decode query widths (#55504)\n70afdedc1  2026-08-17  [K3] support recoverssm for K3 (#51855)\nda329cc30  2026-08-22  [Bugfix] Fix speculative decoding for short_conv (LFM2) models (#50272)\n8a26869bc  2026-10-07  [Bugfix] Index Mamba align state copies by request slot in MRV2 (#60210)\n41729fc53  2026-08-25  [K3 Perf] Optimize k3 mamba metadata preparation, 6.6~7.6x kernel performance improvement (#52388)\n71a239284  2026-09-22  [Bugfix][V1] Read ModelState max_model_len from model config (#58149)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_016ZgCq96YNaVAq73qoBZxgH",
+     "name": "submit",
+     "args": {
+      "pr_number": 55601,
+      "confidence": "high",
+      "reason": "The commit subject is \"Seed hybrid mamba state index with mamba_block_size on prefix-cache hits\", which is exactly the one-line change in mamba_hybrid.py that the report proposes."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 159,
+    "cache_creation_input_tokens": 603,
+    "cache_read_input_tokens": 4051
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_016ZgCq96YNaVAq73qoBZxgH",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02922
+}

@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:58960",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 58961,
+  "confidence": "high",
+  "reason": "The commit subject matches the report directly: it releases the profiling KV cache that the QSA key views were holding. It was merged on the day the report was filed."
+ },
+ "failed": null,
+ "seconds": 3.36,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01CRm9ZKwHVyTybn7EZGnQQP",
+     "name": "search_commits",
+     "args": {
+      "query": "QSA key_cache rope_position_cache kv_cache views profiling"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 70,
+    "cache_creation_input_tokens": 3556,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01CRm9ZKwHVyTybn7EZGnQQP",
+     "name": "search_commits",
+     "content": "a2be4d3cc  2026-09-28  [Bugfix][Qwen4Exp] Release the profiling KV cache held by QSA key views (#58961)\n90309f6b7  2026-10-27  [Bugfix][Qwen4Exp] Reserve QSA indexer prefill workspace during memory profiling (#60490)\nd492ee786  2026-10-30  [Qwen4Exp] Remove FlashAttention dependency and standardize QSA naming (#64110)\n9612f7707  2026-09-17  [Bugfix] Release stale FlashMLA workspace views after growth (#56902)\n45fd60d4d  2026-10-28  [ROCm][Qwen4Exp] Enable fp8 KV and indexer caches on the AMD QSA path (#61529)\n94e26dd3d  2026-09-07  [Qwen3.8-Flash-Next] Support FP8 indexer cache for QSA (#54890)\n31a8a2666  2026-09-04  [Qwen3.8-Flash-Next] Improve QSA sparse GQA for prefill and short-ctx decode (#54873)\ndff1bde84  2026-09-16  [Model] Qwen4Exp: fp8_e4m3 main KV cache on the QSA path (#55557)\n003e34341  2026-09-02  [Qwen3.8-Flash-Next] Separate prefill and decode paths for QSA indexer (#54513)\n876d5da83  2026-10-22  [Bugfix][EPLB] Move 1-byte expert tensors as uint8 views (#61786)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01HY9AGr31PAjS4NEXFiwjsy",
+     "name": "submit",
+     "args": {
+      "pr_number": 58961,
+      "confidence": "high",
+      "reason": "The commit subject matches the report directly: it releases the profiling KV cache that the QSA key views were holding. It was merged on the day the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 141,
+    "cache_creation_input_tokens": 608,
+    "cache_read_input_tokens": 3556
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01HY9AGr31PAjS4NEXFiwjsy",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02578
+}

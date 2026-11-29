@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:55324",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 55325,
+  "confidence": "high",
+  "reason": "The commit title \"Set stop_sequence explicitly in streaming message_delta event\" describes exactly this bug, and it was merged on 2026-09-10, after the report was filed."
+ },
+ "failed": null,
+ "seconds": 3.88,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_011TjHHqh8uiWoaNBWRD4CeJ",
+     "name": "search_commits",
+     "args": {
+      "query": "anthropic stop_sequence message_delta",
+      "after": "2026-08-05"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 87,
+    "cache_creation_input_tokens": 3797,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011TjHHqh8uiWoaNBWRD4CeJ",
+     "name": "search_commits",
+     "content": "360f33f61  2026-09-10  [Bugfix] Set stop_sequence explicitly in streaming message_delta event (#55325)\ne85dd2149  2026-08-20  fix: report stop_sequence stop_reason in Anthropic Messages API (#45807)\nf0abb2f82  2026-10-22  [Bugfix][Anthropic] Map vLLM error types to Anthropic error.type vocabulary (#62294)\nd64f277c5  2026-09-26  [Bugfix] Fix Anthropic Thinking Disabled with P/D (#58786)\n1995c0fcd  2026-10-08  [Bugfix][Frontend] Apply output_config and thinking in Anthropic count_tokens (#59180)\na556f3fcc  2026-08-21  Forward Anthropic vllm_xargs to sampling params (#53308)\n28c57456d  2026-10-01  [Bugfix][Frontend] Accept Anthropic tool_addition and tool_removal content blocks (#57693)\nd0ae25e2f  2026-08-13  [Bugfix] Preserve Anthropic disable_parallel_tool_use (#52021)\n329e6eee3  2026-09-30  [Bugfix][Frontend] Report named Anthropic tool calls as tool_use (#47598)\nc3fd4ff44  2026-11-03  [Bugfix][Frontend] Support min_tokens in the Anthropic Messages API (#65459)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_013LoXWQqGUxSpmPBHHZCbaT",
+     "name": "submit",
+     "args": {
+      "pr_number": 55325,
+      "confidence": "high",
+      "reason": "The commit title \"Set stop_sequence explicitly in streaming message_delta event\" describes exactly this bug, and it was merged on 2026-09-10, after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 151,
+    "cache_creation_input_tokens": 587,
+    "cache_read_input_tokens": 3797
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_013LoXWQqGUxSpmPBHHZCbaT",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02746
+}

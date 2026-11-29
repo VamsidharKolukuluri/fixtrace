@@ -1,0 +1,133 @@
+{
+ "task_id": "issue:63003",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 63017,
+  "confidence": "high",
+  "reason": "The report asks for a platform/OOT extension point so Ascend can retune the fixed BLOCK_N=32 launch of _vit_mrope_setup_kernel. PR #63017 wraps vit_mrope_setup in a PluggableLayer (VitMropeSetup) that OOT platforms can replace via register_oot and override forward to retune kernel tiling, and it updates vision_tower.py accordingly."
+ },
+ "failed": null,
+ "seconds": 5.93,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01KtbX2dXVkQwScMdhxox9XV",
+     "name": "search_commits",
+     "args": {
+      "query": "vit_mrope_setup BLOCK_N"
+     }
+    },
+    {
+     "id": "toolu_017251GWjQ21mawnof57Hoon",
+     "name": "search_commits",
+     "args": {
+      "query": "MiniMax-M3 ViT mRoPE block size Ascend"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 130,
+    "cache_creation_input_tokens": 2818,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01KtbX2dXVkQwScMdhxox9XV",
+     "name": "search_commits",
+     "content": "No commits match (searched 3337 commits in the window)."
+    },
+    {
+     "id": "toolu_017251GWjQ21mawnof57Hoon",
+     "name": "search_commits",
+     "content": "16070ed7e  2026-09-24  [Minimax-M3][Perf] Use triton_mrope for vision tower + int64 offset fix for triton_mrope (#58526)\ne9acf4861  2026-10-24  [Platform] Use pluggable layer for ViT mrope preparation (#63017)\n55de40a2f  2026-09-28  [Minimax-M3] Add Encoder CUDA graph support (#58673)\n56b3acb55  2026-09-23  [ROCm][Bugfix] Keep zero MiniMax MXFP8 activation blocks finite (#58089)\n84e17e1ba  2026-11-06  Minimax m3.1 dspark drafter monokernel (#65386)\n385d1dab3  2026-10-21  [ROCm][Perf][MiniMax-M3] MonoKernel decode for M3 MXFP4 on MI355X (#62712)\n05406ba47  2026-10-22  [ROCm][Perf][MiniMax-M3] MonoKernel: serve EAGLE3 verify steps (#62994)\ncba669d45  2026-10-24  [ROCm][PERF] Enable MiniMax-M3 Indexer CP (#57909)\n901f26dfc  2026-11-02  [ROCm][Perf][MiniMax-M3] Enable the fp8 indexer cache on gfx942 (#62270)\n5a4377a10  2026-11-07  [Chore] Use upstream Transformers MiniMaxM3VLConfig (#61813)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01TkjQcCezvdyqXdKwYAqt9K",
+     "name": "show_commit",
+     "args": {
+      "ref": "e9acf4861"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 113,
+    "cache_creation_input_tokens": 719,
+    "cache_read_input_tokens": 2818
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01TkjQcCezvdyqXdKwYAqt9K",
+     "name": "show_commit",
+     "content": "commit e9acf4861\nmerged 2026-10-24T06:44:57Z\nauthor Isotr0py\nsubject [Platform] Use pluggable layer for ViT mrope preparation (#63017)\n\nSigned-off-by: Isotr0py <Isotr0py@outlook.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (4):\n  tests/plugins/vllm_add_dummy_platform/vllm_add_dummy_platform/dummy_custom_ops.py\n  tests/plugins_tests/test_platform_plugins.py\n  vllm/model_executor/layers/rotary_embedding/mrope_vit_setup.py\n  vllm/models/minimax_m3/common/vision_tower.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01JiCztZ8SmeZodnkH3qvfAD",
+     "name": "show_commit",
+     "args": {
+      "ref": "e9acf4861",
+      "diff_path": "vllm/model_executor/layers/rotary_embedding/mrope_vit_setup.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 190,
+    "cache_creation_input_tokens": 370,
+    "cache_read_input_tokens": 3537
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01JiCztZ8SmeZodnkH3qvfAD",
+     "name": "show_commit",
+     "content": "commit e9acf4861\nmerged 2026-10-24T06:44:57Z\nauthor Isotr0py\nsubject [Platform] Use pluggable layer for ViT mrope preparation (#63017)\n\nSigned-off-by: Isotr0py <Isotr0py@outlook.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (4):\n  tests/plugins/vllm_add_dummy_platform/vllm_add_dummy_platform/dummy_custom_ops.py\n  tests/plugins_tests/test_platform_plugins.py\n  vllm/model_executor/layers/rotary_embedding/mrope_vit_setup.py\n  vllm/models/minimax_m3/common/vision_tower.py\n\ndiff of vllm/model_executor/layers/rotary_embedding/mrope_vit_setup.py:\ndiff --git a/vllm/model_executor/layers/rotary_embedding/mrope_vit_setup.py b/vllm/model_executor/layers/rotary_embedding/mrope_vit_setup.py\nindex 6453e8c83..965ffe6e8 100644\n--- a/vllm/model_executor/layers/rotary_embedding/mrope_vit_setup.py\n+++ b/vllm/model_executor/layers/rotary_embedding/mrope_vit_setup.py\n@@ -3,6 +3,7 @@\n \n import torch\n \n+from vllm.model_executor.custom_op import PluggableLayer\n from vllm.triton_utils import tl, triton\n from vllm.utils.torch_utils import async_tensor_h2d\n \n@@ -91,63 +92,89 @@ def _vit_mrope_setup_kernel(\n     tl.store(sin_out_ptr + 2 * plane + row, tl.sin(freq), mask=mask)\n \n \n-def vit_mrope_setup(\n-    inv_freq_t: torch.Tensor,\n-    inv_freq_h: torch.Tensor,\n-    inv_freq_w: torch.Tensor,\n-    grid_thw: list[list[int]],\n-    spatial_merge_size: int,\n-) -> tuple[torch.Tensor, torch.Tensor]:\n-    \"\"\"(3, total_N, half_rot_dim) fp32 cos/sin t/h/w planes for triton_mrope.\n+@PluggableLayer.register(\"vit_mrope_setup\")\n+class VitMropeSetup(PluggableLayer):\n+    \"\"\"Builds triton_mrope's (3, N, half_rot) cos/sin t/h/w planes.\n \n     One fused kernel: positions are computed arithmetically from the grids\n     and the rotation comes from the per-axis inv_freq, so there is no\n     cos/sin cache to size or grow.\n \n-    Args:\n-        inv_freq_t: t-axis inverse frequencies, (t_dim // 2,).\n-        inv_freq_h: h-axis inverse frequencies, (h_dim // 2,).\n-        inv_freq_w: w-axis inverse frequencies, (w_dim // 2,).\n-        grid_thw: per-grid [t, h, w] patch counts (host metadata).\n-        spatial_merge_size: spatial merge factor of the ViT.\n-\n+    Stateless: the caller's inv_freq buffers are passed per call. OOT\n+    platforms replace the whole layer via ``@VitMropeSetup.register_oot``\n+    with a subclass overriding :meth:`forward` (e.g. to retune the kernel\n+    tiling for their hardware).\n     \"\"\"\n-    device = inv_freq_t.device\n-    cu = [0]\n-    for t, h, w in grid_thw:\n-        cu.append(cu[-1] + t * h * w)\n-    n = cu[-1]\n-    g = len(grid_thw)\n-    # grid_thw is per-request host metadata, so one H2D is unavoidable;\n-    # pack cu_seqlens and grids into a single pinned async copy.\n-    buf = async_tensor_h2d(\n-        cu + [d for grid in grid_thw for d in grid], device=device, dtype=torch.int32\n-    )\n-    cu_seqlens = buf[: g + 1]\n-    grids = buf[g + 1 :].view(g, 3)\n \n-    half_t = inv_freq_t.numel()\n-    half_h = inv_freq_h.numel()\n-    half_w = inv_freq_w.numel()\n-    half_rot = half_t + half_h + half_w\n-    cos = torch.empty(3, n, half_rot, device=device, dtype=torch.float32)\n-    sin = torch.empty(3, n, half_rot, device=device, dtype=torch.float32)\n-    _vit_mrope_setup_kernel[(triton.cdiv(n, 32),)](\n-        inv_freq_t,\n-        inv_freq_h,\n-        inv_freq_w,\n-        cos,\n-        sin,\n-        cu_seqlens,\n-        grids,\n-        n,\n-        g,\n-        half_t=half_t,\n-        half_h=half_h,\n-        half_w=half_w,\n-        spatial_merge=spatial_merge_size,\n-        BLOCK_N=32,\n-        BLOCK_D=triton.next_power_of_2(half_rot),\n-        num_warps=8,\n+    def forward(\n+        self,\n+        inv_freq_t: torch.Tensor,\n+        inv_freq_h: torch.Tensor,\n+        inv_freq_w: torch.Tensor,\n+        grid_thw: list[list[int]],\n+        spatial_merge_size: int,\n+    ) -> tuple[torch.Tensor, torch.Tensor]:\n+        \"\"\"(3, total_N, half_rot_dim) fp32 cos/sin t/h/w planes.\n+\n+        Args:\n+            inv_freq_t: t-axis inverse frequencies, (t_dim // 2,).\n+            inv_freq_h: h-axis inverse frequencies, (h_dim // 2,).\n+            inv_freq_w: w-axis inverse frequencies, (w_dim // 2,).\n+            grid_thw: per-grid [t, h, w] patch counts (host metadata).\n+            spatial_merge_size: spatial merge factor of the ViT.\n+\n+        \"\"\"\n+        device = inv_freq_t.device\n+        cu = [0]\n+        for t, h, w in grid_thw:\n+            cu.append(cu[-1] + t * h * w)\n+        n = cu[-1]\n+        g = len(grid_thw)\n+        # grid_thw is per-request host metadata, so one H2D is unavoidable;\n+        # pack cu_seqlens and grids into a single pinned async copy.\n+        buf = async_tensor_h2d(\n+            cu + [d for grid in grid_thw for d in grid],\n+            device=device,\n+            dtype=torch.int32,\n+        )\n+        cu_seqlens = buf[: g + 1]\n+        grids = buf[g + 1 :].view(g, 3)\n+\n+        half_t = inv_freq_t.numel()\n+        half_h = inv_freq_h.numel()\n+        half_w = inv_freq_w.numel()\n+        half_rot = half_t + half_h + half_w\n+        cos = torch.empty(3, n, half_rot, device=device, dtype=torch.float32)\n+        sin = torch.empty(3, n, half_rot, device=device, dtype=torch.float32)\n+        _vit_mrope_setup_kernel[(triton.cdiv(n, 32),)](\n+            inv_freq_t,\n+            inv_freq_h,\n+            inv_freq_w,\n+            cos,\n+            sin,\n+            cu_seqlens,\n+            grids,\n+            n,\n+            g,\n+            half_t=half_t,\n+            half_h=half_h,\n+            half_w=half_w,\n+            spatial_merge=spatial_merge_size,\n+  \n... (diff truncated)"
+    }
+   ]
+  },
+  {
+   "text": "This commit introduces the pluggable hook for `vit_mrope_setup` that the report asks for, so OOT platforms like Ascend can override the launch tiling without monkey-patching. It is the fix the issue requests.",
+   "calls": [
+    {
+     "id": "toolu_01PSTbFTq8adKNY3CDrRweFW",
+     "name": "submit",
+     "args": {
+      "pr_number": 63017,
+      "confidence": "high",
+      "reason": "The report asks for a platform/OOT extension point so Ascend can retune the fixed BLOCK_N=32 launch of _vit_mrope_setup_kernel. PR #63017 wraps vit_mrope_setup in a PluggableLayer (VitMropeSetup) that OOT platforms can replace via register_oot and override forward to retune kernel tiling, and it updates vision_tower.py accordingly."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 303,
+    "cache_creation_input_tokens": 2886,
+    "cache_read_input_tokens": 3907
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01PSTbFTq8adKNY3CDrRweFW",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00132
+}

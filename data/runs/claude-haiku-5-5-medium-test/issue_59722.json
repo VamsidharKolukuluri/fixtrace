@@ -1,0 +1,146 @@
+{
+ "task_id": "issue:59722",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 59736,
+  "confidence": "high",
+  "reason": "PR #59736 (af261bab7) changes rust/src/bench/src/backends/openai_chat.rs so a clean stream with no first token sets success=false and error=NO_VALID_CHUNK_ERROR, mirroring the completions backend. It adds tests for token-less and role-only streams, matching the report's repro."
+ },
+ "failed": null,
+ "seconds": 6.7,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01KH8mkSym2jy8XwefTgagS2",
+     "name": "search_commits",
+     "args": {
+      "query": "vllm-bench openai-chat token-less stream success TTFT",
+      "after": "2026-08-01"
+     }
+    },
+    {
+     "id": "toolu_01PWEF4UHnJ7wGitgg3QUpDU",
+     "name": "search_commits",
+     "args": {
+      "query": "Never received a valid chunk to calculate TTFT"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 155,
+    "cache_creation_input_tokens": 2396,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01KH8mkSym2jy8XwefTgagS2",
+     "name": "search_commits",
+     "content": "af261bab7  2026-11-04  [Bugfix][Rust Frontend] Fail token-less streams in vllm-bench openai-chat (#59736)\nae43d045c  2026-10-22  [Bench] Save server queue time and TTFT in detailed results (#55809)\ne11a5ada5  2026-11-03  [Bugfix][Rust Frontend] Don't count content-free chunks as streamed outputs in vllm-bench chat (#64626)\n31ec1c3aa  2026-10-01  [Bugfix][Rust Frontend] Stop vllm-bench chat latency at the last token (#59251)\nb0eb87fe4  2026-10-04  [Bugfix][Frontend] Return streaming errors before the first token (#40986)\na801d9ea3  2026-11-03  [Bugfix][Benchmark] Preserve Rust SSE payloads across chunks and comments (#60177)\n32a73034d  2026-10-30  [Bugfix][Rust Frontend] Count tool call deltas as generated tokens in vllm-bench openai-responses (#64557)\n5ea2c7ff1  2026-10-21  [Frontend] Share ChatStreamProcessor between chat streaming and derender (#62706)\n9aaef4296  2026-10-01  [Bugfix][Frontend] Check reused prompt token ids against the vocab before streaming (#59555)\n43b8d0571  2026-11-03  [Metrics][Frontend] Expose request render duration metric (#60213)"
+    },
+    {
+     "id": "toolu_01PWEF4UHnJ7wGitgg3QUpDU",
+     "name": "search_commits",
+     "content": "4d6874d13  2026-10-01  [GLM 5.3 Perf] Skip qlnorm calculation for MHA, 4.4~7.7% E2E TTFT Improvement (#58845)\n1b2505c03  2026-11-06  [Build][Bugfix] Never fall back from an x.yf CUDA arch to a lower minor (#66016)\n51d2a8559  2026-10-26  [Bugfix][KV Offload][P2P] Never block in ZmqConnection.send() (#63708)\n7268f6e38  2026-09-21  [Security] Prefer fresh multimodal payloads over a stale receiver cache (#57833)\nfedbc3b56  2026-09-28  [Bugfix][MRV2][Spec Decode] Reject draft slots that were never proposed (#58784)\nc723f6d3e  2026-10-22  [Bugfix][RL] Fix cross-stream reuse of packed NCCL receive buffers (#62555)\n5555a2d8f  2026-10-13  [Bugfix][Model] Fix EXAONE-4.5 image inputs: ViT received un-normalised pixels (#61104)\nb43366fa4  2026-11-04  [Bugfix][NIXL] Fix host-buffer h2d sync overwriting received KV (#60181)\n93e051e29  2026-09-13  [Bugfix][Benchmark] Make streaming TTFT/E2E latency accounting consistent across endpoints (#55508)\n101269e80  2026-11-04  [Bugfix][Model Loader] Reject stacked weights that received only some shards (#63752)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Gi7N9fX6SkMyUdnJzpUU3N",
+     "name": "show_commit",
+     "args": {
+      "ref": "af261bab7"
+     }
+    },
+    {
+     "id": "toolu_011bFPidJXud9NYfQRH845ox",
+     "name": "show_commit",
+     "args": {
+      "ref": "e11a5ada5"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 261,
+    "cache_creation_input_tokens": 1267,
+    "cache_read_input_tokens": 2396
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Gi7N9fX6SkMyUdnJzpUU3N",
+     "name": "show_commit",
+     "content": "commit af261bab7\nmerged 2026-11-04T10:02:54+08:00\nauthor ZhenchengLin\nsubject [Bugfix][Rust Frontend] Fail token-less streams in vllm-bench openai-chat (#59736)\n\nSigned-off-by: zhenchenglin <zhl132@ucsd.edu>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (3):\n  rust/src/bench/src/backends/mod.rs\n  rust/src/bench/src/backends/openai_chat.rs\n  rust/src/bench/src/backends/openai_completions.rs"
+    },
+    {
+     "id": "toolu_011bFPidJXud9NYfQRH845ox",
+     "name": "show_commit",
+     "content": "commit e11a5ada5\nmerged 2026-11-03T12:24:01+08:00\nauthor Dilber\nsubject [Bugfix][Rust Frontend] Don't count content-free chunks as streamed outputs in vllm-bench chat (#64626)\n\nSigned-off-by: Dilber P Shakir <dilbersha@gmail.com>\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>\nCo-authored-by: Roy Wang <jasonailu87@gmail.com>\n\nfiles changed (2):\n  rust/src/bench/src/backends/mod.rs\n  rust/src/bench/src/backends/openai_chat.rs"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01GgCyXBmMfjoXP1ZWwkBERn",
+     "name": "show_commit",
+     "args": {
+      "ref": "af261bab7",
+      "diff_path": "rust/src/bench/src/backends/openai_chat.rs"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 169,
+    "cache_creation_input_tokens": 793,
+    "cache_read_input_tokens": 3663
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01GgCyXBmMfjoXP1ZWwkBERn",
+     "name": "show_commit",
+     "content": "commit af261bab7\nmerged 2026-11-04T10:02:54+08:00\nauthor ZhenchengLin\nsubject [Bugfix][Rust Frontend] Fail token-less streams in vllm-bench openai-chat (#59736)\n\nSigned-off-by: zhenchenglin <zhl132@ucsd.edu>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (3):\n  rust/src/bench/src/backends/mod.rs\n  rust/src/bench/src/backends/openai_chat.rs\n  rust/src/bench/src/backends/openai_completions.rs\n\ndiff of rust/src/bench/src/backends/openai_chat.rs:\ndiff --git a/rust/src/bench/src/backends/openai_chat.rs b/rust/src/bench/src/backends/openai_chat.rs\nindex 43348cdda..3df7d8568 100644\n--- a/rust/src/bench/src/backends/openai_chat.rs\n+++ b/rust/src/bench/src/backends/openai_chat.rs\n@@ -6,7 +6,10 @@ use std::time::Instant;\n use futures::StreamExt;\n \n use super::streaming::StreamedResponseHandler;\n-use super::{ChatChunk, RequestFuncInput, RequestFuncOutput, build_headers, update_server_metrics};\n+use super::{\n+    ChatChunk, NO_VALID_CHUNK_ERROR, RequestFuncInput, RequestFuncOutput, build_headers,\n+    update_server_metrics,\n+};\n use crate::error::Result;\n \n /// Backend for OpenAI Chat Completions API (/v1/chat/completions).\n@@ -125,8 +128,13 @@ impl OpenAIChatBackend {\n                         }\n                     }\n \n+                    if first_token_received {\n+                        output.success = true;\n+                    } else {\n+                        output.success = false;\n+                        output.error = NO_VALID_CHUNK_ERROR.to_string();\n+                    }\n                     output.generated_text = generated_text;\n-                    output.success = true;\n                     output.latency = most_recent_timestamp.duration_since(st).as_secs_f64();\n                 } else {\n                     let status = response.status();\n@@ -611,6 +619,33 @@ mod tests {\n         );\n     }\n \n+    /// A clean 200 stream that never carries a token must fail, as in the\n+    /// completions backend and Python; otherwise it counts as a success with\n+    /// zero TTFT and E2EL.\n+    #[tokio::test]\n+    async fn test_tokenless_stream_is_failed() {\n+        let input = RequestFuncInput {\n+            api_url: spawn_sse_server(0, std::time::Duration::ZERO, None),\n+            model: \"test-model\".to_string(),\n+            output_len: 3,\n+            ..Default::default()\n+        };\n+\n+        let output = OpenAIChatBackend.send_request(&input, &reqwest::Client::new()).await.unwrap();\n+\n+        assert!(!output.success);\n+        assert_eq!(output.error, NO_VALID_CHUNK_ERROR);\n+    }\n+\n+    /// What vLLM actually streams when it generates nothing: the opening role\n+    /// chunk, then usage. The role chunk carries no token, so this must fail too.\n+    #[tokio::test]\n+    async fn test_role_only_stream_is_failed() {\n+        let output = run_chat(&[ROLE, USAGE]).await;\n+        assert!(!output.success);\n+        assert_eq!(output.error, NO_VALID_CHUNK_ERROR);\n+    }\n+\n     /// ignore_eos and extra_body must survive the raw-splice path.\n     #[test]\n     fn test_mm_payload_tail_fields() {\n"
+    }
+   ]
+  },
+  {
+   "text": "This PR is the fix: it makes the `openai-chat` backend set `success = false` with `NO_VALID_CHUNK_ERROR` when no first token arrived, which is exactly what the report proposes.",
+   "calls": [
+    {
+     "id": "toolu_0189tCc8XVrhzGCnB9xkSmrn",
+     "name": "submit",
+     "args": {
+      "pr_number": 59736,
+      "confidence": "high",
+      "reason": "PR #59736 (af261bab7) changes rust/src/bench/src/backends/openai_chat.rs so a clean stream with no first token sets success=false and error=NO_VALID_CHUNK_ERROR, mirroring the completions backend. It adds tests for token-less and role-only streams, matching the report's repro."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 268,
+    "cache_creation_input_tokens": 1501,
+    "cache_read_input_tokens": 4456
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0189tCc8XVrhzGCnB9xkSmrn",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00128
+}

@@ -1,0 +1,135 @@
+{
+ "task_id": "issue:64436",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 64437,
+  "confidence": "high",
+  "reason": "PR #64437 \"Use 3D MoE LoRA wrapper for Gemma4\" sets is_3d_moe_weight = True on Gemma4ForConditionalGeneration (and Gemma4ForCausalLM in gemma4.py), which is exactly the missing flag the report identifies. That makes fused 3D expert adapters load under the default config, as Qwen3.5/gpt-oss already do."
+ },
+ "failed": null,
+ "seconds": 5.64,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01GTQzWA5Fjwa7Y5qBwPUs4q",
+     "name": "search_commits",
+     "args": {
+      "query": "Gemma4 is_3d_moe_weight LoRA",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01YXxsedamDu8k2Pdawgudjh",
+     "name": "search_commits",
+     "args": {
+      "query": "Gemma4ForConditionalGeneration MoE LoRA 3D expert weights",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 262,
+    "cache_creation_input_tokens": 4011,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01GTQzWA5Fjwa7Y5qBwPUs4q",
+     "name": "search_commits",
+     "content": "b6ed63d2a  2026-11-09  [Bugfix][LoRA] Use 3D MoE LoRA wrapper for Gemma4 (#64437)\nbc09e63d7  2026-11-02  [Bugfix][LoRA] respect `attention_k_eq_v=True` QKK LoRA layers (#61267)\n08e3f2645  2026-11-01  [CI] Lower gpu_memory_utilization in test_gemma4_lora (#65008)\n4920df120  2026-10-24  [Bugfix][Model] Fix Gemma4 encoder CG with `max_soft_tokens` set (#60687)\nd39c2fb05  2026-10-14  [Bugfix][Gemma4] Quantize audio towers independently (#59935)\nb65a4b4d8  2026-11-10  [XPU][Model] Gemma4: route MoE with topk_softmax on XPU (#63330)\nfdc5fde9d  2026-10-22  [Perf][Gemma4][Multimodal] Fuse Gemma4Unified 2D posemb and batch image/video embedder (#60643)\n14d593115  2026-10-26  [Bugfix][LoRA] Fix double pinning of 3D MoE LoRA and EP dummy LoRA sizing (#61636)\n4c36d2128  2026-10-12  [Bugfix][LoRA] Apply PEFT rank_pattern / alpha_pattern scaling per module (#59801)\ncd1effa2e  2026-11-03  [Bugfix][LoRA][XPU] Skip MoE-LoRA shrink/expand when no LoRA is active (#65051)"
+    },
+    {
+     "id": "toolu_01YXxsedamDu8k2Pdawgudjh",
+     "name": "search_commits",
+     "content": "e58f8dde7  2026-10-08  [Bugfix] Use FusedMoEWithLoRA for shared MoE LoRAs on 3D models (#60098)\n14d593115  2026-10-26  [Bugfix][LoRA] Fix double pinning of 3D MoE LoRA and EP dummy LoRA sizing (#61636)\nb6ed63d2a  2026-11-09  [Bugfix][LoRA] Use 3D MoE LoRA wrapper for Gemma4 (#64437)\n51eeb0c58  2026-10-05  [Bugfix] Load stacked expert weights for non-gated MoE (#59031)\n837e87e1c  2026-10-17  [Feature][LoRA][MoE] Expert LoRA for FlashInfer TRTLLM MXFP4 experts (#61979)\n7dc44a001  2026-10-24  [Bugfix][LoRA][MoE] Process reloaded weights of LoRA-wrapped MoE layers (#63319)\n1c787a25c  2026-10-28  [Bugfix][LoRA] Reject non-linear expert placement with EP (#62797)\n364bc81a9  2026-10-10  [Bugfix][LoRA] Fix GPT-OSS gate/up interleaving with mixed MoE LoRA formats (#60812)\nc03d46c7a  2026-11-05  [Bugfix][LoRA] Align GPT-OSS MXFP4 LoRA TP shards with base weights (#65825)\n7bac28707  2026-10-22  [Bugfix][LoRA] Disable shared-expert aux stream with fully-sharded LoRA (#61284)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01EqFfc9j7Bz9GyEzzQqj2gX",
+     "name": "show_commit",
+     "args": {
+      "ref": "b6ed63d2a"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 56,
+    "cache_creation_input_tokens": 1442,
+    "cache_read_input_tokens": 4011
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01EqFfc9j7Bz9GyEzzQqj2gX",
+     "name": "show_commit",
+     "content": "commit b6ed63d2a\nmerged 2026-11-09T15:08:28+08:00\nauthor Guancheng Fu\nsubject [Bugfix][LoRA] Use 3D MoE LoRA wrapper for Gemma4 (#64437)\n\nSigned-off-by: Guancheng Fu <guancheng.fu@intel.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\nfiles changed (3):\n  tests/lora/test_gemma4_moe_lora.py\n  vllm/model_executor/models/gemma4.py\n  vllm/model_executor/models/gemma4_mm.py"
+    }
+   ]
+  },
+  {
+   "text": "The commit touches both Gemma4 model files, which matches the report's scope. I'll confirm the diff in the multimodal file.",
+   "calls": [
+    {
+     "id": "toolu_011FxF2wfFv3cQVFpxi92YrS",
+     "name": "show_commit",
+     "args": {
+      "ref": "b6ed63d2a",
+      "diff_path": "vllm/model_executor/models/gemma4_mm.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 141,
+    "cache_creation_input_tokens": 277,
+    "cache_read_input_tokens": 5453
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011FxF2wfFv3cQVFpxi92YrS",
+     "name": "show_commit",
+     "content": "commit b6ed63d2a\nmerged 2026-11-09T15:08:28+08:00\nauthor Guancheng Fu\nsubject [Bugfix][LoRA] Use 3D MoE LoRA wrapper for Gemma4 (#64437)\n\nSigned-off-by: Guancheng Fu <guancheng.fu@intel.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\nfiles changed (3):\n  tests/lora/test_gemma4_moe_lora.py\n  vllm/model_executor/models/gemma4.py\n  vllm/model_executor/models/gemma4_mm.py\n\ndiff of vllm/model_executor/models/gemma4_mm.py:\ndiff --git a/vllm/model_executor/models/gemma4_mm.py b/vllm/model_executor/models/gemma4_mm.py\nindex 527144e8b..82b9dd293 100644\n--- a/vllm/model_executor/models/gemma4_mm.py\n+++ b/vllm/model_executor/models/gemma4_mm.py\n@@ -1055,6 +1055,7 @@ class Gemma4ForConditionalGeneration(\n ):\n     supports_encoder_cudagraph: ClassVar[Literal[True]] = True\n     supports_encoder_tp_data = True\n+    is_3d_moe_weight: ClassVar[bool] = True\n     # Gemma4 clamps mm_prefix bidirectional ranges to the sliding window\n     # in-kernel (HF's (causal OR blockwise) AND sliding_window). The model\n     # runner reads this to keep image bidirectional ranges that exceed the\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_019nM4XtmfwEJ7hXqckXAatB",
+     "name": "submit",
+     "args": {
+      "pr_number": 64437,
+      "confidence": "high",
+      "reason": "PR #64437 \"Use 3D MoE LoRA wrapper for Gemma4\" sets is_3d_moe_weight = True on Gemma4ForConditionalGeneration (and Gemma4ForCausalLM in gemma4.py), which is exactly the missing flag the report identifies. That makes fused 3D expert adapters load under the default config, as Qwen3.5/gpt-oss already do."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 229,
+    "cache_creation_input_tokens": 705,
+    "cache_read_input_tokens": 5730
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_019nM4XtmfwEJ7hXqckXAatB",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.0013
+}

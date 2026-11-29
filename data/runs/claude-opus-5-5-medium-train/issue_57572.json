@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:57572",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 62706,
+  "confidence": "high",
+  "reason": "The subject of commit 5ea2c7ff1 says it directly: \"Share ChatStreamProcessor between chat streaming and derender\". That matches the feature request."
+ },
+ "failed": null,
+ "seconds": 2.85,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_016spcdLrrsuANpFLQY4dqKW",
+     "name": "search_commits",
+     "args": {
+      "query": "ChatStreamProcessor shared per-choice chat streaming derender"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 70,
+    "cache_creation_input_tokens": 3223,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_016spcdLrrsuANpFLQY4dqKW",
+     "name": "search_commits",
+     "content": "5ea2c7ff1  2026-10-21  [Frontend] Share ChatStreamProcessor between chat streaming and derender (#62706)\n027b6f3a2  2026-09-28  [Bugfix][Frontend] Use a fresh parser per choice in non-streaming chat completions (#58939)\ne879223b5  2026-10-23  [Frontend] Share non-streaming chat message assembly with batch derender (#63148)\nf95913775  2026-10-24  [Bugfix][Frontend] Apply batch tool_choice rules to streamed tool calls (#63345)\nb7b20b1b8  2026-10-15  [Bugfix][Frontend] Leave the final stop token out of chat derender text (#61757)\nf4114e068  2026-10-12  [Bugfix][Frontend] Preserve token IDs in chat derender responses (#61065)\neec140387  2026-11-09  [Bugfix] Report reasoning and cached tokens in chat derender usage (#64041)\n5747d4500  2026-09-24  [Perf][Frontend] Offload streaming derender detokenization (#57528)\n024c5188b  2026-10-16  [Frontend] Resolve logprobs on the parsed streaming derender path (#60437)\n8b98b7d0b  2026-09-21  [Frontend] Add streaming parity tests and docs for derender (#57922)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_012dwf2mPhvUVrRDB3ojMspd",
+     "name": "submit",
+     "args": {
+      "pr_number": 62706,
+      "confidence": "high",
+      "reason": "The subject of commit 5ea2c7ff1 says it directly: \"Share ChatStreamProcessor between chat streaming and derender\". That matches the feature request."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 147,
+    "cache_creation_input_tokens": 540,
+    "cache_read_input_tokens": 3223
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_012dwf2mPhvUVrRDB3ojMspd",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02382
+}

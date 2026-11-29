@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:59087",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 59749,
+  "confidence": "high",
+  "reason": "Commit \"Validate tool-parser/tokenizer compatibility at startup\" makes the server refuse the incompatible parser/tokenizer combination at launch, which is the first fix the report asks for."
+ },
+ "failed": null,
+ "seconds": 6.56,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_019tD1FhSzfN8MuXXnnYmLA4",
+     "name": "search_commits",
+     "args": {
+      "query": "mistral tool parser tool call token tokenizer startup validation",
+      "after": "2026-08-29"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 93,
+    "cache_creation_input_tokens": 2899,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_019tD1FhSzfN8MuXXnnYmLA4",
+     "name": "search_commits",
+     "content": "38dc8ee50  2026-10-07  [Bugfix] Validate tool-parser/tokenizer compatibility at startup (#59749)\na3e0243b1  2026-10-06  [Bugfix][Parser] Mistral pre-v11: don't fail requests on unexpected tool call JSON (#54844)\n3fbc8d8b4  2026-11-02  [Bugfix][Mistral] Keep skip_special_tokens for MistralTokenizer in Responses / legacy parser path (#65118)\ne5571b97f  2026-10-29  [Mistral] Use get_grammar_for_chat_request in MistralParser and require mistral-common 1.13.0 (#64169)\na0544b13f  2026-10-23  [Docs][Mistral] Note that required and named tool choice may not produce a call (#63178)\n81f7c6957  2026-10-19  [Bugfix][Tool Calling] Tool parser non-streaming parse drops post-tool-call text that streaming returns (#56270)\n5cd8a2626  2026-10-06  [Bugfix][Structured Output] Cap JSON schema nesting to prevent 500s and API-server stalls (#60036)\n8eff67c67  2026-11-03  [Frontend] Add granite_toolcall_parser for Granite 4.2 tool calling (#65216)\n5f446bfb8  2026-10-19  docs: explain parser boundary tokens in custom grammars (#58219)\na529c1a74  2026-09-15  [Bugfix] Handle bare and malformed tool call openers in Gemma4 parser (#53444)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Ee9pJmKFUkVUgkdgStfq5J",
+     "name": "show_commit",
+     "args": {
+      "ref": "59749"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 50,
+    "cache_creation_input_tokens": 640,
+    "cache_read_input_tokens": 2899
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Ee9pJmKFUkVUgkdgStfq5J",
+     "name": "show_commit",
+     "content": "commit 38dc8ee50\nmerged 2026-10-07T23:46:41Z\nauthor www6v\nsubject [Bugfix] Validate tool-parser/tokenizer compatibility at startup (#59749)\n\nSigned-off-by: www6v <www6v@126.com>\nSigned-off-by: sfeng33 <4florafeng@gmail.com>\nCo-authored-by: sfeng33 <4florafeng@gmail.com>\n\nfiles changed (1):\n  vllm/parser/parser_manager.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_011zjexqvW6cX6q69fKj9Ed1",
+     "name": "submit",
+     "args": {
+      "pr_number": 59749,
+      "confidence": "high",
+      "reason": "Commit \"Validate tool-parser/tokenizer compatibility at startup\" makes the server refuse the incompatible parser/tokenizer combination at launch, which is the first fix the report asks for."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 170,
+    "cache_creation_input_tokens": 224,
+    "cache_read_input_tokens": 3539
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011zjexqvW6cX6q69fKj9Ed1",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02639
+}

@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:57016",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 57092,
+  "confidence": "high",
+  "reason": "PR title directly matches: makes online FP8 MoE experts batch-invariant under VLLM_BATCH_INVARIANT, touching quantization/fp8.py, online/fp8.py and fused_moe.py plus batch invariance tests."
+ },
+ "failed": null,
+ "seconds": 8.3,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Q1t36dkETQhS7skyUHbsJQ",
+     "name": "search_commits",
+     "args": {
+      "query": "batch invariant fused moe triton fp8 per token",
+      "after": "2026-08-15"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 90,
+    "cache_creation_input_tokens": 4214,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Q1t36dkETQhS7skyUHbsJQ",
+     "name": "search_commits",
+     "content": "1fd6337e2  2026-10-26  [Bugfix] Keep legacy WNA16 MoE dispatch on Triton under batch invariance (#61038)\n6d30b7abd  2026-10-23  [Bugfix] Make online FP8 MoE experts batch-invariant under VLLM_BATCH_INVARIANT (#57092)\ne90158d91  2026-10-13  [Bugfix][MoE] Clamp BLOCK_SIZE_K to the FP8 quantization block in the batched Triton MoE (#60733)\nf869d6478  2026-10-23  [CI][ROCm] Run the online FP8 MoE batch-invariance test on ROCm (#63283)\ne0317b28c  2026-10-12  [Feature] Support batch invariance on ROCm (#52231)\n44cf3f046  2026-08-20  [XPU][Tests] Make tests device-agnostic (#51968)\n042f30f6e  2026-10-31  [Perf][LoRA][MoE] Use the shrink/expand kernels for MoE-LoRA batches of up to 64 tokens (#64653)\n4e0a414c4  2026-09-29  [Kernel][Perf] Add TP=2/4/8 per-rank shapes to the sm_120 batch-invariant matmul table (#58495)\n7797b6022  2026-08-24  [Kernel][Perf] Per-architecture tuned configs for batch-invariant persistent matmul (~3x decode kernels on RTX 4090D/H20) (#53247)\n384d07969  2026-08-25  [Perf] Autotune batch invariance triton kernel in blackwell, 33.6% E2E latency reduction (#53649)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01YbKHb9ctNbbDmfchLnsov1",
+     "name": "show_commit",
+     "args": {
+      "ref": "57092"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 89,
+    "cache_creation_input_tokens": 670,
+    "cache_read_input_tokens": 4214
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01YbKHb9ctNbbDmfchLnsov1",
+     "name": "show_commit",
+     "content": "commit 6d30b7abd\nmerged 2026-10-23T05:14:26Z\nauthor Bowen\nsubject [Bugfix] Make online FP8 MoE experts batch-invariant under VLLM_BATCH_INVARIANT (#57092)\n\nSigned-off-by: Bowen <ybwbqg9379@gmail.com>\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>\nCo-authored-by: Wentao Ye <44945378+yewentao256@users.noreply.github.com>\n\nfiles changed (7):\n  tests/kernels/moe/test_batched_moe.py\n  tests/kernels/moe/test_modular_kernel_combinations.py\n  tests/v1/determinism/test_batch_invariance.py\n  vllm/model_executor/layers/fused_moe/experts/fused_batched_moe.py\n  vllm/model_executor/layers/fused_moe/fused_moe.py\n  vllm/model_executor/layers/quantization/fp8.py\n  vllm/model_executor/layers/quantization/online/fp8.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_019aFdhJ9RDDVSi2pa8W4bRr",
+     "name": "submit",
+     "args": {
+      "pr_number": 57092,
+      "confidence": "high",
+      "reason": "PR title directly matches: makes online FP8 MoE experts batch-invariant under VLLM_BATCH_INVARIANT, touching quantization/fp8.py, online/fp8.py and fused_moe.py plus batch invariance tests."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 562,
+    "cache_creation_input_tokens": 467,
+    "cache_read_input_tokens": 4884
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_019aFdhJ9RDDVSi2pa8W4bRr",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.04343
+}

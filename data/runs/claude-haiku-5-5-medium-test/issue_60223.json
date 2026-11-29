@@ -1,0 +1,108 @@
+{
+ "task_id": "issue:60223",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 60225,
+  "confidence": "high",
+  "reason": "PR #60225 \"[Bugfix][LoRA] Reject PEFT adapter features vLLM does not implement\" was merged 2026-10-09, after the report (2026-10-06), and touches vllm/lora/peft_helper.py and vllm/lora/utils.py plus tests/lora/test_peft_helper.py. That matches the report's core complaint: unsupported PEFT features (lora_bias, PiSSA-style init, layer_replication) load silently and give wrong outputs; the fix makes vLLM reject them instead."
+ },
+ "failed": null,
+ "seconds": 4.44,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_018KNHv8zArpxRKA5zaeGmpo",
+     "name": "search_commits",
+     "args": {
+      "query": "PEFT LoRA adapter config unsupported features lora_bias pissa layer_replication",
+      "after": "2026-09-01"
+     }
+    },
+    {
+     "id": "toolu_01KRQBSAvtqvaZFrny4Uzyxg",
+     "name": "search_commits",
+     "args": {
+      "query": "peft_helper validate features",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 256,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4381
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_018KNHv8zArpxRKA5zaeGmpo",
+     "name": "search_commits",
+     "content": "1ee69dde9  2026-10-09  [Bugfix][LoRA] Reject PEFT adapter features vLLM does not implement (#60225)\ndc9278ee2  2026-10-29  [Bugfix][LoRA] Load the head of SEQ_CLS adapters saved without modules_to_save (#63286)\nf1ac0cf20  2026-10-26  [XPU][UT] Allow HF reference models to load LoRA adapters by adding PEFT to XPU test dependencies (#63694)\n4c36d2128  2026-10-12  [Bugfix][LoRA] Apply PEFT rank_pattern / alpha_pattern scaling per module (#59801)\nc81eb3e69  2026-09-16  [LoRA] Support modules_to_save for sequence classification (#53555)\n201e537d9  2026-10-09  [Bugfix][LoRA] Validate incompatible MoE adapter formats (#59924)\nf9c9e8ac2  2026-10-05  [LoRA] Remove tensorizer (#60024)\n1944a235a  2026-10-31  [Config] Move V2-only checks into V1 model runner unsupported features (#64830)\na207d7ce1  2026-09-09  [Bugfix][LoRA] Log when an adapter applies no weights (#55310)\nf5aa164b5  2026-10-29  [Bugfix][LoRA] Refuse adapters with LoRA on modules vLLM does not wrap (#63489)"
+    },
+    {
+     "id": "toolu_01KRQBSAvtqvaZFrny4Uzyxg",
+     "name": "search_commits",
+     "content": "8ecf86ba8  2026-10-31  [Feature] Default EPLB num_redundant_experts to minimum valid value (#30614)\n5fd62688f  2026-10-19  [Docs] Add Gemma-2, Granite SWA, Qwen3-0.6B to batch invariance validated models (#61254)\n4f140a23d  2026-10-26  [Bugfix] Initialize valid ModelOpt NVFP4 MoE dummy scales (#63698)\n201e537d9  2026-10-09  [Bugfix][LoRA] Validate incompatible MoE adapter formats (#59924)\ncd10ed6f9  2026-09-15  [feature] [xgrammar] support `patternProperties`/`propertyNames`/`unevaluatedProperties` kw for object types (#42904)\n3c84ad13e  2026-09-21  [Bugfix] Fix xgrammar feature gate bypass when JSON Schema type is a list (#48416)\nc6843d397  2026-09-29  [Bugfix][Frontend] Validate reused prompt token ids; render messages for media and echo (#55771)\n82a48b7c1  2026-11-03  [Bugfix] Validate global model seed range (#65127)\ne548298f8  2026-09-22  [Bugfix][Structured Outputs] Reject empty `structural_tag` at request validation (#47450)\n47e2b610b  2026-10-22  [Bugfix][Core] Validate prompt token ids when skip_tokenizer_init is set (#62911)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01A932nb3efGDPHk8VVkhUnG",
+     "name": "show_commit",
+     "args": {
+      "ref": "1ee69dde9"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 119,
+    "cache_creation_input_tokens": 1330,
+    "cache_read_input_tokens": 4381
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01A932nb3efGDPHk8VVkhUnG",
+     "name": "show_commit",
+     "content": "commit 1ee69dde9\nmerged 2026-10-09T16:39:58+04:00\nauthor Suraj Sharan\nsubject [Bugfix][LoRA] Reject PEFT adapter features vLLM does not implement (#60225)\n\nSigned-off-by: suraj <surajsharan85@gmail.com>\nCo-authored-by: linitra24 <renshuang.zhou@daocloud.io>\n\nfiles changed (5):\n  tests/entrypoints/serve/lora/test_lora_adapters.py\n  tests/lora/test_peft_helper.py\n  tests/lora/test_utils.py\n  vllm/lora/peft_helper.py\n  vllm/lora/utils.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_012xuY5EYqsQhXhSdg8hH52W",
+     "name": "submit",
+     "args": {
+      "pr_number": 60225,
+      "confidence": "high",
+      "reason": "PR #60225 \"[Bugfix][LoRA] Reject PEFT adapter features vLLM does not implement\" was merged 2026-10-09, after the report (2026-10-06), and touches vllm/lora/peft_helper.py and vllm/lora/utils.py plus tests/lora/test_peft_helper.py. That matches the report's core complaint: unsupported PEFT features (lora_bias, PiSSA-style init, layer_replication) load silently and give wrong outputs; the fix makes vLLM reject them instead."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 321,
+    "cache_creation_input_tokens": 354,
+    "cache_read_input_tokens": 5711
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_012xuY5EYqsQhXhSdg8hH52W",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.0007
+}

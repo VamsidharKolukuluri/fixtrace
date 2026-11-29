@@ -1,0 +1,184 @@
+{
+ "task_id": "issue:63514",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 61944,
+  "confidence": "medium",
+  "reason": "The report describes hadacore reading past the input in the enable_mask path for odd row counts. Commit 08a65e287 (PR #61944, merged 2026-10-17, inside the window) adds a guard so the partial last warp stops loading chunks beyond real_num_chunks, which is exactly the over-read. A follow-up (#63614) fixes the wait_group count for the same odd-row case, but the out-of-bounds load is addressed by #61944."
+ },
+ "failed": null,
+ "seconds": 10.75,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01NpbRVmPaKujTcYBuHxymCt",
+     "name": "search_commits",
+     "args": {
+      "query": "hadacore transform mask odd num_chunks"
+     }
+    },
+    {
+     "id": "toolu_01232EeoKq48QNxhr2vi89KH",
+     "name": "search_commits",
+     "args": {
+      "query": "hadacore_transform illegal memory access"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 119,
+    "cache_creation_input_tokens": 4007,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01NpbRVmPaKujTcYBuHxymCt",
+     "name": "search_commits",
+     "content": "a625e6206  2026-11-03  [Bugfix][Kernel] hadacore: fix skipped wait_group on partial-chunk warp for odd row counts (#[this-report]) (#63614)\n08a65e287  2026-10-17  [Bugfix][Kernel] hadacore: don't load past the input on a partial last warp (#61944)\n228b1e3d2  2026-10-27  [ROCm][DSV4.1][Perf] Single-launch DSA decode candidate mask (#59668)\n148426693  2026-10-12  [Perf] Improve `_topk_topp_kernel()` for masked logits (#61213)\n0004536dd  2026-10-08  [XPU][Graph] Replace boolean-mask assignment with `torch.where` (#60529)\n08e03df94  2026-10-01  [Bugfix][ROCm] Use a zero default for masked scales in the MXFP8 GEMM (#59454)\ne7e8deb86  2026-10-20  [Perf][Multimodal] Keep audio encoder padding masks broadcastable (#62469)\nfba47397f  2026-09-27  [Bugfix] V1: clear stale allowed_token_ids mask in InputBatch.condense (#43931)\n818f70c29  2026-10-13  [Bugfix] Mask special added tokens in xgrammar JSON, regex and EBNF grammars (#60749)\n87a4bf664  2026-10-01  [Perf][GDN] Slice pure spec-decode rows instead of a host-mask gather (#58763)"
+    },
+    {
+     "id": "toolu_01232EeoKq48QNxhr2vi89KH",
+     "name": "search_commits",
+     "content": "109669cfb  2026-10-23  [Bugfix][Kernel] Fix cooperative_topk illegal memory access on NaN scores (#63118)\na8e96e18b  2026-11-06  [Bugfix] Fix startup illegal memory access from unaligned extensible KV cache segments (#65554)\n40fe396b6  2026-10-27  [Bugfix][Multimodal] Return 400 when local media access is disabled (#64032)\n5cae6fd0c  2026-10-30  [Rust Frontend] Log one structured access log event per HTTP response (#64232)\n5dd4a628d  2026-10-08  [ROCm][Bugfix] Map sleep-mode cuMem memory for the host (#60367)\n1668e5976  2026-09-28  [CPU] Use accelerator memory API in DiffusionGemma (#58964)\n5b7742a13  2026-10-27  [Bugfix][MRV2] Release the warmup memory cached on the capture streams (#63154)\n9cede34a6  2026-10-15  [Bugfix] Create cuBLAS handles before memory profiling to avoid OOM (#61044)\ndc4d977d9  2026-10-27  [MRV2] Let the runner decide whether to profile CUDA graph memory (#63778)\nef42b4385  2026-10-11  [Bugfix] Reclaim cached GPU memory during weight loading (#57516)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01G1f2F9wcMnXWBDxwCkjq1P",
+     "name": "show_commit",
+     "args": {
+      "ref": "a625e6206"
+     }
+    },
+    {
+     "id": "toolu_01BRHdFxC4bfLrm6hJmQNKyN",
+     "name": "show_commit",
+     "args": {
+      "ref": "08a65e287"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 311,
+    "cache_creation_input_tokens": 1175,
+    "cache_read_input_tokens": 4007
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01G1f2F9wcMnXWBDxwCkjq1P",
+     "name": "show_commit",
+     "content": "commit a625e6206\nmerged 2026-11-03T14:57:31+02:00\nauthor Bandham Manikanta\nsubject [Bugfix][Kernel] hadacore: fix skipped wait_group on partial-chunk warp for odd row counts (#[this-report]) (#63614)\n\nSigned-off-by: Manikanta Bandham <bandham.manikanta@gmail.com>\nSigned-off-by: Manikanta Bandham <bandhammanikanta@gmail.com>\nCo-authored-by: Artem Perevedentsev <aperevedents@nvidia.com>\n\nfiles changed (2):\n  csrc/quantization/hadamard/hadacore/hadamard_transform_cuda.cu\n  tests/kernels/quantization/test_hadacore.py"
+    },
+    {
+     "id": "toolu_01BRHdFxC4bfLrm6hJmQNKyN",
+     "name": "show_commit",
+     "content": "commit 08a65e287\nmerged 2026-10-17T00:52:17-07:00\nauthor Kevin H. Luu\nsubject [Bugfix][Kernel] hadacore: don't load past the input on a partial last warp (#61944)\n\nSigned-off-by: khluu <khluu000@gmail.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: Jee Jee Li <pandaleefree@gmail.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (1):\n  csrc/quantization/hadamard/hadacore/hadamard_transform_cuda.cu"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01RELzxNZDS1L4r9NVEMKFK9",
+     "name": "show_commit",
+     "args": {
+      "ref": "a625e6206",
+      "diff_path": "csrc/quantization/hadamard/hadacore/hadamard_transform_cuda.cu"
+     }
+    },
+    {
+     "id": "toolu_01XdStTHny4mKaGrC2PcLDwn",
+     "name": "first_release",
+     "args": {
+      "ref": "08a65e287"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 457,
+    "cache_creation_input_tokens": 858,
+    "cache_read_input_tokens": 5182
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01RELzxNZDS1L4r9NVEMKFK9",
+     "name": "show_commit",
+     "content": "commit a625e6206\nmerged 2026-11-03T14:57:31+02:00\nauthor Bandham Manikanta\nsubject [Bugfix][Kernel] hadacore: fix skipped wait_group on partial-chunk warp for odd row counts (#[this-report]) (#63614)\n\nSigned-off-by: Manikanta Bandham <bandham.manikanta@gmail.com>\nSigned-off-by: Manikanta Bandham <bandhammanikanta@gmail.com>\nCo-authored-by: Artem Perevedentsev <aperevedents@nvidia.com>\n\nfiles changed (2):\n  csrc/quantization/hadamard/hadacore/hadamard_transform_cuda.cu\n  tests/kernels/quantization/test_hadacore.py\n\ndiff of csrc/quantization/hadamard/hadacore/hadamard_transform_cuda.cu:\ndiff --git a/csrc/quantization/hadamard/hadacore/hadamard_transform_cuda.cu b/csrc/quantization/hadamard/hadacore/hadamard_transform_cuda.cu\nindex e86c51820..fba25ea56 100644\n--- a/csrc/quantization/hadamard/hadacore/hadamard_transform_cuda.cu\n+++ b/csrc/quantization/hadamard/hadacore/hadamard_transform_cuda.cu\n@@ -118,7 +118,7 @@ hadamard_transform_kernel(b16* a, b16* out, int total_num_chunks) {\n     int64_t threadid = threadIdx.x % 32;\n     extern __shared__ b32 bfrag_arr[]; // num_chunks * warps_per_block * 128\n     int64_t real_num_chunks = ((blockid + 1) * num_chunks) > total_num_chunks ? (total_num_chunks - (blockid * num_chunks)) : num_chunks;\n-    int64_t diff_num_chunks = real_num_chunks - num_chunks;\n+    int64_t diff_num_chunks = num_chunks - real_num_chunks;\n \n     b32* a_start_ptr = (b32*) (a + blockid * num_chunks * 256); // offset a to where this warp starts\n     b32* out_start_ptr = (b32*) (out + blockid * num_chunks * 256);\n@@ -389,6 +389,9 @@ hadamard_transform_kernel(b16* a, b16* out, int total_num_chunks) {\n                         SWITCH_WAIT_ASYNC_LOAD_GROUP(29)\n                         SWITCH_WAIT_ASYNC_LOAD_GROUP(30)\n                         SWITCH_WAIT_ASYNC_LOAD_GROUP(31)\n+                        default:\n+                            asm volatile(\"cp.async.wait_group 0;\\n\");\n+                            break;\n                     }\n                 } else {\n                     switch(k) {\n@@ -424,6 +427,9 @@ hadamard_transform_kernel(b16* a, b16* out, int total_num_chunks) {\n                         SWITCH_WAIT_ASYNC_LOAD_GROUP(29)\n                         SWITCH_WAIT_ASYNC_LOAD_GROUP(30)\n                         SWITCH_WAIT_ASYNC_LOAD_GROUP(31)\n+                        default:\n+                            asm volatile(\"cp.async.wait_group 0;\\n\");\n+                            break;\n                     }\n                 }\n             }\n"
+    },
+    {
+     "id": "toolu_01XdStTHny4mKaGrC2PcLDwn",
+     "name": "first_release",
+     "content": "08a65e287 first shipped in v0.33.0"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_011xv5ezciCTLUCziZVZtXzs",
+     "name": "show_commit",
+     "args": {
+      "ref": "08a65e287",
+      "diff_path": "csrc/quantization/hadamard/hadacore/hadamard_transform_cuda.cu"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 465,
+    "cache_creation_input_tokens": 1703,
+    "cache_read_input_tokens": 6040
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011xv5ezciCTLUCziZVZtXzs",
+     "name": "show_commit",
+     "content": "commit 08a65e287\nmerged 2026-10-17T00:52:17-07:00\nauthor Kevin H. Luu\nsubject [Bugfix][Kernel] hadacore: don't load past the input on a partial last warp (#61944)\n\nSigned-off-by: khluu <khluu000@gmail.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: Jee Jee Li <pandaleefree@gmail.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (1):\n  csrc/quantization/hadamard/hadacore/hadamard_transform_cuda.cu\n\ndiff of csrc/quantization/hadamard/hadacore/hadamard_transform_cuda.cu:\ndiff --git a/csrc/quantization/hadamard/hadacore/hadamard_transform_cuda.cu b/csrc/quantization/hadamard/hadacore/hadamard_transform_cuda.cu\nindex 2575b20b8..e86c51820 100644\n--- a/csrc/quantization/hadamard/hadacore/hadamard_transform_cuda.cu\n+++ b/csrc/quantization/hadamard/hadacore/hadamard_transform_cuda.cu\n@@ -135,6 +135,13 @@ hadamard_transform_kernel(b16* a, b16* out, int total_num_chunks) {\n \n     #pragma unroll\n     for (int64_t k = 0; k < num_chunks; k++) {\n+        // The last warp may own fewer chunks than num_chunks: loading the\n+        // rest would read past the end of `a`. The cp.async.wait_group counts\n+        // below already assume only real_num_chunks groups were committed.\n+        if constexpr(enable_mask) {\n+            if (k >= real_num_chunks)\n+                break;\n+        }\n         size_t shared_ptr = __cvta_generic_to_shared(b_frag_ptr);\n         #if (__CUDA_ARCH__ >= 900) // SM90\n             asm volatile(\n"
+    }
+   ]
+  },
+  {
+   "text": "The fix for the over-read on the partial last warp is PR #61944, which matches the report's core symptom (reads past the input in the masked path of `hadamard_transform_kernel`).",
+   "calls": [
+    {
+     "id": "toolu_015bUnE5LEh1ykEEe2bzLhCp",
+     "name": "submit",
+     "args": {
+      "pr_number": 61944,
+      "confidence": "medium",
+      "reason": "The report describes hadacore reading past the input in the enable_mask path for odd row counts. Commit 08a65e287 (PR #61944, merged 2026-10-17, inside the window) adds a guard so the partial last warp stops loading chunks beyond real_num_chunks, which is exactly the over-read. A follow-up (#63614) fixes the wait_group count for the same odd-row case, but the out-of-bounds load is addressed by #61944."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 301,
+    "cache_creation_input_tokens": 1175,
+    "cache_read_input_tokens": 7743
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_015bUnE5LEh1ykEEe2bzLhCp",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00217
+}

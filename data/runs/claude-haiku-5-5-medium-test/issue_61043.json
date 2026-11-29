@@ -1,0 +1,161 @@
+{
+ "task_id": "issue:61043",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 61047,
+  "confidence": "medium",
+  "reason": "PR #61047 (merged 2026-10-12, inside the window) changes StructuredOutputManager.clear_backend() to drain the grammar compilation executors before releasing the backend and then sets self.backend = None after destroy(), which is the reporter's option 1 and removes the use-after-destroy path that produces the 'no attribute compiler' error. I did not find a later commit that adds a more explicit shutdown error, so this is the best match, though the report's option 2 wording was not implemented verbatim."
+ },
+ "failed": null,
+ "seconds": 7.18,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Mc2obBZt6aSnXWGiz6YDNn",
+     "name": "search_commits",
+     "args": {
+      "query": "structured output clear_backend shutdown",
+      "after": "2026-09-01"
+     }
+    },
+    {
+     "id": "toolu_01SWFbYDEfTK3TFPXNPkYQZz",
+     "name": "search_commits",
+     "args": {
+      "query": "structured output backend shutdown compiler destroy"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 144,
+    "cache_creation_input_tokens": 4008,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Mc2obBZt6aSnXWGiz6YDNn",
+     "name": "search_commits",
+     "content": "e0cb3efce  2026-10-09  [Bugfix][Structured Output] Decode choice specs as JSON in outlines and LMFE (#60748)\n314ab8cff  2026-10-12  [Bugfix][Structured Output] Drain compilation tasks before releasing the backend (#61047)\n54db759ee  2026-10-13  [Bugfix][Structured Output] Reject structural_tag and unhandled specs in backend validation (#58862)\n4e5916571  2026-10-24  [Deprecation] Deprecate LM Format Enforcer structured outputs backend (#63423)\nf43e4c39e  2026-10-09  [Structured Output] Allow propertyNames with additionalProperties on xgrammar (#57594)\n1ea7c63f4  2026-09-22  [Bugfix][Structured Output] Disallow MRV1 + PP>1 + async sched + structured output (#56250)\n4ac1f8d2a  2026-10-16  [Bugfix][Structured Output] Mask grammar-invalid implicit reasoning ends (#61574)\n28d76f3ba  2026-10-09  [Bugfix][Structured Output] Reject unsupported regex inside groups (#60359)\n60932a640  2026-10-05  [Bugfix][Structured Output] Preserve literal values in Guidance disable_additional_properties (#58709)\n9815732c1  2026-09-22  [BugFix][Core] Make the structured-output grammar poll non-blocking (#55931)"
+    },
+    {
+     "id": "toolu_01SWFbYDEfTK3TFPXNPkYQZz",
+     "name": "search_commits",
+     "content": "314ab8cff  2026-10-12  [Bugfix][Structured Output] Drain compilation tasks before releasing the backend (#61047)\n54db759ee  2026-10-13  [Bugfix][Structured Output] Reject structural_tag and unhandled specs in backend validation (#58862)\n13058ef4d  2026-10-22  [Core][Rust Frontend] Report structured-output compile failures as validation errors (#62872)\n1f0bc49ee  2026-09-25  [Structured Outputs] Parse Lark grammars natively in the xgrammar backend (#58321)\n4e5916571  2026-10-24  [Deprecation] Deprecate LM Format Enforcer structured outputs backend (#63423)\nf43e4c39e  2026-10-09  [Structured Output] Allow propertyNames with additionalProperties on xgrammar (#57594)\ne0cb3efce  2026-10-09  [Bugfix][Structured Output] Decode choice specs as JSON in outlines and LMFE (#60748)\n28d76f3ba  2026-10-09  [Bugfix][Structured Output] Reject unsupported regex inside groups (#60359)\n60932a640  2026-10-05  [Bugfix][Structured Output] Preserve literal values in Guidance disable_additional_properties (#58709)\n049507aa7  2026-10-06  [Bugfix][Structured Output] Flag multi-branch allOf as unsupported for xgrammar (#59061)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_0143a6DHDe1vnzCcrMpdkUXm",
+     "name": "show_commit",
+     "args": {
+      "ref": "314ab8cff"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 90,
+    "cache_creation_input_tokens": 1210,
+    "cache_read_input_tokens": 4008
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0143a6DHDe1vnzCcrMpdkUXm",
+     "name": "show_commit",
+     "content": "commit 314ab8cff\nmerged 2026-10-12T16:25:36+03:00\nauthor DimensionSTP\nsubject [Bugfix][Structured Output] Drain compilation tasks before releasing the backend (#61047)\n\nSigned-off-by: DimensionSTP <65501090+DimensionSTP@users.noreply.github.com>\nCo-authored-by: Artem Perevedentsev <aperevedents@nvidia.com>\n\nfiles changed (2):\n  tests/v1/structured_output/test_structured_output_manager.py\n  vllm/v1/structured_output/__init__.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01M3Rvwwm3WnB3cymLkegp7G",
+     "name": "show_commit",
+     "args": {
+      "ref": "314ab8cff",
+      "diff_path": "vllm/v1/structured_output/__init__.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 94,
+    "cache_creation_input_tokens": 292,
+    "cache_read_input_tokens": 5218
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01M3Rvwwm3WnB3cymLkegp7G",
+     "name": "show_commit",
+     "content": "commit 314ab8cff\nmerged 2026-10-12T16:25:36+03:00\nauthor DimensionSTP\nsubject [Bugfix][Structured Output] Drain compilation tasks before releasing the backend (#61047)\n\nSigned-off-by: DimensionSTP <65501090+DimensionSTP@users.noreply.github.com>\nCo-authored-by: Artem Perevedentsev <aperevedents@nvidia.com>\n\nfiles changed (2):\n  tests/v1/structured_output/test_structured_output_manager.py\n  vllm/v1/structured_output/__init__.py\n\ndiff of vllm/v1/structured_output/__init__.py:\ndiff --git a/vllm/v1/structured_output/__init__.py b/vllm/v1/structured_output/__init__.py\nindex 2163a800a..3f461ed47 100644\n--- a/vllm/v1/structured_output/__init__.py\n+++ b/vllm/v1/structured_output/__init__.py\n@@ -482,5 +482,14 @@ class StructuredOutputManager:\n         return grammar.accept_tokens(request.request_id, new_token_ids[grammar_start:])\n \n     def clear_backend(self) -> None:\n+        # Finish tasks that can still use the backend before releasing it.\n+        if not self.vllm_config.model_config.skip_tokenizer_init:\n+            self.executor.shutdown(wait=True, cancel_futures=True)\n+        if (\n+            self.fill_bitmask_parallel_threshold\n+            < self.vllm_config.scheduler_config.max_num_seqs\n+        ):\n+            self.executor_for_fillmask.shutdown(wait=True, cancel_futures=True)\n         if self.backend is not None:\n             self.backend.destroy()\n+            self.backend = None\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01TXzTV6YGmjdoUZohgAKXDE",
+     "name": "search_commits",
+     "args": {
+      "query": "structured output engine shutting down backend released grammar error",
+      "after": "2026-10-10"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 302,
+    "cache_creation_input_tokens": 703,
+    "cache_read_input_tokens": 5510
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01TXzTV6YGmjdoUZohgAKXDE",
+     "name": "search_commits",
+     "content": "4ac1f8d2a  2026-10-16  [Bugfix][Structured Output] Mask grammar-invalid implicit reasoning ends (#61574)\n314ab8cff  2026-10-12  [Bugfix][Structured Output] Drain compilation tasks before releasing the backend (#61047)\nc4f2bb4ab  2026-10-27  [Bugfix][Spec Decode] Preserve grammar-invalid drafts for rejection sampling (#61557)\n818f70c29  2026-10-13  [Bugfix] Mask special added tokens in xgrammar JSON, regex and EBNF grammars (#60749)\n405276b8f  2026-10-27  [Rust Frontend] Detect Lark grammars like the Python engine (#63709)\ne0adacc9a  2026-10-19  [Bugfix][Rust Frontend] Use xgrammar for gRPC structured outputs (#61892)\n13058ef4d  2026-10-22  [Core][Rust Frontend] Report structured-output compile failures as validation errors (#62872)\n88077b746  2026-10-20  [Bugfix] Reject mixed structured output backends during validation (#49625)\n6540d5c8f  2026-10-18  [Bugfix][Spec Decode][Structured Output] Drive grammar masks from GPU logit counts (#52477)\n54db759ee  2026-10-13  [Bugfix][Structured Output] Reject structural_tag and unhandled specs in backend validation (#58862)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01LcpQBRbN1PP78Pq2z2UPbS",
+     "name": "submit",
+     "args": {
+      "pr_number": 61047,
+      "confidence": "medium",
+      "reason": "PR #61047 (merged 2026-10-12, inside the window) changes StructuredOutputManager.clear_backend() to drain the grammar compilation executors before releasing the backend and then sets self.backend = None after destroy(), which is the reporter's option 1 and removes the use-after-destroy path that produces the 'no attribute compiler' error. I did not find a later commit that adds a more explicit shutdown error, so this is the best match, though the report's option 2 wording was not implemented verbatim."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 322,
+    "cache_creation_input_tokens": 813,
+    "cache_read_input_tokens": 6213
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01LcpQBRbN1PP78Pq2z2UPbS",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00156
+}

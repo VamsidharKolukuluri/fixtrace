@@ -1,0 +1,135 @@
+{
+ "task_id": "issue:62651",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 62652,
+  "confidence": "high",
+  "reason": "Commit 85752a43c (#62652, merged 2026-10-21, after the report date) changes the per-request row-retention condition in deepseek_v41/nvidia/model_state.py to also keep rows when prompt_logprob_token_ids is set. That is exactly the fix the report describes, and it touches the replay trimming logic it names."
+ },
+ "failed": null,
+ "seconds": 6.0,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017rVz31goJi8RdiPy5dnaix",
+     "name": "search_commits",
+     "args": {
+      "query": "decoder replay prompt_logprobs trim rows DeepSeek V4 window",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01EhvP11B5z3ctEvzt9wAptS",
+     "name": "search_commits",
+     "args": {
+      "query": "prompt_logprob_token_ids row retention decoder replay",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 235,
+    "cache_creation_input_tokens": 3384,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017rVz31goJi8RdiPy5dnaix",
+     "name": "search_commits",
+     "content": "d12d5460a  2026-10-15  [Bugfix][MoE] Keep routing rows during DeepSeek V4.1 decoder replay (#61643)\nad73a4740  2026-10-09  [Perf][DSv4.1] Trim the last KV-source layer in decoder replay (#59894)\n85752a43c  2026-10-21  [Bugfix][Model] Preserve target-token scoring rows during DeepSeek-V4.1 replay (#62652)\neb2901b73  2026-10-05  [Perf][DSv4.1] Run decoder replay layers in CUDA graphs and trim in PIECEWISE graphs (#59532)\nb389f03ff  2026-11-09  [Perf][DSv4.1] Replay one row for far prefill chunks (#65524)\n4b2e1cfa7  2026-09-29  [Model] Decoder-side SWA bounded replay for DeepSeek-V4.1 (#58132)\nd7710bf05  2026-11-09  [ROCm][Bugfix] Build DSv4.1 replay builders at warmup and the DSv4/DSv4.1 mono runner at load (#66397)\nc7476c7a6  2026-10-23  [Feature][PCP] Support decoder-side SWA bounded replay with APC for DeepSeek-V4.1-Flash (#62384)\nffec22127  2026-10-12  [Bugfix][DSv4.1] Match decoder-replay input_ids dtype for FlashInfer MegaMoE (#61041)\nfc47cc8ff  2026-10-19  [Feature][PCP] Support APC and encoder-side SWA bounded replay for DeepSeek-V4.1-Flash (#62183)"
+    },
+    {
+     "id": "toolu_01EhvP11B5z3ctEvzt9wAptS",
+     "name": "search_commits",
+     "content": "d12d5460a  2026-10-15  [Bugfix][MoE] Keep routing rows during DeepSeek V4.1 decoder replay (#61643)\nb389f03ff  2026-11-09  [Perf][DSv4.1] Replay one row for far prefill chunks (#65524)\n85752a43c  2026-10-21  [Bugfix][Model] Preserve target-token scoring rows during DeepSeek-V4.1 replay (#62652)\nffec22127  2026-10-12  [Bugfix][DSv4.1] Match decoder-replay input_ids dtype for FlashInfer MegaMoE (#61041)\n02d8a94e6  2026-10-07  [CI][ROCm] Skip DSv4.1 decoder replay graph test on ROCm (#60378)\n71f9a7492  2026-10-07  [CI][ROCm] Re-enable the DSv4.1 decoder replay graph test on ROCm (#60392)\nd295942d0  2026-10-29  [Spec Decode] Support trace replay with speculative decoding (#63275)\nad73a4740  2026-10-09  [Perf][DSv4.1] Trim the last KV-source layer in decoder replay (#59894)\neb2901b73  2026-10-05  [Perf][DSv4.1] Run decoder replay layers in CUDA graphs and trim in PIECEWISE graphs (#59532)\n4b2e1cfa7  2026-09-29  [Model] Decoder-side SWA bounded replay for DeepSeek-V4.1 (#58132)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01YVCEMMkBEfop16WXjEMdZ5",
+     "name": "show_commit",
+     "args": {
+      "ref": "85752a43c"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 107,
+    "cache_creation_input_tokens": 1405,
+    "cache_read_input_tokens": 3384
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01YVCEMMkBEfop16WXjEMdZ5",
+     "name": "show_commit",
+     "content": "commit 85752a43c\nmerged 2026-10-21T22:51:16+08:00\nauthor Linze Shi\nsubject [Bugfix][Model] Preserve target-token scoring rows during DeepSeek-V4.1 replay (#62652)\n\nSigned-off-by: Linze-Shi <linzeshi0@gmail.com>\nSigned-off-by: aoshen02 <aoshen@inferact.ai>\nCo-authored-by: aoshen02 <aoshen@inferact.ai>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (2):\n  tests/models/test_deepseek_v41_replay_batch.py\n  vllm/models/deepseek_v41/nvidia/model_state.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01KzFMFEw5puCm5rSowVYXcq",
+     "name": "show_commit",
+     "args": {
+      "ref": "85752a43c",
+      "diff_path": "vllm/models/deepseek_v41/nvidia/model_state.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 172,
+    "cache_creation_input_tokens": 362,
+    "cache_read_input_tokens": 4789
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01KzFMFEw5puCm5rSowVYXcq",
+     "name": "show_commit",
+     "content": "commit 85752a43c\nmerged 2026-10-21T22:51:16+08:00\nauthor Linze Shi\nsubject [Bugfix][Model] Preserve target-token scoring rows during DeepSeek-V4.1 replay (#62652)\n\nSigned-off-by: Linze-Shi <linzeshi0@gmail.com>\nSigned-off-by: aoshen02 <aoshen@inferact.ai>\nCo-authored-by: aoshen02 <aoshen@inferact.ai>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (2):\n  tests/models/test_deepseek_v41_replay_batch.py\n  vllm/models/deepseek_v41/nvidia/model_state.py\n\ndiff of vllm/models/deepseek_v41/nvidia/model_state.py:\ndiff --git a/vllm/models/deepseek_v41/nvidia/model_state.py b/vllm/models/deepseek_v41/nvidia/model_state.py\nindex 19c946e1d..fe64d1852 100644\n--- a/vllm/models/deepseek_v41/nvidia/model_state.py\n+++ b/vllm/models/deepseek_v41/nvidia/model_state.py\n@@ -278,7 +278,11 @@ class DeepseekV41ModelState(DefaultModelState):\n         if self.decoder_replay_layers is not None:\n             params = new_req_data.sampling_params\n             self._keeps_rows_np[req_index] = (\n-                params is not None and params.prompt_logprobs is not None\n+                params is not None\n+                and (\n+                    params.prompt_logprobs is not None\n+                    or params.prompt_logprob_token_ids is not None\n+                )\n             ) or self.vllm_config.aux_output_config.enable_return_routed_experts\n \n     def prepare_inputs(\n"
+    }
+   ]
+  },
+  {
+   "text": "The fix is PR #62652, and its diff matches the report's root cause.",
+   "calls": [
+    {
+     "id": "toolu_01Sd3NTnn7Z1PkZZh3WBrv8p",
+     "name": "submit",
+     "args": {
+      "pr_number": 62652,
+      "confidence": "high",
+      "reason": "Commit 85752a43c (#62652, merged 2026-10-21, after the report date) changes the per-request row-retention condition in deepseek_v41/nvidia/model_state.py to also keep rows when prompt_logprob_token_ids is set. That is exactly the fix the report describes, and it touches the replay trimming logic it names."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 228,
+    "cache_creation_input_tokens": 801,
+    "cache_read_input_tokens": 5151
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Sd3NTnn7Z1PkZZh3WBrv8p",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00125
+}

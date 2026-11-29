@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:54681",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 54682,
+  "confidence": "high",
+  "reason": "PR #54682, \"[ROCm][Perf] Optimize MiniMax-M3 decode indexer and top-k\", was merged on 2026-09-03, two days after the report was filed. Its title matches the proposal (ROCm, MiniMax-M3 decode indexer scoring and top-k); I didn't open its diff to confirm."
+ },
+ "failed": null,
+ "seconds": 3.32,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01KXZp4zuymBZZsJN8ZgXAsm",
+     "name": "search_commits",
+     "args": {
+      "query": "MiniMax-M3 ROCm decode indexer top-k Triton",
+      "after": "2026-08-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 97,
+    "cache_creation_input_tokens": 3405,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01KXZp4zuymBZZsJN8ZgXAsm",
+     "name": "search_commits",
+     "content": "c0c8373c2  2026-11-04  [ROCm][Perf][MiniMax-M3.1] Four-wave decode top-k for the NVFP4 indexer (#65087)\n1e89fd112  2026-11-06  [Perf][ROCm][MiniMax-M3.1] Add opt-in parallel decode top-k (#65267)\ncee0f92c0  2026-09-03  [ROCm][Perf] Optimize MiniMax-M3 decode indexer and top-k (#54682)\ndfa1984e5  2026-09-13  [ROCm][Perf] Tune MiniMax-M3 decode top-k for short contexts (#55235)\n84f738f18  2026-09-30  [Perf][MiniMax-M3] Triton indexer: decode grid retune + SM12.0 split-K (#56151)\n83252ea89  2026-09-09  [Performance][ROCm]  Integrate aiter indexer scoring and top-k kernels into MiniMax-M3 sparse attention path (#52664)\n153b76b30  2026-10-21  [ROCm][Model][MiniMax-M3] Context-parallel sparse lightning indexer (Triton, opt-in) (#57832)\neff37e8e2  2026-11-02  [ROCm][MiniMax-M3.1] NVFP4 indexer: decode CP for DSpark 7 (#64448)\ne03875f4d  2026-09-28  [Minimax M3] Enable fp8 indexer cache on triton indexer for non-SM100 architectures.  (#59081)\nca8bd4c05  2026-11-04  [ROCm][Perf][MiniMax-M3.1] Score DSpark 7 decode locally below 3 requests instead of via indexer CP (#65432)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01FGM5gVXcgtmn7G4RQ9ixvV",
+     "name": "submit",
+     "args": {
+      "pr_number": 54682,
+      "confidence": "high",
+      "reason": "PR #54682, \"[ROCm][Perf] Optimize MiniMax-M3 decode indexer and top-k\", was merged on 2026-09-03, two days after the report was filed. Its title matches the proposal (ROCm, MiniMax-M3 decode indexer scoring and top-k); I didn't open its diff to confirm."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 205,
+    "cache_creation_input_tokens": 700,
+    "cache_read_input_tokens": 3405
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01FGM5gVXcgtmn7G4RQ9ixvV",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02727
+}

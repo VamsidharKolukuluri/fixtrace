@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:60302",
+ "answer": {
+  "pr_number": 60307
+ },
+ "raw": "PR: 60307",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 3700,
+    "output_tokens": 8
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.01496
+}

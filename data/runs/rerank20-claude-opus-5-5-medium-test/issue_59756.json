@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:59756",
+ "answer": {
+  "pr_number": null
+ },
+ "raw": "s.\n- **Wrong model:** #61590 renames a `model_type`, but for Unlimited-OCR.\n\nNone of these subjects mentions layer types or `indexed_attention`. That inference rests on the commit titles and file lists, since I can't see the diffs, so a fix bundled into one of them can't be fully excluded.\n\nPR: none",
+ "gold_in_candidates": false,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 4917,
+    "output_tokens": 790
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.03547
+}

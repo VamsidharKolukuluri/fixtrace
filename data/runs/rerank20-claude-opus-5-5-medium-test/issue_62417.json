@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:62417",
+ "answer": {
+  "pr_number": null
+ },
+ "raw": "the reporter sets `--max-model-len` explicitly, so this path isn't exercised.\n- **#62547 and #56270 (both 2026-10-19):** a pre-commit check, and a tool-parser fix for the DeepSeek V3 parser rather than the V4.1 one. Neither depends on speculation.\n- **Everything else** predates the report.\n\nPR: none",
+ "gold_in_candidates": false,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 5905,
+    "output_tokens": 725
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.03812
+}

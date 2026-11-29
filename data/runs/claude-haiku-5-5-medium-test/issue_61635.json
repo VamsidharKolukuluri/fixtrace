@@ -1,0 +1,82 @@
+{
+ "task_id": "issue:61635",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 61636,
+  "confidence": "high",
+  "reason": "Commit 14d593115 \"[Bugfix][LoRA] Fix double pinning of 3D MoE LoRA and EP dummy LoRA sizing (#61636)\" matches both problems in the report: the duplicate pin_memory on the gate_up LoRA and the EP-dependent sizing of the warmup dummy LoRA in model_manager.py."
+ },
+ "failed": null,
+ "seconds": 3.27,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Fbhf5m1AkZPuxKZ1Ds58ia",
+     "name": "search_commits",
+     "args": {
+      "query": "3D MoE LoRA pin_memory gate_up base_layer double pin",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01J3DiTujA84X6XMyYSBWUvS",
+     "name": "search_commits",
+     "args": {
+      "query": "create_dummy_lora FusedMoE3DWithLoRA expert parallel warmup rank",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 192,
+    "cache_creation_input_tokens": 2460,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Fbhf5m1AkZPuxKZ1Ds58ia",
+     "name": "search_commits",
+     "content": "14d593115  2026-10-26  [Bugfix][LoRA] Fix double pinning of 3D MoE LoRA and EP dummy LoRA sizing (#61636)\ne58f8dde7  2026-10-08  [Bugfix] Use FusedMoEWithLoRA for shared MoE LoRAs on 3D models (#60098)\nb6ed63d2a  2026-11-09  [Bugfix][LoRA] Use 3D MoE LoRA wrapper for Gemma4 (#64437)\nef2f382fd  2026-10-27  [Bugfix][LoRA] Avoid double rounding in fused MoE expand (#63894)\n44198f577  2026-10-03  [Bugfix][Model] Fix M-RoPE offset double-count in Qwen3-Omni (#58890)\n8c60714da  2026-10-02  [Bugfix][LoRA] Fall back for high-rank MoE LoRA (#55161)\n042f30f6e  2026-10-31  [Perf][LoRA][MoE] Use the shrink/expand kernels for MoE-LoRA batches of up to 64 tokens (#64653)\ncd1effa2e  2026-11-03  [Bugfix][LoRA][XPU] Skip MoE-LoRA shrink/expand when no LoRA is active (#65051)\n2f1cb151f  2026-10-26  [Bugfix] Preserve fp16 in legacy fused MoE LoRA (#59931)\n837e87e1c  2026-10-17  [Feature][LoRA][MoE] Expert LoRA for FlashInfer TRTLLM MXFP4 experts (#61979)"
+    },
+    {
+     "id": "toolu_01J3DiTujA84X6XMyYSBWUvS",
+     "name": "search_commits",
+     "content": "3403e0f17  2026-10-06  [Bugfix] Persist FlashInfer autotune cache per rank to fix the rank-0-only cache-hit deadlock (#57635)\n654d9b5ad  2026-11-04  [Rust Frontend] Stop binding --data-parallel-rank to VLLM_DP_RANK (#65369)\nbf1ada663  2026-11-09  [Core][Bugfix] Run the warmup dummy forward on every PP rank before the GPU sync check (#66482)\ne2ad0ce5f  2026-10-13  [Bugfix][LoRA] Slice expert LoRA by the unpadded per-rank size under TP (#61235)\n71891bdb9  2026-09-24  [Perf] Parallelize registered CUDA Triton kernel warmup at startup (#58582)\n7c9042c05  2026-10-17  [Bugfix][MRV2] Fix speculative warmup deadlock with pipeline parallelism (#62129)\ndc479a2d8  2026-09-21  [Bugfix] Fix external LB DP rank handling when replicas share nodes (#53743)\nf10b0408b  2026-11-10  [Bugfix][Model] Build the tied embedding on the last PP rank for ERNIE 4.5 MoE and Falcon-H1 (#65983)\nef70c6a23  2026-11-05  [Bugfix][Distributed] Fix PP rank derivation when prefill context parallelism is enabled (#65539)\n7dfe3338d  2026-10-03  [EPLB] Add contention-aware expert migration batching (#52641)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01DpqEZ6TE9GbDAivpSajPTU",
+     "name": "submit",
+     "args": {
+      "pr_number": 61636,
+      "confidence": "high",
+      "reason": "Commit 14d593115 \"[Bugfix][LoRA] Fix double pinning of 3D MoE LoRA and EP dummy LoRA sizing (#61636)\" matches both problems in the report: the duplicate pin_memory on the gate_up LoRA and the EP-dependent sizing of the warmup dummy LoRA in model_manager.py."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 335,
+    "cache_creation_input_tokens": 1359,
+    "cache_read_input_tokens": 2460
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01DpqEZ6TE9GbDAivpSajPTU",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00077
+}

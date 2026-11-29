@@ -1,0 +1,94 @@
+{
+ "task_id": "issue:55515",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 60234,
+  "confidence": "high",
+  "reason": "PR #60234 is titled \"Allow pipeline parallelism for Qwen4Exp PLE models\". It changes model_executor/models/config.py, where the PP=1 check would be, plus the Qwen4Exp model/model-state/MTP files for passing input_ids to non-first ranks. Matched on title and file list; the diff was not opened."
+ },
+ "failed": null,
+ "seconds": 9.46,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01BudqSAFsbiwm4J6g6xejSC",
+     "name": "search_commits",
+     "args": {
+      "query": "Qwen4Exp PLE embedding pipeline parallel"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 68,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4732
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01BudqSAFsbiwm4J6g6xejSC",
+     "name": "search_commits",
+     "content": "4f52fa35e  2026-10-05  [Bugfix] Fix Qwen4Exp PLE embedding rejecting INC (AutoRound) checkpoints (#59990)\n4e0681ed5  2026-10-14  [Quantization] Support packed NVFP4 Qwen4Exp PLE embeddings (#56273)\nedca360f1  2026-10-05  [Bugfix][Qwen4Exp] Load PLE tables unquantized under Quark checkpoints (#59443)\n931a0d5ba  2026-11-10  [Model][Core] Share the CPU-offloaded Qwen4Exp PLE table across co-located DP replicas (#60390)\n3116c5d06  2026-09-09  [Qwen4Exp] Support UVA PLE-offload and Engram tensor parallelism (#54371)\n48d8880d0  2026-09-25  [Bugfix][Qwen4Exp] Keep pinned PLE prefetch ids out of the CUDA graph pool (#58489)\n267eee54b  2026-09-24  [Qwen4Exp][ROCm] PLE n-gram table CPU offload (#57497)\n5c1eb11cb  2026-10-27  [Bugfix] Allow pipeline parallelism for Qwen4Exp PLE models and their MTP drafter (#60234)\nb44a48cef  2026-10-30  [Qwen4Exp] PLE disk offload (#59958)\nb0b23a48d  2026-10-06  [Bugfix] Fix Qwen4Exp FP8 PLE pinned lookup kernel failing to compile below SM89 (#60142)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01HdXeZPnyoiRBQqDsrJbfS7",
+     "name": "show_commit",
+     "args": {
+      "ref": "5c1eb11cb"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 56,
+    "cache_creation_input_tokens": 628,
+    "cache_read_input_tokens": 4732
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01HdXeZPnyoiRBQqDsrJbfS7",
+     "name": "show_commit",
+     "content": "commit 5c1eb11cb\nmerged 2026-10-27T08:37:20Z\nauthor Vadim Gimpelson\nsubject [Bugfix] Allow pipeline parallelism for Qwen4Exp PLE models and their MTP drafter (#60234)\n\nSigned-off-by: Vadim Gimpelson <vadim.gimpelson@gmail.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: Thien Tran <gau.nernst@yahoo.com.sg>\n\nfiles changed (10):\n  tests/models/qwen4_exp/test_config.py\n  tests/v1/core/test_kv_cache_planning.py\n  vllm/model_executor/models/config.py\n  vllm/models/qwen4_exp/amd/model.py\n  vllm/models/qwen4_exp/amd/model_state.py\n  vllm/models/qwen4_exp/amd/mtp.py\n  vllm/models/qwen4_exp/nvidia/model.py\n  vllm/models/qwen4_exp/nvidia/model_state.py\n  vllm/models/qwen4_exp/nvidia/mtp.py\n  vllm/v1/core/kv_cache_planning.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01JyRWddLGUupLsBoQ8UPx5p",
+     "name": "submit",
+     "args": {
+      "pr_number": 60234,
+      "confidence": "high",
+      "reason": "PR #60234 is titled \"Allow pipeline parallelism for Qwen4Exp PLE models\". It changes model_executor/models/config.py, where the PP=1 check would be, plus the Qwen4Exp model/model-state/MTP files for passing input_ids to non-first ranks. Matched on title and file list; the diff was not opened."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 523,
+    "cache_creation_input_tokens": 474,
+    "cache_read_input_tokens": 5360
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01JyRWddLGUupLsBoQ8UPx5p",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02145
+}

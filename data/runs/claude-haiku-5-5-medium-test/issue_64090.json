@@ -1,0 +1,108 @@
+{
+ "task_id": "issue:64090",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 64107,
+  "confidence": "high",
+  "reason": "PR #64107 \"[CI] Fix stale NVFP4 decode test selector on DGX Spark\" merged 2026-10-27 touches only .buildkite/test_areas/attention.yaml, which is the stale -k selector the report describes. It is the merged fix, unlike the open PRs #63169 and #63826 mentioned in the report."
+ },
+ "failed": null,
+ "seconds": 4.0,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01SGxqW6ca2zebwrQrooc96A",
+     "name": "search_commits",
+     "args": {
+      "query": "nvfp4_decode_correctness selector attention yaml",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01CEMT6smvpdHTR9smR9Gy1U",
+     "name": "search_commits",
+     "args": {
+      "query": "flashinfer xqa nvfp4 decode test selector DGX Spark",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 258,
+    "cache_creation_input_tokens": 3102,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01SGxqW6ca2zebwrQrooc96A",
+     "name": "search_commits",
+     "content": "bfa2a4334  2026-10-27  [CI] Fix stale NVFP4 decode test selector on DGX Spark (#64107)\n46f36fa29  2026-11-04  [CI] Let ci-selector decide csrc/ changes on CUDA (#65762)\n165152f66  2026-10-20  [Doc] Fix Kimi-K3 GB300 disaggregated selector and guide gaps (#62710)\n8e2beaa3b  2026-10-21  [Doc] Kimi-K3: DCP selector and TOKENSPEED_MLA draft backend on GB200/GB300 (#62798)\n5c399f270  2026-10-20  [Doc] Add Kimi-K3 GB300 Dynamo disaggregated profile to the recipe selector (#62563)\ne8a53a55e  2026-10-05  [Bugfix][Attention] Support int4_per_token_head on non-power-of-two head sizes (#56198)\n072d49bb6  2026-10-08  [Platform] Support platform-specific MLA prefill backend selection (#56959)\n7187c01de  2026-11-05  [ROCm][Perf][MLA] Add opt-in FlyDSL FP8 prefill attention for AITER MLA (#59124)\n239a3fa3a  2026-10-11  [Sleep] Retain draft-private weights with existing parameter selector (#61046)\n1bbbb4cb7  2026-11-09  [Attention] Sync FA with upstream (54b044c8) (#65203)"
+    },
+    {
+     "id": "toolu_01CEMT6smvpdHTR9smR9Gy1U",
+     "name": "search_commits",
+     "content": "bfa2a4334  2026-10-27  [CI] Fix stale NVFP4 decode test selector on DGX Spark (#64107)\ne2e3e2b83  2026-10-14  [CI] Use an ungated model in the DGX Spark XQA test (#61416)\n9bd074a99  2026-10-09  [Attention] Decode an NVFP4 KV cache with XQA on SM12x (#60452)\n08d94f017  2026-10-27  [Model] Add JIT warmup for Muse Spark NVFP4 MegaMoE input preparation (#63920)\n262eefc9f  2026-10-29  [Model] Support hybrid MegaMoE/TRT-LLM execution for Muse Spark NVFP4 (#64525)\nba9a98b88  2026-11-04  [Perf] Muse Spark Open Specialized Decode: Optimized GB300 Decode (1.5x) (#64077)\nbf45b38f0  2026-11-03  [Bugfix][Spec Decode] Muse Spark DSpark: initialize _context_kv_proj so the draft loads (#65125)\nbe09292f0  2026-11-01  [ROCm][Perf][Muse Spark] FlyDSL decode monokernel for DSpark verify steps on MI355X (--monokernel) (#63440)\n554340f3d  2026-10-07  [Attention] Support NVFP4 KV cache on SM8x and SM12x with FlashInfer (#46963)\n0f6b26191  2026-10-26  [Model] Add Muse Spark Open support (#61879)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01C28p4ht3EEsdLyqn43vRhS",
+     "name": "show_commit",
+     "args": {
+      "ref": "bfa2a4334"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 90,
+    "cache_creation_input_tokens": 1361,
+    "cache_read_input_tokens": 3102
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01C28p4ht3EEsdLyqn43vRhS",
+     "name": "show_commit",
+     "content": "commit bfa2a4334\nmerged 2026-10-27T12:00:49-07:00\nauthor GuorongYe\nsubject [CI] Fix stale NVFP4 decode test selector on DGX Spark (#64107)\n\nSigned-off-by: grYe99 <guorongye99@gmail.com>\nCo-authored-by: grYe99 <guorongye99@gmail.com>\n\nfiles changed (1):\n  .buildkite/test_areas/attention.yaml"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01SD42haWK9kijHHLyhicAKh",
+     "name": "submit",
+     "args": {
+      "pr_number": 64107,
+      "confidence": "high",
+      "reason": "PR #64107 \"[CI] Fix stale NVFP4 decode test selector on DGX Spark\" merged 2026-10-27 touches only .buildkite/test_areas/attention.yaml, which is the stale -k selector the report describes. It is the merged fix, unlike the open PRs #63169 and #63826 mentioned in the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 207,
+    "cache_creation_input_tokens": 247,
+    "cache_read_input_tokens": 4463
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01SD42haWK9kijHHLyhicAKh",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00094
+}

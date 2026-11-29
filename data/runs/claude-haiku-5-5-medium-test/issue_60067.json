@@ -1,0 +1,179 @@
+{
+ "task_id": "issue:60067",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 48039,
+  "confidence": "high",
+  "reason": "PR #48039 (commit e6fc81bc7, merged 2026-10-07, after the report) changes Scheduler.num_sampled_tokens_per_step to 0 for pooling runners, so pooling requests no longer reserve a sampled-token slot in the max_model_len clamp. This is exactly the mechanism described in the report (the clamp yielding 0 for a split prefill at max_model_len), and the commit touches vllm/v1/core/sched/scheduler.py and its scheduler tests."
+ },
+ "failed": null,
+ "seconds": 7.14,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01PfEQGHP6mbJNXB9u9ayHjB",
+     "name": "search_commits",
+     "args": {
+      "query": "pooling request prompt length max_model_len num_sampled_tokens_per_step scheduler",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01VYn4DCEQbVeuxZ8NqSL372",
+     "name": "search_commits",
+     "args": {
+      "query": "pooling prompt max_model_len hang never scheduled last token",
+      "after": "2026-09-01",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 211,
+    "cache_creation_input_tokens": 3211,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01PfEQGHP6mbJNXB9u9ayHjB",
+     "name": "search_commits",
+     "content": "5abf85d27  2026-09-22  [Bugfix][Frontend] Validate mixed prompt embedding mask lengths (#57006)\nfd7701142  2026-11-06  [Bugfix][Frontend] Count prompts over max_model_len in Anthropic count_tokens (#65697)\n92e379001  2026-10-20  [Rust Frontend] Cap request token histogram buckets at max_model_len (#62644)\n1fd119def  2026-09-15  [Pooling] Cap max-length padding for chunked embeddings (#56505)\ne0ca7d9cc  2026-10-21  [Rust Frontend] Report prompts over max_model_len like Python (#62824)\n97a82d3c9  2026-10-20  [Rust Frontend] Truncate prompts against max_model_len like Python (#62642)\n202d497aa  2026-10-02  [Bugfix][Watermarking] Keep draft prompt lengths valid under CUDA graphs (#59779)\n947bd30e0  2026-11-04  [Bugfix][Scheduler] Respect disabled chunked prefill for multimodal requests (#65399)\n84e5f3eda  2026-09-15  [Bugfix] Validate routed-expert prompt offsets before engine submission (#56844)\ne1e77a279  2026-10-27  [Bugfix] Bound prefix cache reuse by the first requested prompt score (#60960)"
+    },
+    {
+     "id": "toolu_01VYn4DCEQbVeuxZ8NqSL372",
+     "name": "search_commits",
+     "content": "5b0b8f251  2026-10-12  [Bugfix][HiSparse] Fix TP group hang on steps without scheduled tokens (#60941)\nfd7701142  2026-11-06  [Bugfix][Frontend] Count prompts over max_model_len in Anthropic count_tokens (#65697)\n5fa7b7b01  2026-10-22  [Bugfix][Pooling] Keep the JinaVL score token when truncating score prompts (#62783)\n97a82d3c9  2026-10-20  [Rust Frontend] Truncate prompts against max_model_len like Python (#62642)\ne0ca7d9cc  2026-10-21  [Rust Frontend] Report prompts over max_model_len like Python (#62824)\ne82e6d422  2026-10-28  [Bugfix][Pooling] Reject prompt-wide truncation for Jina ranking (#55200)\n31ec1c3aa  2026-10-01  [Bugfix][Rust Frontend] Stop vllm-bench chat latency at the last token (#59251)\n04462732a  2026-10-09  [Bugfix] Reject max_num_scheduled_tokens=0 at config time instead of hanging (#60714)\n92e379001  2026-10-20  [Rust Frontend] Cap request token histogram buckets at max_model_len (#62644)\n0cf266a46  2026-09-13  [Pooling] Support prompt embeddings in MRV2 decoder pooling (#56639)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_013iuVvwdSrGb3ux6wnDEbod",
+     "name": "search_commits",
+     "args": {
+      "query": "scheduler num_sampled_tokens_per_step pooling clamp max_model_len",
+      "after": "2026-10-01",
+      "before": "2026-11-30",
+      "path": "vllm/v1/core/sched"
+     }
+    },
+    {
+     "id": "toolu_01EMb1Uo4chAE9QBTDLT3d7g",
+     "name": "search_commits",
+     "args": {
+      "query": "max_model_len == prompt length pooling reserve sampled token slot",
+      "after": "2026-10-01",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 272,
+    "cache_creation_input_tokens": 1246,
+    "cache_read_input_tokens": 3211
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_013iuVvwdSrGb3ux6wnDEbod",
+     "name": "search_commits",
+     "content": "e6fc81bc7  2026-10-07  [Bugfix][Scheduler] Let pooling chunked prefill use full context (#48039)\n947bd30e0  2026-11-04  [Bugfix][Scheduler] Respect disabled chunked prefill for multimodal requests (#65399)\ne1e77a279  2026-10-27  [Bugfix] Bound prefix cache reuse by the first requested prompt score (#60960)\n1641765ff  2026-10-19  [Bugfix][Scheduler] Fix encoder cache deadlock with drafter look-ahead (#60553)\nceb01b6dd  2026-10-25  [Bugfix][Core] Keep scheduling running requests after a priority self-preemption (#61976)\n65a904538  2026-11-03  [Bugfix][Scheduler] Don't split a multimodal item when a prefix cache hit ends inside it (#65271)\n17dd7d8fd  2026-10-20  [Bugfix][AuxOutput] Send routed-experts block hashes only for computed or scheduled blocks (#62489)\ned3050add  2026-10-15  [Core] Apply prefill_schedule_interval outside data parallelism (#54627)\nd486219fc  2026-10-15  [Bugfix][Core] Uncount stop-trimmed spec tokens from num_computed_tokens (#58668)\ndef85884a  2026-11-10  [Core][Metrics] Collect iteration details during scheduling (#61424)"
+    },
+    {
+     "id": "toolu_01EMb1Uo4chAE9QBTDLT3d7g",
+     "name": "search_commits",
+     "content": "7cd7982df  2026-10-16  [Spec Decode] Don't reserve DFlash/DSpark draft slots in the scheduler token budget (#59468)\nfd7701142  2026-11-06  [Bugfix][Frontend] Count prompts over max_model_len in Anthropic count_tokens (#65697)\n5fa7b7b01  2026-10-22  [Bugfix][Pooling] Keep the JinaVL score token when truncating score prompts (#62783)\n877ddcc45  2026-10-05  [Bugfix][Spec Decode] Reserve the bonus KV slot for fill-in DSpark (#59105)\ne6e84f350  2026-10-13  [Feature][Pooling] Add offline fixed-length late chunking (#60164)\n97a82d3c9  2026-10-20  [Rust Frontend] Truncate prompts against max_model_len like Python (#62642)\ne0ca7d9cc  2026-10-21  [Rust Frontend] Report prompts over max_model_len like Python (#62824)\n202d497aa  2026-10-02  [Bugfix][Watermarking] Keep draft prompt lengths valid under CUDA graphs (#59779)\ne82e6d422  2026-10-28  [Bugfix][Pooling] Reject prompt-wide truncation for Jina ranking (#55200)\nc3117c744  2026-10-23  [CPU][Bugfix] Skip KV cache memory reservation for pooling models (#59405)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01EaFnv5aeXQx5W2i2kaSxiG",
+     "name": "show_commit",
+     "args": {
+      "ref": "e6fc81bc7"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 139,
+    "cache_creation_input_tokens": 1333,
+    "cache_read_input_tokens": 4457
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01EaFnv5aeXQx5W2i2kaSxiG",
+     "name": "show_commit",
+     "content": "commit e6fc81bc7\nmerged 2026-10-07T07:32:00Z\nauthor Tommy\nsubject [Bugfix][Scheduler] Let pooling chunked prefill use full context (#48039)\n\nSigned-off-by: Tommy <tran.tommy@hotmail.com>\nSigned-off-by: Harry Mellor <19981378+hmellor@users.noreply.github.com>\nCo-authored-by: OpenAI Codex <codex@openai.com>\nCo-authored-by: Harry Mellor <19981378+hmellor@users.noreply.github.com>\n\nfiles changed (3):\n  tests/v1/core/test_scheduler.py\n  tests/v1/core/utils.py\n  vllm/v1/core/sched/scheduler.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01LCCkVmhfGfmBtquGaPEjjB",
+     "name": "show_commit",
+     "args": {
+      "ref": "e6fc81bc7",
+      "diff_path": "vllm/v1/core/sched/scheduler.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 97,
+    "cache_creation_input_tokens": 398,
+    "cache_read_input_tokens": 5790
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01LCCkVmhfGfmBtquGaPEjjB",
+     "name": "show_commit",
+     "content": "commit e6fc81bc7\nmerged 2026-10-07T07:32:00Z\nauthor Tommy\nsubject [Bugfix][Scheduler] Let pooling chunked prefill use full context (#48039)\n\nSigned-off-by: Tommy <tran.tommy@hotmail.com>\nSigned-off-by: Harry Mellor <19981378+hmellor@users.noreply.github.com>\nCo-authored-by: OpenAI Codex <codex@openai.com>\nCo-authored-by: Harry Mellor <19981378+hmellor@users.noreply.github.com>\n\nfiles changed (3):\n  tests/v1/core/test_scheduler.py\n  tests/v1/core/utils.py\n  vllm/v1/core/sched/scheduler.py\n\ndiff of vllm/v1/core/sched/scheduler.py:\ndiff --git a/vllm/v1/core/sched/scheduler.py b/vllm/v1/core/sched/scheduler.py\nindex 8bdf91da8..f908a31a1 100644\n--- a/vllm/v1/core/sched/scheduler.py\n+++ b/vllm/v1/core/sched/scheduler.py\n@@ -147,9 +147,15 @@ class Scheduler(SchedulerInterface):\n             self.kv_events_config is not None\n             and self.kv_events_config.enable_kv_cache_events\n         )\n-        # Diffusion models may not sample any tokens for a denoising step.\n+        # Pooling and diffusion models do not append a sampled token after\n+        # prefill, so they should not reserve one context slot while scheduling.\n         self.num_sampled_tokens_per_step = (\n-            1 if not vllm_config.model_config.is_diffusion else 0\n+            0\n+            if (\n+                vllm_config.model_config.runner_type == \"pooling\"\n+                or vllm_config.model_config.is_diffusion\n+            )\n+            else 1\n         )\n \n         # Create KVConnector for the Scheduler. Note that each Worker\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01WQ42Pci3FY2t8GfBTJhA2o",
+     "name": "submit",
+     "args": {
+      "pr_number": 48039,
+      "confidence": "high",
+      "reason": "PR #48039 (commit e6fc81bc7, merged 2026-10-07, after the report) changes Scheduler.num_sampled_tokens_per_step to 0 for pooling runners, so pooling requests no longer reserve a sampled-token slot in the max_model_len clamp. This is exactly the mechanism described in the report (the clamp yielding 0 for a split prefill at max_model_len), and the commit touches vllm/v1/core/sched/scheduler.py and its scheduler tests."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 306,
+    "cache_creation_input_tokens": 773,
+    "cache_read_input_tokens": 6188
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01WQ42Pci3FY2t8GfBTJhA2o",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00158
+}

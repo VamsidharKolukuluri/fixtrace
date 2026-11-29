@@ -1,0 +1,135 @@
+{
+ "task_id": "issue:62121",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 62164,
+  "confidence": "high",
+  "reason": "PR #62164 (\"Fix multimodal sender-cache invalidation race with queued renders\") removes the direct mm_processor_cache.invalidate() call from AsyncLLM's output handler, which the report identifies as the race source. It replaces it with renderer.queue_mm_cache_invalidations(), so invalidations are applied on the renderer's executor before the next cache lookup. It touches vllm/renderers/base.py, vllm/v1/engine/async_llm.py, and tests/multimodal/test_cache.py, and merged 2026-10-20, after the report was filed."
+ },
+ "failed": null,
+ "seconds": 6.11,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Ta6x79v9PfPPxQ2C2dadmi",
+     "name": "search_commits",
+     "args": {
+      "query": "mm processor cache invalidate race drift",
+      "after": "2026-09-01"
+     }
+    },
+    {
+     "id": "toolu_01XN6pvPujp4qWEEhsQLWq2e",
+     "name": "search_commits",
+     "args": {
+      "query": "Expected a cached item mm_hash",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 233,
+    "cache_creation_input_tokens": 4169,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Ta6x79v9PfPPxQ2C2dadmi",
+     "name": "search_commits",
+     "content": "70806b631  2026-10-20  [Bugfix] Fix multimodal sender-cache invalidation race with queued renders (#62164)\na657fd608  2026-10-27  [Test][Multimodal] Add end-to-end CLI test for vllm bench mm-processor (#62497)\n68088ed39  2026-10-06  Fix grammar in `BlockPool.reset_prefix_cache` docstring: \"to invalid\" \u2192 \"to invalidate\" (#59886)\n4fab5a074  2026-11-06  [Bugfix][Benchmark] Fix bench mm-processor crash with HF datasets (#64831)\n7853700d4  2026-09-21  [MM] Move get_dummy_processor_inputs into MM processor (#57967)\n443dccd3c  2026-10-02  [Bugfix][Multimodal] Fix reference counting of the SHM processor cache (#59695)\n0e468adb4  2026-10-05  [Model] Extend device-side mm normalization to Kimi K2.5 / K3 (#59278)\n8472c01d8  2026-10-30  [Bugfix] Preserve multimodal processor-cache hits during request eviction (#64495)\nf8112704d  2026-10-17  [Chore] Use upstream Transformers InklingProcessor (#61883)\n9f0893f1a  2026-10-28  [CI][Bugfix] Fix flaky port race in test_coordination_store_held_only_by_the_online_dp_master (#64348)"
+    },
+    {
+     "id": "toolu_01XN6pvPujp4qWEEhsQLWq2e",
+     "name": "search_commits",
+     "content": "708c2495c  2026-09-20  [Test][Core] Compute the expected hybrid prefix-cache hit instead of hard-coding it (#57467)\n1bd56eaef  2026-10-24  [CI][Kimi-K3] Expect no trailing-block drop in DSpark resend tests (#63449)\n49d634bd6  2026-10-24  [Perf][Multimodal] Make encoder cache free linear in items per request (#62850)\n65a904538  2026-11-03  [Bugfix][Scheduler] Don't split a multimodal item when a prefix cache hit ends inside it (#65271)\nc1249873a  2026-10-22  [CI] Expect 400 from /v1/embeddings for bge-m3 token_embed (#63067)\nddbe9beb7  2026-11-03  [Test][KV Offload] Update stale partial-tail scheduler expectations (#64993)\n1d331f834  2026-09-29  [Bugfix] Suppress HarmonyError Unexpected token while expecting start token 200006 (#59254)\n946690f39  2026-11-09  [ROCm][CI] Fix stale W4A16 intermediate_pad expectation in AITER MXFP4 padding test (#66548)\nb2e178eaa  2026-10-23  [Bugfix] Skip prompt_embeds passthrough items in set_active_mm_loras (#63190)\nc0c02786a  2026-10-22  [Bugfix][Model] Build the skipped DeepSeek-VL2 vision tower without meta .item() (#63192)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_018HCrffBXyXjnp9VdX4Y5QQ",
+     "name": "show_commit",
+     "args": {
+      "ref": "70806b631"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 100,
+    "cache_creation_input_tokens": 1315,
+    "cache_read_input_tokens": 4169
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_018HCrffBXyXjnp9VdX4Y5QQ",
+     "name": "show_commit",
+     "content": "commit 70806b631\nmerged 2026-10-20T23:21:23-07:00\nauthor YueshenZ\nsubject [Bugfix] Fix multimodal sender-cache invalidation race with queued renders (#62164)\n\nSigned-off-by: Shen <312058264+YueshenZ@users.noreply.github.com>\nCo-authored-by: Shen <312058264+YueshenZ@users.noreply.github.com>\nCo-authored-by: Claude Code <noreply@anthropic.com>\nCo-authored-by: Codex <noreply@openai.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\nCo-authored-by: Cyrus Leung <tlleungac@connect.ust.hk>\n\nfiles changed (3):\n  tests/multimodal/test_cache.py\n  vllm/renderers/base.py\n  vllm/v1/engine/async_llm.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01PibAQXqvk5a8RkzvsKus6B",
+     "name": "show_commit",
+     "args": {
+      "ref": "70806b631",
+      "diff_path": "vllm/v1/engine/async_llm.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 91,
+    "cache_creation_input_tokens": 406,
+    "cache_read_input_tokens": 5484
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01PibAQXqvk5a8RkzvsKus6B",
+     "name": "show_commit",
+     "content": "commit 70806b631\nmerged 2026-10-20T23:21:23-07:00\nauthor YueshenZ\nsubject [Bugfix] Fix multimodal sender-cache invalidation race with queued renders (#62164)\n\nSigned-off-by: Shen <312058264+YueshenZ@users.noreply.github.com>\nCo-authored-by: Shen <312058264+YueshenZ@users.noreply.github.com>\nCo-authored-by: Claude Code <noreply@anthropic.com>\nCo-authored-by: Codex <noreply@openai.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\nCo-authored-by: Cyrus Leung <tlleungac@connect.ust.hk>\n\nfiles changed (3):\n  tests/multimodal/test_cache.py\n  vllm/renderers/base.py\n  vllm/v1/engine/async_llm.py\n\ndiff of vllm/v1/engine/async_llm.py:\ndiff --git a/vllm/v1/engine/async_llm.py b/vllm/v1/engine/async_llm.py\nindex a5b72fa3f..0ca5a45c3 100644\n--- a/vllm/v1/engine/async_llm.py\n+++ b/vllm/v1/engine/async_llm.py\n@@ -891,6 +891,16 @@ class AsyncLLM(EngineClient):\n                     for start in range(0, num_outputs, chunk_size):\n                         end = start + chunk_size\n                         outputs_slice = engine_core_outputs[start:end]\n+                        if mm_processor_cache is not None:\n+                            missing_hashes = [\n+                                mm_hash\n+                                for eco in outputs_slice\n+                                for mm_hash in eco.mm_cache_miss_hashes or ()\n+                            ]\n+                            # Mark before publishing errors so even queued\n+                            # renders invalidate before their next cache lookup.\n+                            renderer.queue_mm_cache_invalidations(missing_hashes)\n+\n                         # 2) Process EngineCoreOutputs.\n                         processed_outputs = output_processor.process_outputs(\n                             outputs_slice,\n@@ -901,16 +911,6 @@ class AsyncLLM(EngineClient):\n                         # NOTE: RequestOutputs are pushed to their queues.\n                         assert not processed_outputs.request_outputs\n \n-                        # 2b) Recover from P0/P1 cache drift: the engine flags hashes\n-                        # it couldn't find (mm_cache_miss_hashes); drop them from the\n-                        # P0 shadow so the client's retry resends the data and\n-                        # repopulates P1. Hot-path no-op (field is None otherwise).\n-                        if mm_processor_cache is not None:\n-                            for eco in outputs_slice:\n-                                if eco.mm_cache_miss_hashes:\n-                                    for mm_hash in eco.mm_cache_miss_hashes:\n-                                        mm_processor_cache.invalidate(mm_hash)\n-\n                         # Allow other asyncio tasks to run between chunks\n                         if end < num_outputs:\n                             await asyncio.sleep(0)\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_0192EaVtKFx5daw1EeP1kbMS",
+     "name": "submit",
+     "args": {
+      "pr_number": 62164,
+      "confidence": "high",
+      "reason": "PR #62164 (\"Fix multimodal sender-cache invalidation race with queued renders\") removes the direct mm_processor_cache.invalidate() call from AsyncLLM's output handler, which the report identifies as the race source. It replaces it with renderer.queue_mm_cache_invalidations(), so invalidations are applied on the renderer's executor before the next cache lookup. It touches vllm/renderers/base.py, vllm/v1/engine/async_llm.py, and tests/multimodal/test_cache.py, and merged 2026-10-20, after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 351,
+    "cache_creation_input_tokens": 1167,
+    "cache_read_input_tokens": 5890
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0192EaVtKFx5daw1EeP1kbMS",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00143
+}

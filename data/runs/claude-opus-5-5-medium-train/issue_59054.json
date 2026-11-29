@@ -1,0 +1,134 @@
+{
+ "task_id": "issue:59054",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 59085,
+  "confidence": "medium",
+  "reason": "This PR changes the DiffKV launcher so spec-verify batches (1 < max_seqlen_q <= 16) can take the 3D split-KV path, with BLOCK_M = q_len \u00d7 GQA group. Its knobs (_SPEC_3D_MAX_Q, _BLOCK_M, _NUM_WARPS, _TILE) match the env vars in the report's proposed patch. #56148 is a possible alternative because it does similar work in the standard triton_unified_attention.py."
+ },
+ "failed": null,
+ "seconds": 10.12,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01RVXeFyhheXHE1H1b7ev7Cc",
+     "name": "search_commits",
+     "args": {
+      "query": "triton unified attention 3D spec decode verify max_seqlen_q",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 92,
+    "cache_creation_input_tokens": 3229,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01RVXeFyhheXHE1H1b7ev7Cc",
+     "name": "search_commits",
+     "content": "98f721116  2026-10-13  [Attention][Spec Decode] Multi-query Triton split-K for spec-decode verify, with empty-segment/padding hardening (#56148)\nf1a3c6055  2026-10-10  [Feature][Attention] Cover a whole spec-verify in one DiffKV split-KV program (#59085)\nbda81524e  2026-11-05  [ROCm][Kernel] Follow-ups to the gfx942 MLA Triton verify kernel (#65971)\n09109f962  2026-11-06  [Spec Decode] DSpark: sliding-window MLA draft layers (#63795)\naa81e6784  2026-11-04  [ROCm][Bugfix] Serve gfx942 MLA verify past 4 tokens with a Triton kernel (#62725)\n25c148c60  2026-11-05  [Docs] Fix missing MLA verify parameter types in API docs (#65834)\nfdd90995d  2026-11-09  [ROCm][Spec Decode] Enable fused multi-step draft decode for ROCM_AITER_UNIFIED_ATTN (#63096)\na1f51a022  2026-10-14  [ROCm][MLA] Route gfx942 DCP causal multi-token verify to Triton split-KV decode (#58555)\n32636580a  2026-09-18  [Bugfix][MLA] TritonMLA: fix illegal memory access on causal multi-token decode (#51065)\n692cf2d75  2026-11-09  [Bugfix][Kernel] Preserve batch invariance in Triton unified attention on SM100 (#60531)\nba77c4c13  2026-10-08  [Bugfix][Attention] Preserve small FP8 softmax weights in Triton attention (#60156)\n07ea9350b  2026-08-31  [Kernel][Gemma4] Prune Triton sliding-window tiles for multimodal prefixes (#53147)\n36f397281  2026-10-12  [Spec Decode] Skip metadata build for dflash/dspark when all model backends support it (#60692)\ndbf662c9e  2026-08-29  [ROCm][MLA] Reach FULL cudagraphs for AITER MLA speculative decoding (#51171)\n21d93d0d8  2026-10-05  [Attention][Model] FP8 KV cache for Triton DiffKV and MiMo-V2.6-Flash (#58128)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017VnpVFw7MwG5DR4cy1go2M",
+     "name": "show_commit",
+     "args": {
+      "ref": "56148"
+     }
+    },
+    {
+     "id": "toolu_01WAdtU3jH6K1s9Er4nyBySp",
+     "name": "show_commit",
+     "args": {
+      "ref": "59085"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 127,
+    "cache_creation_input_tokens": 915,
+    "cache_read_input_tokens": 3229
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017VnpVFw7MwG5DR4cy1go2M",
+     "name": "show_commit",
+     "content": "commit 98f721116\nmerged 2026-10-13T04:37:56+04:00\nauthor Venky\nsubject [Attention][Spec Decode] Multi-query Triton split-K for spec-decode verify, with empty-segment/padding hardening (#56148)\n\nSigned-off-by: venkywonka <23023424+venkywonka@users.noreply.github.com>\nSigned-off-by: Venky <23023424+venkywonka@users.noreply.github.com>\nCo-authored-by: OpenAI GPT-6 Astra <noreply@openai.com>\nCo-authored-by: Devin <158243242+devin-ai-integration[bot]@users.noreply.github.com>\nCo-authored-by: Claude Opus 5.5 (1M context) <noreply@anthropic.com>\n\nfiles changed (5):\n  tests/kernels/attention/test_triton_unified_attention.py\n  tests/v1/attention/test_triton_attn_segments.py\n  vllm/v1/attention/backends/triton_attn.py\n  vllm/v1/attention/ops/triton_attention_helpers.py\n  vllm/v1/attention/ops/triton_unified_attention.py"
+    },
+    {
+     "id": "toolu_01WAdtU3jH6K1s9Er4nyBySp",
+     "name": "show_commit",
+     "content": "commit f1a3c6055\nmerged 2026-10-10T11:55:45+08:00\nauthor Giulio De Pasquale\nsubject [Feature][Attention] Cover a whole spec-verify in one DiffKV split-KV program (#59085)\n\nSigned-off-by: Giulio De Pasquale <git@depasquale.giugl.io>\n\nfiles changed (2):\n  tests/kernels/attention/test_triton_unified_attention_diffkv.py\n  vllm/v1/attention/ops/triton_unified_attention_diffkv.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01P6DvnoscoSQ7aRLo9U2iUc",
+     "name": "show_commit",
+     "args": {
+      "ref": "59085",
+      "diff_path": "vllm/v1/attention/ops/triton_unified_attention_diffkv.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 288,
+    "cache_creation_input_tokens": 754,
+    "cache_read_input_tokens": 4144
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01P6DvnoscoSQ7aRLo9U2iUc",
+     "name": "show_commit",
+     "content": "commit f1a3c6055\nmerged 2026-10-10T11:55:45+08:00\nauthor Giulio De Pasquale\nsubject [Feature][Attention] Cover a whole spec-verify in one DiffKV split-KV program (#59085)\n\nSigned-off-by: Giulio De Pasquale <git@depasquale.giugl.io>\n\nfiles changed (2):\n  tests/kernels/attention/test_triton_unified_attention_diffkv.py\n  vllm/v1/attention/ops/triton_unified_attention_diffkv.py\n\ndiff of vllm/v1/attention/ops/triton_unified_attention_diffkv.py:\ndiff --git a/vllm/v1/attention/ops/triton_unified_attention_diffkv.py b/vllm/v1/attention/ops/triton_unified_attention_diffkv.py\nindex 848075425..27b089be0 100644\n--- a/vllm/v1/attention/ops/triton_unified_attention_diffkv.py\n+++ b/vllm/v1/attention/ops/triton_unified_attention_diffkv.py\n@@ -46,6 +46,13 @@ logger = init_logger(__name__)\n \n is_batch_invariant = envs.VLLM_BATCH_INVARIANT\n \n+# Whole-verify split-KV grouping: one program covers all q tokens of a\n+# spec-decode verify request (BLOCK_M = q_len * GQA group, capped at 128).\n+_SPEC_3D_MAX_Q = 16\n+_SPEC_3D_BLOCK_M = 128\n+_SPEC_3D_NUM_WARPS = 8\n+_SPEC_3D_TILE = 16\n+\n \n @triton.jit\n def kernel_unified_attention_diffkv(\n@@ -290,6 +297,9 @@ def kernel_unified_attention_diffkv(\n             acc,\n             mask=dim_mask_v[None, :] & query_mask_0[:, None] & query_mask_1[:, None],\n         )\n+        # A row whose keys are all masked in this segment ends at M=0, L=0;\n+        # -inf makes reduce_segments treat that segment as absent.\n+        M = tl.where(L > 0.0, M, float(\"-inf\"))\n         store_segm_reduce_scalars(\n             segm_max_ptr,\n             segm_expsum_ptr,\n@@ -365,6 +375,8 @@ def kernel_reduce_segments_diffkv(\n     )\n     segm_max = tl.load(segm_max_ptr + segm_offset, mask=segm_mask, other=float(\"-inf\"))\n     overall_max = tl.max(segm_max)\n+    # Graph-capture dummy lengths can leave a query with no causal keys.\n+    overall_max = tl.where(overall_max > float(\"-inf\"), overall_max, 0.0)\n \n     segm_expsum = tl.load(segm_expsum_ptr + segm_offset, mask=segm_mask, other=0.0)\n     segm_expsum = segm_expsum * tl.exp(segm_max - overall_max)\n@@ -439,29 +451,53 @@ def unified_attention_diffkv(\n     BLOCK_M = (\n         16 if num_queries_per_kv <= 16 else triton.next_power_of_2(num_queries_per_kv)\n     )\n-    BLOCK_Q = BLOCK_M // num_queries_per_kv\n-\n-    total_num_q_blocks = q.shape[0] // BLOCK_Q + num_seqs\n+    launch_kw: dict[str, int] = {}\n \n     sliding_window_val = 1 + window_size[0] if window_size[0] >= 0 else 0\n \n     # Decide between 2D and 3D launch.  Mirrors the standard launcher:\n     # 3D requires preallocated softmax buffers, decode-only batches, and\n     # a small number of sequences (otherwise 2D already saturates the SM).\n+    # Spec-decode verify batches (q_len <= _SPEC_3D_MAX_Q, full attention)\n+    # also take 3D: their 2D grid is only q_blocks x kv_heads programs, each\n+    # walking the whole context.  Sliding-window layers stay 2D: their loop\n+    # is already window-bounded.\n+    spec_3d = (\n+        1 < max_seqlen_q <= _SPEC_3D_MAX_Q\n+        and sliding_window_val == 0\n+        and softmax_segm_output is not None\n+        and q.shape[0] <= softmax_segm_output.shape[0]\n+    )\n     use_3d = not (\n         seq_threshold_3D is None\n         or num_par_softmax_segments is None\n         or softmax_segm_output is None\n         or softmax_segm_max is None\n         or softmax_segm_expsum is None\n-        or max_seqlen_q > 1\n+        or (max_seqlen_q > 1 and not spec_3d)\n         or num_seqs > seq_threshold_3D\n         or is_batch_invariant\n     )\n \n+    spec_tile: int | None = None\n+    if use_3d and spec_3d and _SPEC_3D_BLOCK_M > BLOCK_M:\n+        spec_bm = min(\n+            _SPEC_3D_BLOCK_M,\n+            triton.next_power_of_2(max_seqlen_q * num_queries_per_kv),\n+        )\n+        if spec_bm > BLOCK_M and spec_bm % num_queries_per_kv == 0:\n+            BLOCK_M = spec_bm\n+            launch_kw[\"num_warps\"] = _SPEC_3D_NUM_WARPS if BLOCK_M >= 128 else 4\n+            spec_tile = _SPEC_3D_TILE\n+    BLOCK_Q = BLOCK_M // num_queries_per_kv\n+\n+    total_num_q_blocks = q.shape[0] // BLOCK_Q + num_seqs\n+\n     # Tile size: 32 for prefill-class kernels.  Decode (small Q) prefers\n     # smaller tiles to expose more parallelism along the KV dim.\n     tile_size = 32 if not use_3d else (16 if q.element_size() >= 2 else 32)\n+    if spec_tile is not None:\n+        tile_size = spec_tile\n \n     grid: tuple[Any, ...]\n     if use_3d:\n@@ -530,6 +566,7 @@ def unified_attention_diffkv(\n         BLOCK_M=BLOCK_M,\n         NUM_SEGMENTS_PER_SEQ=num_segments,\n         IS_3D=use_3d,\n+        **launch_kw,\n     )\n \n     if use_3d:\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_018LUvFapAWkUACh9hhe1mvm",
+     "name": "submit",
+     "args": {
+      "pr_number": 59085,
+      "confidence": "medium",
+      "reason": "This PR changes the DiffKV launcher so spec-verify batches (1 < max_seqlen_q <= 16) can take the 3D split-KV path, with BLOCK_M = q_len \u00d7 GQA group. Its knobs (_SPEC_3D_MAX_Q, _BLOCK_M, _NUM_WARPS, _TILE) match the env vars in the report's proposed patch. #56148 is a possible alternative because it does similar work in the standard triton_unified_attention.py."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 348,
+    "cache_creation_input_tokens": 2557,
+    "cache_read_input_tokens": 4898
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_018LUvFapAWkUACh9hhe1mvm",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.05687
+}

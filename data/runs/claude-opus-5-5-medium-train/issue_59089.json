@@ -1,0 +1,283 @@
+{
+ "task_id": "issue:59089",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 59046,
+  "confidence": "medium",
+  "reason": "PR #59046 replaces the one-shot tokenizer.decode on both branches of the non-streaming chat derender (vllm/renderers/online_derenderer.py) with prompt-seeded incremental detokenization (_detokenize_delta, the detokenize_incrementally path the streaming derender already uses), which holds back incomplete multi-byte characters instead of emitting U+FFFD. Its title is about prompt seeding rather than the replacement character, and only the chat derender diff was inspected."
+ },
+ "failed": null,
+ "seconds": 23.97,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01UxYgVeY5RnvVTCcMCXyTja",
+     "name": "search_commits",
+     "args": {
+      "query": "derender non-streaming replacement character incomplete bytes"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 65,
+    "cache_creation_input_tokens": 3008,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01UxYgVeY5RnvVTCcMCXyTja",
+     "name": "search_commits",
+     "content": "ce4603cad  2026-10-09  [Bugfix][Rust Frontend] Pass through raw characters in byte-level decode (#59861)\neab6a8b27  2026-11-03  [Bugfix][Mistral] Carry token ids in stream state for byte-fallback tokens (#64743)\ne7cf4730d  2026-09-01  [Bugfix] Drop incomplete tool-call markup in non-streaming to match streaming (#47562)\n5a92788a1  2026-11-06  [Bugfix] Read generate usage.prompt_tokens in non-streaming derender (#64781)\ne879223b5  2026-10-23  [Frontend] Share non-streaming chat message assembly with batch derender (#63148)\n9824159d9  2026-10-08  [Bugfix] Fix InternLM2 tool parser dropping characters from streamed arguments (#60709)\n5747d4500  2026-09-24  [Perf][Frontend] Offload streaming derender detokenization (#57528)\n024c5188b  2026-10-16  [Frontend] Resolve logprobs on the parsed streaming derender path (#60437)\n8b98b7d0b  2026-09-21  [Frontend] Add streaming parity tests and docs for derender (#57922)\n5ea2c7ff1  2026-10-21  [Frontend] Share ChatStreamProcessor between chat streaming and derender (#62706)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Ecaq2y9xKmMB35Rux77Tbn",
+     "name": "search_commits",
+     "args": {
+      "query": "derender trailing U+FFFD partial character detokenize",
+      "after": "2026-09-28"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 91,
+    "cache_creation_input_tokens": 547,
+    "cache_read_input_tokens": 3008
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Ecaq2y9xKmMB35Rux77Tbn",
+     "name": "search_commits",
+     "content": "fcfacc349  2026-10-02  [Bugfix][Frontend] Seed derender detokenization from the prompt (#59046)\n1bd56eaef  2026-10-24  [CI][Kimi-K3] Expect no trailing-block drop in DSpark resend tests (#63449)\nce4603cad  2026-10-09  [Bugfix][Rust Frontend] Pass through raw characters in byte-level decode (#59861)\n9824159d9  2026-10-08  [Bugfix] Fix InternLM2 tool parser dropping characters from streamed arguments (#60709)\n024c5188b  2026-10-16  [Frontend] Resolve logprobs on the parsed streaming derender path (#60437)\neec140387  2026-11-09  [Bugfix] Report reasoning and cached tokens in chat derender usage (#64041)\n8420dd20f  2026-10-22  [Bugfix][Frontend] Cut stop strings and stop tokens on derender (#62719)\na8a0520e4  2026-10-30  [Bugfix] [Frontend] Preserve prompt_logprobs in /v1/completions/derender (#57990)\nf4114e068  2026-10-12  [Bugfix][Frontend] Preserve token IDs in chat derender responses (#61065)\n64175d382  2026-10-16  [Bugfix][Frontend] Keep the parser's tool call IDs in batch derender (#61852)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_014XRkKcqzZTXgKshDFPUiJU",
+     "name": "show_commit",
+     "args": {
+      "ref": "fcfacc349"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 54,
+    "cache_creation_input_tokens": 581,
+    "cache_read_input_tokens": 3555
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_014XRkKcqzZTXgKshDFPUiJU",
+     "name": "show_commit",
+     "content": "commit fcfacc349\nmerged 2026-10-02T03:17:56Z\nauthor Martin Hickey\nsubject [Bugfix][Frontend] Seed derender detokenization from the prompt (#59046)\n\nSigned-off-by: Martin Hickey <martin.hickey@ie.ibm.com>\n\nfiles changed (9):\n  docs/serving/online_serving/derenderer.md\n  requirements/common.txt\n  tests/entrypoints/scale_out/derender/test_derender.py\n  tests/entrypoints/scale_out/derender/test_derender_stream.py\n  vllm/entrypoints/scale_out/derender/serving.py\n  vllm/entrypoints/scale_out/token_in_token_out/protocol.py\n  vllm/renderers/online_derenderer.py\n  vllm/tokenizers/detokenizer_utils.py\n  vllm/v1/engine/detokenizer.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01M9rUwoT3Z3A31mjwXLP3VU",
+     "name": "show_commit",
+     "args": {
+      "ref": "fcfacc349",
+      "diff_path": "vllm/entrypoints/scale_out/derender/serving.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 117,
+    "cache_creation_input_tokens": 363,
+    "cache_read_input_tokens": 4136
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01M9rUwoT3Z3A31mjwXLP3VU",
+     "name": "show_commit",
+     "content": "commit fcfacc349\nmerged 2026-10-02T03:17:56Z\nauthor Martin Hickey\nsubject [Bugfix][Frontend] Seed derender detokenization from the prompt (#59046)\n\nSigned-off-by: Martin Hickey <martin.hickey@ie.ibm.com>\n\nfiles changed (9):\n  docs/serving/online_serving/derenderer.md\n  requirements/common.txt\n  tests/entrypoints/scale_out/derender/test_derender.py\n  tests/entrypoints/scale_out/derender/test_derender_stream.py\n  vllm/entrypoints/scale_out/derender/serving.py\n  vllm/entrypoints/scale_out/token_in_token_out/protocol.py\n  vllm/renderers/online_derenderer.py\n  vllm/tokenizers/detokenizer_utils.py\n  vllm/v1/engine/detokenizer.py\n\ndiff of vllm/entrypoints/scale_out/derender/serving.py:\ndiff --git a/vllm/entrypoints/scale_out/derender/serving.py b/vllm/entrypoints/scale_out/derender/serving.py\nindex 5da736640..0783d3a78 100644\n--- a/vllm/entrypoints/scale_out/derender/serving.py\n+++ b/vllm/entrypoints/scale_out/derender/serving.py\n@@ -117,6 +117,20 @@ class ServingDerender(BaseServing):\n \n         return None\n \n+    def _validate_prompt_token_ids(\n+        self,\n+        prompt_token_ids: list[list[int] | None],\n+    ) -> ErrorResponse | None:\n+        \"\"\"Reject caller-supplied prompt_token_ids longer than max_model_len.\"\"\"\n+        max_model_len = self.model_config.max_model_len\n+        for ids in prompt_token_ids:\n+            if ids is not None and len(ids) > max_model_len:\n+                return self.create_error_response(\n+                    f\"prompt_token_ids length ({len(ids)}) exceeds \"\n+                    f\"max_model_len ({max_model_len}).\"\n+                )\n+        return None\n+\n     async def derender_chat_response(\n         self,\n         request: DerenderChatRequest,\n@@ -138,6 +152,10 @@ class ServingDerender(BaseServing):\n         if bounds_error is not None:\n             return bounds_error\n \n+        prompt_ids_error = self._validate_prompt_token_ids([request.prompt_token_ids])\n+        if prompt_ids_error is not None:\n+            return prompt_ids_error\n+\n         if self.online_derenderer.parser is not None and request.chat_request is None:\n             return self.create_error_response(\n                 \"chat_request is required when a tool or reasoning parser is \"\n@@ -147,7 +165,9 @@ class ServingDerender(BaseServing):\n \n         try:\n             choices = await self.online_derenderer.derender_chat(\n-                request.generate_response, request.chat_request\n+                request.generate_response,\n+                request.chat_request,\n+                request.prompt_token_ids,\n             )\n         except ValueError as exc:\n             return self.create_error_response(str(exc))\n@@ -203,6 +223,11 @@ class ServingDerender(BaseServing):\n         if bounds_error is not None:\n             return bounds_error\n \n+        if request.prompt_token_ids is not None:\n+            prompt_ids_error = self._validate_prompt_token_ids(request.prompt_token_ids)\n+            if prompt_ids_error is not None:\n+                return prompt_ids_error\n+\n         (\n             choices,\n             total_prompt_tokens,\n@@ -211,6 +236,7 @@ class ServingDerender(BaseServing):\n             request.generate_responses,\n             request.prompt_tokens,\n             completion_request=request.completion_request,\n+            prompt_token_ids=request.prompt_token_ids,\n         )\n \n         first = request.generate_responses[0]\n@@ -367,6 +393,10 @@ class ServingDerender(BaseServing):\n         if error_check_ret is not None:\n             return error_check_ret\n \n+        prompt_ids_error = self._validate_prompt_token_ids([request.prompt_token_ids])\n+        if prompt_ids_error is not None:\n+            return prompt_ids_error\n+\n         model_name = request.model or self.models.model_name()\n         try:\n             (\n@@ -378,6 +408,7 @@ class ServingDerender(BaseServing):\n                 state=request.stream_state,\n                 prompt_tokens=request.prompt_tokens,\n                 completion_request=request.completion_request,\n+                prompt_token_ids=request.prompt_token_ids,\n             )\n         except ValueError as exc:\n             return self.create_error_response(str(exc))\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_018yxK4zMtcb2DdFHxwLTGyh",
+     "name": "search_commits",
+     "args": {
+      "query": "derender hold back incomplete multi-byte character max_tokens",
+      "after": "2026-09-28",
+      "path": "derender"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 142,
+    "cache_creation_input_tokens": 1734,
+    "cache_read_input_tokens": 4499
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_018yxK4zMtcb2DdFHxwLTGyh",
+     "name": "search_commits",
+     "content": "eab6a8b27  2026-11-03  [Bugfix][Mistral] Carry token ids in stream state for byte-fallback tokens (#64743)\n024c5188b  2026-10-16  [Frontend] Resolve logprobs on the parsed streaming derender path (#60437)\n8420dd20f  2026-10-22  [Bugfix][Frontend] Cut stop strings and stop tokens on derender (#62719)\neec140387  2026-11-09  [Bugfix] Report reasoning and cached tokens in chat derender usage (#64041)\na8a0520e4  2026-10-30  [Bugfix] [Frontend] Preserve prompt_logprobs in /v1/completions/derender (#57990)\nf4114e068  2026-10-12  [Bugfix][Frontend] Preserve token IDs in chat derender responses (#61065)\n64175d382  2026-10-16  [Bugfix][Frontend] Keep the parser's tool call IDs in batch derender (#61852)\nd3155eea6  2026-11-06  [CI][Frontend] Pin the derender n2 parity cases to top-1 sampling (#66005)\nb05ede561  2026-10-17  [Bugfix][Frontend] Preserve token IDs in completion derender responses (#62114)\nfcfacc349  2026-10-02  [Bugfix][Frontend] Seed derender detokenization from the prompt (#59046)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01UA28h8QtKwqT6YHj4GanqE",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/renderers/online_derenderer.py",
+      "limit": 30
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 99,
+    "cache_creation_input_tokens": 627,
+    "cache_read_input_tokens": 6233
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01UA28h8QtKwqT6YHj4GanqE",
+     "name": "file_history",
+     "content": "eec140387  2026-11-09  [Bugfix] Report reasoning and cached tokens in chat derender usage (#64041)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n5a92788a1  2026-11-06  [Bugfix] Read generate usage.prompt_tokens in non-streaming derender (#64781)\n4c40d683c  2026-11-06  [Bugfix][Frontend] Honor token ID logprob overrides on derender paths (#63173)\neab6a8b27  2026-11-03  [Bugfix][Mistral] Carry token ids in stream state for byte-fallback tokens (#64743)\n6b3488cc9  2026-11-03  [Bugfix][Frontend] Pass the caller's prompt_token_ids to the chat derender parser (#63434)\n7ff608a03  2026-11-03  [Frontend] Stream derender on /inference/v1/generate (#63103)\na8a0520e4  2026-10-30  [Bugfix] [Frontend] Preserve prompt_logprobs in /v1/completions/derender (#57990)\n41d9d1e14  2026-10-26  [Frontend] Add --reasoning-effort-map to rewrite request reasoning efforts (#61094)\nf95913775  2026-10-24  [Bugfix][Frontend] Apply batch tool_choice rules to streamed tool calls (#63345)\ne879223b5  2026-10-23  [Frontend] Share non-streaming chat message assembly with batch derender (#63148)\n26cc01901  2026-10-22  [Bugfix][Frontend] Keep completion derender stream logprob offsets aligned with tokens (#62163)\n6ab6bff1b  2026-10-22  [Model][ROCm] Add Muse Spark Open support on ROCm (#62622)\n8420dd20f  2026-10-22  [Bugfix][Frontend] Cut stop strings and stop tokens on derender (#62719)\n817fa3518  2026-10-21  [Frontend] Add derender output mode to generate (#60082)\n5ea2c7ff1  2026-10-21  [Frontend] Share ChatStreamProcessor between chat streaming and derender (#62706)\nd3c9c7330  2026-10-20  [Bugfix][Frontend] Return prompt token IDs from derender when requested (#62449)\nb05ede561  2026-10-17  [Bugfix][Frontend] Preserve token IDs in completion derender responses (#62114)\n024c5188b  2026-10-16  [Frontend] Resolve logprobs on the parsed streaming derender path (#60437)\n64175d382  2026-10-16  [Bugfix][Frontend] Keep the parser's tool call IDs in batch derender (#61852)\nb7b20b1b8  2026-10-15  [Bugfix][Frontend] Leave the final stop token out of chat derender text (#61757)\n8fa5ae844  2026-10-15  [Frontend] Let an unset `--tool-strict-level` fall back to the tool parser's default (#61328)\n3dcfaeb4e  2026-10-15  [Frontend] Apply each endpoint's top_logprobs cut in derender (#59518)\n80dd705c1  2026-10-15  [Frontend] Make finish_reason and Responses item status truthful (#59324)\n8d7b93fec  2026-10-12  [Frontend] Report stop_reason on /inference/v1/generate and pass it through derender (#60251)\nf4114e068  2026-10-12  [Bugfix][Frontend] Preserve token IDs in chat derender responses (#61065)\nc1692c85f  2026-10-10  [Misc] mv chat_utils.py to renderers. (#60522)\nfdfc171a7  2026-10-08  [Bugfix][ToolParser] Stream every tool call when one delta completes several (#60354)\n7b665f7a5  2026-10-06  [Frontend] Integer token IDs for generate output logprobs (GenerateLogProbs) (#58181)\n3fb1cd796  2026-10-05  [Frontend] Extract parse and assembly out of batch chat derender (#60073)\n... 11 older commits not shown"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01SY9KyrBazwAw6eFi8zbcMc",
+     "name": "show_commit",
+     "args": {
+      "ref": "fcfacc349",
+      "diff_path": "vllm/renderers/online_derenderer.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 141,
+    "cache_creation_input_tokens": 1552,
+    "cache_read_input_tokens": 6860
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01SY9KyrBazwAw6eFi8zbcMc",
+     "name": "show_commit",
+     "content": "commit fcfacc349\nmerged 2026-10-02T03:17:56Z\nauthor Martin Hickey\nsubject [Bugfix][Frontend] Seed derender detokenization from the prompt (#59046)\n\nSigned-off-by: Martin Hickey <martin.hickey@ie.ibm.com>\n\nfiles changed (9):\n  docs/serving/online_serving/derenderer.md\n  requirements/common.txt\n  tests/entrypoints/scale_out/derender/test_derender.py\n  tests/entrypoints/scale_out/derender/test_derender_stream.py\n  vllm/entrypoints/scale_out/derender/serving.py\n  vllm/entrypoints/scale_out/token_in_token_out/protocol.py\n  vllm/renderers/online_derenderer.py\n  vllm/tokenizers/detokenizer_utils.py\n  vllm/v1/engine/detokenizer.py\n\ndiff of vllm/renderers/online_derenderer.py:\ndiff --git a/vllm/renderers/online_derenderer.py b/vllm/renderers/online_derenderer.py\nindex c1f175798..0261401dd 100644\n--- a/vllm/renderers/online_derenderer.py\n+++ b/vllm/renderers/online_derenderer.py\n@@ -40,9 +40,14 @@ from vllm.logger import init_logger\n from vllm.parser import Parser, ParserManager\n from vllm.renderers import BaseRenderer\n from vllm.tokenizers import TokenizerLike\n-from vllm.tokenizers.detokenizer_utils import detokenize_incrementally\n+from vllm.tokenizers.detokenizer_utils import (\n+    convert_prompt_ids_to_tokens,\n+    detokenize_incrementally,\n+    get_leading_space_marker,\n+)\n from vllm.utils import random_uuid\n from vllm.utils.async_utils import make_async\n+from vllm.v1.engine.detokenizer import uses_fast_detokenizer\n \n logger = init_logger(__name__)\n \n@@ -115,17 +120,37 @@ class OnlineDerenderer:\n         self,\n         generate_response: GenerateResponse,\n         chat_request: ChatCompletionRequest | None = None,\n+        prompt_token_ids: list[int] | None = None,\n     ) -> list[ChatCompletionResponseChoice]:\n-        return await self._derender_chat_async(generate_response, chat_request)\n+        return await self._derender_chat_async(\n+            generate_response, chat_request, prompt_token_ids\n+        )\n \n     def _derender_chat(\n         self,\n         generate_response: GenerateResponse,\n         chat_request: ChatCompletionRequest | None = None,\n+        prompt_token_ids: list[int] | None = None,\n     ) -> list[ChatCompletionResponseChoice]:\n         tokenizer = self.renderer.get_tokenizer()\n         choices: list[ChatCompletionResponseChoice] = []\n \n+        has_parser = self.parser is not None and chat_request is not None\n+        skip_special, spaces_between = _decode_params(\n+            tokenizer, chat_request, preserve_special=has_parser\n+        )\n+        seed_ids = (\n+            prompt_token_ids\n+            if prompt_token_ids is not None\n+            else generate_response.prompt_token_ids\n+        )\n+        # Choices continue the same prompt, so they share one seeded window.\n+        seed_state = _seed_stream_state(\n+            tokenizer,\n+            seed_ids,\n+            skip_special_tokens=skip_special,\n+        )\n+\n         for choice in generate_response.choices:\n             if not choice.token_ids:\n                 raise ValueError(f\"choice {choice.index} has empty or null token_ids\")\n@@ -136,12 +161,17 @@ class OnlineDerenderer:\n                 else None\n             )\n \n-            if self.parser is not None and chat_request is not None:\n+            if has_parser:\n+                assert self.parser is not None and chat_request is not None\n                 # Parser path: decode with special tokens preserved\n                 # so the parser can see markers like </think>,\n                 # <tool_call>, or Harmony channel tokens.\n-                decoded_text = tokenizer.decode(\n-                    choice.token_ids, skip_special_tokens=False\n+                decoded_text, _ = self._detokenize_delta(\n+                    tokenizer,\n+                    choice.token_ids,\n+                    seed_state,\n+                    skip_special_tokens=skip_special,\n+                    spaces_between_special_tokens=spaces_between,\n                 )\n \n                 chat_template_kwargs: dict[str, Any] = {}\n@@ -201,13 +231,12 @@ class OnlineDerenderer:\n             else:\n                 # No parser: plain detokenization honouring the request's\n                 # skip_special_tokens (default True when no request was given).\n-                skip_special = (\n-                    chat_request.skip_special_tokens\n-                    if chat_request is not None\n-                    else True\n-                )\n-                decoded_text = tokenizer.decode(\n-                    choice.token_ids, skip_special_tokens=skip_special\n+                decoded_text, _ = self._detokenize_delta(\n+                    tokenizer,\n+                    choice.token_ids,\n+                    seed_state,\n+                    skip_special_tokens=skip_special,\n+                    spaces_between_special_tokens=spaces_between,\n                 )\n                 message = ChatMessage(role=\"assistant\", content=decoded_text)\n \n@@ -239,7 +268,7 @@ class OnlineDerenderer:\n         (tracked by ``read_offset``). The delta tokens are fed straight onto it.\n \n         The window is bounded. ``detokenize_incrementally`` never reads before\n-        ``prefix_offset``, so after processing we trim ``prev_tokens`` to that\n+        ``prefix_offset``, so after each token we trim ``prev_tokens`` to that\n         tail and rebase the offsets to it. State transport therefore stays\n         O(window) per chunk instead of re-sending the full token history.\n \n@@ -273,18 +302,20 @@ class OnlineDerenderer:\n                 skip_special_tokens=skip_special_tokens,\n                 spaces_between_special_tokens=spaces_between_special_tokens,\n             )\n-            prev_tokens = prev_tokens \n... (diff truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01NS7dEJSbz6MAzyRzv4EWhT",
+     "name": "first_release",
+     "args": {
+      "ref": "fcfacc349"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 163,
+    "cache_creation_input_tokens": 2327,
+    "cache_read_input_tokens": 8412
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01NS7dEJSbz6MAzyRzv4EWhT",
+     "name": "first_release",
+     "content": "fcfacc349 first shipped in v0.32.0"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Nz3PpecT5j1AamttiGuNQF",
+     "name": "search_commits",
+     "args": {
+      "query": "non-streaming derender incremental detokenize match ordinary route",
+      "after": "2026-09-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 137,
+    "cache_creation_input_tokens": 186,
+    "cache_read_input_tokens": 10739
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Nz3PpecT5j1AamttiGuNQF",
+     "name": "search_commits",
+     "content": "5747d4500  2026-09-24  [Perf][Frontend] Offload streaming derender detokenization (#57528)\nfcfacc349  2026-10-02  [Bugfix][Frontend] Seed derender detokenization from the prompt (#59046)\n5a92788a1  2026-11-06  [Bugfix] Read generate usage.prompt_tokens in non-streaming derender (#64781)\ne879223b5  2026-10-23  [Frontend] Share non-streaming chat message assembly with batch derender (#63148)\n8d7b93fec  2026-10-12  [Frontend] Report stop_reason on /inference/v1/generate and pass it through derender (#60251)\n024c5188b  2026-10-16  [Frontend] Resolve logprobs on the parsed streaming derender path (#60437)\n8b98b7d0b  2026-09-21  [Frontend] Add streaming parity tests and docs for derender (#57922)\n5ea2c7ff1  2026-10-21  [Frontend] Share ChatStreamProcessor between chat streaming and derender (#62706)\n8777b4c86  2026-10-31  [Perf][Frontend] Decode streamed custom-tool input incrementally (#64674)\n4dc57d44c  2026-09-29  [Frontend] Attach resolved logprobs to streaming derender chunks (#55029)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01VJ2uwx1e6PCMGwPZxMSmMp",
+     "name": "submit",
+     "args": {
+      "pr_number": 59046,
+      "confidence": "medium",
+      "reason": "PR #59046 replaces the one-shot tokenizer.decode on both branches of the non-streaming chat derender (vllm/renderers/online_derenderer.py) with prompt-seeded incremental detokenization (_detokenize_delta, the detokenize_incrementally path the streaming derender already uses), which holds back incomplete multi-byte characters instead of emitting U+FFFD. Its title is about prompt seeding rather than the replacement character, and only the chat derender diff was inspected."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 709,
+    "cache_creation_input_tokens": 600,
+    "cache_read_input_tokens": 10925
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01VJ2uwx1e6PCMGwPZxMSmMp",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.10375
+}

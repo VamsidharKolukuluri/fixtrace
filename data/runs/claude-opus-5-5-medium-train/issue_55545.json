@@ -1,0 +1,81 @@
+{
+ "task_id": "issue:55545",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 55548,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match: \"Use stored rsLoRA scaling factor in MoE expert packing\". It changes vllm/lora/lora_weights.py and was merged on 2026-09-11, after the report was filed."
+ },
+ "failed": null,
+ "seconds": 4.39,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_011RKx7d3z6ZseLpNaQYeVnS",
+     "name": "search_commits",
+     "args": {
+      "query": "rsLoRA scaling MoE pack_moe"
+     }
+    },
+    {
+     "id": "toolu_01Tn9rGVnhL7DDdB3y67EFMC",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/lora/lora_weights.py",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 143,
+    "cache_creation_input_tokens": 2905,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011RKx7d3z6ZseLpNaQYeVnS",
+     "name": "search_commits",
+     "content": "b5d418630  2026-09-11  [Bugfix][LoRA] Use stored rsLoRA scaling factor in MoE expert packing (#55548)\nf19431e5c  2026-09-04  [Bugfix][MoE] Allow TRTLLM FP8 block-scale MoE with SwiGLU clamp (#55069)\n5addde2a0  2026-10-01  [CPU][Zen] Pass f32 weight scales to the zentorch INT8 MoE (#59434)\n73723b707  2026-09-01  [ROCm][MoE] Fix gfx950 block scale swizzle for AITER Triton MXFP4 W4A16 (#54773)\n4f140a23d  2026-10-26  [Bugfix] Initialize valid ModelOpt NVFP4 MoE dummy scales (#63698)\n36f4630d8  2026-08-11  [Bugfix][MoE] Fix fused block-scale orientation (#50727)\nbda4c3e8e  2026-08-14  [CPU] Fold the MXFP4 block scale in 2 instructions instead of 4 (#51583)\n17dbd4293  2026-08-19  [ROCm] Add UE8M0 scale packing for Triton silu_mul_quant (#37835)\n82b9ccaa7  2026-10-15  [Perf][MoE] Skip the TRTLLM fp8-block activation-scale transpose copy (#61773)\n3652f35e7  2026-09-24  [Bugfix][Quantization] Refresh online NVFP4 scales before reload post-processing (#57954)"
+    },
+    {
+     "id": "toolu_01Tn9rGVnhL7DDdB3y67EFMC",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n4c36d2128  2026-10-12  [Bugfix][LoRA] Apply PEFT rank_pattern / alpha_pattern scaling per module (#59801)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\nc81eb3e69  2026-09-16  [LoRA] Support modules_to_save for sequence classification (#53555)\nb5d418630  2026-09-11  [Bugfix][LoRA] Use stored rsLoRA scaling factor in MoE expert packing (#55548)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_018Jtgvq2b1Hs183ZJxw8rba",
+     "name": "submit",
+     "args": {
+      "pr_number": 55548,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match: \"Use stored rsLoRA scaling factor in MoE expert packing\". It changes vllm/lora/lora_weights.py and was merged on 2026-09-11, after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 167,
+    "cache_creation_input_tokens": 979,
+    "cache_read_input_tokens": 2905
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_018Jtgvq2b1Hs183ZJxw8rba",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02622
+}

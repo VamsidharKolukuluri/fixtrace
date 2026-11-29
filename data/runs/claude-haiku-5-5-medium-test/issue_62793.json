@@ -1,0 +1,107 @@
+{
+ "task_id": "issue:62793",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 62796,
+  "confidence": "high",
+  "reason": "PR #62796 \"[Bugfix][Spec Decode] Align adaptive draft prefill graph padding\" matches the report's core issue: adaptive verification causes the Eagle3 draft-prefill CUDA graph padding to diverge from the target verifier's padded request count. It touches the MRV2 spec-decode speculator and dp_utils, merged 2026-10-28, inside the window after the 2026-10-21 report. I did not open its diff, so this rests on the title and file list."
+ },
+ "failed": null,
+ "seconds": 3.87,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Cdg6GxpaXkfdHso7odJioW",
+     "name": "search_commits",
+     "args": {
+      "query": "adaptive verification Eagle3 draft prefill CUDA graph padding num_reqs",
+      "after": "2026-09-15"
+     }
+    },
+    {
+     "id": "toolu_01GCRwoHg6gdEqYTQ5JwDwnv",
+     "name": "search_commits",
+     "args": {
+      "query": "Model Runner V2 adaptive verification"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 161,
+    "cache_creation_input_tokens": 4575,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Cdg6GxpaXkfdHso7odJioW",
+     "name": "search_commits",
+     "content": "5118d990f  2026-10-28  [Bugfix][Spec Decode] Align adaptive draft prefill graph padding (#62796)\nfbe133ff3  2026-10-23  [Bugfix][MRV2] Don't count adaptive verification profiling cache as CUDA graph memory (#61509)\n4135590ff  2026-10-26  [Bugfix][MRV2] Skip adaptive verification cost profiling in the CUDA graph memory-profiling pass (#63431)\n41f5146b5  2026-10-26  [Spec Decode] Replace torch.compile'd AV draft-budget selection with a Triton kernel (#63421)\nffdde24f5  2026-10-09  [Docs] Document adaptive verification without a confidence head (#60913)\n202d497aa  2026-10-02  [Bugfix][Watermarking] Keep draft prompt lengths valid under CUDA graphs (#59779)\n04730e827  2026-09-24  [DFlash] Capture the context K/V precompute in the draft CUDA graph (#57632)\nc6b2d6ecb  2026-11-08  [Bugfix][ROCm] Pad Qwen4Exp PLE n-gram inputs for piecewise CUDA graph replays (#62675)\n74ea8d37c  2026-11-02  [Bugfix][MRV2][Spec Decode] Keep P/D prompt tails on FULL graphs with adaptive verification (#65041)\n388a610df  2026-10-14  [Perf][DFlash] Capture context combine and anchor in the draft CUDA graph (#59511)"
+    },
+    {
+     "id": "toolu_01GCRwoHg6gdEqYTQ5JwDwnv",
+     "name": "search_commits",
+     "content": "fbe133ff3  2026-10-23  [Bugfix][MRV2] Don't count adaptive verification profiling cache as CUDA graph memory (#61509)\n4135590ff  2026-10-26  [Bugfix][MRV2] Skip adaptive verification cost profiling in the CUDA graph memory-profiling pass (#63431)\n7050ef881  2026-10-24  [Sampling] Add adaptive verification support to batch-sharded sampling (#58466)\n74ea8d37c  2026-11-02  [Bugfix][MRV2][Spec Decode] Keep P/D prompt tails on FULL graphs with adaptive verification (#65041)\nffdde24f5  2026-10-09  [Docs] Document adaptive verification without a confidence head (#60913)\nac28877f0  2026-10-12  [Bugfix] Fix out-of-bounds lookahead in adaptive block verification (#60945)\n5bf3d9f66  2026-10-16  [ROCm][Kimi-K3] Support DSpark adaptive verification on MI355X (#59824)\n10d2c6083  2026-10-15  [ROCm][DSv4.1] Enable DSpark adaptive verification (#58151)\n3dc6def36  2026-10-16  [Attention][Spec Decode] Enable varlen Mamba2 decode for adaptive verification (#53036)\ne34685dfc  2026-09-21  [ROCm][DSv4] Enable DSpark adaptive verification (#52362)"
+    }
+   ]
+  },
+  {
+   "text": "The top hit, #62796, looks like a direct match. Let me check it.",
+   "calls": [
+    {
+     "id": "toolu_01HG7LmJGnEru6UgUU1Lb2pY",
+     "name": "show_commit",
+     "args": {
+      "ref": "5118d990f"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 77,
+    "cache_creation_input_tokens": 1272,
+    "cache_read_input_tokens": 4575
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01HG7LmJGnEru6UgUU1Lb2pY",
+     "name": "show_commit",
+     "content": "commit 5118d990f\nmerged 2026-10-28T07:53:31Z\nauthor Yusen Gao\nsubject [Bugfix][Spec Decode] Align adaptive draft prefill graph padding (#62796)\n\nSigned-off-by: Yusen Gao <amenomorikou@gmail.com>\n\nfiles changed (5):\n  tests/v1/cudagraph/test_cudagraph_manager.py\n  vllm/benchmarks/forward/speculator.py\n  vllm/v1/worker/gpu/dp_utils.py\n  vllm/v1/worker/gpu/spec_decode/speculator.py\n  vllm/v1/worker/gpu/spec_decode/target_dependent_ar/speculator.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017fNvJVxF4oZttTj9LChGsZ",
+     "name": "submit",
+     "args": {
+      "pr_number": 62796,
+      "confidence": "high",
+      "reason": "PR #62796 \"[Bugfix][Spec Decode] Align adaptive draft prefill graph padding\" matches the report's core issue: adaptive verification causes the Eagle3 draft-prefill CUDA graph padding to diverge from the target verifier's padded request count. It touches the MRV2 spec-decode speculator and dp_utils, merged 2026-10-28, inside the window after the 2026-10-21 report. I did not open its diff, so this rests on the title and file list."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 330,
+    "cache_creation_input_tokens": 323,
+    "cache_read_input_tokens": 5847
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017fNvJVxF4oZttTj9LChGsZ",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00116
+}

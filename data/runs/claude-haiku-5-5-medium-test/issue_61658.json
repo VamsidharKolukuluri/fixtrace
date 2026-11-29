@@ -1,0 +1,440 @@
+{
+ "task_id": "issue:61658",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 64444,
+  "confidence": "low",
+  "reason": "No merged commit clearly implements the reported fix (a new request re-probing instead of inheriting a resolved absent verdict, or a TTL on absent verdicts). The closest is #64444, which changed absent-verdict invalidation in AsyncLookupManager (mark_present drops stale absent entries) and touches the same fs/obj tier managers, though it only covers this instance's own successful stores, not writes from other instances. Low confidence; the actual fix may fall outside the searchable window."
+ },
+ "failed": null,
+ "seconds": 21.64,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01CwG5i9ZuthZs2RALStf3Hy",
+     "name": "search_commits",
+     "args": {
+      "query": "AsyncLookupManager absent verdict cache stale lookup",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01XWpzikURd4h2XdCc4fYdgH",
+     "name": "search_commits",
+     "args": {
+      "query": "tiering async lookup absent shared tier probe",
+      "path": "kv_offload",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 237,
+    "cache_creation_input_tokens": 3102,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01CwG5i9ZuthZs2RALStf3Hy",
+     "name": "search_commits",
+     "content": "7268f6e38  2026-09-21  [Security] Prefer fresh multimodal payloads over a stale receiver cache (#57833)\na6131b0e6  2026-09-23  [Bugfix][Engram] Fall back when /dev/shm is absent before sharing tables (#57914)\n18f8f9602  2026-10-04  [Bugfix][KV Offload] Release pending CPU lookup pins on cache reset (#59862)\n51d43b368  2026-10-26  [Test][UMBP][4/10] Cover async lookup, hybrid cache, events, and metrics (#61792)\n6fa67afed  2026-10-06  [Bugfix][Core] Retire stale Mamba spec blocks in prefill checkpoint steps (#59759)\n3ad096faf  2026-10-13  [Bugfix][EC Connector] Don't create hash directories on cache-miss lookups in ECExampleConnector (#60826)\n8538017f4  2026-09-17  [Frontend] Omit absent fields from /inference/v1/generate stream chunks (#57264)\nb978df329  2026-09-16  Revert \"[Frontend] Omit absent fields from /inference/v1/generate stream chunks\" (#57302)\n503e4e16a  2026-10-25  [Bugfix][KV Offload] Catch async lookup iterator errors (#63126)\n821038729  2026-11-03  [Perf][KV Offload] Publish async lookup results per request group (#57474)"
+    },
+    {
+     "id": "toolu_01XWpzikURd4h2XdCc4fYdgH",
+     "name": "search_commits",
+     "content": "fc8e08a2a  2026-10-15  [Bugfix][KV Offload] Do not let mark_miss() flip a pending or in-flight async lookup probe (#59096)\n503e4e16a  2026-10-25  [Bugfix][KV Offload] Catch async lookup iterator errors (#63126)\n821038729  2026-11-03  [Perf][KV Offload] Publish async lookup results per request group (#57474)\n5cdeea9b1  2026-11-02  [Bugfix][KV Offload] Publish successful stores to lookup state (#64444)\nc2861f7f1  2026-10-20  [CI][KV Offload] Signal async lookup results once they can be drained (#62373)\n3f1bcfd82  2026-10-15  [Bugfix][KV Offload] Bound unanswered P2P lookup waits (#56836)\n963399729  2026-10-26  [KV Offload][P2P] Fail faster: per-mode load timeout, shorter abort-ack and lookup timeouts (#63781)\nc5f8adc0b  2026-10-15  [KV Offload] Expose OffloadingManager.lock()/unlock() and service the tiering control plane off the scheduler thread (#58168)\na68dbbad0  2026-10-14  [Bugfix][KV Offload] Retain offload mappings after unsafe KVCR startup failure (#57500)\n2bea22002  2026-10-10  [BUG] Fix KV offload shared-memory slot selection using worker rank (#58497)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01GhrhpqZ94RKSZdJNtniRCi",
+     "name": "search_commits",
+     "args": {
+      "query": "async lookup new request fresh probe instead of resolved absent verdict shared tier",
+      "after": "2026-10-14",
+      "limit": 15
+     }
+    },
+    {
+     "id": "toolu_016inxYdiYE1hxHL4oxAh6Y8",
+     "name": "show_commit",
+     "args": {
+      "ref": "5cdeea9b1"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 318,
+    "cache_creation_input_tokens": 1304,
+    "cache_read_input_tokens": 3102
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01GhrhpqZ94RKSZdJNtniRCi",
+     "name": "search_commits",
+     "content": "fc8e08a2a  2026-10-15  [Bugfix][KV Offload] Do not let mark_miss() flip a pending or in-flight async lookup probe (#59096)\n821038729  2026-11-03  [Perf][KV Offload] Publish async lookup results per request group (#57474)\n503e4e16a  2026-10-25  [Bugfix][KV Offload] Catch async lookup iterator errors (#63126)\n5cdeea9b1  2026-11-02  [Bugfix][KV Offload] Publish successful stores to lookup state (#64444)\nc2861f7f1  2026-10-20  [CI][KV Offload] Signal async lookup results once they can be drained (#62373)\n3f6f0fd08  2026-11-09  [CI][ROCm] Keep FLA's shared memory probe from initializing HIP (#66434)\na5db4c9ff  2026-11-03  [KV Offload] Adapt to the new KVCR key adapter API (#65455)\n80ff32c69  2026-11-04  [KV Connector][Mooncake] Start async lookup when a request arrives via on_new_request (#61292)\n3f1bcfd82  2026-10-15  [Bugfix][KV Offload] Bound unanswered P2P lookup waits (#56836)\n51d43b368  2026-10-26  [Test][UMBP][4/10] Cover async lookup, hybrid cache, events, and metrics (#61792)\n963399729  2026-10-26  [KV Offload][P2P] Fail faster: per-mode load timeout, shorter abort-ack and lookup timeouts (#63781)\ndc74b8cbb  2026-11-09  [Core] Add max_async_kv_loads_per_step to cap new async KV loads per step (#61725)\nc5f8adc0b  2026-10-15  [KV Offload] Expose OffloadingManager.lock()/unlock() and service the tiering control plane off the scheduler thread (#58168)\n96c80f8af  2026-10-30  [Perf][Frontend] Build run-batch TypeAdapters once instead of per request (#63005)\ne3883b7a7  2026-10-27  [KV Offload] Align KVCR cache recency with request prefixes (#60469)"
+    },
+    {
+     "id": "toolu_016inxYdiYE1hxHL4oxAh6Y8",
+     "name": "show_commit",
+     "content": "commit 5cdeea9b1\nmerged 2026-11-02T20:55:08+02:00\nauthor AlexHuang\nsubject [Bugfix][KV Offload] Publish successful stores to lookup state (#64444)\n\nSigned-off-by: pat <zzpanic@gmail.com>\nSigned-off-by: Alex <alex.tech.lab@outlook.com>\nCo-authored-by: pat <zzpanic@gmail.com>\nCo-authored-by: Claude Code <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (6):\n  tests/v1/kv_offload/tiering/test_async_lookup.py\n  tests/v1/kv_offload/tiering/test_fs_tier.py\n  tests/v1/kv_offload/tiering/test_obj_tier.py\n  vllm/v1/kv_offload/tiering/async_lookup.py\n  vllm/v1/kv_offload/tiering/fs/manager.py\n  vllm/v1/kv_offload/tiering/obj/manager.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01LZQh6sguH2JRpipWf33Xv4",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/kv_offload/tiering/async_lookup.py",
+      "limit": 15
+     }
+    },
+    {
+     "id": "toolu_01UdDQ7tfdgRiDgsCCsE81f8",
+     "name": "search_commits",
+     "args": {
+      "query": "absent verdicts stale across instances request reference cleanup re-probe",
+      "after": "2026-10-14",
+      "path": "tiering",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 280,
+    "cache_creation_input_tokens": 1497,
+    "cache_read_input_tokens": 4406
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01LZQh6sguH2JRpipWf33Xv4",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n821038729  2026-11-03  [Perf][KV Offload] Publish async lookup results per request group (#57474)\n5cdeea9b1  2026-11-02  [Bugfix][KV Offload] Publish successful stores to lookup state (#64444)\n503e4e16a  2026-10-25  [Bugfix][KV Offload] Catch async lookup iterator errors (#63126)\nfc8e08a2a  2026-10-15  [Bugfix][KV Offload] Do not let mark_miss() flip a pending or in-flight async lookup probe (#59096)\nc5f8adc0b  2026-10-15  [KV Offload] Expose OffloadingManager.lock()/unlock() and service the tiering control plane off the scheduler thread (#58168)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)"
+    },
+    {
+     "id": "toolu_01UdDQ7tfdgRiDgsCCsE81f8",
+     "name": "search_commits",
+     "content": "fc8e08a2a  2026-10-15  [Bugfix][KV Offload] Do not let mark_miss() flip a pending or in-flight async lookup probe (#59096)\na1cfd2c1b  2026-10-28  [Bugfix][KV Offload][P2P] Retain unconfirmed source WRITEs across session teardown (#64250)\ne3883b7a7  2026-10-27  [KV Offload] Align KVCR cache recency with request prefixes (#60469)\n4d1c44780  2026-11-03  [Bugfix][KV Offload][P2P] Clean up both roles on request finish (#64686)\n821038729  2026-11-03  [Perf][KV Offload] Publish async lookup results per request group (#57474)\nfc86a5fba  2026-11-02  [Bugfix][KV Offload][P2P] Avoid leaking failed IDs for finished requests (#64300)\n17e675965  2026-11-01  [KV Offload] Carry request context on raw stored events (#63695)\n690364833  2026-11-07  [Misc] Bump ruff to v0.17.2 and enable UP032, UP042, B007, F403 and F405 (#64528)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_014p8yZvNbhhSbs1vLsFyNf1",
+     "name": "show_commit",
+     "args": {
+      "ref": "821038729",
+      "diff_path": "vllm/v1/kv_offload/tiering/async_lookup.py"
+     }
+    },
+    {
+     "id": "toolu_019fzpUiDBut3NGU6SuhY7uQ",
+     "name": "show_commit",
+     "args": {
+      "ref": "fc8e08a2a"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 230,
+    "cache_creation_input_tokens": 1141,
+    "cache_read_input_tokens": 5903
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_014p8yZvNbhhSbs1vLsFyNf1",
+     "name": "show_commit",
+     "content": "commit 821038729\nmerged 2026-11-03T17:22:08+02:00\nauthor AlexHuang\nsubject [Perf][KV Offload] Publish async lookup results per request group (#57474)\n\nSigned-off-by: Alex <jihui.huang@daocloud.io>\nSigned-off-by: Alex <alex.tech.lab@outlook.com>\nCo-authored-by: OpenAI Codex <noreply@openai.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (2):\n  tests/v1/kv_offload/tiering/test_async_lookup.py\n  vllm/v1/kv_offload/tiering/async_lookup.py\n\ndiff of vllm/v1/kv_offload/tiering/async_lookup.py:\ndiff --git a/vllm/v1/kv_offload/tiering/async_lookup.py b/vllm/v1/kv_offload/tiering/async_lookup.py\nindex 080c91394..b506dfc40 100644\n--- a/vllm/v1/kv_offload/tiering/async_lookup.py\n+++ b/vllm/v1/kv_offload/tiering/async_lookup.py\n@@ -111,7 +111,7 @@ class AsyncLookupManager(ABC):\n             list[tuple[OffloadKey, ReqContext, int]] | None\n         ] = queue.SimpleQueue()\n \n-        # Worker \u2192 scheduler: completed result batches.\n+        # Worker \u2192 scheduler: completed request-group result batches.\n         # Each item is a list of (key, generation, found) triples.\n         # SimpleQueue is explicitly thread-safe for one writer / one reader.\n         self._pending_results: queue.SimpleQueue[list[tuple[OffloadKey, int, bool]]] = (\n@@ -298,7 +298,6 @@ class AsyncLookupManager(ABC):\n             if not batches:\n                 continue\n \n-            results: list[tuple[OffloadKey, int, bool]] = []\n             for req_context, entries in batches.values():\n                 keys = [key for key, _ in entries]\n                 try:\n@@ -312,9 +311,11 @@ class AsyncLookupManager(ABC):\n                     )\n                     hits = (False for _ in keys)\n \n+                group_results: list[tuple[OffloadKey, int, bool]] = []\n                 for (key, generation), hit in zip(entries, hits):\n-                    results.append((key, generation, hit))\n+                    group_results.append((key, generation, hit))\n \n-            # Post the entire batch as one item \u2014 no lock needed.\n-            if results:\n-                self._pending_results.put(results)\n+                # Post each completed request group before processing the next\n+                # group. The list is not modified after it is enqueued.\n+                if group_results:\n+                    self._pending_results.put(group_results)\n"
+    },
+    {
+     "id": "toolu_019fzpUiDBut3NGU6SuhY7uQ",
+     "name": "show_commit",
+     "content": "commit fc8e08a2a\nmerged 2026-10-15T10:57:46+03:00\nauthor Sohom chakraborty\nsubject [Bugfix][KV Offload] Do not let mark_miss() flip a pending or in-flight async lookup probe (#59096)\n\nSigned-off-by: Sohom Chakraborty <16609933+sohom-cs@users.noreply.github.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: Kevin H. Luu <khluu000@gmail.com>\n\nfiles changed (3):\n  tests/v1/kv_offload/tiering/test_async_lookup.py\n  tests/v1/kv_offload/tiering/test_fs_tier.py\n  vllm/v1/kv_offload/tiering/async_lookup.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01W5bBrEkJ5WCaVfqcD22hpb",
+     "name": "search_commits",
+     "args": {
+      "query": "resolved absent lookup verdict re-probe new request KV offload tiering",
+      "after": "2026-10-14",
+      "limit": 15,
+      "path": "vllm/v1/kv_offload"
+     }
+    },
+    {
+     "id": "toolu_013y4M1ueJrU9XxusfYm2bTN",
+     "name": "show_commit",
+     "args": {
+      "ref": "503e4e16a",
+      "diff_path": "vllm/v1/kv_offload/tiering/async_lookup.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 316,
+    "cache_creation_input_tokens": 1512,
+    "cache_read_input_tokens": 7044
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01W5bBrEkJ5WCaVfqcD22hpb",
+     "name": "search_commits",
+     "content": "fc8e08a2a  2026-10-15  [Bugfix][KV Offload] Do not let mark_miss() flip a pending or in-flight async lookup probe (#59096)\n821038729  2026-11-03  [Perf][KV Offload] Publish async lookup results per request group (#57474)\n5cdeea9b1  2026-11-02  [Bugfix][KV Offload] Publish successful stores to lookup state (#64444)\n503e4e16a  2026-10-25  [Bugfix][KV Offload] Catch async lookup iterator errors (#63126)\na5db4c9ff  2026-11-03  [KV Offload] Adapt to the new KVCR key adapter API (#65455)\n3f1bcfd82  2026-10-15  [Bugfix][KV Offload] Bound unanswered P2P lookup waits (#56836)\n963399729  2026-10-26  [KV Offload][P2P] Fail faster: per-mode load timeout, shorter abort-ack and lookup timeouts (#63781)\ne3883b7a7  2026-10-27  [KV Offload] Align KVCR cache recency with request prefixes (#60469)\n17e675965  2026-11-01  [KV Offload] Carry request context on raw stored events (#63695)\nfc86a5fba  2026-11-02  [Bugfix][KV Offload][P2P] Avoid leaking failed IDs for finished requests (#64300)\nc5f8adc0b  2026-10-15  [KV Offload] Expose OffloadingManager.lock()/unlock() and service the tiering control plane off the scheduler thread (#58168)\n4d1c44780  2026-11-03  [Bugfix][KV Offload][P2P] Clean up both roles on request finish (#64686)\n0beab6c25  2026-10-28  [KV Offload][Tiering] Let a tier fail a promotion and defer releasing its chunks (#63779)\ne10c10a64  2026-10-15  [Core] Add PROMOTION_LATENCY histogram metric for tiering offload (#53910)\n85b52c9f5  2026-11-09  [Feature][KV Offload] Add RDMA-capable OBJ tier (#55855) (#56192)"
+    },
+    {
+     "id": "toolu_013y4M1ueJrU9XxusfYm2bTN",
+     "name": "show_commit",
+     "content": "commit 503e4e16a\nmerged 2026-10-25T14:28:46+02:00\nauthor Pepsi-Cola-qqq\nsubject [Bugfix][KV Offload] Catch async lookup iterator errors (#63126)\n\nSigned-off-by: w_wanghaiqiao <w_wanghaiqiao@kingsoft.com>\nCo-authored-by: w_wanghaiqiao <w_wanghaiqiao@kingsoft.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (2):\n  tests/v1/kv_offload/tiering/test_async_lookup.py\n  vllm/v1/kv_offload/tiering/async_lookup.py\n\ndiff of vllm/v1/kv_offload/tiering/async_lookup.py:\ndiff --git a/vllm/v1/kv_offload/tiering/async_lookup.py b/vllm/v1/kv_offload/tiering/async_lookup.py\nindex 168a194cf..69a513f55 100644\n--- a/vllm/v1/kv_offload/tiering/async_lookup.py\n+++ b/vllm/v1/kv_offload/tiering/async_lookup.py\n@@ -272,7 +272,7 @@ class AsyncLookupManager(ABC):\n             for req_context, entries in batches.values():\n                 keys = [key for key, _ in entries]\n                 try:\n-                    hits = self.batch_lookup(keys, req_context)\n+                    hits: Iterable[bool] = list(self.batch_lookup(keys, req_context))\n                 except Exception as exc:\n                     logger.warning(\n                         \"batch_lookup failed on tier %s for %d keys: %s\",\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Q2AYNwVRhuAPLrX89B2oCr",
+     "name": "search_commits",
+     "args": {
+      "query": "absent cached lookup miss stale another instance writes block shared root_dir",
+      "after": "2026-10-14",
+      "limit": 15
+     }
+    },
+    {
+     "id": "toolu_01UmyHEzJg6yyMSmoae5APdE",
+     "name": "show_commit",
+     "args": {
+      "ref": "5cdeea9b1",
+      "diff_path": "vllm/v1/kv_offload/tiering/async_lookup.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 314,
+    "cache_creation_input_tokens": 1697,
+    "cache_read_input_tokens": 8556
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Q2AYNwVRhuAPLrX89B2oCr",
+     "name": "search_commits",
+     "content": "61bb59087  2026-10-17  [Bugfix][Spec Decode] Clear stale shared block-table rows (#61174)\n56e5608d0  2026-11-09  [ROCm][MoRIIO] Support PP for prefill instance in PD disaggregated serving with MoRI WRITE mode (#64693)\n47236ef76  2026-11-10  [Perf][KV Connector][ROCm] MoRIIO WRITE: skip blocks the decoder prefix cache already holds (#65822)\nfc2b6ab45  2026-10-24  [Perf][MRV2] Parallelize staged writes across 1024-element chunks (#62698)\n51d43b368  2026-10-26  [Test][UMBP][4/10] Cover async lookup, hybrid cache, events, and metrics (#61792)\nad42b456f  2026-10-26  [CI][ROCm] Take MoRIIO P/D test port blocks from below the ephemeral range (#63453)\n34ac4f96a  2026-10-20  [Bugfix][KV Connector][Mooncake] Wait for all peers before completing failed receives to avoid potential KV block write-after-free (#62282)\nb1c66e554  2026-10-23  [ROCm][Model] Muse Spark: share one RoPE cache sized by max_model_len (#62757)\n866bccf08  2026-11-03  [Bugfix][Model] Share one RoPE cache across Muse Spark NVIDIA layers (#65206)\nf120f1dbf  2026-10-23  [Bugfix][ROCm][MiniMax-M3] Reject IndexCache overrides that miss text_config (#63082)\n503e4e16a  2026-10-25  [Bugfix][KV Offload] Catch async lookup iterator errors (#63126)\n821038729  2026-11-03  [Perf][KV Offload] Publish async lookup results per request group (#57474)\nc0f9fff64  2026-10-24  [UMBP][3/10] Add shared lookup, transfer, hybrid, and observability (#61791)\na608b6e6e  2026-10-19  [Bugfix][Core] Keep the EAGLE-reachable SWA tail at a shared-prefix junction (#62206)\nb20931448  2026-11-08  [Fast start] Pluggable shared stores for daemon warmup caches (#65168)"
+    },
+    {
+     "id": "toolu_01UmyHEzJg6yyMSmoae5APdE",
+     "name": "show_commit",
+     "content": "commit 5cdeea9b1\nmerged 2026-11-02T20:55:08+02:00\nauthor AlexHuang\nsubject [Bugfix][KV Offload] Publish successful stores to lookup state (#64444)\n\nSigned-off-by: pat <zzpanic@gmail.com>\nSigned-off-by: Alex <alex.tech.lab@outlook.com>\nCo-authored-by: pat <zzpanic@gmail.com>\nCo-authored-by: Claude Code <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (6):\n  tests/v1/kv_offload/tiering/test_async_lookup.py\n  tests/v1/kv_offload/tiering/test_fs_tier.py\n  tests/v1/kv_offload/tiering/test_obj_tier.py\n  vllm/v1/kv_offload/tiering/async_lookup.py\n  vllm/v1/kv_offload/tiering/fs/manager.py\n  vllm/v1/kv_offload/tiering/obj/manager.py\n\ndiff of vllm/v1/kv_offload/tiering/async_lookup.py:\ndiff --git a/vllm/v1/kv_offload/tiering/async_lookup.py b/vllm/v1/kv_offload/tiering/async_lookup.py\nindex 69a513f55..080c91394 100644\n--- a/vllm/v1/kv_offload/tiering/async_lookup.py\n+++ b/vllm/v1/kv_offload/tiering/async_lookup.py\n@@ -33,7 +33,8 @@ batch per step.\n Results are drained on the first lookup after each flush, at flush(), and\n after worker shutdown. In-flight lookups with no remaining request references\n are retained until their results are drained, allowing new requests to share\n-the same probe.\n+the same probe; a successful store drops such an orphan instead (see\n+mark_present()).\n \"\"\"\n \n import queue\n@@ -61,8 +62,9 @@ class LookupPhase(Enum):\n class LookupState:\n     generation: int\n     phase: LookupPhase = LookupPhase.PENDING\n-    # None while pending/in flight; True if the key exists; False if absent or\n-    # explicitly marked missing after a failed load.\n+    # None while pending/in flight; True if the key is known to exist (a probe\n+    # found it, or this instance stored it); False if absent or explicitly\n+    # marked missing after a failed load.\n     result: bool | None = None\n     request_ids: set[str] = field(default_factory=set)  # requests asking for the lookup\n \n@@ -229,6 +231,34 @@ class AsyncLookupManager(ABC):\n             if state is not None and state.phase is LookupPhase.RESOLVED:\n                 state.result = False\n \n+    def mark_present(self, keys: Collection[OffloadKey]) -> None:\n+        \"\"\"Record that keys were successfully stored to this tier.\n+\n+        Unlike mark_miss(), which leaves a newer probe alone (#59096), a store\n+        completion is newer information than any probe started before it, so\n+        this supersedes them: advancing the generation makes a stale pending\n+        batch entry fail flush()'s generation check and a stale in-flight\n+        result fail drain_results()'s, before either phase assert is reached.\n+\n+        Keys with no cached entry are skipped, since a verdict with no owning\n+        request could never be reclaimed. An in-flight entry whose requests all\n+        finished is dropped; cleanup() already removed the reverse-index\n+        entries, so its late result is simply ignored.\n+        \"\"\"\n+        for key in keys:\n+            state = self._lookup_state.get(key)\n+            if state is None or state.result is True:\n+                continue\n+            if not state.request_ids:\n+                del self._lookup_state[key]\n+                continue\n+            # Generations are opaque identity tokens compared for equality\n+            # only, so bumping one key cannot affect another key's results.\n+            state.generation = self._next_generation\n+            self._next_generation += 1\n+            state.result = True\n+            state.phase = LookupPhase.RESOLVED\n+\n     def cleanup(self, req_id: str) -> None:\n         \"\"\"Release request references, retaining in-flight lookups.\n \n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01N5tSY9JaDehnC3uujDzSP3",
+     "name": "search_commits",
+     "args": {
+      "query": "stale absent verdicts async lookup shared secondary tier",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01QCwqNniXbrYeGjrTvsNC1v",
+     "name": "search_commits",
+     "args": {
+      "query": "async lookup absent result reprobe new request cleanup retain",
+      "path": "tests/v1/kv_offload/tiering",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 299,
+    "cache_creation_input_tokens": 2608,
+    "cache_read_input_tokens": 10253
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01N5tSY9JaDehnC3uujDzSP3",
+     "name": "search_commits",
+     "content": "503e4e16a  2026-10-25  [Bugfix][KV Offload] Catch async lookup iterator errors (#63126)\nfc8e08a2a  2026-10-15  [Bugfix][KV Offload] Do not let mark_miss() flip a pending or in-flight async lookup probe (#59096)\n821038729  2026-11-03  [Perf][KV Offload] Publish async lookup results per request group (#57474)\n5cdeea9b1  2026-11-02  [Bugfix][KV Offload] Publish successful stores to lookup state (#64444)\nc2861f7f1  2026-10-20  [CI][KV Offload] Signal async lookup results once they can be drained (#62373)\n08567505b  2026-10-07  [Bugfix][KV Offload] Restore KVCR construction through the secondary-tier factory (#58088)\na6131b0e6  2026-09-23  [Bugfix][Engram] Fall back when /dev/shm is absent before sharing tables (#57914)\n2b1f75c80  2026-10-25  [Bugfix][KV Offload] Treat failed secondary-tier stores as back-pressure (#61780)\n4a8c0da9e  2026-10-29  [KV Offload] Reject secondary tiers on engines that span nodes (#62930)\n000c7df9f  2026-09-15  [KV Offload] Add KVCR secondary-tier adapter (#53624)"
+    },
+    {
+     "id": "toolu_01QCwqNniXbrYeGjrTvsNC1v",
+     "name": "search_commits",
+     "content": "821038729  2026-11-03  [Perf][KV Offload] Publish async lookup results per request group (#57474)\nc2861f7f1  2026-10-20  [CI][KV Offload] Signal async lookup results once they can be drained (#62373)\n503e4e16a  2026-10-25  [Bugfix][KV Offload] Catch async lookup iterator errors (#63126)\nfc8e08a2a  2026-10-15  [Bugfix][KV Offload] Do not let mark_miss() flip a pending or in-flight async lookup probe (#59096)\n5cdeea9b1  2026-11-02  [Bugfix][KV Offload] Publish successful stores to lookup state (#64444)\na68dbbad0  2026-10-14  [Bugfix][KV Offload] Retain offload mappings after unsafe KVCR startup failure (#57500)\na5db4c9ff  2026-11-03  [KV Offload] Adapt to the new KVCR key adapter API (#65455)\na1cfd2c1b  2026-10-28  [Bugfix][KV Offload][P2P] Retain unconfirmed source WRITEs across session teardown (#64250)\n3f1bcfd82  2026-10-15  [Bugfix][KV Offload] Bound unanswered P2P lookup waits (#56836)\n963399729  2026-10-26  [KV Offload][P2P] Fail faster: per-mode load timeout, shorter abort-ack and lookup timeouts (#63781)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01NksgjVhHdwFutpPXWEGth5",
+     "name": "search_commits",
+     "args": {
+      "query": "invalidate absent verdict after successful store tiering",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_0178zE6bcYXjbHk1wT5Dj47T",
+     "name": "show_commit",
+     "args": {
+      "ref": "fc8e08a2a",
+      "diff_path": "vllm/v1/kv_offload/tiering/async_lookup.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 352,
+    "cache_creation_input_tokens": 1341,
+    "cache_read_input_tokens": 12861
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01NksgjVhHdwFutpPXWEGth5",
+     "name": "search_commits",
+     "content": "5cdeea9b1  2026-11-02  [Bugfix][KV Offload] Publish successful stores to lookup state (#64444)\n2b1f75c80  2026-10-25  [Bugfix][KV Offload] Treat failed secondary-tier stores as back-pressure (#61780)\n1757f6720  2026-10-25  [Bugfix][KV Offload] Treat an already-published fs block as stored (#61390)\n02653fa22  2026-10-14  [Bugfix][KV Offload] Fix inaccurate proportional store dropping (#59140)\n17e675965  2026-11-01  [KV Offload] Carry request context on raw stored events (#63695)\nffdf26702  2026-11-03  [Bugfix][KV Offload][P2P] Settle buffered terminal messages after disconnect (#64299)\n43067f6df  2026-11-03  [Bugfix][KV Offload] Preserve SWA null-page offsets after store retry (#65279)\ne2aabc8b1  2026-10-14  [Bugfix][KV Offload][P2P] Keep store pins and AbortAck until NIXL transfers stop (#59790)\na68dbbad0  2026-10-14  [Bugfix][KV Offload] Retain offload mappings after unsafe KVCR startup failure (#57500)\n8c8d25a96  2026-11-02  [Bugfix][KV Offload] Drain unfetched P2P stores before cache reset (#63988)"
+    },
+    {
+     "id": "toolu_0178zE6bcYXjbHk1wT5Dj47T",
+     "name": "show_commit",
+     "content": "commit fc8e08a2a\nmerged 2026-10-15T10:57:46+03:00\nauthor Sohom chakraborty\nsubject [Bugfix][KV Offload] Do not let mark_miss() flip a pending or in-flight async lookup probe (#59096)\n\nSigned-off-by: Sohom Chakraborty <16609933+sohom-cs@users.noreply.github.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: Kevin H. Luu <khluu000@gmail.com>\n\nfiles changed (3):\n  tests/v1/kv_offload/tiering/test_async_lookup.py\n  tests/v1/kv_offload/tiering/test_fs_tier.py\n  vllm/v1/kv_offload/tiering/async_lookup.py\n\ndiff of vllm/v1/kv_offload/tiering/async_lookup.py:\ndiff --git a/vllm/v1/kv_offload/tiering/async_lookup.py b/vllm/v1/kv_offload/tiering/async_lookup.py\nindex 4cb06e2a3..168a194cf 100644\n--- a/vllm/v1/kv_offload/tiering/async_lookup.py\n+++ b/vllm/v1/kv_offload/tiering/async_lookup.py\n@@ -220,12 +220,14 @@ class AsyncLookupManager(ABC):\n     def mark_miss(self, keys: Collection[OffloadKey]) -> None:\n         \"\"\"Force the cached verdict for ``keys`` to False after a failed load, so\n         the scheduler stops re-issuing the doomed promotion (livelock, #49176).\n-        Keys with no cached entry are skipped.\"\"\"\n+        Keys with no cached entry are skipped, and so are keys whose entry is\n+        a newer probe still PENDING or IN_FLIGHT: its own result will land,\n+        and forcing it to RESOLVED here would trip the phase asserts in\n+        flush() / drain_results() on the scheduler thread.\"\"\"\n         for key in keys:\n             state = self._lookup_state.get(key)\n-            if state is not None:\n+            if state is not None and state.phase is LookupPhase.RESOLVED:\n                 state.result = False\n-                state.phase = LookupPhase.RESOLVED\n \n     def cleanup(self, req_id: str) -> None:\n         \"\"\"Release request references, retaining in-flight lookups.\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_012wwKHAiPW9mt1XARH5Bjzy",
+     "name": "search_commits",
+     "args": {
+      "query": "async lookup absent verdict expire ttl freshness shared fs obj tier",
+      "after": "2026-10-14",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01S2HSK5kKxdjA5R9aH2ELLq",
+     "name": "search_commits",
+     "args": {
+      "query": "tiering lookup cross-instance writes absent cache",
+      "after": "2026-10-14",
+      "path": "vllm/v1/kv_offload/tiering",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 345,
+    "cache_creation_input_tokens": 1715,
+    "cache_read_input_tokens": 14202
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_012wwKHAiPW9mt1XARH5Bjzy",
+     "name": "search_commits",
+     "content": "5cdeea9b1  2026-11-02  [Bugfix][KV Offload] Publish successful stores to lookup state (#64444)\nfc8e08a2a  2026-10-15  [Bugfix][KV Offload] Do not let mark_miss() flip a pending or in-flight async lookup probe (#59096)\n503e4e16a  2026-10-25  [Bugfix][KV Offload] Catch async lookup iterator errors (#63126)\n821038729  2026-11-03  [Perf][KV Offload] Publish async lookup results per request group (#57474)\n17e675965  2026-11-01  [KV Offload] Carry request context on raw stored events (#63695)\nc2861f7f1  2026-10-20  [CI][KV Offload] Signal async lookup results once they can be drained (#62373)\n4a81a5097  2026-10-25  [Bugfix][KV Offload] Enable NIXL telemetry for the OBJ tier (#55576)\n85b52c9f5  2026-11-09  [Feature][KV Offload] Add RDMA-capable OBJ tier (#55855) (#56192)\n8c6e770a1  2026-10-26  [Bugfix][KV Offload][OBJ] Namespace object keys by blocks_per_chunk (#63655)\n1757f6720  2026-10-25  [Bugfix][KV Offload] Treat an already-published fs block as stored (#61390)"
+    },
+    {
+     "id": "toolu_01S2HSK5kKxdjA5R9aH2ELLq",
+     "name": "search_commits",
+     "content": "5cdeea9b1  2026-11-02  [Bugfix][KV Offload] Publish successful stores to lookup state (#64444)\nfc8e08a2a  2026-10-15  [Bugfix][KV Offload] Do not let mark_miss() flip a pending or in-flight async lookup probe (#59096)\n503e4e16a  2026-10-25  [Bugfix][KV Offload] Catch async lookup iterator errors (#63126)\n821038729  2026-11-03  [Perf][KV Offload] Publish async lookup results per request group (#57474)\n3f1bcfd82  2026-10-15  [Bugfix][KV Offload] Bound unanswered P2P lookup waits (#56836)\n491067f44  2026-10-29  [Bugfix][KV Offload][P2P] Fault a peer whose source WRITE stalls (#64251)\n963399729  2026-10-26  [KV Offload][P2P] Fail faster: per-mode load timeout, shorter abort-ack and lookup timeouts (#63781)\na1cfd2c1b  2026-10-28  [Bugfix][KV Offload][P2P] Retain unconfirmed source WRITEs across session teardown (#64250)\ne3883b7a7  2026-10-27  [KV Offload] Align KVCR cache recency with request prefixes (#60469)\nc5f8adc0b  2026-10-15  [KV Offload] Expose OffloadingManager.lock()/unlock() and service the tiering control plane off the scheduler thread (#58168)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01CHf8cNHcMXQ33BdS7pz2eu",
+     "name": "search_commits",
+     "args": {
+      "query": "fresh probe absent lookup not reused resolved False new request",
+      "after": "2026-10-14",
+      "path": "kv_offload",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 693,
+    "cache_creation_input_tokens": 1400,
+    "cache_read_input_tokens": 15917
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01CHf8cNHcMXQ33BdS7pz2eu",
+     "name": "search_commits",
+     "content": "fc8e08a2a  2026-10-15  [Bugfix][KV Offload] Do not let mark_miss() flip a pending or in-flight async lookup probe (#59096)\n821038729  2026-11-03  [Perf][KV Offload] Publish async lookup results per request group (#57474)\n503e4e16a  2026-10-25  [Bugfix][KV Offload] Catch async lookup iterator errors (#63126)\nc2861f7f1  2026-10-20  [CI][KV Offload] Signal async lookup results once they can be drained (#62373)\n5cdeea9b1  2026-11-02  [Bugfix][KV Offload] Publish successful stores to lookup state (#64444)\na5db4c9ff  2026-11-03  [KV Offload] Adapt to the new KVCR key adapter API (#65455)\ne1e77a279  2026-10-27  [Bugfix] Bound prefix cache reuse by the first requested prompt score (#60960)\n3f1bcfd82  2026-10-15  [Bugfix][KV Offload] Bound unanswered P2P lookup waits (#56836)\n963399729  2026-10-26  [KV Offload][P2P] Fail faster: per-mode load timeout, shorter abort-ack and lookup timeouts (#63781)\ne3883b7a7  2026-10-27  [KV Offload] Align KVCR cache recency with request prefixes (#60469)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_011kb9NWnjjSfv8C3PciAfPc",
+     "name": "submit",
+     "args": {
+      "pr_number": 64444,
+      "confidence": "low",
+      "reason": "No merged commit clearly implements the reported fix (a new request re-probing instead of inheriting a resolved absent verdict, or a TTL on absent verdicts). The closest is #64444, which changed absent-verdict invalidation in AsyncLookupManager (mark_present drops stale absent entries) and touches the same fs/obj tier managers, though it only covers this instance's own successful stores, not writes from other instances. Low confidence; the actual fix may fall outside the searchable window."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 443,
+    "cache_creation_input_tokens": 1179,
+    "cache_read_input_tokens": 17317
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011kb9NWnjjSfv8C3PciAfPc",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00522
+}

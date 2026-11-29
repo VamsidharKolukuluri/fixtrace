@@ -1,0 +1,214 @@
+{
+ "task_id": "issue:60791",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 64338,
+  "confidence": "medium",
+  "reason": "The report is a multi-issue sweep, so I picked the item that matches a specific fix. Item 8 describes PP stages disagreeing on running the FlashInfer attention warmup, causing a startup hang in pp_broadcast. PR #64338 (\"Flashinfer attention warmup deadlock under PP>1\", merged 2026-10-31) moves the warmup decision into a helper that all-reduces eligibility across PP ranks so every rank makes the same choice. Other items (e.g. #55297 for item 5) remain open or lack a matching merged fix, so this is a best match rather than a certain one."
+ },
+ "failed": null,
+ "seconds": 11.35,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01R87MLyXD5yz6pMBb4V9hac",
+     "name": "search_commits",
+     "args": {
+      "query": "kv_load_failure_policy recompute retry forever MooncakeStore",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01CyC6Hm2cDGD4TYv8kyqPDo",
+     "name": "search_commits",
+     "args": {
+      "query": "MiniMax M3 sparse attention prefill out of memory",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01Spm8e33DHYHvUku8MDX8z7",
+     "name": "search_commits",
+     "args": {
+      "query": "hybrid kv cache manager NIXL KV cache view partitioned regions",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 422,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4452
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01R87MLyXD5yz6pMBb4V9hac",
+     "name": "search_commits",
+     "content": "feb4cb019  2026-11-10  [Bugfix][Tests] Fix iteration-details recomputation test setup (#66744)\na1e212757  2026-10-29  [Bugfix][Rust Frontend] Rust vllm-bench accepts --max-concurrency 0 and hangs forever (Python rejects it since #54887) (#64390)\n0bfeb8d0e  2026-10-22  [Bugfix][Spec Decode] DFlash/DSpark no longer drop the last prefix-cache block (mamba align context recompute) (#54163)\n3199780ac  2026-11-05  [Feature][MooncakeStore] Add automatic deployment cache prefixes (#65160)\n8b9a4341d  2026-10-30  [Bugfix] Retry incomplete HTTP response bodies (#62674)\nf29cbad49  2026-11-06  [Bugfix] Do not retry safetensors metadata lookup in offline mode (#66012)\n876595275  2026-09-14  [CI/Build] Retry CPU image stream interruptions (#56597)\n38127f629  2026-10-19  [Multimodal][Docs] State that retried media downloads count toward the request budget (#62204)\nbc713cf8c  2026-10-09  [Bugfix]MooncakeConnect add query timeout and retry (#55923)\n764413559  2026-09-28  [Bugfix] Don't sync-police or retry FlashInfer all-reduce workspace creation in eager mode (#58498)"
+    },
+    {
+     "id": "toolu_01CyC6Hm2cDGD4TYv8kyqPDo",
+     "name": "search_commits",
+     "content": "644f05205  2026-11-05  [Perf][MiniMax-M3] Don't sync when building sparse-attention prefill metadata (#65883)\n8e26dec5f  2026-10-27  [Kernel][MiniMax-M3] Add Triton query-tiled sparse prefill tuned on Hopper (#57420)\n6a6f80479  2026-11-05  [Bugfix][MiniMax-M3.1] Reserve MSA Q8KV4 prefill workspace (#64856)\n2eb491e18  2026-10-11  [Perf][MiniMax-M3] MSA prefill attends with the E4M3 query; bump fmha_sm100 to 968061a (#60684)\n83252ea89  2026-09-09  [Performance][ROCm]  Integrate aiter indexer scoring and top-k kernels into MiniMax-M3 sparse attention path (#52664)\n3f550129e  2026-10-13  [Perf][Attention][MiniMax-M3] Select CUTLASS MSA by EAGLE3 decode shape (#55838)\n7566d83bd  2026-10-01  [Attention][MiniMax-M3] NVFP4 KV cache on the MSA sparse attention path (#59300)\nfe51194e2  2026-10-07  [Bugfix][MiniMax-M3] Fence decode indexer shared-memory stage reuse (#60194)\n87187154b  2026-11-07  [ROCm][Perf][MiniMax-M3.1] Emit the o_proj MXFP8 input from the NVFP4 sparse decode kernel (#65508)\n1664c4f44  2026-10-08  [Bugfix][MiniMax-M3] Guard sparse decode sentinel indices (#54597)"
+    },
+    {
+     "id": "toolu_01Spm8e33DHYHvUku8MDX8z7",
+     "name": "search_commits",
+     "content": "4ddc7aa40  2026-10-27  [KV Connector][NIXL] Read only a group's own regions in hybrid SSM transfers (#62317)\n8c0825090  2026-09-21  [Bugfix][NIXL] Fix DCP pulls across MLA cache regions (#57389)\na93c7fb73  2026-10-30  [Doc] Fix Case 4 math rendering in hybrid KV cache manager (#64188)\n2537629eb  2026-10-06  [Bugfix][KVConnector][NIXL] Size per-region replicate flags by each region's block count (#60107)\n31f173d26  2026-10-29  [Bugfix][NIXL] Dedup transfer regions by (base_addr, block_len) (#57662)\n8084f0624  2026-10-29  [Bugfix][KV Connector][NIXL] Fix Mamba region stride on block-outermost layouts (#64582)\n7020600b1  2026-10-15  [KV Connector][NIXL] Register packed MLA KV rows as a single region (#61074)\nfaacc1356  2026-09-29  [Perf][KV Connector][Mooncake] Pack hybrid/MLA KV into coalesced transfer regions (#57952)\n804e5377a  2026-09-16  [Bugfix][HiSparse][PD] Align region-mapped pulls across logical block sizes (#57077)\n48eb44b71  2026-10-06  [Bugfix][KVConnector][NIXL] Fix TP handshake test after per-region FA desc flags (#60157)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01NUEvmH4Cok4Jr6gu3DXqfp",
+     "name": "search_commits",
+     "args": {
+      "query": "OffloadingConnector hybrid kv cache manager reload CPU offload",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01XDmcT39JaNCG5GCHnzumi4",
+     "name": "search_commits",
+     "args": {
+      "query": "NVFP4 KV cache non-causal attention DSpark speculative",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01HcWsatJo8jsdxsPrq1FHnV",
+     "name": "search_commits",
+     "args": {
+      "query": "pipeline parallel attention warmup pp_broadcast flashinfer autotune",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 429,
+    "cache_creation_input_tokens": 2126,
+    "cache_read_input_tokens": 4452
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01NUEvmH4Cok4Jr6gu3DXqfp",
+     "name": "search_commits",
+     "content": "07b755346  2026-09-10  [Feature][SimpleCPU] Load fine-grained hybrid prefix hits (#54736)\nfa3b9d137  2026-10-29  [Bugfix][AMD] A GPU-CPU KV transfer fault in OffloadingConnector takes the engine down instead of degrading the cache. (#52838)\nf12fe10c5  2026-09-16  [Bugfix][KV Offload] Track cache recency once per request (#51787)\na93c7fb73  2026-10-30  [Doc] Fix Case 4 math rendering in hybrid KV cache manager (#64188)\n18f8f9602  2026-10-04  [Bugfix][KV Offload] Release pending CPU lookup pins on cache reset (#59862)\n921ed7fa1  2026-10-25  [Bugfix][KV Offload] Reset a resumed streaming session's block table in OffloadingConnector and SimpleCPUOffloadConnector (#60810)\n5b06b5f8e  2026-10-26  [Metrics][KV Offload] Fill vllm:kv_offload_config_info with the CPU cache capacity (#53902)\n5d55ef159  2026-11-01  [KV Offload] Remove unused touch from CachePolicy and OffloadingManager (#63900)\n138d137b5  2026-09-09  [Refactor][kv_offload]: rename `block`\u2192`chunk` (#52615)\ne113018f5  2026-10-26  [Bugfix][KV Offload] Preserve running request prefixes across LRU store batches (#61050)"
+    },
+    {
+     "id": "toolu_01XDmcT39JaNCG5GCHnzumi4",
+     "name": "search_commits",
+     "content": "9367d8b96  2026-10-07  [Bugfix][MLA] Scope DSpark non-causal capability to builder layers (#57992)\n80447d276  2026-09-17  [Bugfix][DSv4.1] Fix FlashInfer DSpark non-causal attention (#57432)\n09109f962  2026-11-06  [Spec Decode] DSpark: sliding-window MLA draft layers (#63795)\n927c87b34  2026-09-26  [PCP][DCP] Support DCP target model with non-DCP Dspark (#56723)\nfff10d207  2026-10-08  [Attention] Allow an NVFP4 KV cache on SM90 with fa2 (#60620)\n554340f3d  2026-10-07  [Attention] Support NVFP4 KV cache on SM8x and SM12x with FlashInfer (#46963)\n9bd074a99  2026-10-09  [Attention] Decode an NVFP4 KV cache with XQA on SM12x (#60452)\n741584f8c  2026-10-27  [Bugfix][MLA] Gather nvfp4_ds_mla chunked-context KV with the NVFP4 kernel (#58744)\n35dc27307  2026-09-15  [ROCm][Spec Decode] Add Aiter MLA decode support non-causal draft block (#55966)\n94d146292  2026-09-28  [Bugfix][Kimi-K3] Refresh DSpark context KV cache pointers after the KV cache is re-bound (#58814)"
+    },
+    {
+     "id": "toolu_01HcWsatJo8jsdxsPrq1FHnV",
+     "name": "search_commits",
+     "content": "71c20f73f  2026-10-17  [FlashInfer] Migrate autotune warmup to flashinfer.autotune_v2 managed cache (#55671)\n4e5ffda19  2026-09-17  [Bugfix] Isolate supplemental FlashInfer BF16 autotuning (#57285)\nfba462e00  2026-10-07  [Bugfix]Fix FlashInfer warmup crash: autotune(tuning_buckets=...) must round M up, not down (Invalid MXFP8 split-K tactic with spec-decode) (#58165)\n3403e0f17  2026-10-06  [Bugfix] Persist FlashInfer autotune cache per rank to fix the rank-0-only cache-hit deadlock (#57635)\n42f0c17ea  2026-10-01  [Bugfix][PP][Spec Decode] MiniMax-M3 EAGLE3 aux-state relay at PP > 1 and per-stage FlashInfer autotune (#57197)\nf2376cdc4  2026-10-10  [Fast Start] Preload the FlashInfer autotune table on the weight cache daemon (#60085)\n7c9042c05  2026-10-17  [Bugfix][MRV2] Fix speculative warmup deadlock with pipeline parallelism (#62129)\n72a340466  2026-11-01  [Bugfix][DSv4.1] Autotune the sparse indexer's wq_b GEMM (#60543)\n816173ca9  2026-10-08  [Kernel] Remove WAR for LL CuTeDSL BF16 GEMM (#60434)\n4aba9bf3a  2026-10-31  [Bugfix] Flashinfer attention warmup deadlock under PP>1 (#64338)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_015RtHefc5UVzE8cMD8qa1XK",
+     "name": "search_commits",
+     "args": {
+      "query": "FlashInfer non-causal attention is not supported with NVFP4 KV cache",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01HAKPSKXFGZL4nFZyHH114F",
+     "name": "show_commit",
+     "args": {
+      "ref": "4aba9bf3a"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 372,
+    "cache_creation_input_tokens": 2146,
+    "cache_read_input_tokens": 6578
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_015RtHefc5UVzE8cMD8qa1XK",
+     "name": "search_commits",
+     "content": "554340f3d  2026-10-07  [Attention] Support NVFP4 KV cache on SM8x and SM12x with FlashInfer (#46963)\n80447d276  2026-09-17  [Bugfix][DSv4.1] Fix FlashInfer DSpark non-causal attention (#57432)\nfff10d207  2026-10-08  [Attention] Allow an NVFP4 KV cache on SM90 with fa2 (#60620)\n9bd074a99  2026-10-09  [Attention] Decode an NVFP4 KV cache with XQA on SM12x (#60452)\n35dc27307  2026-09-15  [ROCm][Spec Decode] Add Aiter MLA decode support non-causal draft block (#55966)\n9367d8b96  2026-10-07  [Bugfix][MLA] Scope DSpark non-causal capability to builder layers (#57992)\n741584f8c  2026-10-27  [Bugfix][MLA] Gather nvfp4_ds_mla chunked-context KV with the NVFP4 kernel (#58744)\nc843f0cab  2026-09-23  [Bugfix][SM120][MLA] Support NoPE sparse MLA (GLM-5.3-Flash) on the FlashInfer SM120 backend (#55277)\ne8a53a55e  2026-10-05  [Bugfix][Attention] Support int4_per_token_head on non-power-of-two head sizes (#56198)\n927c87b34  2026-09-26  [PCP][DCP] Support DCP target model with non-DCP Dspark (#56723)"
+    },
+    {
+     "id": "toolu_01HAKPSKXFGZL4nFZyHH114F",
+     "name": "show_commit",
+     "content": "commit 4aba9bf3a\nmerged 2026-10-31T11:24:04-04:00\nauthor yzong-rh\nsubject [Bugfix] Flashinfer attention warmup deadlock under PP>1 (#64338)\n\nSigned-off-by: Yifan Zong <yzong@redhat.com>\nCo-authored-by: Tyler Michael Smith <tlrmchlsmth@gmail.com>\nCo-authored-by: Roberto L. Castro <38211239+LopezCastroRoberto@users.noreply.github.com>\n\nfiles changed (2):\n  tests/model_executor/test_attention_warmup.py\n  vllm/model_executor/warmup/kernel_warmup.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01QDyAzJTXgNA5gbwLad1xsR",
+     "name": "show_commit",
+     "args": {
+      "ref": "4aba9bf3a",
+      "diff_path": "vllm/model_executor/warmup/kernel_warmup.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 315,
+    "cache_creation_input_tokens": 1197,
+    "cache_read_input_tokens": 8724
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01QDyAzJTXgNA5gbwLad1xsR",
+     "name": "show_commit",
+     "content": "commit 4aba9bf3a\nmerged 2026-10-31T11:24:04-04:00\nauthor yzong-rh\nsubject [Bugfix] Flashinfer attention warmup deadlock under PP>1 (#64338)\n\nSigned-off-by: Yifan Zong <yzong@redhat.com>\nCo-authored-by: Tyler Michael Smith <tlrmchlsmth@gmail.com>\nCo-authored-by: Roberto L. Castro <38211239+LopezCastroRoberto@users.noreply.github.com>\n\nfiles changed (2):\n  tests/model_executor/test_attention_warmup.py\n  vllm/model_executor/warmup/kernel_warmup.py\n\ndiff of vllm/model_executor/warmup/kernel_warmup.py:\ndiff --git a/vllm/model_executor/warmup/kernel_warmup.py b/vllm/model_executor/warmup/kernel_warmup.py\nindex 7cb197a4b..b11a3331b 100644\n--- a/vllm/model_executor/warmup/kernel_warmup.py\n+++ b/vllm/model_executor/warmup/kernel_warmup.py\n@@ -59,6 +59,46 @@ logger = init_logger(__name__)\n _LL_BF16_WARMUP_M_RANGE = range(1, 17)\n \n \n+def _warmup_flashinfer_attention(worker: \"Worker\") -> None:\n+    from vllm.distributed.parallel_state import get_pp_group\n+\n+    # Only warmup if the model has FlashInfer attention groups\n+    # and is not a pooling model\n+    def _is_flashinfer_backend(backend):\n+        try:\n+            return backend.get_name() == \"FLASHINFER\"\n+        except NotImplementedError:\n+            return False\n+\n+    check = any if worker.use_v2_model_runner else all\n+    local_flashinfer_warmup = (\n+        not worker.model_runner.is_pooling_model\n+        and bool(worker.model_runner.attn_groups)\n+        and check(\n+            _is_flashinfer_backend(group.backend)\n+            for groups in worker.model_runner.attn_groups\n+            for group in groups\n+        )\n+    )\n+    # The mixed warmup uses worker.execute_model, which participates in PP\n+    # send/recv operations. Every PP rank must make the same warmup decision.\n+    pp_group = get_pp_group()\n+    eligible_pp_ranks = int(local_flashinfer_warmup)\n+    if pp_group.world_size > 1:\n+        eligibility = torch.tensor([eligible_pp_ranks], dtype=torch.int32, device=\"cpu\")\n+        pp_group.cpu_all_reduce_(eligibility)\n+        eligible_pp_ranks = int(eligibility.item())\n+\n+    if worker.use_v2_model_runner:\n+        should_warmup = eligible_pp_ranks > 0\n+    else:\n+        should_warmup = eligible_pp_ranks == pp_group.world_size\n+\n+    if should_warmup:\n+        logger.info_once(\"Warming up FlashInfer attention.\")\n+        mixed_batch_attention_warmup(worker)\n+\n+\n def _ll_bf16_router_shapes_from_model(\n     model: torch.nn.Module,\n ) -> tuple[tuple[int, int], ...]:\n@@ -296,29 +336,7 @@ def kernel_warmup(worker: \"Worker\", *, process_local_only: bool = False):\n     elif has_flashinfer() and current_platform.has_device_capability(90):\n         flashinfer_autotune(worker.model_runner)\n \n-    # FlashInfer attention warmup\n-    # Only warmup if the model has FlashInfer attention groups\n-    # and is not a pooling model\n-    def _is_flashinfer_backend(backend):\n-        try:\n-            return backend.get_name() == \"FLASHINFER\"\n-        except NotImplementedError:\n-            return False\n-\n-    if (\n-        not worker.model_runner.is_pooling_model\n-        and worker.model_runner.attn_groups\n-        # NOTE: This should be `any` instead of `all` but other hybrid attention\n-        # backends don't support this dummy run. Once we remove\n-        # `build_for_cudagraph_capture`, we can change it to `any`.\n-        and all(\n-            _is_flashinfer_backend(group.backend)\n-            for groups in worker.model_runner.attn_groups\n-            for group in groups\n-        )\n-    ):\n-        logger.info_once(\"Warming up FlashInfer attention.\")\n-        mixed_batch_attention_warmup(worker)\n+    _warmup_flashinfer_attention(worker)\n \n \n def _flashinfer_autotune_skip_ops(runner: \"GPUModelRunner\") -> set[str] | None:\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01NF4wNuMzamrfKeDeSVXmc2",
+     "name": "submit",
+     "args": {
+      "pr_number": 64338,
+      "confidence": "medium",
+      "reason": "The report is a multi-issue sweep, so I picked the item that matches a specific fix. Item 8 describes PP stages disagreeing on running the FlashInfer attention warmup, causing a startup hang in pp_broadcast. PR #64338 (\"Flashinfer attention warmup deadlock under PP>1\", merged 2026-10-31) moves the warmup decision into a helper that all-reduces eligibility across PP ranks so every rank makes the same choice. Other items (e.g. #55297 for item 5) remain open or lack a matching merged fix, so this is a best match rather than a certain one."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 343,
+    "cache_creation_input_tokens": 1958,
+    "cache_read_input_tokens": 9921
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01NF4wNuMzamrfKeDeSVXmc2",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00221
+}

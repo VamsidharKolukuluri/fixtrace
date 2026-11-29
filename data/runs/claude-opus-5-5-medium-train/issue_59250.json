@@ -1,0 +1,80 @@
+{
+ "task_id": "issue:59250",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 59257,
+  "confidence": "high",
+  "reason": "The commit subject matches the suggested fix exactly: it gates the Kimi-K3 KDA warmup on sys.modules so other models never import Kimi code. It was merged two days after the report."
+ },
+ "failed": null,
+ "seconds": 4.83,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_0121nutVzcMyLtgNtbfuuaTA",
+     "name": "search_commits",
+     "args": {
+      "query": "kimi_k3 warmup avoid import non-Kimi models _get_kda_layer"
+     }
+    },
+    {
+     "id": "toolu_01TA4rx3Guo82kswCdxZpVNx",
+     "name": "file_history",
+     "args": {
+      "path": "kernel_warmup.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 128,
+    "cache_creation_input_tokens": 4433,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0121nutVzcMyLtgNtbfuuaTA",
+     "name": "search_commits",
+     "content": "08d77cad7  2026-10-01  [Bugfix] Gate Kimi-K3 KDA warmup on sys.modules to skip Kimi import for non-Kimi models (#59257)\n687c607fa  2026-11-06  [Quantization] Avoid importing humming when resolving quantization configs (#65955)\n396c5a563  2026-09-02  [Bugfix] Lazy-import FlashInfer PCIe IPC all-reduce in kernel_warmup (#54869)\n3dc7a68ce  2026-09-07  [Perf] Extend Qwen Triton warmup to avoid first-request latency spikes (#54797)\n604b96164  2026-10-29  [Bugfix] Avoid eager torch.compile in Kimi K2.5 vision helper (#53011)\na566ea7e8  2026-09-01  [Perf] Avoid more h2d copies from non-pinned tensors (#54660)\n16328c7a7  2026-09-05  [Perf] Kimi K3 nvfp4 Align in_proj weights by 128 to avoid elementwise copy (#55242)\nae96354d8  2026-11-05  [ROCm][Perf] Kimi-K3 prefill GEMMs on AITER tuned kernels (#63730)\n86aca6619  2026-09-10  [Kimi K3 Perf] Avoid KDA mixed-batch gather/scatter, 5.2%~7.7% E2E Throughput Improvement (#56159)\n28e92eeff  2026-10-16  [ROCm][Perf][Kimi-K3] Use AITER Gluon chunk_kda for KDA prefill (#59552)"
+    },
+    {
+     "id": "toolu_01TA4rx3Guo82kswCdxZpVNx",
+     "name": "file_history",
+     "content": "No commits in the window changed 'kernel_warmup.py'. Check the path with find_files."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_019VGrPsJkaBbTN33YFyDxM2",
+     "name": "submit",
+     "args": {
+      "pr_number": 59257,
+      "confidence": "high",
+      "reason": "The commit subject matches the suggested fix exactly: it gates the Kimi-K3 KDA warmup on sys.modules so other models never import Kimi code. It was merged two days after the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 156,
+    "cache_creation_input_tokens": 777,
+    "cache_read_input_tokens": 4433
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_019VGrPsJkaBbTN33YFyDxM2",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03264
+}

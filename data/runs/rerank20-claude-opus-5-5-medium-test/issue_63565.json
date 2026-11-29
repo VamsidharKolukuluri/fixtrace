@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:63565",
+ "answer": {
+  "pr_number": 63566
+ },
+ "raw": "PR #63566 is the fix. It was merged on 2026-10-29, after the report was filed. Its subject matches the proposed change exactly: pinning a shared-prefix junction when a sparse group cuts the offload hit. It also touches the file named in the report, `offloading/scheduler.py`.\n\nPR: 63566",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 5144,
+    "output_tokens": 106
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.0227
+}

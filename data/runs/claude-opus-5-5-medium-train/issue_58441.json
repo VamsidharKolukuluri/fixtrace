@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:58441",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 58489,
+  "confidence": "high",
+  "reason": "Title matches exactly: keeps pinned PLE prefetch ids out of the CUDA graph pool, merged 2 days after report."
+ },
+ "failed": null,
+ "seconds": 3.85,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01AiNhqUs48QJQBKMzjpxDGv",
+     "name": "search_commits",
+     "args": {
+      "query": "PLE pinned host prefetch gathered_ids persistent buffer",
+      "path": "qwen4_exp"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 97,
+    "cache_creation_input_tokens": 2486,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01AiNhqUs48QJQBKMzjpxDGv",
+     "name": "search_commits",
+     "content": "91dab0eb7  2026-09-30  [ROCm][Perf] Allocate the pinned PLE prefetch buffer lazily (#58797)\n48d8880d0  2026-09-25  [Bugfix][Qwen4Exp] Keep pinned PLE prefetch ids out of the CUDA graph pool (#58489)\nb0b23a48d  2026-10-06  [Bugfix] Fix Qwen4Exp FP8 PLE pinned lookup kernel failing to compile below SM89 (#60142)\n1e300895a  2026-09-02  [Qwen4] validate FP8 PLE weight scale after loading (#54722)\nd4d703caf  2026-09-03  [Bugfix][Model] Fix FP8 PLE loading in mixed ModelOpt checkpoints (#54882)\n28e605fb3  2026-09-05  [Bugfix][Qwen4Exp] fix state index strides in fused PLE conv (#55375)\n4d7230955  2026-11-05  [Perf][Qwen4Exp] Route the PLE shard copy through copy_weight_ (#65692)\n20b52e9f5  2026-09-28  [Perf][Qwen3.8] Reduce PLE metadata construction overhead (#58114)\nf870b9297  2026-09-02  [Qwen3.8-Flash-Next] Fuse Qwen4Exp PLE kernels (#54517)\ne2414ec1d  2026-10-08  [ROCm][Qwen4Exp] Use fused PLE Triton kernels on the AMD backend (#60021)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01XLv8qi9fXM1BvfNSsUocQi",
+     "name": "submit",
+     "args": {
+      "pr_number": 58489,
+      "confidence": "high",
+      "reason": "Title matches exactly: keeps pinned PLE prefetch ids out of the CUDA graph pool, merged 2 days after report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 138,
+    "cache_creation_input_tokens": 640,
+    "cache_read_input_tokens": 2486
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01XLv8qi9fXM1BvfNSsUocQi",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02085
+}

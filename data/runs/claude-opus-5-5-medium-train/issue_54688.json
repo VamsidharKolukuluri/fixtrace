@@ -1,0 +1,216 @@
+{
+ "task_id": "issue:54688",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 55272,
+  "confidence": "high",
+  "reason": "The RFC asks to remove the torch.compile dependency from the Qwen3.8-Flash-Next NVIDIA path, and commit d9105ea80 \"[Qwen3.8-Flash-Next] Remove torch.compile for NVIDIA implementation (#55272)\", merged 2026-09-06, touches vllm/models/qwen4_exp/nvidia. Matched on the title; the diff was not opened."
+ },
+ "failed": null,
+ "seconds": 15.7,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01ViS1bs283NAoYfuweaSijh",
+     "name": "search_commits",
+     "args": {
+      "query": "Qwen4Exp remove torch.compile support_torch_compile"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 112,
+    "cache_creation_input_tokens": 4491,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01ViS1bs283NAoYfuweaSijh",
+     "name": "search_commits",
+     "content": "32c42c4f2  2026-08-03  [UX] remove torch compile warning when using breakable cudagraph (#50750)\nb0b23a48d  2026-10-06  [Bugfix] Fix Qwen4Exp FP8 PLE pinned lookup kernel failing to compile below SM89 (#60142)\nd5ee30931  2026-09-30  [UX] Tag torch.compile log lines with the component being compiled (#48133)\ncb4f016c5  2026-09-29  [Bugfix] Fix standalone torch.compile cache loading after relocation (#52142)\nb39f760cc  2026-09-28  [torch.compile] Canonicalize functionalized split slices for fusion pa\u2026 (#57299)\n653ebb52d  2026-08-08  Add torch compile for qwen3_vl encoder (#40116)\n0ca531ba6  2026-10-20  [Perf][Model] Support torch.compile for the PaddleOCR-VL vision encoder (#61838)\n613ab20f7  2026-09-08  [Model] Enable torch.compile for Sarvam MLA (#55817)\n0d3ede3e3  2026-09-03  [Bugfix][Model] Enable torch.compile for StableLM (#54969)\nda55494a1  2026-09-03  docs: note that enforce_eager also disables torch.compile (#55271)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01JUR9RnEbK6CYy9C24G6Nsv",
+     "name": "file_history",
+     "args": {
+      "path": "qwen4_exp",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 75,
+    "cache_creation_input_tokens": 576,
+    "cache_read_input_tokens": 4491
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01JUR9RnEbK6CYy9C24G6Nsv",
+     "name": "file_history",
+     "content": "No commits in the window changed 'qwen4_exp'. Check the path with find_files."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Fv678QU6SwUHcZ6FV8hrLr",
+     "name": "find_files",
+     "args": {
+      "pattern": "*qwen4*"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 54,
+    "cache_creation_input_tokens": 108,
+    "cache_read_input_tokens": 5067
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Fv678QU6SwUHcZ6FV8hrLr",
+     "name": "find_files",
+     "content": "csrc/qwen4_exp/hc_up_gate_mix.cu\ntests/evals/qwen4_exp/README.md\ntests/evals/qwen4_exp/__init__.py\ntests/evals/qwen4_exp/configs/Qwen3.8-Flash-Next-FP8-rocm.yaml\ntests/evals/qwen4_exp/configs/Qwen3.8-Flash-Next-FP8.yaml\ntests/evals/qwen4_exp/configs/models-b200.txt\ntests/evals/qwen4_exp/configs/models-h200.txt\ntests/evals/qwen4_exp/configs/models-rocm.txt\ntests/evals/qwen4_exp/conftest.py\ntests/evals/qwen4_exp/test_accuracy.py\ntests/models/qwen4_exp/__init__.py\ntests/models/qwen4_exp/test_config.py\ntests/models/qwen4_exp/test_hc_ops.py\ntests/models/qwen4_exp/test_hc_ops_amd.py\ntests/models/qwen4_exp/test_mega_moe.py\ntests/models/qwen4_exp/test_ple.py\ntests/models/qwen4_exp/test_qsa_amd.py\ntests/models/qwen4_exp/test_qsa_prepare.py\ntests/models/qwen4_exp/test_qsa_prepare_amd.py\ntests/models/qwen4_exp/test_qsa_reference.py\ntests/models/qwen4_exp/test_tpsp.py\nvllm/model_executor/warmup/qwen4_exp_qsa_warmup.py\nvllm/models/qwen4_exp/__init__.py\nvllm/models/qwen4_exp/amd/__init__.py\nvllm/models/qwen4_exp/amd/hyperconnection.py\nvllm/models/qwen4_exp/amd/low_latency_gemm.py\nvllm/models/qwen4_exp/amd/model.py\nvllm/models/qwen4_exp/amd/model_state.py\nvllm/models/qwen4_exp/amd/mtp.py\nvllm/models/qwen4_exp/amd/ops/__init__.py\nvllm/models/qwen4_exp/amd/ops/hc.py\nvllm/models/qwen4_exp/amd/ops/qsa.py\nvllm/models/qwen4_exp/amd/ops/qsa_prepare.py\nvllm/models/qwen4_exp/amd/ops/sequence_parallel.py\nvllm/models/qwen4_exp/amd/ple_layer.py\nvllm/models/qwen4_exp/amd/qsa.py\nvllm/models/qwen4_exp/amd/qsa_indexer.py\nvllm/models/qwen4_exp/common/__init__.py\nvllm/models/qwen4_exp/common/hyperconnection.py\nvllm/models/qwen4_exp/common/ngram_embedding.py\n... 26 more"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01RbK1pF36efxpf9jjMiqNWk",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/models/qwen4_exp",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 81,
+    "cache_creation_input_tokens": 1064,
+    "cache_read_input_tokens": 5175
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01RbK1pF36efxpf9jjMiqNWk",
+     "name": "file_history",
+     "content": "931a0d5ba  2026-11-10  [Model][Core] Share the CPU-offloaded Qwen4Exp PLE table across co-located DP replicas (#60390)\n8f2ba935a  2026-11-09  [Perf][Qwen4Exp] Faster QSA kernel for large fp8 batches on Blackwell (#66512)\ne19e540a9  2026-11-09  [Bugfix][Qwen3.5] Replace FlashInfer GemmaRMSNorm JIT with Triton for arch<sm80 (#66289)\n000a53c27  2026-11-09  [Bugfix][Qwen4Exp] Exclude the HC padding shard from the loaded-shard check (#66461)\n5ea76f99b  2026-11-09  [Model][Qwen4Exp] Run routed experts on DeepGEMM MegaMoE (MXFP8 or MXFP4) (#64315)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\nc6b2d6ecb  2026-11-08  [Bugfix][ROCm] Pad Qwen4Exp PLE n-gram inputs for piecewise CUDA graph replays (#62675)\nc2bc94918  2026-11-05  [Bugfix] Honor checkpoint FP8 KV scales in Qwen4Exp QSA (#65812)\n83fcf52ec  2026-11-05  [Perf][Qwen4Exp] Fuse HyperConnection up projection and gate mix for long prefills (#64898)\n4d7230955  2026-11-05  [Perf][Qwen4Exp] Route the PLE shard copy through copy_weight_ (#65692)\n9b34fec74  2026-11-04  [Bugfix][ROCm][Qwen4Exp] Remap Quark layer names for the MTP draft model (#61770)\n9a56d4fec  2026-11-04  [Perf][Qwen4Exp] Share the QSA top-k buffer across layers (#65619)\n9b14bef3b  2026-11-03  [Bugfix][Kernel] Fix cooperative top-k dispatch on SM110 (#56102)\n900b8b08e  2026-10-31  [Perf][Qwen3.8] Add SM103 skinny GEMM plans for TP=1 (#64650)\n58f245c69  2026-10-31  [Kernel] Qwen4Exp: compute HyperConnection and PLE gate row offsets in int64 (#64820)\nb44a48cef  2026-10-30  [Qwen4Exp] PLE disk offload (#59958)\nd492ee786  2026-10-30  [Qwen4Exp] Remove FlashAttention dependency and standardize QSA naming (#64110)\n3765000a3  2026-10-29  [Perf][Qwen3.8] Add SM100 skinny GEMM plans for TP=1 (#64482)\n45fd60d4d  2026-10-28  [ROCm][Qwen4Exp] Enable fp8 KV and indexer caches on the AMD QSA path (#61529)\naf4db2a67  2026-10-28  [Quantization] Enable per-layer fused shared expert selection (#61457)\na91a1d06b  2026-10-27  [Bugfix][Model] Qwen3.8-Flash-Next: load checkpoints with quantized q/k/v and a BF16 QSA indexer (#62318)\n90309f6b7  2026-10-27  [Bugfix][Qwen4Exp] Reserve QSA indexer prefill workspace during memory profiling (#60490)\n5c1eb11cb  2026-10-27  [Bugfix] Allow pipeline parallelism for Qwen4Exp PLE models and their MTP drafter (#60234)\n00b6c4c56  2026-10-26  [ROCm] Octave KV (`ROCM_OCTAVE`): native 3-bit KV cache backend for AMD GPUs (#59774)\n168a86ab8  2026-10-22  [Multimodal] Skip encoder towers on later PP stages under V2 (#60238)\nbc01c0692  2026-10-20  [Perf][Qwen4Exp] Internal prefill checkpoints for the PLE short conv (#61601)\n9499c949b  2026-10-20  [Quantizaiton][Feature] Pluggable KV Cache Data Types (#52670)\n494663940  2026-10-18  [Qwen4Exp] Clean up HC and PLE implementations for Qwen3.8-Flash-Next (#61454)\n29345f42a  2026-10-15  [ROCm][Qwen4Exp] Support HC and MoE sequence parallelism on ROCm (#61471)\n77154ca61  2026-10-14  [Perf][Model][Qwen4Exp] QSA: decode four FP8 e4m3 bytes per register below sm_89 (#60992)\n4e0681ed5  2026-10-14  [Quantization] Support packed NVFP4 Qwen4Exp PLE embeddings (#56273)\n96fc2da31  2026-10-13  [Perf][Qwen4Exp] Add SM121 TP=2 merged QSA projection plans (#61437)\nbc3ddb198  2026-10-13  [Model][Qwen4Exp] FP8 QSA main KV cache on Ampere (sm_80, sm_86) (#60602)\nc75cb63cd  2026-10-12  [Qwen4Exp] support Sequence Parallelism for Qwen3.8-Flash-Next (#56322)\na98247ab4  2026-10-10  [Model] Drop the 4x M-RoPE cache headroom for Qwen3-VL, Qwen3.5 and Qwen3.8 (#59853)\n81c993658  2026-10-09  [ROCm][Perf] Fuse main QK-norm/RoPE/gate and KV-cache write into the AMD QSA prepare launch (#59732)\n82e89e994  2026-10-09  [Perf][Qwen4Exp] Retune H200 M=4 merged QSA LL-GEMM plan (#60776)\n240785b82  2026-10-08  [Bugfix] Keep the GLM-5.3 kpool tail and Qwen4 QSA ring out of the null block (#59528)\ne2414ec1d  2026-10-08  [ROCm][Qwen4Exp] Use fused PLE Triton kernels on the AMD backend (#60021)\nd9503dc50  2026-10-07  [Bugfix][Qwen4Exp] Derive the QSA head_dim from the unsharded head count (#59945)\n... 46 older commits not shown"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Di1ynyENCXy2Csw9J4cqKg",
+     "name": "search_commits",
+     "args": {
+      "query": "Qwen4Exp drop support_torch_compile NVIDIA eager custom ops",
+      "path": "vllm/models/qwen4_exp",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 131,
+    "cache_creation_input_tokens": 2363,
+    "cache_read_input_tokens": 6239
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Di1ynyENCXy2Csw9J4cqKg",
+     "name": "search_commits",
+     "content": "fd4a15126  2026-09-04  [Kernel] Reuse Qwen4Exp HC combine-norm for MTP input (#54687)\nd6cce94fd  2026-09-28  [Perf][Qwen4Exp] Fuse HC down projection and SiLU on NVIDIA (#58957)\n7bbce752b  2026-09-17  [Perf][Model] Qwen4Exp QSA: sm_90 tuning table for _select_config (#57273)\nbc3ddb198  2026-10-13  [Model][Qwen4Exp] FP8 QSA main KV cache on Ampere (sm_80, sm_86) (#60602)\n58f245c69  2026-10-31  [Kernel] Qwen4Exp: compute HyperConnection and PLE gate row offsets in int64 (#64820)\n8f2ba935a  2026-11-09  [Perf][Qwen4Exp] Faster QSA kernel for large fp8 batches on Blackwell (#66512)\ndff1bde84  2026-09-16  [Model] Qwen4Exp: fp8_e4m3 main KV cache on the QSA path (#55557)\n28e605fb3  2026-09-05  [Bugfix][Qwen4Exp] fix state index strides in fused PLE conv (#55375)\n77154ca61  2026-10-14  [Perf][Model][Qwen4Exp] QSA: decode four FP8 e4m3 bytes per register below sm_89 (#60992)\nf870b9297  2026-09-02  [Qwen3.8-Flash-Next] Fuse Qwen4Exp PLE kernels (#54517)\n000a53c27  2026-11-09  [Bugfix][Qwen4Exp] Exclude the HC padding shard from the loaded-shard check (#66461)\n042ab0305  2026-10-05  [Perf][Qwen4Exp] Merge QSA QKVG and indexer QK projections (#59533)\n83fcf52ec  2026-11-05  [Perf][Qwen4Exp] Fuse HyperConnection up projection and gate mix for long prefills (#64898)\n494663940  2026-10-18  [Qwen4Exp] Clean up HC and PLE implementations for Qwen3.8-Flash-Next (#61454)\n9a56d4fec  2026-11-04  [Perf][Qwen4Exp] Share the QSA top-k buffer across layers (#65619)\ne2414ec1d  2026-10-08  [ROCm][Qwen4Exp] Use fused PLE Triton kernels on the AMD backend (#60021)\n90309f6b7  2026-10-27  [Bugfix][Qwen4Exp] Reserve QSA indexer prefill workspace during memory profiling (#60490)\n82e89e994  2026-10-09  [Perf][Qwen4Exp] Retune H200 M=4 merged QSA LL-GEMM plan (#60776)\n96fc2da31  2026-10-13  [Perf][Qwen4Exp] Add SM121 TP=2 merged QSA projection plans (#61437)\nc2bc94918  2026-11-05  [Bugfix] Honor checkpoint FP8 KV scales in Qwen4Exp QSA (#65812)\nd9503dc50  2026-10-07  [Bugfix][Qwen4Exp] Derive the QSA head_dim from the unsharded head count (#59945)\nf590eb244  2026-10-02  [Perf][Qwen4Exp] Add SM121 TP=1 skinny-GEMM plans (#59753)\n191cecd51  2026-09-01  [Kernel][Qwen] Add Hopper LL-GEMM tuning table for Qwen4Exp (#54560)\n4ed438b79  2026-10-01  [Perf][Qwen4Exp] Add SM100 low-latency decode GEMM plans (#59214)\n4ff028d77  2026-10-05  [Bugfix][Qwen4Exp] Honor --kv-cache-dtype-skip-layers in QSA attention (#60023)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01WEq3ynRjEw4zfYjdtcaHcV",
+     "name": "search_commits",
+     "args": {
+      "query": "compile cudagraph Qwen3.8-Flash-Next",
+      "path": "vllm/models/qwen4_exp/nvidia",
+      "limit": 25
+     }
+    },
+    {
+     "id": "toolu_01Ro6LzXynyepgv4nwH3r3ja",
+     "name": "show_commit",
+     "args": {
+      "ref": "61454"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 214,
+    "cache_creation_input_tokens": 1517,
+    "cache_read_input_tokens": 8602
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01WEq3ynRjEw4zfYjdtcaHcV",
+     "name": "search_commits",
+     "content": "7a877ae34  2026-09-27  [Qwen3.8-Flash-Next] Avoid memory fragmentation in QSA indexer logits workspace (#57105)\na91a1d06b  2026-10-27  [Bugfix][Model] Qwen3.8-Flash-Next: load checkpoints with quantized q/k/v and a BF16 QSA indexer (#62318)\nd9105ea80  2026-09-06  [Qwen3.8-Flash-Next] Remove torch.compile for NVIDIA implementation (#55272)\na5c9179e7  2026-09-04  [Qwen3.8-Flash-Next] Compact indexer logits workspace to improve prefill efficiency (#54915)\n94e26dd3d  2026-09-07  [Qwen3.8-Flash-Next] Support FP8 indexer cache for QSA (#54890)\nf870b9297  2026-09-02  [Qwen3.8-Flash-Next] Fuse Qwen4Exp PLE kernels (#54517)\n31a8a2666  2026-09-04  [Qwen3.8-Flash-Next] Improve QSA sparse GQA for prefill and short-ctx decode (#54873)\n3f55ad2f0  2026-09-14  [Qwen3.8-Flash-Next] Fuse PLE residual and QSA output gate (#55309)\n003e34341  2026-09-02  [Qwen3.8-Flash-Next] Separate prefill and decode paths for QSA indexer (#54513)\nc9578f10a  2026-10-01  [Qwen3.8-Flash-Next] Fuse main QK-norm/RoPE/gate and KV-cache write into the QSA pre-indexer launch (#57097)\n494663940  2026-10-18  [Qwen4Exp] Clean up HC and PLE implementations for Qwen3.8-Flash-Next (#61454)\nc75cb63cd  2026-10-12  [Qwen4Exp] support Sequence Parallelism for Qwen3.8-Flash-Next (#56322)\na98247ab4  2026-10-10  [Model] Drop the 4x M-RoPE cache headroom for Qwen3-VL, Qwen3.5 and Qwen3.8 (#59853)\ne126687a9  2026-08-31  [Model] Support Qwen3.8-Flash-Next (#53896)\ne19e540a9  2026-11-09  [Bugfix][Qwen3.5] Replace FlashInfer GemmaRMSNorm JIT with Triton for arch<sm80 (#66289)\naf4db2a67  2026-10-28  [Quantization] Enable per-layer fused shared expert selection (#61457)\ncb6458c5c  2026-10-01  [Core] Remove deprecated mamba_cache_mode \"all\" (#58997)\n3765000a3  2026-10-29  [Perf][Qwen3.8] Add SM100 skinny GEMM plans for TP=1 (#64482)\n900b8b08e  2026-10-31  [Perf][Qwen3.8] Add SM103 skinny GEMM plans for TP=1 (#64650)\n491f44adf  2026-09-29  [Model] Extend device-side mm normalization to Qwen3VL/Qwen3.5/Qwen4Next (#51289)\n20b52e9f5  2026-09-28  [Perf][Qwen3.8] Reduce PLE metadata construction overhead (#58114)\n9e0b6fcf7  2026-10-04  [CI] Bump Transformers version to 5.18.0 (#59621)\n9499c949b  2026-10-20  [Quantizaiton][Feature] Pluggable KV Cache Data Types (#52670)\ne3cae8d2a  2026-10-02  [Model] Use upstream GLM-5.3 and Qwen4-Exp configs and processor (#57387)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)"
+    },
+    {
+     "id": "toolu_01Ro6LzXynyepgv4nwH3r3ja",
+     "name": "show_commit",
+     "content": "commit 494663940\nmerged 2026-10-18T19:38:21+08:00\nauthor Harry Huang\nsubject [Qwen4Exp] Clean up HC and PLE implementations for Qwen3.8-Flash-Next (#61454)\n\nSigned-off-by: huanghaoyan.hhy <huanghaoyan.hhy@alibaba-inc.com>\nCo-authored-by: Thien Tran <gau.nernst@yahoo.com.sg>\n\nfiles changed (11):\n  tests/models/qwen4_exp/test_ple.py\n  vllm/models/qwen4_exp/amd/hyperconnection.py\n  vllm/models/qwen4_exp/amd/ple_layer.py\n  vllm/models/qwen4_exp/common/ngram_embedding.py\n  vllm/models/qwen4_exp/common/ops/ple.py\n  vllm/models/qwen4_exp/common/ple.py\n  vllm/models/qwen4_exp/common/qsa_cache.py\n  vllm/models/qwen4_exp/nvidia/hyperconnection.py\n  vllm/models/qwen4_exp/nvidia/ngram_embedding.py\n  vllm/models/qwen4_exp/nvidia/ops/hc.py\n  vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01CgPQwDDfGqRGBF5WqEiCfF",
+     "name": "submit",
+     "args": {
+      "pr_number": 55272,
+      "confidence": "high",
+      "reason": "The RFC asks to remove the torch.compile dependency from the Qwen3.8-Flash-Next NVIDIA path, and commit d9105ea80 \"[Qwen3.8-Flash-Next] Remove torch.compile for NVIDIA implementation (#55272)\", merged 2026-09-06, touches vllm/models/qwen4_exp/nvidia. Matched on the title; the diff was not opened."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 480,
+    "cache_creation_input_tokens": 2086,
+    "cache_read_input_tokens": 10119
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01CgPQwDDfGqRGBF5WqEiCfF",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.09197
+}

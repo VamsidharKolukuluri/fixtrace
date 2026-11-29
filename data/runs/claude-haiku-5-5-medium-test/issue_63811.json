@@ -1,0 +1,270 @@
+{
+ "task_id": "issue:63811",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 63827,
+  "confidence": "medium",
+  "reason": "The report's hypothesis is that a NIXL/async KV load is issued on a HiSparse decoder while the previous step's GPU work still reads the reused block. PR #63827 (merged 2026-10-28, in the window) defers async KV loads on HiSparse decoders until in-flight steps finish, in scheduler.py, which targets exactly that ordering. I did not find a commit that names this NaN symptom directly, so the match rests on the mechanism rather than an explicit reference."
+ },
+ "failed": null,
+ "seconds": 14.55,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01MPVr1rohTi4gXg5gukx2bQ",
+     "name": "search_commits",
+     "args": {
+      "query": "HiSparse NaN logits NIXL import",
+      "limit": 15
+     }
+    },
+    {
+     "id": "toolu_01Wk7HGDLkMqh9cxikQ2qtzr",
+     "name": "search_commits",
+     "args": {
+      "query": "HiSparse unpin page block reuse residency",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 227,
+    "cache_creation_input_tokens": 3882,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01MPVr1rohTi4gXg5gukx2bQ",
+     "name": "search_commits",
+     "content": "520bb1c1d  2026-11-09  [HiSparse] Alternative to #55398: promote P/D imports into GPU pages without NIXL changes (#65888)\n8493b34b7  2026-10-30  [Bugfix][HiSparse] Reserve in-flight imports' host pages at admission (#62979)\nb42f25b00  2026-10-29  [Bugfix][NVFP4] Fix NaN logits and garbage output from uninitialized fused act+quant scales (#63382)\ncf5cea2da  2026-11-08  [Test][EC Connector] Add the no-NIXL import test the docs refer to (#56508)\ndaa908514  2026-10-08  [KV Connector][NIXL] Register HiSparse host pool under single TP Rank (#60161)\nae525e95b  2026-11-03  [HiSparse] Remove dead code, unused custom-op arguments, and a stale connector check (#64559)\n3b6eeb060  2026-11-02  [Bugfix][Kimi-K3] Pin FlashKDA and FlashMLA with NaN fixes (#64759)\n523d74e2a  2026-10-16  [Bugfix][LoRA] Fix garbage/NaN lora_expand output on SM90 with fp32 i\u2026 (#61906)\n4c43254d5  2026-10-09  [HiSparse] Report host-pool block residency as HiSparse metrics (#59485)\na2ecc8ac4  2026-10-26  [Perf][HiSparse] Reduce residency hash probes (#61263)\n39dbf5183  2026-11-03  [Perf][HiSparse] Prefetch speculative groups with bounded copy workers (#63801)\n2e3154aa1  2026-10-05  [HiSparse] Log steady-state max concurrency and expose host-tier utilization gauges (#58949)\n4910ee107  2026-11-02  [Bugfix][HiSparse] Avoid the MNNVL FlashInfer all-reduce with HiSparse (#65201)\n18751bc6a  2026-10-08  [ROCm][CI] Add coverage for AiterExperts token padding: inf/nan garbage rows (#59334)\n507a3f7f1  2026-11-05  [HiSparse][Core] Move HiSparse hot-page stride alignment into its spec (#64562)"
+    },
+    {
+     "id": "toolu_01Wk7HGDLkMqh9cxikQ2qtzr",
+     "name": "search_commits",
+     "content": "e82b80099  2026-10-06  [Perf][HiSparse] Cache per-request residency instead of rescanning every page each step (#60083)\n4c43254d5  2026-10-09  [HiSparse] Report host-pool block residency as HiSparse metrics (#59485)\na2ecc8ac4  2026-10-26  [Perf][HiSparse] Reduce residency hash probes (#61263)\nd5f356dae  2026-10-09  [HiSparse] Own GPU residency instead of editing core block-table rows (#60647)\n73c7cae4d  2026-09-30  [Bugfix][HiSparse] Stop the host pool feeding device KV cache residency metrics (#58725)\nca65eb67d  2026-10-01  [Perf][HiSparse] Avoid repeated prefix scans and residency updates (#57930)\n28dd46d79  2026-10-29  [Perf][HiSparse] Fuse per-layer slot invalidation and shorten the all-resident resolver path (#60103)\n507a3f7f1  2026-11-05  [HiSparse][Core] Move HiSparse hot-page stride alignment into its spec (#64562)\n66f1d0fa1  2026-10-27  [Bugfix][HiSparse] Read resident prefill rows by request state slot (#62739)\n49f944be3  2026-10-15  [Perf][HiSparse] Reuse pinned host pool after graph profiling (#61668)\n8493b34b7  2026-10-30  [Bugfix][HiSparse] Reserve in-flight imports' host pages at admission (#62979)\n520bb1c1d  2026-11-09  [HiSparse] Alternative to #55398: promote P/D imports into GPU pages without NIXL changes (#65888)\n90e13fc75  2026-09-30  [Bugfix][HiSparse] Never allocate GPU pages without host backing (#59036)\n292da21f9  2026-10-13  [HiSparse] Read GPU-resident KV directly for mixed and BF16 prefills (#60417)\n273e09969  2026-10-08  [Bugfix][ROCm] Select page-aligned kernel blocks for pooled indexers so the block table addresses storage pages (GLM-5.3-Flash) (#59412)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01LK6nLoYNDRpM6MVFdXJesC",
+     "name": "show_commit",
+     "args": {
+      "ref": "8493b34b7"
+     }
+    },
+    {
+     "id": "toolu_013DwaVHRGUoc8FxjjYUKbs7",
+     "name": "show_commit",
+     "args": {
+      "ref": "520bb1c1d"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 375,
+    "cache_creation_input_tokens": 1840,
+    "cache_read_input_tokens": 3882
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01LK6nLoYNDRpM6MVFdXJesC",
+     "name": "show_commit",
+     "content": "commit 8493b34b7\nmerged 2026-10-30T08:56:05-04:00\nauthor Matthew Bonanni\nsubject [Bugfix][HiSparse] Reserve in-flight imports' host pages at admission (#62979)\n\nSigned-off-by: Matthew Bonanni <mbonanni@redhat.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (4):\n  tests/v1/core/test_prefix_caching.py\n  vllm/distributed/kv_transfer/kv_connector/v1/hisparse/connector.py\n  vllm/v1/core/single_type_kv_cache_manager.py\n  vllm/v1/hisparse/coordinator.py"
+    },
+    {
+     "id": "toolu_013DwaVHRGUoc8FxjjYUKbs7",
+     "name": "show_commit",
+     "content": "commit 520bb1c1d\nmerged 2026-11-09T22:39:16Z\nauthor Nicol\u00f2 Lucchesi\nsubject [HiSparse] Alternative to #55398: promote P/D imports into GPU pages without NIXL changes (#65888)\n\nSigned-off-by: NickLucche <nicolo.lucchesi@mistral.ai>\nSigned-off-by: Matthew Bonanni <mbonanni@redhat.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\nCo-authored-by: Matthew Bonanni <mbonanni@redhat.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\nfiles changed (4):\n  tests/v1/core/test_prefix_caching.py\n  tests/v1/worker/test_utils.py\n  vllm/distributed/kv_transfer/kv_connector/v1/hisparse/worker.py\n  vllm/v1/hisparse/coordinator.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_015Pgk92WVtfe5k75AG6F4Sx",
+     "name": "show_commit",
+     "args": {
+      "ref": "520bb1c1d",
+      "diff_path": "vllm/v1/hisparse/coordinator.py"
+     }
+    },
+    {
+     "id": "toolu_01XZbP4321reLQR4uwQ3xVBw",
+     "name": "show_commit",
+     "args": {
+      "ref": "8493b34b7",
+      "diff_path": "vllm/v1/hisparse/coordinator.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 307,
+    "cache_creation_input_tokens": 1044,
+    "cache_read_input_tokens": 5722
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_015Pgk92WVtfe5k75AG6F4Sx",
+     "name": "show_commit",
+     "content": "commit 520bb1c1d\nmerged 2026-11-09T22:39:16Z\nauthor Nicol\u00f2 Lucchesi\nsubject [HiSparse] Alternative to #55398: promote P/D imports into GPU pages without NIXL changes (#65888)\n\nSigned-off-by: NickLucche <nicolo.lucchesi@mistral.ai>\nSigned-off-by: Matthew Bonanni <mbonanni@redhat.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\nCo-authored-by: Matthew Bonanni <mbonanni@redhat.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\nfiles changed (4):\n  tests/v1/core/test_prefix_caching.py\n  tests/v1/worker/test_utils.py\n  vllm/distributed/kv_transfer/kv_connector/v1/hisparse/worker.py\n  vllm/v1/hisparse/coordinator.py\n\ndiff of vllm/v1/hisparse/coordinator.py:\ndiff --git a/vllm/v1/hisparse/coordinator.py b/vllm/v1/hisparse/coordinator.py\nindex 96787ae82..a22a687ed 100644\n--- a/vllm/v1/hisparse/coordinator.py\n+++ b/vllm/v1/hisparse/coordinator.py\n@@ -285,6 +285,15 @@ class HiSparseCoordinator:\n                     if host_idx < state.synced_pages:\n                         state.stale_pages.add(host_idx)\n \n+    def _adopt_pending_copies(\n+        self, request_id: str, state: _HiSparseRequestState\n+    ) -> None:\n+        if state.pages_to_adopt:\n+            assert self.host_manager is not None\n+            host_blocks = self.host_manager.req_to_blocks.get(request_id, ())\n+            self._adopt_copies(request_id, state, host_blocks[: state.pages_to_adopt])\n+            state.pages_to_adopt = 0\n+\n     def _record_copies(self, request_id: str, num_computed_tokens: int) -> None:\n         \"\"\"Index the GPU copies of just-published host blocks for later hits.\"\"\"\n         if not self.resident_managers:\n@@ -427,11 +436,7 @@ class HiSparseCoordinator:\n         if not self.resident_managers:\n             return\n         state = self._get_request_state(request_id)\n-        if state.pages_to_adopt:\n-            assert self.host_manager is not None\n-            host_blocks = self.host_manager.req_to_blocks.get(request_id, ())\n-            self._adopt_copies(request_id, state, host_blocks[: state.pages_to_adopt])\n-            state.pages_to_adopt = 0\n+        self._adopt_pending_copies(request_id, state)\n         if not self._can_read_from_host(request_id):\n             assert self.gpu_pool is not None\n             if (\n@@ -597,13 +602,62 @@ class HiSparseCoordinator:\n         state.valid_pages = set(range(num_pages))\n         state.ready_prefix_pages = num_pages\n         if num_computed_tokens:\n-            self._plan_page_transfer(\n-                request_id,\n-                (num_computed_tokens - 1) // block_size,\n-                restore=True,\n-            )\n+            # A local prefix hit's surviving GPU copies cost no copy, so adopt\n+            # them before promoting the rest.\n+            self._adopt_pending_copies(request_id, state)\n+            tail_page = (num_computed_tokens - 1) // block_size\n+            for page_idx in (\n+                tail_page,\n+                *self._promote_imported_pages(request_id, tail_page),\n+            ):\n+                self._plan_page_transfer(request_id, page_idx, restore=True)\n         self._publish_host_blocks_if_ready(request_id)\n \n+    def _promote_imported_pages(self, request_id: str, num_pages: int) -> list[int]:\n+        \"\"\"Back an import's first `num_pages` host pages with new GPU pages.\n+\n+        Imports land in the host tier. While the GPU pool has room above the\n+        transition watermark, the imported pages are restored into resident\n+        pages too, so decode reads them like a locally computed prefix. They are\n+        clean copies of durable host pages: the residency policy unpins them,\n+        and the pool reclaims them only after every other free block.\n+        \"\"\"\n+        assert self.gpu_pool is not None and self.host_manager is not None\n+        num_managers = len(self.resident_managers)\n+        spare = self.gpu_pool.get_num_free_blocks() - self.transition_watermark\n+        host_blocks = self.host_manager.req_to_blocks[request_id]\n+        num_pages = min(\n+            num_pages,\n+            len(host_blocks),\n+            *(\n+                len(manager.req_to_blocks.get(request_id, ()))\n+                for manager in self.resident_managers\n+            ),\n+        )\n+        state = self._get_request_state(request_id)\n+        pages = [\n+            page_idx\n+            for page_idx in range(num_pages)\n+            if not host_blocks[page_idx].is_null\n+            and page_idx not in state.pending_pages\n+            and all(\n+                manager.get_resident_page(request_id, page_idx) is None\n+                for manager in self.resident_managers\n+            )\n+        ][: max(spare, 0) // num_managers]\n+        if not pages:\n+            return []\n+        blocks = self.gpu_pool.get_new_blocks(len(pages) * num_managers)\n+        for i, page_idx in enumerate(pages):\n+            for slot, manager in enumerate(self.resident_managers):\n+                adopted = manager.adopt_resident_page(\n+                    request_id, page_idx, blocks[i * num_managers + slot]\n+                )\n+                assert adopted, f\"Cannot promote page {page_idx} of {request_id}\"\n+            if page_idx < state.synced_pages:\n+                state.stale_pages.add(page_idx)\n+        return pages\n+\n     def _plan_page_transfer(\n         self,\n         request_id: str,\n"
+    },
+    {
+     "id": "toolu_01XZbP4321reLQR4uwQ3xVBw",
+     "name": "show_commit",
+     "content": "commit 8493b34b7\nmerged 2026-10-30T08:56:05-04:00\nauthor Matthew Bonanni\nsubject [Bugfix][HiSparse] Reserve in-flight imports' host pages at admission (#62979)\n\nSigned-off-by: Matthew Bonanni <mbonanni@redhat.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (4):\n  tests/v1/core/test_prefix_caching.py\n  vllm/distributed/kv_transfer/kv_connector/v1/hisparse/connector.py\n  vllm/v1/core/single_type_kv_cache_manager.py\n  vllm/v1/hisparse/coordinator.py\n\ndiff of vllm/v1/hisparse/coordinator.py:\ndiff --git a/vllm/v1/hisparse/coordinator.py b/vllm/v1/hisparse/coordinator.py\nindex 374f100bc..fddb57cba 100644\n--- a/vllm/v1/hisparse/coordinator.py\n+++ b/vllm/v1/hisparse/coordinator.py\n@@ -104,9 +104,12 @@ class HiSparseCoordinator:\n         max_model_len: int,\n         *,\n         num_reprefillable_tokens: int,\n+        import_step_tokens: int = 0,\n     ) -> None:\n         self.managers = managers\n         self.max_model_len = max_model_len\n+        # Spec decode step tokens an import needs beyond its sequence.\n+        self.import_step_tokens = import_step_tokens\n         self.num_reprefillable_tokens = num_reprefillable_tokens\n         groups = kv_cache_config.kv_cache_groups\n \n@@ -173,6 +176,14 @@ class HiSparseCoordinator:\n         self._retained_copies: dict[int, tuple[KVCacheBlock, KVCacheBlock]] = {}\n         # request -> prefix length an external load is still filling in.\n         self._pending_imports: dict[str, int] = {}\n+        # request -> full-sequence host pages of an admitted import. A waiting\n+        # import holds host pages and is never preempted, so the pages it has\n+        # yet to allocate stay reserved against later admissions.\n+        self._import_pages: dict[str, int] = {}\n+        self._import_reservations: dict[str, int] = {}\n+        self._num_reserved_import_pages = 0\n+        # The import the admission gate last sized, kept for its allocation.\n+        self._sized_import: tuple[str, int] | None = None\n         # Requests whose resident pages were all non-null when last scanned.\n         # Pages only become null at admission or import (before the first\n         # scan) and when the pool reuses an unpinned page (_lose_page).\n@@ -540,6 +551,39 @@ class HiSparseCoordinator:\n         \"\"\"Note a prefix an external load is populating in host pages.\"\"\"\n         self._resident_requests.discard(request_id)\n         self._pending_imports[request_id] = num_tokens\n+        if self._sized_import is not None and self._sized_import[0] == request_id:\n+            self._import_pages[request_id] = self._sized_import[1]\n+        self._sized_import = None\n+\n+    def size_import(self, request_id: str, num_pages: int) -> None:\n+        \"\"\"Note the full-sequence host pages of an import being admitted.\n+\n+        The admission gate runs in the same ``allocate_slots`` call as the\n+        allocation, so the next ``record_pending_host_import`` is this\n+        request's if it is admitted; a size left by a rejected admission is\n+        discarded.\n+        \"\"\"\n+        self._sized_import = (request_id, num_pages)\n+\n+    @property\n+    def reserved_import_pages(self) -> int:\n+        \"\"\"Host pages admitted imports still need for their sequence.\"\"\"\n+        return self._num_reserved_import_pages\n+\n+    def update_import_reservation(self, request_id: str, num_held_pages: int) -> None:\n+        pages = self._import_pages.get(request_id)\n+        if pages is None:\n+            return\n+        self._set_import_reservation(request_id, max(pages - num_held_pages, 0))\n+        if num_held_pages >= pages:\n+            del self._import_pages[request_id]\n+\n+    def _set_import_reservation(self, request_id: str, num_pages: int) -> None:\n+        self._num_reserved_import_pages += num_pages - self._import_reservations.pop(\n+            request_id, 0\n+        )\n+        if num_pages > 0:\n+            self._import_reservations[request_id] = num_pages\n \n     def finish_host_import(self, request_id: str, *, failed: bool) -> None:\n         num_tokens = self._pending_imports.pop(request_id, None)\n@@ -853,6 +897,8 @@ class HiSparseCoordinator:\n         \"\"\"Detach the request; its clean pages stay readable copies in the pool.\"\"\"\n         self._resident_requests.discard(request_id)\n         self._pending_imports.pop(request_id, None)\n+        self._import_pages.pop(request_id, None)\n+        self._set_import_reservation(request_id, 0)\n         state = self.request_states.pop(request_id, None)\n         if state is None:\n             return\n@@ -899,6 +945,8 @@ class HiSparseCoordinator:\n \n def get_hisparse_coordinator(\n     kv_cache_manager: \"KVCacheManager\",\n+    *,\n+    import_step_tokens: int | None = None,\n ) -> HiSparseCoordinator:\n     \"\"\"Return the coordinator shared by a KV cache manager's HiSparse groups.\n \n@@ -910,12 +958,14 @@ def get_hisparse_coordinator(\n         coordinator = getattr(manager, \"coordinator\", None)\n         if coordinator is not None:\n             assert isinstance(coordinator, HiSparseCoordinator)\n+            assert import_step_tokens in (None, coordinator.import_step_tokens)\n             return coordinator\n     coordinator = HiSparseCoordinator(\n         kv_cache_manager.kv_cache_config,\n         managers,\n         kv_cache_manager.max_model_len,\n         num_reprefillable_tokens=kv_cache_manager.coordinator.num_reprefillable_tokens,\n+        import_step_tokens=import_step_tokens or 0,\n     )\n     if coordinator.host_manager is None:\n         raise ValueError(\"No HiSparse cache group is confi\n... (diff truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01XTweyZc77NXwmFwy4DWqKj",
+     "name": "search_commits",
+     "args": {
+      "query": "NaN decode garbage HiSparse",
+      "path": "hisparse",
+      "limit": 15
+     }
+    },
+    {
+     "id": "toolu_01UMMDWiFDuqz8pydgmyLjPs",
+     "name": "search_commits",
+     "args": {
+      "query": "stale GPU page read after reuse fix race",
+      "after": "2026-10-20",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 290,
+    "cache_creation_input_tokens": 4660,
+    "cache_read_input_tokens": 6766
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01XTweyZc77NXwmFwy4DWqKj",
+     "name": "search_commits",
+     "content": "4056c8ac1  2026-10-01  [Bugfix][HiSparse] Fix MTP acceptance collapse under FULL graphs with a saturated GPU pool (#59309)\n4c43254d5  2026-10-09  [HiSparse] Report host-pool block residency as HiSparse metrics (#59485)\na2ecc8ac4  2026-10-26  [Perf][HiSparse] Reduce residency hash probes (#61263)\n39dbf5183  2026-11-03  [Perf][HiSparse] Prefetch speculative groups with bounded copy workers (#63801)\n2e3154aa1  2026-10-05  [HiSparse] Log steady-state max concurrency and expose host-tier utilization gauges (#58949)\nff1b87cca  2026-09-30  [Bugfix][HiSparse] Preserve host prefix publication after request completion (#59007)\nd5f356dae  2026-10-09  [HiSparse] Own GPU residency instead of editing core block-table rows (#60647)\n5b0b8f251  2026-10-12  [Bugfix][HiSparse] Fix TP group hang on steps without scheduled tokens (#60941)\nf7999d2e4  2026-10-02  [Bugfix][HiSparse] Size the KV cache from the groups HiSparse allocates (#59450)\nca65eb67d  2026-10-01  [Perf][HiSparse] Avoid repeated prefix scans and residency updates (#57930)\n28dd46d79  2026-10-29  [Perf][HiSparse] Fuse per-layer slot invalidation and shorten the all-resident resolver path (#60103)\n49f944be3  2026-10-15  [Perf][HiSparse] Reuse pinned host pool after graph profiling (#61668)\ne82b80099  2026-10-06  [Perf][HiSparse] Cache per-request residency instead of rescanning every page each step (#60083)\n4ed4c4433  2026-10-08  [Bugfix][HiSparse] Drop the unaccounted, write-only prefill mirror staging buffer (#60429)\n3eb6cec22  2026-09-30  [Bugfix][HiSparse] Adopt GPU prefix copies after the hit's allocation (#59282)"
+    },
+    {
+     "id": "toolu_01UMMDWiFDuqz8pydgmyLjPs",
+     "name": "search_commits",
+     "content": "8d5589b2a  2026-11-09  [Doc] Fix stale attention_kernels.cu reference in paged_attention.md (#54737)\n4d82b5691  2026-11-06  [BugFix] Fix/spec decode insert resampled race (#66048)\n43067f6df  2026-11-03  [Bugfix][KV Offload] Preserve SWA null-page offsets after store retry (#65279)\n9f0893f1a  2026-10-28  [CI][Bugfix] Fix flaky port race in test_coordination_store_held_only_by_the_online_dp_master (#64348)\n89faadf7a  2026-10-23  [MRV2] Remove stale experimental README (#63370)\n70806b631  2026-10-20  [Bugfix] Fix multimodal sender-cache invalidation race with queued renders (#62164)\nbfa2a4334  2026-10-27  [CI] Fix stale NVFP4 decode test selector on DGX Spark (#64107)\n18df4cd9a  2026-10-23  [ROCm][Bugfix] Fix Triton paged decode leaving output heads unwritten on gfx942 (#63268)\na7809d0cc  2026-11-06  [Docs][ROCm] Fix stale AMD recipe images for GLM-5 and GLM-5.1 (#65968)\n946690f39  2026-11-09  [ROCm][CI] Fix stale W4A16 intermediate_pad expectation in AITER MXFP4 padding test (#66548)\nc723f6d3e  2026-10-22  [Bugfix][RL] Fix cross-stream reuse of packed NCCL receive buffers (#62555)\n7a90549f7  2026-11-08  [CI] Fix ruff on main after dots_ocr test change (#66358)\n636da2476  2026-10-25  [Bugfix][Spec Decode] Keep speculator limits in sync after auto-fit (#60513)\n520bb1c1d  2026-11-09  [HiSparse] Alternative to #55398: promote P/D imports into GPU pages without NIXL changes (#65888)\n3fe0d4421  2026-11-06  [CI][Bugfix] Fix EmbeddingGemma2 encoder contract test after Gemma-4 DP encoder (#66079)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01U4rLNXj896avzze7fR9vQG",
+     "name": "search_commits",
+     "args": {
+      "query": "HiSparse NIXL import GPU block event wait previous step",
+      "after": "2026-10-20",
+      "limit": 15
+     }
+    },
+    {
+     "id": "toolu_01ETbAounTchhrBC2zjYkTof",
+     "name": "search_commits",
+     "args": {
+      "query": "HiSparse P/D import hisparse connector",
+      "after": "2026-10-20",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 590,
+    "cache_creation_input_tokens": 1887,
+    "cache_read_input_tokens": 11426
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01U4rLNXj896avzze7fR9vQG",
+     "name": "search_commits",
+     "content": "520bb1c1d  2026-11-09  [HiSparse] Alternative to #55398: promote P/D imports into GPU pages without NIXL changes (#65888)\nd48202060  2026-10-28  [Bugfix][Core] Defer async KV loads on HiSparse decoders until in-flight steps finish (#63827)\n1e10a92d1  2026-10-27  [Bugfix][ROCm] Wait on per-slot events in packed NCCL consumer (#63833)\n8493b34b7  2026-10-30  [Bugfix][HiSparse] Reserve in-flight imports' host pages at admission (#62979)\ncf5cea2da  2026-11-08  [Test][EC Connector] Add the no-NIXL import test the docs refer to (#56508)\n8ba4fe5f1  2026-11-03  [HiSparse] Support the extensible KV cache (#65214)\n81a63508a  2026-11-08  [ROCm][CI] Wait for DPX GPU lock to avoid collisions (#66189)\nad457ad74  2026-11-06  [Bugfix][NIXL] Pair P/D blocks by the last token with different block sizes (#59746)\n88262cf7d  2026-10-20  [CI] Release the previous checkpoint's page cache between LM Eval models (#61415)\ndf3bd094a  2026-10-20  [Bugfix][NIXL] Use XPU-compatible block size in sleep test (#62578)\nebac032b9  2026-11-04  [Core] Cheapen the spin while waiting for model output (#65773)\n518c624a1  2026-11-05  [Perf][Core] Reduce per-block CPU cost of KV block allocation and caching (#65831)\n1fc1e569b  2026-11-09  [CI][ROCm] Add an AMD mirror for the DeepGEMM kernels step with AITER block-FP8 tests (#66312)\n8084f0624  2026-10-29  [Bugfix][KV Connector][NIXL] Fix Mamba region stride on block-outermost layouts (#64582)\ndc4dd5a22  2026-10-30  [ROCm][DI][CI]  Add DeepSeek-V3 NIXL accuracy steps (#62007)"
+    },
+    {
+     "id": "toolu_01ETbAounTchhrBC2zjYkTof",
+     "name": "search_commits",
+     "content": "8493b34b7  2026-10-30  [Bugfix][HiSparse] Reserve in-flight imports' host pages at admission (#62979)\n520bb1c1d  2026-11-09  [HiSparse] Alternative to #55398: promote P/D imports into GPU pages without NIXL changes (#65888)\ncf5cea2da  2026-11-08  [Test][EC Connector] Add the no-NIXL import test the docs refer to (#56508)\n28dd46d79  2026-10-29  [Perf][HiSparse] Fuse per-layer slot invalidation and shorten the all-resident resolver path (#60103)\nae525e95b  2026-11-03  [HiSparse] Remove dead code, unused custom-op arguments, and a stale connector check (#64559)\n3bc521d9e  2026-10-27  [Bugfix][HiSparse][KV Connector] Fix DecodeBenchConnector crash on bounded KV cache groups (#61543)\n70cb50dab  2026-10-27  [Feature][HiSparse] Add a platform backend for device operations (#62592)\n66f1d0fa1  2026-10-27  [Bugfix][HiSparse] Read resident prefill rows by request state slot (#62739)\nb210285e8  2026-11-03  [Bugfix][HiSparse] Release temporary device KV bindings after graph profiling (#64989)\n91630dd0c  2026-11-06  [CI] Bake hash-locked KV connectors into the CI image and re-enable their jobs (#65145)\na2ecc8ac4  2026-10-26  [Perf][HiSparse] Reduce residency hash probes (#61263)\n39dbf5183  2026-11-03  [Perf][HiSparse] Prefetch speculative groups with bounded copy workers (#63801)\n4910ee107  2026-11-02  [Bugfix][HiSparse] Avoid the MNNVL FlashInfer all-reduce with HiSparse (#65201)\n507a3f7f1  2026-11-05  [HiSparse][Core] Move HiSparse hot-page stride alignment into its spec (#64562)\n4da6e7155  2026-11-03  [Perf][Startup] Keep openai out of import vllm.config via lazy ToolServer import (#65423)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_018dXKaoAGndBxrDYouBS8Ci",
+     "name": "show_commit",
+     "args": {
+      "ref": "d48202060"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 132,
+    "cache_creation_input_tokens": 2178,
+    "cache_read_input_tokens": 13313
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_018dXKaoAGndBxrDYouBS8Ci",
+     "name": "show_commit",
+     "content": "commit d48202060\nmerged 2026-10-28T15:29:12-07:00\nauthor Maroon Ayoub\nsubject [Bugfix][Core] Defer async KV loads on HiSparse decoders until in-flight steps finish (#63827)\n\nSigned-off-by: Maroon Ayoub <mayoub@redhat.com>\nSigned-off-by: Matthew Bonanni <mbonanni@redhat.com>\nSigned-off-by: Lucas Wilkinson <lwilkins@redhat.com>\nCo-authored-by: Robert Shaw <114415538+robertgshaw2-redhat@users.noreply.github.com>\nCo-authored-by: Matthew Bonanni <mbonanni@redhat.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: Lucas Wilkinson <lwilkins@redhat.com>\nCo-authored-by: Lucas Wilkinson <LucasWilkinson@users.noreply.github.com>\n\nfiles changed (2):\n  tests/v1/core/test_deferred_block_free.py\n  vllm/v1/core/sched/scheduler.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01CH84Pi6NP43Yr3oXwVfQPi",
+     "name": "submit",
+     "args": {
+      "pr_number": 63827,
+      "confidence": "medium",
+      "reason": "The report's hypothesis is that a NIXL/async KV load is issued on a HiSparse decoder while the previous step's GPU work still reads the reused block. PR #63827 (merged 2026-10-28, in the window) defers async KV loads on HiSparse decoders until in-flight steps finish, in scheduler.py, which targets exactly that ordering. I did not find a commit that names this NaN symptom directly, so the match rests on the mechanism rather than an explicit reference."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 322,
+    "cache_creation_input_tokens": 536,
+    "cache_read_input_tokens": 15491
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01CH84Pi6NP43Yr3oXwVfQPi",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00369
+}

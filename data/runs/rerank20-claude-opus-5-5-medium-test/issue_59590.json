@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:59590",
+ "answer": {
+  "pr_number": 60437
+ },
+ "raw": "PR #60437, \"[Frontend] Resolve logprobs on the parsed streaming derender path\", is the fix. It came after the report and matches the scope asked for: it resolves logprobs on the parsed streaming path, adds parity tests, and touches `online_derenderer.py`.\n\nPR: 60437",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 3915,
+    "output_tokens": 101
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.01768
+}

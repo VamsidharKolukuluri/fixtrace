@@ -1,0 +1,189 @@
+{
+ "task_id": "issue:58020",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 60533,
+  "confidence": "high",
+  "reason": "This PR removes the worker-side fallback `prefix_match_unit or block_size` from `mamba/checkpoint.py`. The builder now reads the engine-resolved `cache_config.hash_block_size` and `cache_hit_alignment_tokens`, and it changes `engine/core.py`, `kv_cache_interface.py` and `gpu_worker.py` to carry those values to the workers."
+ },
+ "failed": null,
+ "seconds": 15.04,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Ha5ARz8nKQUjNvG9BofgCB",
+     "name": "search_commits",
+     "args": {
+      "query": "propagate resolved prefix match unit hash_block_size to workers KVCacheConfig",
+      "after": "2026-08-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 102,
+    "cache_creation_input_tokens": 3434,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Ha5ARz8nKQUjNvG9BofgCB",
+     "name": "search_commits",
+     "content": "810bc3250  2026-08-31  [Frontend][Performance] Resolve async media across modalities concurrently (#54537)\n28dd46d79  2026-10-29  [Perf][HiSparse] Fuse per-layer slot invalidation and shorten the all-resident resolver path (#60103)\na1bf8ac12  2026-09-18  [Bugfix][MRV2] Match fast-prefill padding to active LoRA batches (#56456)\n3199780ac  2026-11-05  [Feature][MooncakeStore] Add automatic deployment cache prefixes (#65160)\n083fbac02  2026-11-09  [Bugfix][Spec Decode] Propagate rope hf_overrides to MTP draft (#58094)\nf1fd044b7  2026-11-02  [Mooncake] Support selective leases for prefix lookups (#63420)\nca0df1f12  2026-10-03  [Bugfix][Core] Exempt exactly the blocks an async KV load writes from zeroing (#59504)\n0b066293f  2026-09-09  [Core][KV Connector] Resolve connector block tables for every scheduled request (#54853)\n71eb0c24f  2026-11-08  [Bugfix][Mooncake] Bound store prefix lookups with a circuit breaker (#65939)\n118525485  2026-09-21  [Bugfix][KV Connector] Propagate cache reset failure during sleep (#54581)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01AoaHcqh5oG2FLxZvfcZR8w",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/layers/mamba/checkpoint.py"
+     }
+    },
+    {
+     "id": "toolu_01CsndL9fZ5KW9JHcYdnEDKi",
+     "name": "search_commits",
+     "args": {
+      "query": "prefix_match_unit",
+      "after": "2026-09-15"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 147,
+    "cache_creation_input_tokens": 594,
+    "cache_read_input_tokens": 3434
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01AoaHcqh5oG2FLxZvfcZR8w",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n6dc6d2c0f  2026-11-03  [Perf][Mamba] Use the shared checkpoint exporter for Mamba2 and drop ssd_checkpoint (#63742)\n2f6f7861b  2026-10-30  [Bugfix] Fix int32 token offset overflows in Qwen3.5 attention and GDN prefill kernels (#63761)\n2fb320d83  2026-10-26  [Core][Spec Decode] Lookahead block hashes for EAGLE prefix caching (#61589)\nbc01c0692  2026-10-20  [Perf][Qwen4Exp] Internal prefill checkpoints for the PLE short conv (#61601)\nbadfcdbf9  2026-10-14  [Perf][GDN] Internal prefill checkpoints for the FlashInfer GDN prefill backend (#60050)\nd8fa463e2  2026-10-08  [Bugfix][Prefix caching] Fix inconsistent hybrid Mamba prefix cache boundaries (#60533)\ne11962fc1  2026-10-06  [Feat][Mamba2] Enable internal prefill checkpoints (#57329)\nb538d807f  2026-10-01  [Bugfix][MRV2] Keep GDN prefill checkpoint metadata local to each cache group (#59536)\n3e2a7e74a  2026-09-29  [Feat][Model] Enable KDA prefill checkpoints for GLM-5.3-Flash (#56960)\n3df4ae153  2026-09-21  [Core][KDA] Generalize Mamba prefill checkpoint builder and exporter (#57783)"
+    },
+    {
+     "id": "toolu_01CsndL9fZ5KW9JHcYdnEDKi",
+     "name": "search_commits",
+     "content": "be255076d  2026-09-29  [Bugfix] Reject a prefix_match_unit that a single KV cache group cannot honor (#58021)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017g4WTtppizXSzETVFFiDoL",
+     "name": "show_commit",
+     "args": {
+      "ref": "d8fa463e2"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 55,
+    "cache_creation_input_tokens": 855,
+    "cache_read_input_tokens": 4028
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017g4WTtppizXSzETVFFiDoL",
+     "name": "show_commit",
+     "content": "commit d8fa463e2\nmerged 2026-10-08T18:33:48Z\nauthor Wei Zhao\nsubject [Bugfix][Prefix caching] Fix inconsistent hybrid Mamba prefix cache boundaries (#60533)\n\nSigned-off-by: Wei Zhao <weizha@aws-cmh-slurm-1-login-01.cm.cluster>\nSigned-off-by: zjy0516 <riverclouds.zhu@qq.com>\nCo-authored-by: Wei Zhao <weizha@aws-cmh-slurm-1-login-01.cm.cluster>\nCo-authored-by: Codex <noreply@openai.com>\nCo-authored-by: zjy0516 <riverclouds.zhu@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>\n\nfiles changed (17):\n  tests/models/kimi_k3/test_amd_kda_checkpoint.py\n  tests/models/kimi_k3/test_kda_metadata.py\n  tests/models/kimi_k3/test_prefix_cache.py\n  tests/v1/attention/test_gdn_metadata_builder.py\n  tests/v1/attention/test_mamba2_prefill_checkpoints.py\n  tests/v1/core/prefix_cache/test_partial_prefix_cache_hits.py\n  tests/v1/core/test_prefix_caching.py\n  vllm/config/cache.py\n  vllm/model_executor/layers/mamba/checkpoint.py\n  vllm/v1/core/block_pool.py\n  vllm/v1/core/kv_cache_coordinator.py\n  vllm/v1/core/kv_cache_utils.py\n  vllm/v1/core/sched/scheduler.py\n  vllm/v1/core/single_type_kv_cache_manager.py\n  vllm/v1/engine/core.py\n  vllm/v1/kv_cache_interface.py\n  vllm/v1/worker/gpu_worker.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_012f2uJ2FJUu8kY3MfrVjfcZ",
+     "name": "show_commit",
+     "args": {
+      "ref": "d8fa463e2",
+      "diff_path": "vllm/model_executor/layers/mamba/checkpoint.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 149,
+    "cache_creation_input_tokens": 776,
+    "cache_read_input_tokens": 4883
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_012f2uJ2FJUu8kY3MfrVjfcZ",
+     "name": "show_commit",
+     "content": "commit d8fa463e2\nmerged 2026-10-08T18:33:48Z\nauthor Wei Zhao\nsubject [Bugfix][Prefix caching] Fix inconsistent hybrid Mamba prefix cache boundaries (#60533)\n\nSigned-off-by: Wei Zhao <weizha@aws-cmh-slurm-1-login-01.cm.cluster>\nSigned-off-by: zjy0516 <riverclouds.zhu@qq.com>\nCo-authored-by: Wei Zhao <weizha@aws-cmh-slurm-1-login-01.cm.cluster>\nCo-authored-by: Codex <noreply@openai.com>\nCo-authored-by: zjy0516 <riverclouds.zhu@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>\n\nfiles changed (17):\n  tests/models/kimi_k3/test_amd_kda_checkpoint.py\n  tests/models/kimi_k3/test_kda_metadata.py\n  tests/models/kimi_k3/test_prefix_cache.py\n  tests/v1/attention/test_gdn_metadata_builder.py\n  tests/v1/attention/test_mamba2_prefill_checkpoints.py\n  tests/v1/core/prefix_cache/test_partial_prefix_cache_hits.py\n  tests/v1/core/test_prefix_caching.py\n  vllm/config/cache.py\n  vllm/model_executor/layers/mamba/checkpoint.py\n  vllm/v1/core/block_pool.py\n  vllm/v1/core/kv_cache_coordinator.py\n  vllm/v1/core/kv_cache_utils.py\n  vllm/v1/core/sched/scheduler.py\n  vllm/v1/core/single_type_kv_cache_manager.py\n  vllm/v1/engine/core.py\n  vllm/v1/kv_cache_interface.py\n  vllm/v1/worker/gpu_worker.py\n\ndiff of vllm/model_executor/layers/mamba/checkpoint.py:\ndiff --git a/vllm/model_executor/layers/mamba/checkpoint.py b/vllm/model_executor/layers/mamba/checkpoint.py\nindex 45888113e..2f3122f87 100644\n--- a/vllm/model_executor/layers/mamba/checkpoint.py\n+++ b/vllm/model_executor/layers/mamba/checkpoint.py\n@@ -25,6 +25,7 @@ def compute_mamba_prefill_checkpoints(\n     mamba_block_size: int,\n     checkpoint_alignment: int | None,\n     drop_eagle_block: bool,\n+    cache_hit_alignment_tokens: int,\n ) -> tuple[list[int], list[int]]:\n     \"\"\"Per-row internal prefill checkpoint offsets and cache block columns.\n \n@@ -43,7 +44,7 @@ def compute_mamba_prefill_checkpoints(\n     for seq_len, query_len in zip(seq_lens, query_lens):\n         query_start = seq_len - query_len\n         position = get_mamba_prefill_checkpoint_position(\n-            seq_len, hash_block_size, drop_eagle_block=drop_eagle_block\n+            seq_len, cache_hit_alignment_tokens, drop_eagle_block=drop_eagle_block\n         )\n         valid = is_mamba_prefill_checkpoint_valid(\n             query_start=query_start,\n@@ -106,12 +107,17 @@ class MambaPrefillCheckpointBuilder:\n             return None\n         if self.kv_cache_spec.num_prefill_checkpoint_blocks == 0:\n             return None\n+        cache_config = self.vllm_config.cache_config\n+        hash_block_size = cache_config.hash_block_size\n+        cache_hit_alignment_tokens = cache_config.cache_hit_alignment_tokens\n+        if hash_block_size is None or cache_hit_alignment_tokens is None:\n+            # Unresolved only for the minimal KV cache built for profiling.\n+            return None\n         assert m.seq_lens_cpu_upper_bound is not None\n         all_query_lens = m.query_start_loc_cpu.diff().tolist()\n         query_lens = [all_query_lens[row] for row in request_rows]\n         seq_lens = m.seq_lens_cpu_upper_bound.tolist()\n         block_size = self.kv_cache_spec.block_size\n-        hash_block_size = self.vllm_config.cache_config.prefix_match_unit or block_size\n         speculative_config = self.vllm_config.speculative_config\n         drop_eagle_block = (\n             speculative_config is not None and speculative_config.use_eagle_block_drop()\n@@ -123,6 +129,7 @@ class MambaPrefillCheckpointBuilder:\n             mamba_block_size=block_size,\n             checkpoint_alignment=self.kv_cache_spec.prefill_checkpoint_alignment,\n             drop_eagle_block=drop_eagle_block,\n+            cache_hit_alignment_tokens=cache_hit_alignment_tokens,\n         )\n         if not any(checkpoint_offsets):\n             return None\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01KMM73hrMxEzsP5YKMhbcVC",
+     "name": "search_commits",
+     "args": {
+      "query": "worker adopt hash_block_size engine core resolved KV cache config",
+      "after": "2026-09-15",
+      "path": "vllm/v1/worker/gpu_worker.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 175,
+    "cache_creation_input_tokens": 1973,
+    "cache_read_input_tokens": 5659
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01KMM73hrMxEzsP5YKMhbcVC",
+     "name": "search_commits",
+     "content": "8cf127736  2026-11-03  [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\n860da3daf  2026-11-01  [Core] Extensible KV cache (#56492)\nd8fa463e2  2026-10-08  [Bugfix][Prefix caching] Fix inconsistent hybrid Mamba prefix cache boundaries (#60533)\n30aded62d  2026-10-22  [Bugfix] Align CPU offload pool size across PP/spec-decode workers (#52921)\n092bdd6d5  2026-09-18  [Frontend][Core] Add release_kv_cache_memory() API (#44890)\nfd0c471b3  2026-11-08  [Bugfix][ROCm] Size the extensible KV cache from exact VRAM use, not 2 MB-rounded free memory (#63401)\na8e96e18b  2026-11-06  [Bugfix] Fix startup illegal memory access from unaligned extensible KV cache segments (#65554)\nf451c6254  2026-11-02  [Rust Frontend][gRPC] Separate liveness from inference readiness (#63870)\n0b7f11a1e  2026-09-21  [AuxOutput] Add block-keyed storage for routed-expert outputs (#45635)\n6fddc9b21  2026-10-06  [Profiler] Add per-session profiling controls to Python and Rust frontends (#57875)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_018BQkNk8fmtz5eJPGvVvgcq",
+     "name": "submit",
+     "args": {
+      "pr_number": 60533,
+      "confidence": "high",
+      "reason": "This PR removes the worker-side fallback `prefix_match_unit or block_size` from `mamba/checkpoint.py`. The builder now reads the engine-resolved `cache_config.hash_block_size` and `cache_hit_alignment_tokens`, and it changes `engine/core.py`, `kv_cache_interface.py` and `gpu_worker.py` to carry those values to the workers."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 246,
+    "cache_creation_input_tokens": 666,
+    "cache_read_input_tokens": 7632
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_018BQkNk8fmtz5eJPGvVvgcq",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.06415
+}

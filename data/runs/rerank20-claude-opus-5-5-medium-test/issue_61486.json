@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:61486",
+ "answer": {
+  "pr_number": 62675
+ },
+ "raw": "PR #62675 matches this bug directly: it touches `vllm/models/qwen4_exp/amd/model_state.py` and pads the Qwen4Exp PLE n-gram inputs for piecewise CUDA graph replays, which is the stale `query_start_loc` tail described.\n\nPR: 62675",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 5198,
+    "output_tokens": 103
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.02285
+}

@@ -1,0 +1,109 @@
+{
+ "task_id": "issue:64517",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 64518,
+  "confidence": "high",
+  "reason": "PR #64518 \"Keep raw text for string parameters with union/enum/$ref schemas (Muse, MiniCPM5, Poolside)\" changes exactly the Muse, MiniCPM5 and Poolside V1 parsers (plus the Rust Muse parser and schema helpers) so string-typed parameters with anyOf/type-list/enum/$ref schemas keep raw text instead of JSON-decoding it, matching the report."
+ },
+ "failed": null,
+ "seconds": 4.27,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01J62VYfTBSefTJXbdWfGPTc",
+     "name": "search_commits",
+     "args": {
+      "query": "tool parser string parameters JSON decode anyOf Optional[str] muse minicpm5 poolside",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01Ur2hgfWkgnh4j3SdxtcUDP",
+     "name": "search_commits",
+     "args": {
+      "query": "tool parser keep raw string parameter schema type string",
+      "after": "2026-09-01",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 255,
+    "cache_creation_input_tokens": 4464,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01J62VYfTBSefTJXbdWfGPTc",
+     "name": "search_commits",
+     "content": "1fc9d008e  2026-11-03  [Bugfix][Tool Parser] Keep raw text for string parameters with union/enum/$ref schemas (Muse, MiniCPM5, Poolside) (#64518)\nfcf475046  2026-09-30  [Bugfix][Frontend] Constrain forced named tool choice with empty parameters to a JSON object (#45290)\n83773ecdf  2026-10-12  [Frontend] Support CustomToolCall in the non-Harmony Responses API (#57322)\n3497d72a7  2026-10-19  [Frontend] Add Muse Spark Open reasoning and tool parsers (#62207)\neca54bd1d  2026-10-26  [Bugfix][Tool Parser] Keep Step3 parameter values that contain '<' (#60968)\nd3fb7166e  2026-11-04  [Bugfix] Step3 tool parser: coerce nullable and object/array parameters by schema (#65274)\ndb9277766  2026-11-04  [Rust Frontend] Drop incomplete tool-call markup at the end of output like Python (#65375)\n974927f80  2026-10-29  [Bugfix][Parser] Stream DeepSeek V4/V3.2 string tool arguments incrementally (#58780)\n4c5ea86f5  2026-10-14  [Bugfix][Parser] Stream Gemma4 string tool arguments incrementally (#61494)\nc7a683bde  2026-10-31  [Bugfix][Parser] Parse closed Qwen3 tool parameters once while streaming (#64675)"
+    },
+    {
+     "id": "toolu_01Ur2hgfWkgnh4j3SdxtcUDP",
+     "name": "search_commits",
+     "content": "1fc9d008e  2026-11-03  [Bugfix][Tool Parser] Keep raw text for string parameters with union/enum/$ref schemas (Muse, MiniCPM5, Poolside) (#64518)\nd3fb7166e  2026-11-04  [Bugfix] Step3 tool parser: coerce nullable and object/array parameters by schema (#65274)\neca54bd1d  2026-10-26  [Bugfix][Tool Parser] Keep Step3 parameter values that contain '<' (#60968)\n974927f80  2026-10-29  [Bugfix][Parser] Stream DeepSeek V4/V3.2 string tool arguments incrementally (#58780)\nbc8dd4ad2  2026-10-07  [Rust Frontend] Share `SchemaRoot` between argument coercion and grammars (#59408)\n4c5ea86f5  2026-10-14  [Bugfix][Parser] Stream Gemma4 string tool arguments incrementally (#61494)\nc7a683bde  2026-10-31  [Bugfix][Parser] Parse closed Qwen3 tool parameters once while streaming (#64675)\n9bf4e5103  2026-10-06  [Bugfix][Frontend] Malformed `$defs` in a tool schema should be a 400, not a 500 (#54850)\nf48cc6262  2026-11-02  [Bugfix][Benchmark] Keep numeric-string prompts as strings in CustomDataset (#65083)\nfcf475046  2026-09-30  [Bugfix][Frontend] Constrain forced named tool choice with empty parameters to a JSON object (#45290)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01DSXexJYBu7Bq7VR5QMpxJ6",
+     "name": "show_commit",
+     "args": {
+      "ref": "1fc9d008e"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 121,
+    "cache_creation_input_tokens": 1410,
+    "cache_read_input_tokens": 4464
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01DSXexJYBu7Bq7VR5QMpxJ6",
+     "name": "show_commit",
+     "content": "commit 1fc9d008e\nmerged 2026-11-03T21:04:28Z\nauthor simon-veitner-redhat\nsubject [Bugfix][Tool Parser] Keep raw text for string parameters with union/enum/$ref schemas (Muse, MiniCPM5, Poolside) (#64518)\n\nSigned-off-by: Simon Veitner <sveitner@redhat.com>\nCo-authored-by: Flora Feng <4florafeng@gmail.com>\n\nfiles changed (10):\n  rust/src/parser/src/schema.rs\n  rust/src/parser/src/unified/muse.rs\n  tests/tool_parsers/test_minicpm5xml_tool_parser.py\n  tests/tool_parsers/test_poolside_v1_tool_parser.py\n  tests/tool_parsers/test_schema_types.py\n  tests/tool_use/test_muse.py\n  vllm/tool_parsers/minicpm5xml_tool_parser.py\n  vllm/tool_parsers/muse_tool_parser.py\n  vllm/tool_parsers/poolside_v1_tool_parser.py\n  vllm/tool_parsers/schema_types.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017WTHqnNunRieEoEhW7v1Kr",
+     "name": "submit",
+     "args": {
+      "pr_number": 64518,
+      "confidence": "high",
+      "reason": "PR #64518 \"Keep raw text for string parameters with union/enum/$ref schemas (Muse, MiniCPM5, Poolside)\" changes exactly the Muse, MiniCPM5 and Poolside V1 parsers (plus the Rust Muse parser and schema helpers) so string-typed parameters with anyOf/type-list/enum/$ref schemas keep raw text instead of JSON-decoding it, matching the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 240,
+    "cache_creation_input_tokens": 519,
+    "cache_read_input_tokens": 5874
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017WTHqnNunRieEoEhW7v1Kr",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00121
+}

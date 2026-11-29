@@ -1,0 +1,310 @@
+{
+ "task_id": "issue:61319",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 62367,
+  "confidence": "low",
+  "reason": "The report describes run-to-run greedy divergence on LFM2 (ShortConv + mamba hybrid) caused by scheduling-order-dependent numerics. PR #62367 is the only LFM2/ShortConv-specific batch-invariance change in the window, but it only adds a batch-invariance capability flag to the ShortConv backend, so it is a weak match. Other candidates (#60210 MRV2 mamba align slot indexing, #55601 hybrid mamba prefix-cache seeding) touch the area but do not clearly match the warm-vs-warm symptom."
+ },
+ "failed": null,
+ "seconds": 16.34,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01CGkbhaib8XPDfLA1kqKo2K",
+     "name": "search_commits",
+     "args": {
+      "query": "greedy decoding nondeterministic hybrid mamba LFM2",
+      "after": "2026-09-01"
+     }
+    },
+    {
+     "id": "toolu_014spUQxBCLXA9ShZVfov71R",
+     "name": "search_commits",
+     "args": {
+      "query": "mamba align fused kernel determinism",
+      "after": "2026-09-01"
+     }
+    },
+    {
+     "id": "toolu_01DEPZDpt4d3a6ZoUkRAjji9",
+     "name": "search_commits",
+     "args": {
+      "query": "causal conv1d deterministic reproducible",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 302,
+    "cache_creation_input_tokens": 4448,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01CGkbhaib8XPDfLA1kqKo2K",
+     "name": "search_commits",
+     "content": "7dbd0a8d2  2026-09-24  [Bugfix][MRV2] Treat padded prompt tails as spec-decode rows for hybrid models (#58434)\nc8dbb1cb2  2026-10-30  [Perf][Spec Decode] Split-vocabulary Triton argmax for the DSpark greedy draft (#57770)\n10cc2f6ae  2026-10-10  [Bugfix] Bound GDN speculative decode query widths (#55504)\nc1407a7e8  2026-10-14  [Spec Decode][MRV2] Warm up top-k/top-p and greedy rejection kernels for speculative decoding (#59260)\n4c12fce79  2026-10-23  [Perf] Watermarking: skip greedy-fallback argmax when no request is greedy (#62654)\n3d6853b32  2026-10-07  [Bugfix] Seed hybrid mamba state index with mamba_block_size on prefix-cache hits (#55601)\n62c9b6263  2026-11-02  [Bugfix][Mooncake] Let decodes reuse divergent local hybrid prefix hits (#63971)\n8c175f403  2026-10-12  [CI][ROCm] Compare greedy output only in the AITER attn+quant test (#61185)\n0f0b352dd  2026-11-09  [Bugfix][Spec Decode][XPU] greedy_argmax: treat NaN as -inf on the torch fallback (#64897)\ne7c903609  2026-09-28  [Perf][MRV2] Allow FULL decode graphs for one-token prompt tails (#58400)"
+    },
+    {
+     "id": "toolu_014spUQxBCLXA9ShZVfov71R",
+     "name": "search_commits",
+     "content": "c825e1d23  2026-10-15  [Perf] Fuse the mamba align block-table gather into one Triton kernel, 7 kernels -> 1, 6x speedup on all shapes for this kernel (#58737)\n8a26869bc  2026-10-07  [Bugfix] Index Mamba align state copies by request slot in MRV2 (#60210)\nb9b401b2e  2026-10-13  [Kernel] Fuse DeepEP-v2 decode globalize+align into one launch (#53911)\nfbb488f7d  2026-11-03  [Bugfix][MoE] Reject non-contiguous routing tensors (#57167)\ne0317b28c  2026-10-12  [Feature] Support batch invariance on ROCm (#52231)\n2d69083c4  2026-10-10  [ROCm][MXFP4] Align the AITER W4A4 MoE intermediate size to 128 (#55104)\n2d40c0609  2026-10-23  [ROCm][Perf] Triton port of the fused GDN MTP decode kernel (#61855)\n4ac0d0eac  2026-10-03  [ROCm][RDNA3] Fix W4A16 split-K accuracy and determinism (#54706)\n0bfeb8d0e  2026-10-22  [Bugfix][Spec Decode] DFlash/DSpark no longer drop the last prefix-cache block (mamba align context recompute) (#54163)\n6d30b7abd  2026-10-23  [Bugfix] Make online FP8 MoE experts batch-invariant under VLLM_BATCH_INVARIANT (#57092)"
+    },
+    {
+     "id": "toolu_01DEPZDpt4d3a6ZoUkRAjji9",
+     "name": "search_commits",
+     "content": "67d677bde  2026-10-30  [ROCm][CI] Prebuild mamba-ssm and causal-conv1d into the CI test image (#64577)\nc96e5f60b  2026-11-06  [Model] Add LFM3-Text (#65826)\n3dc6def36  2026-10-16  [Attention][Spec Decode] Enable varlen Mamba2 decode for adaptive verification (#53036)\nd6b696d60  2026-11-10  [CI] Prebuild mamba-ssm and causal-conv1d from pinned commits in a torch-keyed test-image stage (#58795)\ncbee82324  2026-10-07  [Docs][RL] Move pause/resume and batch invariance examples to examples/rl (#59949)\n4ab4404e2  2026-11-05  [CI][Kernels] Make the MiniMax-M3 decode top-k test deterministic (#65763)\nb9767299d  2026-10-07  [Bugfix] Respect Inductor deterministic mode in combo-kernel defaults (#59074)\nf8f7634cb  2026-10-27  [ROCm][Perf][Kimi-K3] Use block_m=128 for the fused KDA prefill conv1d (#63342)\n138810056  2026-10-04  [Kernel][LoRA] Add deterministic split-K=8 LoRA shrink for batch invariance (#59377)\nde096755a  2026-10-27  [Bugfix] Fuse GLM-5.3 KDA q|k|v convs into one conv1d parameter (#60991)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Le4ZAKmq97tRJ19EK9p16R",
+     "name": "search_commits",
+     "args": {
+      "query": "greedy output not reproducible across repeated generate calls",
+      "after": "2026-09-10",
+      "before": "2026-11-30"
+     }
+    },
+    {
+     "id": "toolu_01Li6cKowRgvXuJpbxwcZ6f6",
+     "name": "show_commit",
+     "args": {
+      "ref": "8a26869bc"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 322,
+    "cache_creation_input_tokens": 1997,
+    "cache_read_input_tokens": 4448
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Le4ZAKmq97tRJ19EK9p16R",
+     "name": "search_commits",
+     "content": "8c175f403  2026-10-12  [CI][ROCm] Compare greedy output only in the AITER attn+quant test (#61185)\n4c12fce79  2026-10-23  [Perf] Watermarking: skip greedy-fallback argmax when no request is greedy (#62654)\n77e52645e  2026-09-29  [Bugfix][Model] MiMo: keep fused fp8 qkv_proj pairing state across weight-loading calls (#58142)\n02d69c663  2026-10-13  [Bugfix][Benchmark] Preserve SSE output across transport chunk boundaries (#51172)\nbd24e246b  2026-11-06  [CI] Reuse the HF reference across use_prompt_embeds (#66111)\ncbee82324  2026-10-07  [Docs][RL] Move pause/resume and batch invariance examples to examples/rl (#59949)\nc8dbb1cb2  2026-10-30  [Perf][Spec Decode] Split-vocabulary Triton argmax for the DSpark greedy draft (#57770)\n61349e342  2026-09-29  [Misc] Avoid repeated warnings for merged Anthropic system messages (#59172)\n256d8b40d  2026-10-26  [Doc] Kolibri 1 reasoning and tool-call parsing via HF response template (#62885)\n32a73034d  2026-10-30  [Bugfix][Rust Frontend] Count tool call deltas as generated tokens in vllm-bench openai-responses (#64557)"
+    },
+    {
+     "id": "toolu_01Li6cKowRgvXuJpbxwcZ6f6",
+     "name": "show_commit",
+     "content": "commit 8a26869bc\nmerged 2026-10-07T02:32:46Z\nauthor Jiangyun Zhu\nsubject [Bugfix] Index Mamba align state copies by request slot in MRV2 (#60210)\n\nSigned-off-by: zjy0516 <riverclouds.zhu@qq.com>\nCo-authored-by: Karl0007 <44745209+Karl0007@users.noreply.github.com>\nCo-authored-by: Yongqin Wang <yongqinwang@roblox.com>\n\nfiles changed (6):\n  tests/kernels/mamba/test_precopy_mamba_align.py\n  tests/v1/worker/test_mamba_utils.py\n  vllm/v1/worker/gpu/model_runner.py\n  vllm/v1/worker/gpu/model_states/interface.py\n  vllm/v1/worker/gpu/model_states/mamba_hybrid.py\n  vllm/v1/worker/mamba_utils.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Aum8mQK1KG5dwo69a3rmz5",
+     "name": "search_commits",
+     "args": {
+      "query": "mamba state stale prefix cache hybrid nondeterministic output",
+      "after": "2026-09-10",
+      "before": "2026-11-30",
+      "limit": 15
+     }
+    },
+    {
+     "id": "toolu_01YRPsbXoP8hCC434ngsSp4w",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/worker/mamba_utils.py",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 323,
+    "cache_creation_input_tokens": 1213,
+    "cache_read_input_tokens": 6445
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Aum8mQK1KG5dwo69a3rmz5",
+     "name": "search_commits",
+     "content": "3d6853b32  2026-10-07  [Bugfix] Seed hybrid mamba state index with mamba_block_size on prefix-cache hits (#55601)\nb1f9ebc0c  2026-09-16  [Test][Core] Add hybrid model prefix cache hit-rate coverage (#57127)\nd8fa463e2  2026-10-08  [Bugfix][Prefix caching] Fix inconsistent hybrid Mamba prefix cache boundaries (#60533)\n708c2495c  2026-09-20  [Test][Core] Compute the expected hybrid prefix-cache hit instead of hard-coding it (#57467)\n7dbd0a8d2  2026-09-24  [Bugfix][MRV2] Treat padded prompt tails as spec-decode rows for hybrid models (#58434)\nd5051abaf  2026-09-24  [Bugfix][Mamba] Restore prompt-tail prefix-cache hits with MTP (#58368)\n10cc2f6ae  2026-10-10  [Bugfix] Bound GDN speculative decode query widths (#55504)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\n49ee12d74  2026-09-20  [Misc] Rename --enable-mamba-fine-grained-prefix-cache (#53945 follow-up) (#57382)\n6fa67afed  2026-10-06  [Bugfix][Core] Retire stale Mamba spec blocks in prefill checkpoint steps (#59759)\n62c9b6263  2026-11-02  [Bugfix][Mooncake] Let decodes reuse divergent local hybrid prefix hits (#63971)\n2cc2e68d1  2026-10-13  [Core][Mamba] Remove leftovers of mamba_cache_mode=\"all\" (#60043)\ndb1a63c17  2026-11-09  [Bugfix][MRV2] Build multimodal prefix-LM attention ranges on every PP stage (#65996)\n64ee14e2b  2026-11-09  [ROCm][Mamba] Support Mamba cache stochastic rounding on gfx950 (#66319)\n8a26869bc  2026-10-07  [Bugfix] Index Mamba align state copies by request slot in MRV2 (#60210)"
+    },
+    {
+     "id": "toolu_01YRPsbXoP8hCC434ngsSp4w",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nd42c8a8d8  2026-11-05  [XPU][Perf] Reuse GDN metadata across KV cache groups on XPU (#64479)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\n8a26869bc  2026-10-07  [Bugfix] Index Mamba align state copies by request slot in MRV2 (#60210)\ncb6458c5c  2026-10-01  [Core] Remove deprecated mamba_cache_mode \"all\" (#58997)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n7dbc3d62c  2026-09-14  [Cleanup] Remove vestigial `tpu_input_batch.py` (#56898)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_019gzZoyMK9CGVGi92KPLUd8",
+     "name": "show_commit",
+     "args": {
+      "ref": "3d6853b32"
+     }
+    },
+    {
+     "id": "toolu_01DJXgViDs18TiA9HsRZqcQ4",
+     "name": "show_commit",
+     "args": {
+      "ref": "d8fa463e2"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 451,
+    "cache_creation_input_tokens": 1556,
+    "cache_read_input_tokens": 7658
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_019gzZoyMK9CGVGi92KPLUd8",
+     "name": "show_commit",
+     "content": "commit 3d6853b32\nmerged 2026-10-07T17:09:50Z\nauthor pondzikk\nsubject [Bugfix] Seed hybrid mamba state index with mamba_block_size on prefix-cache hits (#55601)\n\nSigned-off-by: pondzikk <pondzik@gmail.com>\nSigned-off-by: zjy0516 <riverclouds.zhu@qq.com>\nCo-authored-by: Claude Fable 5.1 <noreply@anthropic.com>\nCo-authored-by: zjy0516 <riverclouds.zhu@qq.com>\nCo-authored-by: ptorsten <1652174+ptorsten@users.noreply.github.com>\n\nfiles changed (2):\n  tests/v1/worker/test_mamba_hybrid_model_state.py\n  vllm/v1/worker/gpu/model_states/mamba_hybrid.py"
+    },
+    {
+     "id": "toolu_01DJXgViDs18TiA9HsRZqcQ4",
+     "name": "show_commit",
+     "content": "commit d8fa463e2\nmerged 2026-10-08T18:33:48Z\nauthor Wei Zhao\nsubject [Bugfix][Prefix caching] Fix inconsistent hybrid Mamba prefix cache boundaries (#60533)\n\nSigned-off-by: Wei Zhao <weizha@aws-cmh-slurm-1-login-01.cm.cluster>\nSigned-off-by: zjy0516 <riverclouds.zhu@qq.com>\nCo-authored-by: Wei Zhao <weizha@aws-cmh-slurm-1-login-01.cm.cluster>\nCo-authored-by: Codex <noreply@openai.com>\nCo-authored-by: zjy0516 <riverclouds.zhu@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>\n\nfiles changed (17):\n  tests/models/kimi_k3/test_amd_kda_checkpoint.py\n  tests/models/kimi_k3/test_kda_metadata.py\n  tests/models/kimi_k3/test_prefix_cache.py\n  tests/v1/attention/test_gdn_metadata_builder.py\n  tests/v1/attention/test_mamba2_prefill_checkpoints.py\n  tests/v1/core/prefix_cache/test_partial_prefix_cache_hits.py\n  tests/v1/core/test_prefix_caching.py\n  vllm/config/cache.py\n  vllm/model_executor/layers/mamba/checkpoint.py\n  vllm/v1/core/block_pool.py\n  vllm/v1/core/kv_cache_coordinator.py\n  vllm/v1/core/kv_cache_utils.py\n  vllm/v1/core/sched/scheduler.py\n  vllm/v1/core/single_type_kv_cache_manager.py\n  vllm/v1/engine/core.py\n  vllm/v1/kv_cache_interface.py\n  vllm/v1/worker/gpu_worker.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_018FqMUw2DJjWyMmahu6uxZq",
+     "name": "search_commits",
+     "args": {
+      "query": "hybrid mamba prefix cache hit changes greedy output",
+      "after": "2026-09-13",
+      "limit": 15
+     }
+    },
+    {
+     "id": "toolu_01RAmKEKL6xmR1SJ19tmWrLG",
+     "name": "search_commits",
+     "args": {
+      "query": "LFM2 determinism warm rounds",
+      "after": "2026-09-13",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 499,
+    "cache_creation_input_tokens": 1522,
+    "cache_read_input_tokens": 9214
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_018FqMUw2DJjWyMmahu6uxZq",
+     "name": "search_commits",
+     "content": "3d6853b32  2026-10-07  [Bugfix] Seed hybrid mamba state index with mamba_block_size on prefix-cache hits (#55601)\nb1f9ebc0c  2026-09-16  [Test][Core] Add hybrid model prefix cache hit-rate coverage (#57127)\n708c2495c  2026-09-20  [Test][Core] Compute the expected hybrid prefix-cache hit instead of hard-coding it (#57467)\nd5051abaf  2026-09-24  [Bugfix][Mamba] Restore prompt-tail prefix-cache hits with MTP (#58368)\n62c9b6263  2026-11-02  [Bugfix][Mooncake] Let decodes reuse divergent local hybrid prefix hits (#63971)\nd8fa463e2  2026-10-08  [Bugfix][Prefix caching] Fix inconsistent hybrid Mamba prefix cache boundaries (#60533)\nd882bddbe  2026-09-29  [Bugfix][Mamba] Keep the prompt-end prefill checkpoint under sparse retention (#59146)\n49ee12d74  2026-09-20  [Misc] Rename --enable-mamba-fine-grained-prefix-cache (#53945 follow-up) (#57382)\nf547c23ec  2026-09-15  [Bugfix][Kimi-K3] Keep transient checkpoints out of prefix-cache eviction (#56794)\n7e583e615  2026-09-30  [Bugfix][Core] Fix mamba prefill checkpoint block reservation and prompt-end eviction in align mode (#59175)\n6a344d8c8  2026-09-17  [Bugfix][Metrics] Do not log a 0.0% prefix cache hit rate before any query (#54990)\n3eb6cec22  2026-09-30  [Bugfix][HiSparse] Adopt GPU prefix copies after the hit's allocation (#59282)\n8c175f403  2026-10-12  [CI][ROCm] Compare greedy output only in the AITER attn+quant test (#61185)\n65a904538  2026-11-03  [Bugfix][Scheduler] Don't split a multimodal item when a prefix cache hit ends inside it (#65271)\n2cc2e68d1  2026-10-13  [Core][Mamba] Remove leftovers of mamba_cache_mode=\"all\" (#60043)"
+    },
+    {
+     "id": "toolu_01RAmKEKL6xmR1SJ19tmWrLG",
+     "name": "search_commits",
+     "content": "bcdacfc1f  2026-09-23  [Test][Determinism] Cover chunked prefill in the batch-invariance suite (#55612)\n155488d85  2026-10-04  [Bugfix][Determinism] Preserve output dtype in batch-invariant mean (#59106)\n7f56f453e  2026-10-26  [Bugfix][Core][MRV2] Profile the sampler with the params the warm-up actually uses (#57926)\n8cf9de908  2026-09-13  [Test][Determinism] Cover VLM batch invariance in default execution mode (#56528)\n451689662  2026-10-06  [CI/Build] Warm the DP engines before measuring load balance in test_load (#60241)\n70bdce613  2026-10-08  [Model][GLM-5.3-Flash] Warm up the DCP top-k merge kernels for the kpool indexer (#60032)\n9226d6e59  2026-11-03  [Feature] Support batch invariance for ShortConv (LFM2) models (#62367)\nb18775f89  2026-11-02  [Core][MRV2] Warm up the sampler after CUDA graph capture to stop memory growth under load (#62560)\n6a7091359  2026-10-12  [XPU] bump up auto-round-lib to 0.16.0 (#60976)\n253e02b95  2026-10-13  [Perf] Warm up DeepGEMM MegaMoE kernels before serving (#60468)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Wnr4bexdE58ZkJnJcER36G",
+     "name": "show_commit",
+     "args": {
+      "ref": "9226d6e59"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 143,
+    "cache_creation_input_tokens": 1859,
+    "cache_read_input_tokens": 10736
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Wnr4bexdE58ZkJnJcER36G",
+     "name": "show_commit",
+     "content": "commit 9226d6e59\nmerged 2026-11-03T09:49:35-05:00\nauthor Wenfei (Charles) Qi\nsubject [Feature] Support batch invariance for ShortConv (LFM2) models (#62367)\n\nSigned-off-by: wenfei qi <ms1419344875@outlook.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (2):\n  docs/features/batch_invariance.md\n  vllm/v1/attention/backends/short_conv_attn.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01EfDvWK7d56huveCUAGQmwC",
+     "name": "show_commit",
+     "args": {
+      "ref": "9226d6e59",
+      "diff_path": "vllm/v1/attention/backends/short_conv_attn.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 205,
+    "cache_creation_input_tokens": 397,
+    "cache_read_input_tokens": 12595
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01EfDvWK7d56huveCUAGQmwC",
+     "name": "show_commit",
+     "content": "commit 9226d6e59\nmerged 2026-11-03T09:49:35-05:00\nauthor Wenfei (Charles) Qi\nsubject [Feature] Support batch invariance for ShortConv (LFM2) models (#62367)\n\nSigned-off-by: wenfei qi <ms1419344875@outlook.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (2):\n  docs/features/batch_invariance.md\n  vllm/v1/attention/backends/short_conv_attn.py\n\ndiff of vllm/v1/attention/backends/short_conv_attn.py:\ndiff --git a/vllm/v1/attention/backends/short_conv_attn.py b/vllm/v1/attention/backends/short_conv_attn.py\nindex 52016c0dd..3d7a8512d 100644\n--- a/vllm/v1/attention/backends/short_conv_attn.py\n+++ b/vllm/v1/attention/backends/short_conv_attn.py\n@@ -40,6 +40,11 @@ class ShortConvAttentionBackend(AttentionBackend):\n     def is_ssm(cls) -> bool:\n         return True\n \n+    @classmethod\n+    def supports_batch_invariance(cls) -> bool:\n+        # causal_conv1d computes each token from its own window only.\n+        return True\n+\n \n @dataclass\n class ShortConvAttentionMetadata(BaseMambaAttentionMetadata):\n@@ -105,6 +110,11 @@ class PleShortConvAttentionBackend(ShortConvAttentionBackend):\n     def get_builder_cls() -> type[\"PleShortConvAttentionMetadataBuilder\"]:\n         return PleShortConvAttentionMetadataBuilder\n \n+    @classmethod\n+    def supports_batch_invariance(cls) -> bool:\n+        # The dilated PLE conv path has not been validated.\n+        return False\n+\n \n class PleShortConvAttentionMetadataBuilder(ShortConvAttentionMetadataBuilder):\n     metadata_cls = PleShortConvAttentionMetadata\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01RcMictJnDTV3tHZaJWpn26",
+     "name": "submit",
+     "args": {
+      "pr_number": 62367,
+      "confidence": "low",
+      "reason": "The report describes run-to-run greedy divergence on LFM2 (ShortConv + mamba hybrid) caused by scheduling-order-dependent numerics. PR #62367 is the only LFM2/ShortConv-specific batch-invariance change in the window, but it only adds a batch-invariance capability flag to the ShortConv backend, so it is a weak match. Other candidates (#60210 MRV2 mamba align slot indexing, #55601 hybrid mamba prefix-cache seeding) touch the area but do not clearly match the warm-vs-warm symptom."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 536,
+    "cache_creation_input_tokens": 1002,
+    "cache_read_input_tokens": 12992
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01RcMictJnDTV3tHZaJWpn26",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00378
+}

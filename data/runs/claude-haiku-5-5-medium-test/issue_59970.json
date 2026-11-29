@@ -1,0 +1,147 @@
+{
+ "task_id": "issue:59970",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 59986,
+  "confidence": "high",
+  "reason": "PR #59986 (commit 8977b13a1, \"Keep DSV4.1 sparse prefill out of FULL cudagraphs\") changes DeepseekV4FlashInferSparseMLAMetadataBuilder and DeepseekSparseSWAFlashInferMetadataBuilder in vllm/models/deepseek_v41/nvidia/flashinfer_sparse.py from AttentionCGSupport.ALWAYS to UNIFORM_BATCH, adding get_varlen_cudagraph_max_query_len returning max_decode_query_len. This is exactly the fix the report proposes for the illegal memory access under mixed prefill+decode FULL graph replay."
+ },
+ "failed": null,
+ "seconds": 6.77,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01T5KtRYKC9e9nh1fZ7fNRvA",
+     "name": "search_commits",
+     "args": {
+      "query": "DeepSeek V4 FlashInfer sparse MLA builder cudagraph UNIFORM_BATCH",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01K5AS5ip222SafasUPmeTTm",
+     "name": "search_commits",
+     "args": {
+      "query": "FULL cudagraph mixed prefill decode spec decode illegal memory access",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 272,
+    "cache_creation_input_tokens": 3135,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01T5KtRYKC9e9nh1fZ7fNRvA",
+     "name": "search_commits",
+     "content": "5ff3bbfb0  2026-09-24  [Perf][DSv4] Fuse inverse RoPE + FP8 quant into FlashInfer sparse MLA (#58621)\n45d0ac9ee  2026-11-03  [Refactor][DSv4.1] Remove duplicated code (#64974)\n8977b13a1  2026-10-27  [Bugfix][Attention] Keep DSV4.1 sparse prefill out of FULL cudagraphs (#59986)\n44bf011f4  2026-09-23  [Dependency] Upgrade FlashInfer version to 0.7.0 (#58069)\nc37f86e57  2026-09-29  [Bugfix] GLM-5.3-Flash: fp8 plan dtype on SM90 sparse MLA, and right-size the indexer prefill workspace (#55222)\n9f9e1dac2  2026-09-16  [Bugfix][Model] Restore causal image SWA for DeepSeek V4.1 (#57152)\n4fb767ff0  2026-09-23  [Kernel] Resubmit PR 48666 - Gemma4 FP8 KV FA4 head dim 512 backend selection (#53175)\n6083fdeaa  2026-10-20  [Doc] Document the DeepSeek-V4.1-Flash B200 AgentX profile in the guide and command builder (#62541)\nc88f4824f  2026-09-25  [GLM5.3 Perf] Optimize glm 5.3 metadata op, 1.6~4.8x kernel level performance improvement (#58450)\n80447d276  2026-09-17  [Bugfix][DSv4.1] Fix FlashInfer DSpark non-causal attention (#57432)"
+    },
+    {
+     "id": "toolu_01K5AS5ip222SafasUPmeTTm",
+     "name": "search_commits",
+     "content": "23110a0c9  2026-09-24  [Bugfix] Capture prefill kernels for mixed FULL graphs (#58275)\n32636580a  2026-09-18  [Bugfix][MLA] TritonMLA: fix illegal memory access on causal multi-token decode (#51065)\nbfb443a6b  2026-09-08  [Kimi Bug] Fix kda ima `Triton Error [CUDA]: an illegal memory access was encountered` (#55924)\n109669cfb  2026-10-23  [Bugfix][Kernel] Fix cooperative_topk illegal memory access on NaN scores (#63118)\na8e96e18b  2026-11-06  [Bugfix] Fix startup illegal memory access from unaligned extensible KV cache segments (#65554)\n74ea8d37c  2026-11-02  [Bugfix][MRV2][Spec Decode] Keep P/D prompt tails on FULL graphs with adaptive verification (#65041)\n5118d990f  2026-10-28  [Bugfix][Spec Decode] Align adaptive draft prefill graph padding (#62796)\n8977b13a1  2026-10-27  [Bugfix][Attention] Keep DSV4.1 sparse prefill out of FULL cudagraphs (#59986)\nabf98672c  2026-11-03  [Core][CUDA Graph] Separate prefill (token) and decode (request) CUDA graph capture sizes (#63406)\n836bb3839  2026-09-15  [Bugfix] Prevent out-of-bounds access in FlashInfer SM90 sparse MLA mixed batches (#56969)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_015pQ43LA2JmoU1JJgh1wDiQ",
+     "name": "show_commit",
+     "args": {
+      "ref": "8977b13a1"
+     }
+    },
+    {
+     "id": "toolu_01C3gYbfddcP8vnvEMmtUefo",
+     "name": "show_commit",
+     "args": {
+      "ref": "74ea8d37c"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 222,
+    "cache_creation_input_tokens": 1466,
+    "cache_read_input_tokens": 3135
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_015pQ43LA2JmoU1JJgh1wDiQ",
+     "name": "show_commit",
+     "content": "commit 8977b13a1\nmerged 2026-10-27T01:07:30-07:00\nauthor Yufeng He\nsubject [Bugfix][Attention] Keep DSV4.1 sparse prefill out of FULL cudagraphs (#59986)\n\nSigned-off-by: Yufeng He <40085740+he-yufeng@users.noreply.github.com>\nCo-authored-by: Kimi Code <kimi-code@moonshot.cn>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (5):\n  tests/v1/worker/test_attn_utils.py\n  vllm/models/deepseek_v41/compressor.py\n  vllm/models/deepseek_v41/nvidia/flashinfer_sparse.py\n  vllm/models/deepseek_v41/nvidia/flashmla.py\n  vllm/models/deepseek_v41/sparse_mla.py"
+    },
+    {
+     "id": "toolu_01C3gYbfddcP8vnvEMmtUefo",
+     "name": "show_commit",
+     "content": "commit 74ea8d37c\nmerged 2026-11-02T16:55:02-08:00\nauthor Bo Pang\nsubject [Bugfix][MRV2][Spec Decode] Keep P/D prompt tails on FULL graphs with adaptive verification (#65041)\n\nSigned-off-by: Bo Pang <bopang@inferact.ai>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: Woosuk Kwon <woosuk@inferact.ai>\n\nfiles changed (6):\n  tests/v1/cudagraph/test_cudagraph_manager.py\n  tests/v1/worker/test_gpu_model_runner_v2.py\n  vllm/v1/worker/gpu/cudagraph_utils.py\n  vllm/v1/worker/gpu/dp_utils.py\n  vllm/v1/worker/gpu/model_runner.py\n  vllm/v1/worker/gpu/spec_decode/target_dependent_ar/speculator.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01BtzaoZLu7J9wyyAoSj7ifd",
+     "name": "show_commit",
+     "args": {
+      "ref": "8977b13a1",
+      "diff_path": "vllm/models/deepseek_v41/nvidia/flashinfer_sparse.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 148,
+    "cache_creation_input_tokens": 933,
+    "cache_read_input_tokens": 4601
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01BtzaoZLu7J9wyyAoSj7ifd",
+     "name": "show_commit",
+     "content": "commit 8977b13a1\nmerged 2026-10-27T01:07:30-07:00\nauthor Yufeng He\nsubject [Bugfix][Attention] Keep DSV4.1 sparse prefill out of FULL cudagraphs (#59986)\n\nSigned-off-by: Yufeng He <40085740+he-yufeng@users.noreply.github.com>\nCo-authored-by: Kimi Code <kimi-code@moonshot.cn>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (5):\n  tests/v1/worker/test_attn_utils.py\n  vllm/models/deepseek_v41/compressor.py\n  vllm/models/deepseek_v41/nvidia/flashinfer_sparse.py\n  vllm/models/deepseek_v41/nvidia/flashmla.py\n  vllm/models/deepseek_v41/sparse_mla.py\n\ndiff of vllm/models/deepseek_v41/nvidia/flashinfer_sparse.py:\ndiff --git a/vllm/models/deepseek_v41/nvidia/flashinfer_sparse.py b/vllm/models/deepseek_v41/nvidia/flashinfer_sparse.py\nindex a5ab09283..f77f55976 100644\n--- a/vllm/models/deepseek_v41/nvidia/flashinfer_sparse.py\n+++ b/vllm/models/deepseek_v41/nvidia/flashinfer_sparse.py\n@@ -31,11 +31,13 @@ from vllm.v1.attention.backend import (\n     AttentionCGSupport,\n     CommonAttentionMetadata,\n     MultipleOf,\n+    max_decode_query_len,\n )\n from vllm.v1.attention.backends.mla.compressor_utils import (\n     get_dspark_swa_index_width,\n )\n from vllm.v1.attention.backends.mla.sparse_swa import DeepseekSparseSWABackend\n+from vllm.v1.kv_cache_interface import KVCacheSpec\n \n if TYPE_CHECKING:\n     from vllm.v1.attention.backends.mla.sparse_swa import DeepseekSparseSWAMetadata\n@@ -178,15 +180,35 @@ class DeepseekV4FlashInferMLASparseBackend(DeepseekV4SparseMLABackend):\n \n \n class DeepseekV4FlashInferSparseMLAMetadataBuilder(DeepseekV4SparseMLAMetadataBuilder):\n-    \"\"\"Varlen-capable metadata builder for the FlashInfer sparse MLA backend.\"\"\"\n+    \"\"\"Varlen-decode-capable metadata builder for the FlashInfer sparse MLA backend.\"\"\"\n \n-    _cudagraph_support: ClassVar[AttentionCGSupport] = AttentionCGSupport.ALWAYS\n+    _cudagraph_support: ClassVar[AttentionCGSupport] = AttentionCGSupport.UNIFORM_BATCH\n+\n+    @classmethod\n+    def get_varlen_cudagraph_max_query_len(\n+        cls,\n+        vllm_config: VllmConfig,\n+        kv_cache_spec: KVCacheSpec,\n+    ) -> int | None:\n+        # Decode replays use device request boundaries; prefill metadata is\n+        # not graph-safe.\n+        return max_decode_query_len(vllm_config)\n \n \n class DeepseekSparseSWAFlashInferMetadataBuilder(DeepseekV41SparseSWAMetadataBuilder):\n     \"\"\"SWA metadata for the FlashInfer sparse decode path (varlen decode).\"\"\"\n \n-    _cudagraph_support: ClassVar[AttentionCGSupport] = AttentionCGSupport.ALWAYS\n+    _cudagraph_support: ClassVar[AttentionCGSupport] = AttentionCGSupport.UNIFORM_BATCH\n+\n+    @classmethod\n+    def get_varlen_cudagraph_max_query_len(\n+        cls,\n+        vllm_config: VllmConfig,\n+        kv_cache_spec: KVCacheSpec,\n+    ) -> int | None:\n+        # Decode replays use device request boundaries; prefill metadata is\n+        # not graph-safe.\n+        return max_decode_query_len(vllm_config)\n \n     def __init__(self, *args, **kwargs):\n         super().__init__(*args, **kwargs)\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017HjNMHTeqGZi8JjLWpwYKn",
+     "name": "submit",
+     "args": {
+      "pr_number": 59986,
+      "confidence": "high",
+      "reason": "PR #59986 (commit 8977b13a1, \"Keep DSV4.1 sparse prefill out of FULL cudagraphs\") changes DeepseekV4FlashInferSparseMLAMetadataBuilder and DeepseekSparseSWAFlashInferMetadataBuilder in vllm/models/deepseek_v41/nvidia/flashinfer_sparse.py from AttentionCGSupport.ALWAYS to UNIFORM_BATCH, adding get_varlen_cudagraph_max_query_len returning max_decode_query_len. This is exactly the fix the report proposes for the illegal memory access under mixed prefill+decode FULL graph replay."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 351,
+    "cache_creation_input_tokens": 1682,
+    "cache_read_input_tokens": 5534
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017HjNMHTeqGZi8JjLWpwYKn",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00153
+}

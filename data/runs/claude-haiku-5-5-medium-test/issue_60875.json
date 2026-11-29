@@ -1,0 +1,107 @@
+{
+ "task_id": "issue:60875",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 60876,
+  "confidence": "high",
+  "reason": "PR #60876, merged 2026-10-09 (same day the report was filed), rejects beam search combined with echo and logprobs in /v1/completions in vllm/entrypoints/openai/completion/protocol.py, with a test in test_completion_error.py. This is the validation fix the report proposes, so the client gets a 400 instead of a 500."
+ },
+ "failed": null,
+ "seconds": 3.58,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01PJAKXz1zyzEF6Z6G2FsucD",
+     "name": "search_commits",
+     "args": {
+      "query": "beam search echo logprobs completions",
+      "after": "2026-09-01"
+     }
+    },
+    {
+     "id": "toolu_01SJVrTBDHCvNLszPjFXSbPt",
+     "name": "search_commits",
+     "args": {
+      "query": "use_beam_search echo prompt logprobs validation"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 145,
+    "cache_creation_input_tokens": 2830,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01PJAKXz1zyzEF6Z6G2FsucD",
+     "name": "search_commits",
+     "content": "c81194313  2026-10-09  [Bugfix][Frontend] Reject beam search with echo and logprobs in /v1/completions (#60876)\n283d48f4e  2026-10-19  [Bugfix][Frontend] Preserve scheduling priority for online and offline beam search (#62253)\neb8de8d1a  2026-10-17  [Bugfix][OpenAI] Respect allowed_token_ids in beam search (#47630)\n10e8d5614  2026-09-14  [Bugfix][Beam Search] Respect skip_special_tokens during decoding (#56211)\nf02297596  2026-10-12  [Bugfix] Reject beam search in completion render (#61212)\nca67438c0  2026-09-15  [Bugfix][Frontend] Handle aborted requests in beam search (#56249)\nff01a6b14  2026-10-18  [Bugfix][Frontend] Stop beam search on generation config EOS tokens (#62072)\n7d5335936  2026-10-22  [Bugfix][Frontend] Normalize beam search scores by generated length (#62928)\n20f0890b6  2026-11-03  [Bugfix] Stop offline beam search at the context limit (#64728)\nd8a794579  2026-10-30  [Rust Frontend] Report prompt logprobs on streamed completions echo like Python (#64220)"
+    },
+    {
+     "id": "toolu_01SJVrTBDHCvNLszPjFXSbPt",
+     "name": "search_commits",
+     "content": "d8a794579  2026-10-30  [Rust Frontend] Report prompt logprobs on streamed completions echo like Python (#64220)\nc6843d397  2026-09-29  [Bugfix][Frontend] Validate reused prompt token ids; render messages for media and echo (#55771)\nad451c228  2026-11-05  [Rust Frontend] Echo prompt-cache and safety_identifier fields in Responses (#65863)\nd74f4180c  2026-10-17  [Bugfix][Frontend] Detokenize echoed prompts after truncation (#61876)\nc81194313  2026-10-09  [Bugfix][Frontend] Reject beam search with echo and logprobs in /v1/completions (#60876)\n47c091b10  2026-10-22  [Bugfix][Frontend] Accept and echo prompt-cache and safety_identifier fields in the Responses API (#62856)\n16d667348  2026-11-02  [MRV2] Cap torch.topk rows in chunked prompt logprobs (#64914)\n42258ca4a  2026-10-31  [ModelRunner V2] Reduce peak memory of chunked prompt logprobs (#64841)\n47e2b610b  2026-10-22  [Bugfix][Core] Validate prompt token ids when skip_tokenizer_init is set (#62911)\n5abf85d27  2026-09-22  [Bugfix][Frontend] Validate mixed prompt embedding mask lengths (#57006)"
+    }
+   ]
+  },
+  {
+   "text": "Commit c81194313 (#60876) matches the report directly. Let me check its contents.",
+   "calls": [
+    {
+     "id": "toolu_019th1bx2rWK4J2kUXW3bpiB",
+     "name": "show_commit",
+     "args": {
+      "ref": "c81194313"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 81,
+    "cache_creation_input_tokens": 1162,
+    "cache_read_input_tokens": 2830
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_019th1bx2rWK4J2kUXW3bpiB",
+     "name": "show_commit",
+     "content": "commit c81194313\nmerged 2026-10-09T18:06:26Z\nauthor premsurawut\nsubject [Bugfix][Frontend] Reject beam search with echo and logprobs in /v1/completions (#60876)\n\nSigned-off-by: surawut.j <surawut.jirasaktavee@gmail.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\nfiles changed (2):\n  tests/entrypoints/openai/completion/test_completion_error.py\n  vllm/entrypoints/openai/completion/protocol.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01BgUjScj8Vy7D3ineh5oZVx",
+     "name": "submit",
+     "args": {
+      "pr_number": 60876,
+      "confidence": "high",
+      "reason": "PR #60876, merged 2026-10-09 (same day the report was filed), rejects beam search combined with echo and logprobs in /v1/completions in vllm/entrypoints/openai/completion/protocol.py, with a test in test_completion_error.py. This is the validation fix the report proposes, so the client gets a 400 instead of a 500."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 207,
+    "cache_creation_input_tokens": 278,
+    "cache_read_input_tokens": 3992
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01BgUjScj8Vy7D3ineh5oZVx",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00082
+}

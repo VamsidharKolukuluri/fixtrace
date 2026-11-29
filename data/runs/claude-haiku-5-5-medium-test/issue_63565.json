@@ -1,0 +1,136 @@
+{
+ "task_id": "issue:63565",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 63566,
+  "confidence": "high",
+  "reason": "PR #63566 (commit 482e47325, \"Pin a shared-prefix junction when a sparse group cuts the offload hit\") changes the KV offload scheduler so that when a sliding-window/Mamba group narrows the offload hit, the boundary proven by the full-attention groups is recorded and pinned as a shared-prefix junction. This is the exact mechanism the report describes and proposes; it touches offloading/scheduler.py and adds scheduler tests."
+ },
+ "failed": null,
+ "seconds": 6.02,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01GXjngC4SHo4uSnZ2VUfBoo",
+     "name": "search_commits",
+     "args": {
+      "query": "offloading hybrid Mamba shared prefix boundary retention",
+      "after": "2026-09-20",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01XSoFW7r519HbaWczzHy63d",
+     "name": "search_commits",
+     "args": {
+      "query": "KV offload hybrid model Mamba state lookup shared prefix",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 244,
+    "cache_creation_input_tokens": 2694,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01GXjngC4SHo4uSnZ2VUfBoo",
+     "name": "search_commits",
+     "content": "d882bddbe  2026-09-29  [Bugfix][Mamba] Keep the prompt-end prefill checkpoint under sparse retention (#59146)\n3d6853b32  2026-10-07  [Bugfix] Seed hybrid mamba state index with mamba_block_size on prefix-cache hits (#55601)\nd8fa463e2  2026-10-08  [Bugfix][Prefix caching] Fix inconsistent hybrid Mamba prefix cache boundaries (#60533)\nee22f682a  2026-10-19  [Frontend] systemone: prefill the shared prefix once before the reads on hybrid models (#61192)\nd561af5df  2026-10-23  [Bugfix][Mamba] Avoid re-marking committed prompt-tail boundaries as cached this step (#62841)\n482e47325  2026-10-29  [Bugfix][KV Offload] Pin a shared-prefix junction when a sparse group cuts the offload hit (#63566)\n62c9b6263  2026-11-02  [Bugfix][Mooncake] Let decodes reuse divergent local hybrid prefix hits (#63971)\n124b89d5b  2026-10-12  [Bugfix][RecoverSSM] Correct aligned state indices at exact block boundaries (#59962)\n2cc2e68d1  2026-10-13  [Core][Mamba] Remove leftovers of mamba_cache_mode=\"all\" (#60043)\nf98d1fc49  2026-10-04  [ROCm][Bugfix] Fix ROCM_ATTN sliding-window boundary (#59550)"
+    },
+    {
+     "id": "toolu_01XSoFW7r519HbaWczzHy63d",
+     "name": "search_commits",
+     "content": "3d6853b32  2026-10-07  [Bugfix] Seed hybrid mamba state index with mamba_block_size on prefix-cache hits (#55601)\n01b6a05b7  2026-11-02  [Bugfix][KV Offload] Anchor the partial-tail lookup on the full-attention prefix (#58618)\n5cdeea9b1  2026-11-02  [Bugfix][KV Offload] Publish successful stores to lookup state (#64444)\n482e47325  2026-10-29  [Bugfix][KV Offload] Pin a shared-prefix junction when a sparse group cuts the offload hit (#63566)\n503e4e16a  2026-10-25  [Bugfix][KV Offload] Catch async lookup iterator errors (#63126)\n62c9b6263  2026-11-02  [Bugfix][Mooncake] Let decodes reuse divergent local hybrid prefix hits (#63971)\nee22f682a  2026-10-19  [Frontend] systemone: prefill the shared prefix once before the reads on hybrid models (#61192)\n821038729  2026-11-03  [Perf][KV Offload] Publish async lookup results per request group (#57474)\nfc8e08a2a  2026-10-15  [Bugfix][KV Offload] Do not let mark_miss() flip a pending or in-flight async lookup probe (#59096)\n2cc2e68d1  2026-10-13  [Core][Mamba] Remove leftovers of mamba_cache_mode=\"all\" (#60043)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01C8ZWQTETUqectE2hj2k9Wh",
+     "name": "show_commit",
+     "args": {
+      "ref": "482e47325"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 138,
+    "cache_creation_input_tokens": 1362,
+    "cache_read_input_tokens": 2694
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01C8ZWQTETUqectE2hj2k9Wh",
+     "name": "show_commit",
+     "content": "commit 482e47325\nmerged 2026-10-29T16:23:45+02:00\nauthor Kaloyan Naumov\nsubject [Bugfix][KV Offload] Pin a shared-prefix junction when a sparse group cuts the offload hit (#63566)\n\nSigned-off-by: Kaloyan Naumov <knaumov@gmail.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (2):\n  tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py\n  vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01QNKMBV83J5Ta8a1HsD96Q4",
+     "name": "show_commit",
+     "args": {
+      "ref": "482e47325",
+      "diff_path": "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 109,
+    "cache_creation_input_tokens": 393,
+    "cache_read_input_tokens": 4056
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01QNKMBV83J5Ta8a1HsD96Q4",
+     "name": "show_commit",
+     "content": "commit 482e47325\nmerged 2026-10-29T16:23:45+02:00\nauthor Kaloyan Naumov\nsubject [Bugfix][KV Offload] Pin a shared-prefix junction when a sparse group cuts the offload hit (#63566)\n\nSigned-off-by: Kaloyan Naumov <knaumov@gmail.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (2):\n  tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py\n  vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py\n\ndiff of vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py:\ndiff --git a/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py b/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py\nindex 8730d91eb..3a427196b 100644\n--- a/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py\n+++ b/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py\n@@ -889,13 +889,17 @@ class OffloadingConnectorScheduler:\n         self,\n         req_status: RequestOffloadState,\n         max_num_new_tokens: int | None = None,\n-    ) -> int | None:\n+    ) -> tuple[int | None, int | None]:\n         \"\"\"Find how many tokens beyond num_locally_computed_tokens can be loaded.\n \n         Iterates full-attention groups first (prefix lookup), then sliding-window\n         groups (suffix lookup). Each group may tighten max_hit_size_tokens, which\n         can invalidate an earlier group's result, so the loop re-runs when that\n         happens until num_hit_tokens converges.\n+\n+        Returns the number of hit tokens (None to defer) and the hit boundary\n+        the full-attention groups proved before any sliding-window/Mamba group\n+        narrowed it (None if not reached).\n         \"\"\"\n         num_computed_tokens = req_status.num_locally_computed_tokens\n         max_hit_size_tokens: int = req_status.req.num_tokens\n@@ -929,6 +933,7 @@ class OffloadingConnectorScheduler:\n         # in the current convergence iteration. Reset when a non-eagle group\n         # tightens the hit boundary, requiring a fresh pop.\n         eagle_verified: set[int] = set()\n+        full_attention_hit_boundary: int | None = None\n         while lookup_groups:\n             looked_up_sliding_window: bool = False\n             groups_iter = iter(lookup_groups)\n@@ -959,11 +964,21 @@ class OffloadingConnectorScheduler:\n                     )\n                 if max_hit_size_tokens - num_computed_tokens < tokens_per_chunk:\n                     # We can only load less than a chunk, so skip.\n-                    return 0\n+                    return 0, full_attention_hit_boundary\n \n                 sliding_window_size_in_chunks = (\n                     group_config.sliding_window_size_in_chunks\n                 )\n+                if (\n+                    sliding_window_size_in_chunks is not None\n+                    and full_attention_hit_boundary is None\n+                ):\n+                    # Groups before the first sparse group are full attention.\n+                    full_attention_hit_boundary = (\n+                        max_hit_size_tokens\n+                        if self._full_attention_groups and not defer_lookup\n+                        else 0\n+                    )\n \n                 # For eagle groups, query one extra chunk that will be popped.\n                 # Widening applies to every group type: without it, the pop\n@@ -1015,7 +1030,7 @@ class OffloadingConnectorScheduler:\n                         initial_window + int(is_eagle_unverified),\n                     )\n                 if num_hit_chunks == 0:\n-                    return 0\n+                    return 0, full_attention_hit_boundary\n \n                 if num_hit_chunks is None:\n                     defer_lookup = True\n@@ -1032,7 +1047,7 @@ class OffloadingConnectorScheduler:\n                 new_num_hit_tokens = max_hit_size_tokens - num_computed_tokens\n                 if new_num_hit_tokens < tokens_per_chunk:\n                     # We can only load less than a chunk, so skip.\n-                    return 0\n+                    return 0, full_attention_hit_boundary\n \n                 if new_num_hit_tokens < num_hit_tokens:\n                     if not group_config.is_eagle_group:\n@@ -1055,7 +1070,7 @@ class OffloadingConnectorScheduler:\n                 \"Offloading manager delayed request %s as backend requested\",\n                 req_status.req.request_id,\n             )\n-            return None\n+            return None, full_attention_hit_boundary\n \n         # Possibly delay the request if any hit chunk is already being loaded.\n         if self._chunks_being_loaded:\n@@ -1081,7 +1096,7 @@ class OffloadingConnectorScheduler:\n                         \" chunks are already being loaded\",\n                         req_status.req.request_id,\n                     )\n-                    return None\n+                    return None, full_attention_hit_boundary\n \n         logger.debug(\n             \"Request %s hit %s offloaded tokens after %s GPU hit tokens\",\n@@ -1090,7 +1105,7 @@ class OffloadingConnectorScheduler:\n             num_computed_tokens,\n         )\n \n-        return num_hit_tokens\n+        return num_hit_tokens, full_attention_hit_boundary\n \n     def _make_boundary_key(\n         self,\n@@ -1109,7 +1124,25 @@ class OffloadingConnectorScheduler:\n         req_status: RequestOffloadState,\n         max_num_new_tokens: int | None = None,\n     ) -> int | None:\n-        complete_hit = self._lookup_complete_chunks(req_status, max_num_new_tokens)\n+        complete_hit, full_attention_hit_boundary = self._lookup_complete\n... (diff truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_015v7ExfvkC3FSXKPww8BDy3",
+     "name": "submit",
+     "args": {
+      "pr_number": 63566,
+      "confidence": "high",
+      "reason": "PR #63566 (commit 482e47325, \"Pin a shared-prefix junction when a sparse group cuts the offload hit\") changes the KV offload scheduler so that when a sliding-window/Mamba group narrows the offload hit, the boundary proven by the full-attention groups is recorded and pinned as a shared-prefix junction. This is the exact mechanism the report describes and proposes; it touches offloading/scheduler.py and adds scheduler tests."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 266,
+    "cache_creation_input_tokens": 2258,
+    "cache_read_input_tokens": 4449
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_015v7ExfvkC3FSXKPww8BDy3",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00133
+}

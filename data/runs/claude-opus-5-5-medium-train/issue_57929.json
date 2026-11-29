@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:57929",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 57990,
+  "confidence": "high",
+  "reason": "The commit subject matches the report exactly: \"Preserve prompt_logprobs in /v1/completions/derender\"."
+ },
+ "failed": null,
+ "seconds": 2.81,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01VaspBLNHuFvZBVSCbi4Ftr",
+     "name": "search_commits",
+     "args": {
+      "query": "derender prompt_logprobs completion"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 59,
+    "cache_creation_input_tokens": 3185,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01VaspBLNHuFvZBVSCbi4Ftr",
+     "name": "search_commits",
+     "content": "a8a0520e4  2026-10-30  [Bugfix] [Frontend] Preserve prompt_logprobs in /v1/completions/derender (#57990)\n984a4181d  2026-10-27  [Rust Frontend] Keep completions top_logprobs and prompt_logprobs in the engine's order like Python (#63763)\nb05ede561  2026-10-17  [Bugfix][Frontend] Preserve token IDs in completion derender responses (#62114)\n5ea2c7ff1  2026-10-21  [Frontend] Share ChatStreamProcessor between chat streaming and derender (#62706)\ne879223b5  2026-10-23  [Frontend] Share non-streaming chat message assembly with batch derender (#63148)\n26cc01901  2026-10-22  [Bugfix][Frontend] Keep completion derender stream logprob offsets aligned with tokens (#62163)\nf95913775  2026-10-24  [Bugfix][Frontend] Apply batch tool_choice rules to streamed tool calls (#63345)\n5c5f1263f  2026-11-09  [Bugfix][Frontend] Normalize Chat Completions tools and tool_choice validation (#65744)\n3dcfaeb4e  2026-10-15  [Frontend] Apply each endpoint's top_logprobs cut in derender (#59518)\n80dd705c1  2026-10-15  [Frontend] Make finish_reason and Responses item status truthful (#59324)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01PzKogGaNPspU7zCKsm1YxE",
+     "name": "submit",
+     "args": {
+      "pr_number": 57990,
+      "confidence": "high",
+      "reason": "The commit subject matches the report exactly: \"Preserve prompt_logprobs in /v1/completions/derender\"."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 131,
+    "cache_creation_input_tokens": 564,
+    "cache_read_input_tokens": 3185
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01PzKogGaNPspU7zCKsm1YxE",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02321
+}

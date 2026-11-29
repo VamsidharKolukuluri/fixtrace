@@ -1,0 +1,135 @@
+{
+ "task_id": "issue:64845",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 64885,
+  "confidence": "high",
+  "reason": "PR #64885 (merged 2026-11-06) adds EmbeddingGemma2ModelConfig.verify_and_update_model_config in vllm/model_executor/models/config.py that sets hf_config.matryoshka_dimensions = [128, 256, 512, 768] when the config doesn't declare matryoshka_dimensions or is_matryoshka. This is exactly the fix the report suggests, so the documented sizes work without --hf-overrides."
+ },
+ "failed": null,
+ "seconds": 5.89,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_018DiAwDRD3BmqufZGiQs6y1",
+     "name": "search_commits",
+     "args": {
+      "query": "EmbeddingGemma matryoshka dimensions",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_015EcNqt1KRyR9cpoi9gff4y",
+     "name": "search_commits",
+     "args": {
+      "query": "matryoshka_dimensions EmbeddingGemma2 config",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 241,
+    "cache_creation_input_tokens": 2811,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_018DiAwDRD3BmqufZGiQs6y1",
+     "name": "search_commits",
+     "content": "fce61a05a  2026-11-06  [Bugfix][Pooling] Enable Matryoshka dimensions for EmbeddingGemma 2 (#64885)\nb803edbc9  2026-10-07  [Model] Streamline EmbeddingGemma 2 config resolution and harmonize Triton prefill attention (#60289)"
+    },
+    {
+     "id": "toolu_015EcNqt1KRyR9cpoi9gff4y",
+     "name": "search_commits",
+     "content": "ae19af883  2026-10-06  [CI] Require transformers 5.19 for the EmbeddingGemma2 registry test (#60295)\n96b5b0ee4  2026-10-15  [Model] Enable torch.compile and CUDA graphs for EmbeddingGemma2 (#61572)\n3ca00a826  2026-10-07  [CI] Skip EmbeddingGemma2 pooling tests needing transformers >= 5.19.0 (#60371)\n02b83919a  2026-10-06  [Model] Support EmbeddingGemma2 multimodal pooling architecture (#60254)\nb70de5296  2026-10-25  [Bugfix][Model] Borrow Gemma4 _get_max_soft_tokens in EmbeddingGemma2 and DiffusionGemma (#63538)\n3fe0d4421  2026-11-06  [CI][Bugfix] Fix EmbeddingGemma2 encoder contract test after Gemma-4 DP encoder (#66079)\na7a5d0919  2026-11-06  [torch.compile] Replace config `compute_hash` with `compile_factors` (#65652)\nde5888627  2026-10-27  [CI] Move B200 Kernels and MoE Refactor evals from manual to automatic shards (#62120)\n04462732a  2026-10-09  [Bugfix] Reject max_num_scheduled_tokens=0 at config time instead of hanging (#60714)\n794c9608f  2026-11-08  [Model] Use the upstream config for MOSS-Transcribe-Diarize (#66388)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017Aba4QgjJ529wrMNJTE7ja",
+     "name": "show_commit",
+     "args": {
+      "ref": "fce61a05a"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 97,
+    "cache_creation_input_tokens": 950,
+    "cache_read_input_tokens": 2811
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017Aba4QgjJ529wrMNJTE7ja",
+     "name": "show_commit",
+     "content": "commit fce61a05a\nmerged 2026-11-06T03:16:04Z\nauthor YAASHU DAVE\nsubject [Bugfix][Pooling] Enable Matryoshka dimensions for EmbeddingGemma 2 (#64885)\n\nSigned-off-by: Yaashu Dave <daveyaashu2411@gmail.com>\n\nfiles changed (2):\n  tests/models/multimodal/pooling/test_embedding_gemma2.py\n  vllm/model_executor/models/config.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01HukqBHGuBpiKZfkNYpVVDA",
+     "name": "show_commit",
+     "args": {
+      "ref": "fce61a05a",
+      "diff_path": "vllm/model_executor/models/config.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 91,
+    "cache_creation_input_tokens": 269,
+    "cache_read_input_tokens": 3761
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01HukqBHGuBpiKZfkNYpVVDA",
+     "name": "show_commit",
+     "content": "commit fce61a05a\nmerged 2026-11-06T03:16:04Z\nauthor YAASHU DAVE\nsubject [Bugfix][Pooling] Enable Matryoshka dimensions for EmbeddingGemma 2 (#64885)\n\nSigned-off-by: Yaashu Dave <daveyaashu2411@gmail.com>\n\nfiles changed (2):\n  tests/models/multimodal/pooling/test_embedding_gemma2.py\n  vllm/model_executor/models/config.py\n\ndiff of vllm/model_executor/models/config.py:\ndiff --git a/vllm/model_executor/models/config.py b/vllm/model_executor/models/config.py\nindex dc7b5fabc..e435e1b58 100644\n--- a/vllm/model_executor/models/config.py\n+++ b/vllm/model_executor/models/config.py\n@@ -529,6 +529,17 @@ class Gemma4Config(VerifyAndUpdateConfig):\n \n \n class EmbeddingGemma2ModelConfig(Gemma4Config):\n+    @staticmethod\n+    def verify_and_update_model_config(model_config: \"ModelConfig\") -> None:\n+        # Trained with Matryoshka Representation Learning (see the model card),\n+        # but the published configs don't declare the supported dimensions.\n+        # Only fill in the default; keep explicit settings such as overrides.\n+        hf_config = model_config.hf_config\n+        if not hasattr(hf_config, \"matryoshka_dimensions\") and not hasattr(\n+            hf_config, \"is_matryoshka\"\n+        ):\n+            hf_config.matryoshka_dimensions = [128, 256, 512, 768]\n+\n     @staticmethod\n     def verify_and_update_config(vllm_config: \"VllmConfig\") -> None:\n         Gemma4Config.verify_and_update_config(vllm_config)\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01H4t5nv7UhpyqnS3rKj4F87",
+     "name": "submit",
+     "args": {
+      "pr_number": 64885,
+      "confidence": "high",
+      "reason": "PR #64885 (merged 2026-11-06) adds EmbeddingGemma2ModelConfig.verify_and_update_model_config in vllm/model_executor/models/config.py that sets hf_config.matryoshka_dimensions = [128, 256, 512, 768] when the config doesn't declare matryoshka_dimensions or is_matryoshka. This is exactly the fix the report suggests, so the documented sizes work without --hf-overrides."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 267,
+    "cache_creation_input_tokens": 731,
+    "cache_read_input_tokens": 4030
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01H4t5nv7UhpyqnS3rKj4F87",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00105
+}

@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:54658",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 54659,
+  "confidence": "high",
+  "reason": "Commit 52358e6e1, \"[Frontend] Expose multimodal metadata for disaggregated prefill (#54659)\", merged 2026-09-06, just after the report. Its title matches the feature request; I did not open the diff."
+ },
+ "failed": null,
+ "seconds": 4.9,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017UmfjMjKV2TWRtJwYsCpTf",
+     "name": "search_commits",
+     "args": {
+      "query": "mm_metadata render multimodal metadata disaggregated prefill kwargs_data"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 75,
+    "cache_creation_input_tokens": 2792,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017UmfjMjKV2TWRtJwYsCpTf",
+     "name": "search_commits",
+     "content": "52358e6e1  2026-09-06  [Frontend] Expose multimodal metadata for disaggregated prefill (#54659)\nf4eccdade  2026-09-05  [Bugfix][Multimodal] Bound renderer warmup to the prefill token budget (#55448)\n479611c0c  2026-09-10  [Frontend][EPD] Use JSON arrays for multimodal metadata (#56090)\n761c5861e  2026-09-05  [Rust Frontend][gRPC] Preserve multimodal metadata for remote-prefill decode (#54814)\ndc61c6d02  2026-10-21  [EPD] Support metadata-only audio-in-video requests (#62573)\n372477d2d  2026-09-12  [Bugfix][Examples] Launch prefill and decode concurrently in NixlPushConnector demo (#55088)\n1a9eaa3a6  2026-10-02  [Doc] Document ECMooncakeConnector for EPD disaggregation (#59196)\n3ee2906f4  2026-09-23  [EPD] Support metadata-only audio inputs (#57887)\n937d6c19d  2026-10-14  [Perf][GDN] Skip FLA chunk metadata when FlashInfer GDN prefill is active (#61569)\n836aac92f  2026-08-16  [Perf][DSV4] Optimize sparse top-k metadata kernels for higher prefill throughput (#52084)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01CvQR8tDsSnQSYTNkXAqDdi",
+     "name": "submit",
+     "args": {
+      "pr_number": 54659,
+      "confidence": "high",
+      "reason": "Commit 52358e6e1, \"[Frontend] Expose multimodal metadata for disaggregated prefill (#54659)\", merged 2026-09-06, just after the report. Its title matches the feature request; I did not open the diff."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 376,
+    "cache_creation_input_tokens": 566,
+    "cache_read_input_tokens": 2792
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01CvQR8tDsSnQSYTNkXAqDdi",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02639
+}

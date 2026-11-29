@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:54377",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 54399,
+  "confidence": "high",
+  "reason": "The commit title \"Fix CohereASR FP16 attention bias dtype\" matches the fp16 pos_bias dtype mismatch in cohere_asr.py exactly, and the commit changes that file plus its tests. I did not inspect the diff itself."
+ },
+ "failed": null,
+ "seconds": 8.93,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01KqAfT8DXMQiuY9dzJiYGwz",
+     "name": "search_commits",
+     "args": {
+      "query": "cohere asr fp16 pos_bias dtype",
+      "path": "cohere_asr"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 90,
+    "cache_creation_input_tokens": 3061,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01KqAfT8DXMQiuY9dzJiYGwz",
+     "name": "search_commits",
+     "content": "78161c28d  2026-10-31  [Bugfix][Model] Fix CohereASR FP16 attention bias dtype (#54399)\n42a33039e  2026-09-18  [Perf] Fuse CohereASR relative attention score accumulation (#55190)\n3b45d053b  2026-09-02  [Bugfix][Model] Fix CohereASR streaming audio-token estimate (unit + subsampling) (#53829)\n8db73f26c  2026-11-09  [Bugfix][Frontend] Reject translation on models that cannot translate (#66117)\n9a276d637  2026-08-13  [Mypy Fix] Mypy fix for \"vllm/model_executor/models/[cC][dD]\" (#52003)\n1fe3a1571  2026-08-20  Reduce `AutoWeightsLoader` kwargs (#53106)\n615d4cfad  2026-08-14  [Core] Check for GPU<->CPU syncs during CI (#43107)\n8a5cf5438  2026-09-18  [Multimodal] Type dummy options per modality (#57576)\n0b19ebcac  2026-08-22  [MM] Simplify _apply_hf_processor_main (#53275)\n0b9e018fb  2026-09-16  [MM] Further cleanup _apply_hf_processor_main (#53610)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01EeR7zGJ4kMomZieSjEq6YE",
+     "name": "show_commit",
+     "args": {
+      "ref": "54399"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 81,
+    "cache_creation_input_tokens": 544,
+    "cache_read_input_tokens": 3061
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01EeR7zGJ4kMomZieSjEq6YE",
+     "name": "show_commit",
+     "content": "commit 78161c28d\nmerged 2026-10-31T15:42:57Z\nauthor Jikui Xie\nsubject [Bugfix][Model] Fix CohereASR FP16 attention bias dtype (#54399)\n\nSigned-off-by: jikuixie <jikuixie@gmail.com>\nSigned-off-by: Jikui Xie <jikuixie@gmail.com>\nCo-authored-by: OpenAI Codex <noreply@openai.com>\n\nfiles changed (2):\n  tests/models/multimodal/test_cohere_asr.py\n  vllm/model_executor/models/cohere_asr.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Qg7QJ6D3wYZtHABiYRLeSh",
+     "name": "submit",
+     "args": {
+      "pr_number": 54399,
+      "confidence": "high",
+      "reason": "The commit title \"Fix CohereASR FP16 attention bias dtype\" matches the fp16 pos_bias dtype mismatch in cohere_asr.py exactly, and the commit changes that file plus its tests. I did not inspect the diff itself."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 417,
+    "cache_creation_input_tokens": 291,
+    "cache_read_input_tokens": 3605
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Qg7QJ6D3wYZtHABiYRLeSh",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03261
+}

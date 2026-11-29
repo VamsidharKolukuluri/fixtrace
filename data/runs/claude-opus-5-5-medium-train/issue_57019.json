@@ -1,0 +1,152 @@
+{
+ "task_id": "issue:57019",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 57027,
+  "confidence": "high",
+  "reason": "Merged the day the report was filed. It fixes the per-layer offsets in HiSparse KV cache bindings (vllm/v1/hisparse/binding.py) and adds a GSM8K regression test for GLM-5.2-NVFP4 with HiSparse, which is the decode-only corruption reported here."
+ },
+ "failed": null,
+ "seconds": 11.0,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Tm4dfLPS6spKjtUNL3eLkf",
+     "name": "search_commits",
+     "args": {
+      "query": "HiSparse decode fix",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 82,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4306
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Tm4dfLPS6spKjtUNL3eLkf",
+     "name": "search_commits",
+     "content": "3bc521d9e  2026-10-27  [Bugfix][HiSparse][KV Connector] Fix DecodeBenchConnector crash on bounded KV cache groups (#61543)\n4056c8ac1  2026-10-01  [Bugfix][HiSparse] Fix MTP acceptance collapse under FULL graphs with a saturated GPU pool (#59309)\n5b0b8f251  2026-10-12  [Bugfix][HiSparse] Fix TP group hang on steps without scheduled tokens (#60941)\n3a6963664  2026-10-01  [Bugfix][HiSparse] Fix a chunked-prefill preemption livelock (#59494)\n65ff14056  2026-10-28  [Bugfix][HiSparse] Fix compact KV row regression tests (#64238)\nd48202060  2026-10-28  [Bugfix][Core] Defer async KV loads on HiSparse decoders until in-flight steps finish (#63827)\n4c43254d5  2026-10-09  [HiSparse] Report host-pool block residency as HiSparse metrics (#59485)\na2ecc8ac4  2026-10-26  [Perf][HiSparse] Reduce residency hash probes (#61263)\n39dbf5183  2026-11-03  [Perf][HiSparse] Prefetch speculative groups with bounded copy workers (#63801)\n2e3154aa1  2026-10-05  [HiSparse] Log steady-state max concurrency and expose host-tier utilization gauges (#58949)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01FoaNmaxGonsW9pskJhhv9g",
+     "name": "search_commits",
+     "args": {
+      "query": "HiSparse wrong output GLM sparse MLA decode garbage",
+      "after": "2026-09-10",
+      "limit": 20
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 118,
+    "cache_creation_input_tokens": 607,
+    "cache_read_input_tokens": 4306
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01FoaNmaxGonsW9pskJhhv9g",
+     "name": "search_commits",
+     "content": "87d9996ab  2026-10-07  [ROCm][Perf][GLM-5.3-Flash] BF16 splitk kernel for sparse MLA decode (#58584)\n66b431888  2026-10-19  [PCP] Allow decode-only full CUDA graphs for DSv3.2/GLM-5.2/5.3 sparse MLA with DCP=1 (#62377)\n2798f6686  2026-09-30  [Bugfix][HiSparse] Resolve MTP verification rows with a union residency kernel (#59235)\na369a7bec  2026-09-21  [Perf][Attention] Reduce GLM sparse MLA preparation overhead (#57458)\n292da21f9  2026-10-13  [HiSparse] Read GPU-resident KV directly for mixed and BF16 prefills (#60417)\n828f4f19b  2026-09-10  [ROCm][Bugfix] Route GLM-5.3-Flash MTP through ragged sparse MLA (#55239)\n66f1d0fa1  2026-10-27  [Bugfix][HiSparse] Read resident prefill rows by request state slot (#62739)\n523d74e2a  2026-10-16  [Bugfix][LoRA] Fix garbage/NaN lora_expand output on SM90 with fp32 i\u2026 (#61906)\na2ecc8ac4  2026-10-26  [Perf][HiSparse] Reduce residency hash probes (#61263)\n2edbb32e5  2026-09-25  [Bugfix][GLM-5.3-Flash] SM90 sparse MLA: index_kpool mismatch leads to corruption via unread query token (#58704)\nb048630a1  2026-10-19  [Bugfix] Size the HiSparse hot buffer from the rounded sparse top-k width (#60805)\n31e90ac37  2026-10-13  [Attention] Enable FA4 sparse MQA decode on Blackwell (#55866)\n1afb02983  2026-10-08  [Bugfix][HiSparse] Route by swap-row capacity, not the index-group workspace (#60682)\nc843f0cab  2026-09-23  [Bugfix][SM120][MLA] Support NoPE sparse MLA (GLM-5.3-Flash) on the FlashInfer SM120 backend (#55277)\n751fa96a4  2026-10-02  [ROCm][Perf][GLM-5.3-Flash] Remove redundant copy after ragged sparse MLA (#58569)\n4056c8ac1  2026-10-01  [Bugfix][HiSparse] Fix MTP acceptance collapse under FULL graphs with a saturated GPU pool (#59309)\nd5f356dae  2026-10-09  [HiSparse] Own GPU residency instead of editing core block-table rows (#60647)\n65ff14056  2026-10-28  [Bugfix][HiSparse] Fix compact KV row regression tests (#64238)\n4ed4c4433  2026-10-08  [Bugfix][HiSparse] Drop the unaccounted, write-only prefill mirror staging buffer (#60429)\n74370a0e3  2026-09-22  [Bugfix] hadacore_transform: respect inplace parameter to fix garbage outputs with QuIP transforms (#43462)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01N6VJbfyJUWkoyrvy2my8Hf",
+     "name": "search_commits",
+     "args": {
+      "query": "HiSparse accuracy",
+      "after": "2026-09-10",
+      "before": "2026-10-10",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 178,
+    "cache_creation_input_tokens": 1238,
+    "cache_read_input_tokens": 4913
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01N6VJbfyJUWkoyrvy2my8Hf",
+     "name": "search_commits",
+     "content": "4c43254d5  2026-10-09  [HiSparse] Report host-pool block residency as HiSparse metrics (#59485)\n2e3154aa1  2026-10-05  [HiSparse] Log steady-state max concurrency and expose host-tier utilization gauges (#58949)\n29332cf93  2026-09-12  [4/N] Expose HiSparse cache metrics via KV connector stats (#56061)\n38ca7a899  2026-09-15  [Bugfix][HiSparse] Preserve per-layer offsets in KV cache bindings (#57027)\nff1b87cca  2026-09-30  [Bugfix][HiSparse] Preserve host prefix publication after request completion (#59007)\nd5f356dae  2026-10-09  [HiSparse] Own GPU residency instead of editing core block-table rows (#60647)\nf7999d2e4  2026-10-02  [Bugfix][HiSparse] Size the KV cache from the groups HiSparse allocates (#59450)\n9e931a0c6  2026-10-05  [CI] Add CODEOWNERS for HiSparse (#60060)\nca65eb67d  2026-10-01  [Perf][HiSparse] Avoid repeated prefix scans and residency updates (#57930)\n4056c8ac1  2026-10-01  [Bugfix][HiSparse] Fix MTP acceptance collapse under FULL graphs with a saturated GPU pool (#59309)\ne82b80099  2026-10-06  [Perf][HiSparse] Cache per-request residency instead of rescanning every page each step (#60083)\ndf8fd4211  2026-10-01  [CI][Spec Decode] Add async scheduling accuracy tests (#55840)\n4ed4c4433  2026-10-08  [Bugfix][HiSparse] Drop the unaccounted, write-only prefill mirror staging buffer (#60429)\n3eb6cec22  2026-09-30  [Bugfix][HiSparse] Adopt GPU prefix copies after the hit's allocation (#59282)\n90e13fc75  2026-09-30  [Bugfix][HiSparse] Never allocate GPU pages without host backing (#59036)\n3a6963664  2026-10-01  [Bugfix][HiSparse] Fix a chunked-prefill preemption livelock (#59494)\nefb8d85f2  2026-10-07  [ROCm][CI] Add FP32 rounding slack to accuracy test near-tie upper bounds (#60292)\n8033bd08c  2026-09-23  [ROCm][CI] Validate Mooncake and NIXL prefill/decode accuracy (#58095)\n1afb02983  2026-10-08  [Bugfix][HiSparse] Route by swap-row capacity, not the index-group workspace (#60682)\n54d93af9f  2026-10-05  [Bugfix][HiSparse] Reject cudagraph_mode=FULL at startup (#59688)\ne19a3e172  2026-09-12  [5/N] Share HiSparse host cache across TP ranks (reopens #52760) (#56629)\n67e5b0acc  2026-09-17  [Bugfix][HiSparse][NIXL] Import full blocks without tail prefill on D (#57049)\ndf42d112e  2026-09-15  [Config] Infer HiSparse attention config from HiSparseConnector (#57041)\ne6674262f  2026-10-01  [Bugfix][CI] Widen DBO+DP+EP GSM8K accuracy margin on ROCm (#59700)\n73c7cae4d  2026-09-30  [Bugfix][HiSparse] Stop the host pool feeding device KV cache residency metrics (#58725)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_018AiAsdix3mQumKkLaTjapF",
+     "name": "show_commit",
+     "args": {
+      "ref": "57027"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 118,
+    "cache_creation_input_tokens": 1442,
+    "cache_read_input_tokens": 6151
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_018AiAsdix3mQumKkLaTjapF",
+     "name": "show_commit",
+     "content": "commit 38ca7a899\nmerged 2026-09-15T20:27:11Z\nauthor Lucas Wilkinson\nsubject [Bugfix][HiSparse] Preserve per-layer offsets in KV cache bindings (#57027)\n\nSigned-off-by: Lucas Wilkinson <lwilkins@redhat.com>\nCo-authored-by: OpenAI Codex <codex@openai.com>\n\nfiles changed (4):\n  .buildkite/test_areas/lm_eval.yaml\n  tests/evals/gsm8k/configs/GLM-5.2-NVFP4-HiSparse.yaml\n  tests/evals/gsm8k/configs/models-hisparse.txt\n  vllm/v1/hisparse/binding.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Y4pPcWCXrrW6jSJFPnb5bG",
+     "name": "submit",
+     "args": {
+      "pr_number": 57027,
+      "confidence": "high",
+      "reason": "Merged the day the report was filed. It fixes the per-layer offsets in HiSparse KV cache bindings (vllm/v1/hisparse/binding.py) and adds a GSM8K regression test for GLM-5.2-NVFP4 with HiSparse, which is the decode-only corruption reported here."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 260,
+    "cache_creation_input_tokens": 373,
+    "cache_read_input_tokens": 7593
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Y4pPcWCXrrW6jSJFPnb5bG",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03892
+}

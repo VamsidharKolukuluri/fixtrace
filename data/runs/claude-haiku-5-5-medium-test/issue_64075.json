@@ -1,0 +1,106 @@
+{
+ "task_id": "issue:64075",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 64091,
+  "confidence": "high",
+  "reason": "PR #64091 \"Fix DeepSeek-OCR zero-sum patch guard in _encode\u2026\" (merged 2026-10-28, after the report) changes both deepseek_ocr2.py and deepseek_ocr.py, plus a DeepSeek-OCR test. That matches the report's root cause: the local-feature encoder returning None when the sum of patches is zero."
+ },
+ "failed": null,
+ "seconds": 4.01,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01ADT25yBdJeqxtSjS9e4bum",
+     "name": "search_commits",
+     "args": {
+      "query": "DeepSeek-OCR zero-sum tiled image local features"
+     }
+    },
+    {
+     "id": "toolu_01VyhEB9uaFM8M5qdF3qqLme",
+     "name": "search_commits",
+     "args": {
+      "query": "deepseek_ocr _encode_local_features patches sum zero"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 133,
+    "cache_creation_input_tokens": 2907,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01ADT25yBdJeqxtSjS9e4bum",
+     "name": "search_commits",
+     "content": "c15672cfb  2026-10-02  [Security] Accept zero-sum DeepSeek-OCR pixel tensors (#59417)\n76c4ad2f1  2026-10-28  [Bugfix][Multimodal] Fix DeepSeek-OCR zero-sum patch guard in _encode\u2026 (#64091)\nded32c3ba  2026-10-22  [Bugfix][Model] Fix maximum image token profiling for Unlimited-OCR (#61946)\nda0b6ac22  2026-11-04  [Model] Add Unlimited-OCR-2 DASH attention support (#64016)\n6abdff593  2026-10-28  [Perf][DSv4.1] Tile the NVFP4 compressed-KV dequant-gather (#63018)\n9cf087fd1  2026-10-02  [Perf] Tune MoE weighted-sum kernel launch configuration (#59731)\ned1a73079  2026-10-26  [Bugfix][ROCm][DSv4] Give zero and subnormal mono MXFP8 groups vLLM's scale code (#63689)\n5d88c034f  2026-10-14  [Security] Reject local verifier references in Speculators metadata (#61587)\n23f546eee  2026-10-23  [Bugfix] Fix DeepSeek-VL2 cache identity across cropping modes (#63120)\n28dd9c36b  2026-11-02  [Perf][Kernel][DSv4.1] Copy-based Q zero-pad for large eager mega-attention steps (#62632)"
+    },
+    {
+     "id": "toolu_01VyhEB9uaFM8M5qdF3qqLme",
+     "name": "search_commits",
+     "content": "76c4ad2f1  2026-10-28  [Bugfix][Multimodal] Fix DeepSeek-OCR zero-sum patch guard in _encode\u2026 (#64091)\nc15672cfb  2026-10-02  [Security] Accept zero-sum DeepSeek-OCR pixel tensors (#59417)\ndfebb42d0  2026-11-07  [Perf][RL] Validate sparse weight patches in one pass (#66021)\n9cf087fd1  2026-10-02  [Perf] Tune MoE weighted-sum kernel launch configuration (#59731)\nfdb953365  2026-10-19  [CI][Unit Test] Patch MoE layer unit tests for Blackwell and Rubin (#62090)\n3c39dda2a  2026-10-29  [Performance][KV Offload] Avoid zero-filling the SimpleCPUOffload host KV pool (#64345)\n65773f069  2026-11-06  [Security] Raise patched runtime and test dependency floors (#63574)\n08e03df94  2026-10-01  [Bugfix][ROCm] Use a zero default for masked scales in the MXFP8 GEMM (#59454)\nd1ad431de  2026-10-29  [Bugfix][Compile] Fix KV-cache corruption under whole-graph compile (revert #42129) (#64279)\nbc21bd921  2026-11-03  [Bugfix][DeepEP] Upgrade to 2.1 and retain per-context GIN completion ordering (#59844)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017sjyqSCnhsj1ooBbgRzfjM",
+     "name": "show_commit",
+     "args": {
+      "ref": "64091"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 118,
+    "cache_creation_input_tokens": 1226,
+    "cache_read_input_tokens": 2907
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017sjyqSCnhsj1ooBbgRzfjM",
+     "name": "show_commit",
+     "content": "commit 76c4ad2f1\nmerged 2026-10-28T09:22:33Z\nauthor nrenvo\nsubject [Bugfix][Multimodal] Fix DeepSeek-OCR zero-sum patch guard in _encode\u2026 (#64091)\n\nSigned-off-by: nrenvo <nrenvo@gmail.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (3):\n  tests/models/multimodal/generation/test_deepseek_ocr.py\n  vllm/model_executor/models/deepseek_ocr.py\n  vllm/model_executor/models/deepseek_ocr2.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01916959TsGjvk2xPRG9bK6K",
+     "name": "submit",
+     "args": {
+      "pr_number": 64091,
+      "confidence": "high",
+      "reason": "PR #64091 \"Fix DeepSeek-OCR zero-sum patch guard in _encode\u2026\" (merged 2026-10-28, after the report) changes both deepseek_ocr2.py and deepseek_ocr.py, plus a DeepSeek-OCR test. That matches the report's root cause: the local-feature encoder returning None when the sum of patches is zero."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 252,
+    "cache_creation_input_tokens": 341,
+    "cache_read_input_tokens": 4133
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01916959TsGjvk2xPRG9bK6K",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00088
+}

@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:56197",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 56198,
+  "confidence": "high",
+  "reason": "The title \"Support int4_per_token_head on non-power-of-two head sizes\" matches the reported assertion failure for head_size=96 in the Hadamard transform. Matched on title only; I did not open the commit or its diff."
+ },
+ "failed": null,
+ "seconds": 8.94,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01BRQyjF3uwsKYWUSPsg95FD",
+     "name": "search_commits",
+     "args": {
+      "query": "int4_per_token_head power-of-two head_size"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 63,
+    "cache_creation_input_tokens": 3334,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01BRQyjF3uwsKYWUSPsg95FD",
+     "name": "search_commits",
+     "content": "e8a53a55e  2026-10-05  [Bugfix][Attention] Support int4_per_token_head on non-power-of-two head sizes (#56198)\n434eadcbf  2026-10-29  [CI] Enroll two steps and two AMD mirrors in automatic sharding (#64115)\n61826c1c6  2026-08-13  [Hardware][Power] Unqualized MoE Backend for Power (VSX) (#51624)\n117cf43fb  2026-09-17  [HARDWARE][POWER] Enable W8A8 INT8 MoE on POWER (#55316)\n5689c2790  2026-11-01  [Bugfix][ROCm] Muse Spark: merge the two process_weights_after_loading hooks (#65080)\n3e9d364ff  2026-09-02  [CI/Build][ROCm] Guard the two CUDA-only tests in test_bf16_skinny_gemm (#54984)\n738fc72f7  2026-11-10  [Bugfix][DSv4.1] Avoid runtime JIT of two prefill sparse-attention kernels (#66654)\n26ce58b48  2026-09-30  [ROCm][CI] Sync two AMD test groups between test-amd.yaml and test_areas (#59499)\nccda9098c  2026-10-01  [ROCm][CI] Drop two no-GPU AMD mirrors from the CPU test areas (#59593)\nc19c263ac  2026-10-13  [GLM 5.3 Perf] Handle two elements at the same time for per token group quant, 2.8% E2E ITL improvement (#60927)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_016z3ivspKt7uJcCNqhZdPcX",
+     "name": "search_commits",
+     "args": {
+      "query": "int4_per_token_head validate_configuration triton attention reject",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 118,
+    "cache_creation_input_tokens": 611,
+    "cache_read_input_tokens": 3334
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_016z3ivspKt7uJcCNqhZdPcX",
+     "name": "search_commits",
+     "content": "e8a53a55e  2026-10-05  [Bugfix][Attention] Support int4_per_token_head on non-power-of-two head sizes (#56198)\n066ee9119  2026-09-22  [Bugfix][Attention] Avoid NaN in the Triton softcap for large attention logits (#56579)\nba77c4c13  2026-10-08  [Bugfix][Attention] Preserve small FP8 softmax weights in Triton attention (#60156)\n98f721116  2026-10-13  [Attention][Spec Decode] Multi-query Triton split-K for spec-decode verify, with empty-segment/padding hardening (#56148)\n1904ed940  2026-09-23  [Perf][ROCm][Attention] Narrow the Triton prefill-attention KV tile on RDNA3/RDNA4 (#58225)\nedaf3e7b6  2026-10-01  [Attention][SM120] Occupancy-adaptive Triton split-K segment count (#58482)\nfe77d0906  2026-10-27  [Bugfix] Fix Triton prefill attention OutOfResources on GPUs with 99KiB shared memory (#60942)\nf9b0a11fe  2026-10-22  [Bugfix][CPU] Reject unsupported --kv-cache-dtype at CPU attention backend selection (#62665)\n689effee6  2026-10-18  [Bugfix][Attention] Fix Triton MLA decode int32 overflow and logits workspace accounting (#61938)\n692cf2d75  2026-11-09  [Bugfix][Kernel] Preserve batch invariance in Triton unified attention on SM100 (#60531)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01YTUx7xnWt83wVkedK4KKpR",
+     "name": "submit",
+     "args": {
+      "pr_number": 56198,
+      "confidence": "high",
+      "reason": "The title \"Support int4_per_token_head on non-power-of-two head sizes\" matches the reported assertion failure for head_size=96 in the Hadamard transform. Matched on title only; I did not open the commit or its diff."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 387,
+    "cache_creation_input_tokens": 683,
+    "cache_read_input_tokens": 3945
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01YTUx7xnWt83wVkedK4KKpR",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03599
+}

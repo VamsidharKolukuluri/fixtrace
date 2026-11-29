@@ -1,0 +1,107 @@
+{
+ "task_id": "issue:60580",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 60749,
+  "confidence": "high",
+  "reason": "PR #60749 \"Mask special added tokens in xgrammar JSON, regex and EBNF grammars\" changes vllm/v1/structured_output/backend_xgrammar.py and adds a stop-token test, which matches the report's request to exclude special added tokens (minus stop tokens) from JSON/regex grammars in the xgrammar backend."
+ },
+ "failed": null,
+ "seconds": 4.01,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01D1UsuMySjofMjp6mpX72ut",
+     "name": "search_commits",
+     "args": {
+      "query": "xgrammar special tokens JSON structured output control tokens",
+      "after": "2026-09-01"
+     }
+    },
+    {
+     "id": "toolu_01WuaubsmCkUQHt5PzJ4WXA6",
+     "name": "search_commits",
+     "args": {
+      "query": "muse_glimmer xgrammar TokenizerInfo special tokens"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 201,
+    "cache_creation_input_tokens": 3965,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01D1UsuMySjofMjp6mpX72ut",
+     "name": "search_commits",
+     "content": "818f70c29  2026-10-13  [Bugfix] Mask special added tokens in xgrammar JSON, regex and EBNF grammars (#60749)\n75c71390d  2026-09-17  [Bugfix] Escape control characters in xgrammar choice grammar (#48115)\n3c84ad13e  2026-09-21  [Bugfix] Fix xgrammar feature gate bypass when JSON Schema type is a list (#48416)\nf43e4c39e  2026-10-09  [Structured Output] Allow propertyNames with additionalProperties on xgrammar (#57594)\n049507aa7  2026-10-06  [Bugfix][Structured Output] Flag multi-branch allOf as unsupported for xgrammar (#59061)\n1f0bc49ee  2026-09-25  [Structured Outputs] Parse Lark grammars natively in the xgrammar backend (#58321)\n73c742b09  2026-10-08  [Bugfix] Make disable_any_whitespace actually disable whitespace on xgrammar (#58067)\ne0adacc9a  2026-10-19  [Bugfix][Rust Frontend] Use xgrammar for gRPC structured outputs (#61892)\ncd10ed6f9  2026-09-15  [feature] [xgrammar] support `patternProperties`/`propertyNames`/`unevaluatedProperties` kw for object types (#42904)\n5cd8a2626  2026-10-06  [Bugfix][Structured Output] Cap JSON schema nesting to prevent 500s and API-server stalls (#60036)"
+    },
+    {
+     "id": "toolu_01WuaubsmCkUQHt5PzJ4WXA6",
+     "name": "search_commits",
+     "content": "818f70c29  2026-10-13  [Bugfix] Mask special added tokens in xgrammar JSON, regex and EBNF grammars (#60749)\n3a092abe9  2026-11-09  [Rust Frontend] Keep special tokens' spelling in logprob tokens (#66477)\nf43e4c39e  2026-10-09  [Structured Output] Allow propertyNames with additionalProperties on xgrammar (#57594)\n73c742b09  2026-10-08  [Bugfix] Make disable_any_whitespace actually disable whitespace on xgrammar (#58067)\n049507aa7  2026-10-06  [Bugfix][Structured Output] Flag multi-branch allOf as unsupported for xgrammar (#59061)\n32e0f4077  2026-11-10  [Bugfix][Pooling] Keep CLIP and SigLIP special tokens for chat text embeddings (#66417)\n9c345f095  2026-11-07  [Model] Kimi K3.1: model files and NVIDIA specialized decode (Kimi K3.1 split 1/5) (#66030)\n1f0bc49ee  2026-09-25  [Structured Outputs] Parse Lark grammars natively in the xgrammar backend (#58321)\nade4feed9  2026-11-09  [Perf][GLM-5.3-Flash] Specialized decode for GB300 TP4 (#63102)\na9bf45ed8  2026-10-21  [ROCm][Perf][Kimi-K3] Specialized decode for Kimi-K3 on MI355X (#60683)"
+    }
+   ]
+  },
+  {
+   "text": "The #60749 commit looks like the direct match. Let me verify its scope.",
+   "calls": [
+    {
+     "id": "toolu_01MKzxqHts3CUFrrquQhXFyA",
+     "name": "show_commit",
+     "args": {
+      "ref": "818f70c29"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 78,
+    "cache_creation_input_tokens": 1330,
+    "cache_read_input_tokens": 3965
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01MKzxqHts3CUFrrquQhXFyA",
+     "name": "show_commit",
+     "content": "commit 818f70c29\nmerged 2026-10-13T14:38:23+03:00\nauthor Vadim Gimpelson\nsubject [Bugfix] Mask special added tokens in xgrammar JSON, regex and EBNF grammars (#60749)\n\nSigned-off-by: Vadim Gimpelson <vadim.gimpelson@gmail.com>\nSigned-off-by: Artem Perevedentsev <aperevedents@nvidia.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: Artem Perevedentsev <aperevedents@nvidia.com>\n\nfiles changed (2):\n  tests/v1/structured_output/test_backend_xgrammar_stop_tokens.py\n  vllm/v1/structured_output/backend_xgrammar.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_018D91sAZ6wYwya3bqs2M8km",
+     "name": "submit",
+     "args": {
+      "pr_number": 60749,
+      "confidence": "high",
+      "reason": "PR #60749 \"Mask special added tokens in xgrammar JSON, regex and EBNF grammars\" changes vllm/v1/structured_output/backend_xgrammar.py and adds a stop-token test, which matches the report's request to exclude special added tokens (minus stop tokens) from JSON/regex grammars in the xgrammar backend."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 209,
+    "cache_creation_input_tokens": 355,
+    "cache_read_input_tokens": 5295
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_018D91sAZ6wYwya3bqs2M8km",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00104
+}

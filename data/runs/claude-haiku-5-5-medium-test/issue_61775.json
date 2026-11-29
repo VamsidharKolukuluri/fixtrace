@@ -1,0 +1,109 @@
+{
+ "task_id": "issue:61775",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 61780,
+  "confidence": "high",
+  "reason": "PR #61780 \"Treat failed secondary-tier stores as back-pressure\" changes exactly vllm/v1/kv_offload/tiering/backpressure.py and manager.py plus backpressure tests, matching the report's proposed on_store_failed / failure-driven pressure fix for the tiering manager."
+ },
+ "failed": null,
+ "seconds": 4.15,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01JA4bHkfaEkDzScJP7zXWiC",
+     "name": "search_commits",
+     "args": {
+      "query": "backpressure store failed EMABackpressureDetector on_store_failed",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01LwixEUeevuK66jmt53ue96",
+     "name": "search_commits",
+     "args": {
+      "query": "tiering offloading back-pressure failed stores",
+      "path": "kv_offload",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 256,
+    "cache_creation_input_tokens": 3742,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01JA4bHkfaEkDzScJP7zXWiC",
+     "name": "search_commits",
+     "content": "2b1f75c80  2026-10-25  [Bugfix][KV Offload] Treat failed secondary-tier stores as back-pressure (#61780)\n02653fa22  2026-10-14  [Bugfix][KV Offload] Fix inaccurate proportional store dropping (#59140)\n83db1ab49  2026-10-19  [Bugfix][LoRA] Keep failed activations retryable (#61618)\neb703fbb3  2026-10-26  [BugFix] [Build] Fix for where setup.py fails with MAX_JOBS invalid literal error (#45188)\n947dd62c0  2026-10-07  [CI] Fix failing test_deepseek_v4_rocm_dspark* tests (#60462)\nbafb26366  2026-10-17  [Bugfix][Benchmarks] Name the real cause when the /tokenize alignment probe fails (#59888)\nf79a3a7d4  2026-10-29  [KV Connector] Mooncake store: skip padding in stored KV blocks (#63513)\n3b05805d4  2026-10-19  [Misc] Fix failing weight cache RoPE test on main (#62508)\nc5c116138  2026-10-08  [ROCm][Build] Fail fast when `setup.py develop` deps aren't pip-preinstalled (#59447)\n2bdbbc808  2026-09-16  [BugFix] Fix is_supported of cutlass FP8 linear (selected and fails on A100) (#55884)"
+    },
+    {
+     "id": "toolu_01LwixEUeevuK66jmt53ue96",
+     "name": "search_commits",
+     "content": "2b1f75c80  2026-10-25  [Bugfix][KV Offload] Treat failed secondary-tier stores as back-pressure (#61780)\n8a4b018f1  2026-10-26  [Bugfix][KV Offload] Roll back failed P2P NIXL registration (#63628)\n23e26e058  2026-09-18  [KV Offloading] Back-pressure detection and remediation (#50045)\n0beab6c25  2026-10-28  [KV Offload][Tiering] Let a tier fail a promotion and defer releasing its chunks (#63779)\nf1df4a3ae  2026-11-02  [Bugfix][KV Offload][P2P] Disconnect a peer whose registration fails (#64819)\nfc86a5fba  2026-11-02  [Bugfix][KV Offload][P2P] Avoid leaking failed IDs for finished requests (#64300)\n5dcc7fb26  2026-11-08  [Bugfix][KV Offload][P2P] Fail never-sent fetches locally (#64298)\n5cdeea9b1  2026-11-02  [Bugfix][KV Offload] Publish successful stores to lookup state (#64444)\n16777da34  2026-10-29  [Bugfix][KV Offload][P2P] Fail a timed-out load at once, defer releasing its slots (#64256)\n963399729  2026-10-26  [KV Offload][P2P] Fail faster: per-mode load timeout, shorter abort-ack and lookup timeouts (#63781)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01CQmZiJ46M3yp9PZNM8qewX",
+     "name": "show_commit",
+     "args": {
+      "ref": "2b1f75c80"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 88,
+    "cache_creation_input_tokens": 1328,
+    "cache_read_input_tokens": 3742
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01CQmZiJ46M3yp9PZNM8qewX",
+     "name": "show_commit",
+     "content": "commit 2b1f75c80\nmerged 2026-10-25T10:54:10+02:00\nauthor Marcel Yeonghyeon Ko\nsubject [Bugfix][KV Offload] Treat failed secondary-tier stores as back-pressure (#61780)\n\nSigned-off-by: YeonghyeonKO <dk02315@gmail.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (3):\n  tests/v1/kv_offload/tiering/test_backpressure.py\n  vllm/v1/kv_offload/tiering/backpressure.py\n  vllm/v1/kv_offload/tiering/manager.py"
+    }
+   ]
+  },
+  {
+   "text": "The commit's subject, changed files (`backpressure.py`, `manager.py`, and the backpressure tests) match the report's proposed fix.",
+   "calls": [
+    {
+     "id": "toolu_016fEzwYY6dd2BSY1UEwJb61",
+     "name": "submit",
+     "args": {
+      "pr_number": 61780,
+      "confidence": "high",
+      "reason": "PR #61780 \"Treat failed secondary-tier stores as back-pressure\" changes exactly vllm/v1/kv_offload/tiering/backpressure.py and manager.py plus backpressure tests, matching the report's proposed on_store_failed / failure-driven pressure fix for the tiering manager."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 243,
+    "cache_creation_input_tokens": 388,
+    "cache_read_input_tokens": 5070
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_016fEzwYY6dd2BSY1UEwJb61",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00106
+}

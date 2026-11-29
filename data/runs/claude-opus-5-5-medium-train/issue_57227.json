@@ -1,0 +1,280 @@
+{
+ "task_id": "issue:57227",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 53123,
+  "confidence": "medium",
+  "reason": "The report isolates the fault to AITER's batched_gemm_a16wfp4 (FP4 BMM) on the MLA path: skipping that kernel makes the fault go away. #53123 turns off AITER FP8/FP4 BMM for MLA by default (mla_attention.py, envs.py), so the faulting kernel no longer runs."
+ },
+ "failed": null,
+ "seconds": 29.35,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01K3zJ7jnzXETLpbdYfhUnuH",
+     "name": "search_commits",
+     "args": {
+      "query": "warmup indexer prefill triton kernels before cudagraph capture ROCm",
+      "after": "2026-08-17"
+     }
+    },
+    {
+     "id": "toolu_01MA4kz7pTqhgiCKUq1Nx2Kx",
+     "name": "search_commits",
+     "args": {
+      "query": "batched_gemm_a16wfp4 gfx950",
+      "after": "2026-08-17"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 236,
+    "cache_creation_input_tokens": 3573,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01K3zJ7jnzXETLpbdYfhUnuH",
+     "name": "search_commits",
+     "content": "7fa2c6379  2026-09-08  [Bugfix] Autotune FlashInfer deferred MoE decode kernels before CUDA graph capture (#55377)\n23110a0c9  2026-09-24  [Bugfix] Capture prefill kernels for mixed FULL graphs (#58275)\n51918e252  2026-09-15  [Bugfix][SparseMLA] Fix piecewise cudagraph capture crash in index group (#56825)\n685074cd6  2026-09-04  [Bugfix][V2] Warm up kernels before capturing CUDA graphs (#55341)\nf1266682b  2026-10-29  [Bugfix][ROCm][DBO] Create hipBLASLt handles in microbatch threads before graph capture (#64423)\n3f729dafc  2026-10-14  [Perf][ROCm][GLM-5.3-Flash] AITER prefill indexer topk (#60753)\n003e34341  2026-09-02  [Qwen3.8-Flash-Next] Separate prefill and decode paths for QSA indexer (#54513)\nae96354d8  2026-11-05  [ROCm][Perf] Kimi-K3 prefill GEMMs on AITER tuned kernels (#63730)\n080a66a69  2026-08-26  [Bugfix][ROCm] Capture CUDA graphs on the current stream (#53818)\na9961c2c3  2026-11-06  [Perf][GDN] Fuse prefill state gather/scatter with the shared Triton kernels (#66064)"
+    },
+    {
+     "id": "toolu_01MA4kz7pTqhgiCKUq1Nx2Kx",
+     "name": "search_commits",
+     "content": "6d0189348  2026-10-30  [ROCm][Bugfix] Skip AITER tuned GEMM when M*N >= 2^31 on gfx950 (#64567)\n4ac0179f8  2026-10-08  [ROCm][Perf] Use native merge_attn_states kernel on gfx942/gfx950 (#60159)\nb21757555  2026-09-25  [ROCm][CI] Cover the AITER MQA logits dispatch on gfx950 (#58724)\n1b922ffcb  2026-09-25  [ROCm][CI] Add quantized MoE serving test for gfx950 (#58748)\n73723b707  2026-09-01  [ROCm][MoE] Fix gfx950 block scale swizzle for AITER Triton MXFP4 W4A16 (#54773)\n71fc70d3a  2026-09-18  [ROCm][DSv4] Fix sparse-indexer logits collapse on gfx950/gfx942 (#50455)\ndffbb714e  2026-09-15  [ROCm][Perf] Optimize DSV4.1 K=512 decode top-k on gfx950 (#56743)\n138dfa546  2026-10-31  [ROCm][DSv4.1][Perf]  Enable prefix-cache SWA replay on gfx950 (#64094)\n2a54f6b62  2026-10-07  [ROCm][Perf][GLM-5.3-Flash] Enable AITER fused shared experts on gfx950 (#59221)\nf9fe2f1a4  2026-11-09  [ROCm][Bugfix] Drop sparse MLA metadata host sync; use persistent AITER for gfx950 long BF16 prefills (#66400)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01TStBKyQvKPAoKd7G1Bvm9D",
+     "name": "show_commit",
+     "args": {
+      "ref": "64567"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 146,
+    "cache_creation_input_tokens": 1392,
+    "cache_read_input_tokens": 3573
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01TStBKyQvKPAoKd7G1Bvm9D",
+     "name": "show_commit",
+     "content": "commit 6d0189348\nmerged 2026-10-30T05:16:40Z\nauthor Micah Williamson\nsubject [ROCm][Bugfix] Skip AITER tuned GEMM when M*N >= 2^31 on gfx950 (#64567)\n\nSigned-off-by: Micah Williamson <micah.williamson@amd.com>\n\nfiles changed (1):\n  vllm/model_executor/layers/utils.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01SrnxQxim5Vxu2F47BSxGsK",
+     "name": "search_commits",
+     "args": {
+      "query": "GLM-5.3-Flash memory access fault prefill",
+      "after": "2026-09-10"
+     }
+    },
+    {
+     "id": "toolu_018DYe7duEyzib1TEnHpAdLo",
+     "name": "search_commits",
+     "args": {
+      "query": "aiter batched gemm fp4 bmm MLA fault large M",
+      "after": "2026-09-10"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 230,
+    "cache_creation_input_tokens": 290,
+    "cache_read_input_tokens": 4965
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01SrnxQxim5Vxu2F47BSxGsK",
+     "name": "search_commits",
+     "content": "667b26e50  2026-09-17  [Bugfix][ROCm][GLM-5.3-Flash] Apply deferred tilelang.jit already on attribute access (#57192)\nb4acf7bb2  2026-11-04  [GLM 5.3 Perf] Enable fp8 kv cache for glm 5.3 flash draft model dspark, 960MB GPU memory saved each rank (#65553)\n3f729dafc  2026-10-14  [Perf][ROCm][GLM-5.3-Flash] AITER prefill indexer topk (#60753)\nb443c1cc4  2026-09-14  [Perf][GLM-5.3-Flash] Use FlashKDA for KDA chunked prefill (1.7-3.8x faster than the Triton chunk path) (#55737)\ndb1bfdd4f  2026-09-20  [Bugfix][GLM-5.3-Flash] Address kpool tail blocks by the padded indexer stride in the NVIDIA prefill seed kernel (#57477)\n109669cfb  2026-10-23  [Bugfix][Kernel] Fix cooperative_topk illegal memory access on NaN scores (#63118)\n32636580a  2026-09-18  [Bugfix][MLA] TritonMLA: fix illegal memory access on causal multi-token decode (#51065)\n238cb2b19  2026-09-14  [Perf][GLM-5.3-Flash] Dense/masked-MHA sparse prefill for the NoPE (256, 0, 256) layout + skip the NoPE K concat (#55738)\n3e8e1364f  2026-10-11  [Perf][GLM-5.3-Flash] Shard long-context indexer prefill rows across TP (#54951)\n3e2a7e74a  2026-09-29  [Feat][Model] Enable KDA prefill checkpoints for GLM-5.3-Flash (#56960)"
+    },
+    {
+     "id": "toolu_018DYe7duEyzib1TEnHpAdLo",
+     "name": "search_commits",
+     "content": "81503550f  2026-10-14  [ROCm] Disable AITER FP8/FP4 BMM for MLA by default (#53123)\n0c2584929  2026-10-15  [ROCm][Perf][Bugfix] Probe the preshuffled FP4 GEMM config by logical K (#59406)\n7e9176065  2026-09-10  [ROCm][Perf] Route large DSV4 sparse prefill to AITER OPUS (#54855)\n54beee831  2026-10-31  [Kernel] Batch invariance: pin FlashInfer FP8 bmm and W4A16 NVFP4 kernels (#62192)\n09fd02721  2026-10-20  [ROCm][Perf][Kimi-K3] Fuse the GLA gate GEMM and the MLA FP8 prefill q/k/v prep (#59634)\n8f2ba935a  2026-11-09  [Perf][Qwen4Exp] Faster QSA kernel for large fp8 batches on Blackwell (#66512)\n2feae41cd  2026-11-06  [Perf][Kernel] Add the bias in the SM120 NVFP4 CUTLASS GEMM epilogue (#61821)\n77e8b02c8  2026-09-30  [ROCm][Perf] Add opt-in a4w4 (FP4 activation) MoE for DeepSeek V4.1 on AITER (#58819)\n68ebea789  2026-10-16  [Perf][MoE] Skip padded work in SM100 FP4 DeepGEMM experts (#59044)\n35f92d2ab  2026-09-24  [ROCm] Credit ROCm/aiter for the block32 GEMM's packed kernel and in-launch split-K (#58659)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01ABWHp1ZvthZRM7z44XjcVD",
+     "name": "show_commit",
+     "args": {
+      "ref": "53123"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 93,
+    "cache_creation_input_tokens": 1516,
+    "cache_read_input_tokens": 5255
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01ABWHp1ZvthZRM7z44XjcVD",
+     "name": "show_commit",
+     "content": "commit 81503550f\nmerged 2026-10-14T10:46:02Z\nauthor xuebwang\nsubject [ROCm] Disable AITER FP8/FP4 BMM for MLA by default (#53123)\n\nSigned-off-by: xuebwang-amd <xuebwang@amd.com>\n\nfiles changed (4):\n  tests/kernels/quantization/test_rocm_fp8.py\n  tests/kernels/quantization/test_rocm_mxfp4.py\n  vllm/envs.py\n  vllm/model_executor/layers/attention/mla_attention.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01XburRfs2wHyviMUpxMM8c8",
+     "name": "search_commits",
+     "args": {
+      "query": "lazy cudagraph capture JIT compile warmup max_num_batched_tokens prefill shapes",
+      "after": "2026-09-10"
+     }
+    },
+    {
+     "id": "toolu_01JFrTAzvio15H4rHKSyBwMT",
+     "name": "show_commit",
+     "args": {
+      "ref": "53123",
+      "diff_path": "vllm/model_executor/layers/attention/mla_attention.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 328,
+    "cache_creation_input_tokens": 287,
+    "cache_read_input_tokens": 6771
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01XburRfs2wHyviMUpxMM8c8",
+     "name": "search_commits",
+     "content": "23110a0c9  2026-09-24  [Bugfix] Capture prefill kernels for mixed FULL graphs (#58275)\nde7eeaa87  2026-10-16  [Perf] Share Triton JIT warmup compilation pool across registered kernels (#61422)\n0124e16a6  2026-10-29  [ROCm] Monitor FlyDSL JIT compilation after warmup (#62481)\n074d57fce  2026-09-24  [Bugfix] Keep JIT warmup under enforce-eager when fault tolerance is on (#58593)\n66d2d4b2e  2026-09-28  [CI] Split Dynamic Shapes out of (H200 MIG 35GB) PyTorch Compilation + (MI300) mirror (#58451)\n3b533197a  2026-09-13  [Perf] Parallelize mHC pre-norm JIT warmup (#56683)\nabf98672c  2026-11-03  [Core][CUDA Graph] Separate prefill (token) and decode (request) CUDA graph capture sizes (#63406)\ne30559b58  2026-09-24  [Core] Skip JIT monitor when JIT warmup is disabled (#58590)\n89d9fd83e  2026-09-23  [CI] Disable JIT warmup by default in VllmRunner (#58452)\n5c3b61e9c  2026-09-22  [Core] Disable JIT warmup in eager mode (#58197)"
+    },
+    {
+     "id": "toolu_01JFrTAzvio15H4rHKSyBwMT",
+     "name": "show_commit",
+     "content": "commit 81503550f\nmerged 2026-10-14T10:46:02Z\nauthor xuebwang\nsubject [ROCm] Disable AITER FP8/FP4 BMM for MLA by default (#53123)\n\nSigned-off-by: xuebwang-amd <xuebwang@amd.com>\n\nfiles changed (4):\n  tests/kernels/quantization/test_rocm_fp8.py\n  tests/kernels/quantization/test_rocm_mxfp4.py\n  vllm/envs.py\n  vllm/model_executor/layers/attention/mla_attention.py\n\ndiff of vllm/model_executor/layers/attention/mla_attention.py:\n(diff unavailable: git show --format= --unified=3 failed: fatal: You are attempting to fetch 4286e162749f2f04ae935f17d8ce93d520552565, whic)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01UL13QWrQkVeVXP9pcwN17h",
+     "name": "search_commits",
+     "args": {
+      "query": "a16wfp4 MLA ROCm GLM",
+      "after": "2026-09-10"
+     }
+    },
+    {
+     "id": "toolu_01BdYA7xEUsmux3GS1AGy5u5",
+     "name": "search_commits",
+     "args": {
+      "query": "ROCm gfx950 memory access fault cudagraph 16384 chunked prefill",
+      "after": "2026-09-10"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 245,
+    "cache_creation_input_tokens": 1151,
+    "cache_read_input_tokens": 7058
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01UL13QWrQkVeVXP9pcwN17h",
+     "name": "search_commits",
+     "content": "828f4f19b  2026-09-10  [ROCm][Bugfix] Route GLM-5.3-Flash MTP through ragged sparse MLA (#55239)\ne0050f287  2026-09-17  [Bugfix][ROCm] Add record_logical_topk_ready to ROCMAiterMLASparseImpl (GLM-5.3-Flash boot crash) (#57252)\n751fa96a4  2026-10-02  [ROCm][Perf][GLM-5.3-Flash] Remove redundant copy after ragged sparse MLA (#58569)\n87d9996ab  2026-10-07  [ROCm][Perf][GLM-5.3-Flash] BF16 splitk kernel for sparse MLA decode (#58584)\nef5f913af  2026-11-09  [ROCm][CI] Support prefill context parallel for GLM-5.2 sparse MLA and mirror LM Eval PCP (#66321)\n2df122e65  2026-09-30  [ROCm][Perf][GLM-5.3-Flash] \"Fit kpool top-k indices to AITER\" with a single Triton kernel (#58008)\nfb61ac07b  2026-10-19  [ROCm][Perf] Use AITER top-k for the DeepSeek-V3.2/GLM-5 sparse indexer (#61943)\nc843f0cab  2026-09-23  [Bugfix][SM120][MLA] Support NoPE sparse MLA (GLM-5.3-Flash) on the FlashInfer SM120 backend (#55277)\na7809d0cc  2026-11-06  [Docs][ROCm] Fix stale AMD recipe images for GLM-5 and GLM-5.1 (#65968)\n2edbb32e5  2026-09-25  [Bugfix][GLM-5.3-Flash] SM90 sparse MLA: index_kpool mismatch leads to corruption via unread query token (#58704)"
+    },
+    {
+     "id": "toolu_01BdYA7xEUsmux3GS1AGy5u5",
+     "name": "search_commits",
+     "content": "fcd317cf3  2026-09-30  [ROCm][DSv4][Perf] Use the shared prefill chunk plan in the ROCm sparse prefill (#58405)\n8ee406903  2026-09-30  [ROCm][DSv4.1][Perf] Use the shared prefill chunk plan in the ROCm sparse prefill (#58539)\nf9fe2f1a4  2026-11-09  [ROCm][Bugfix] Drop sparse MLA metadata host sync; use persistent AITER for gfx950 long BF16 prefills (#66400)\n109669cfb  2026-10-23  [Bugfix][Kernel] Fix cooperative_topk illegal memory access on NaN scores (#63118)\n32636580a  2026-09-18  [Bugfix][MLA] TritonMLA: fix illegal memory access on causal multi-token decode (#51065)\nf9b65c30c  2026-10-14  [ROCm][Perf] Make AITER FlyDSL GDN prefill default on gfx942/gfx950 (#60645)\nb389f03ff  2026-11-09  [Perf][DSv4.1] Replay one row for far prefill chunks (#65524)\nbbaef2973  2026-11-09  [CI][ROCm] Restore the AMD mirror of Fault Tolerance E2E (#66338)\na8e96e18b  2026-11-06  [Bugfix] Fix startup illegal memory access from unaligned extensible KV cache segments (#65554)\n9521c60bd  2026-09-10  [ROCm][Perf] Kimi-K3 Fused kernels for KDA prefill reland (#54038)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01TzqoGRsBn31DwspWMMCqG1",
+     "name": "show_commit",
+     "args": {
+      "ref": "58275"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 173,
+    "cache_creation_input_tokens": 1519,
+    "cache_read_input_tokens": 8209
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01TzqoGRsBn31DwspWMMCqG1",
+     "name": "show_commit",
+     "content": "commit 23110a0c9\nmerged 2026-09-24T02:05:07-07:00\nauthor Andreas Karatzas\nsubject [Bugfix] Capture prefill kernels for mixed FULL graphs (#58275)\n\nSigned-off-by: Andreas Karatzas <Andreas.Karatzas@amd.com>\nCo-authored-by: OpenAI Codex <codex@openai.com>\n\nfiles changed (4):\n  tests/compile/fullgraph/test_full_cudagraph.py\n  tests/v1/cudagraph/test_cudagraph_manager.py\n  vllm/v1/worker/gpu/cudagraph_utils.py\n  vllm/v1/worker/gpu/spec_decode/autoregressive/cudagraph_utils.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01FvPf6yHiQWZs58AjVm24j9",
+     "name": "submit",
+     "args": {
+      "pr_number": 53123,
+      "confidence": "medium",
+      "reason": "The report isolates the fault to AITER's batched_gemm_a16wfp4 (FP4 BMM) on the MLA path: skipping that kernel makes the fault go away. #53123 turns off AITER FP8/FP4 BMM for MLA by default (mla_attention.py, envs.py), so the faulting kernel no longer runs."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 289,
+    "cache_creation_input_tokens": 435,
+    "cache_read_input_tokens": 9728
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01FvPf6yHiQWZs58AjVm24j9",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.0948
+}

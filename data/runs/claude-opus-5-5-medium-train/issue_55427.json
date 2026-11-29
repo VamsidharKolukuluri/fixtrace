@@ -1,0 +1,240 @@
+{
+ "task_id": "issue:55427",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 48039,
+  "confidence": "medium",
+  "reason": "The scheduler held back one context slot for a sampled token, which pooling runners never produce. An input truncated to exactly max_model_len (2048) could then get stuck partway through prefill. This PR sets num_sampled_tokens_per_step to 0 for pooling runners, which would explain a request that stays Running and makes no progress."
+ },
+ "failed": null,
+ "seconds": 19.8,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01RNttMdiy1vHxQqs8J9a2rM",
+     "name": "search_commits",
+     "args": {
+      "query": "embeddings hang truncate_prompt_tokens multiple inputs pooling"
+     }
+    },
+    {
+     "id": "toolu_01AW4Hgzc7HxAQwkqEnzt4L2",
+     "name": "search_commits",
+     "args": {
+      "query": "pooling deadlock truncated prompt batch"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 132,
+    "cache_creation_input_tokens": 3309,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01RNttMdiy1vHxQqs8J9a2rM",
+     "name": "search_commits",
+     "content": "65a886c69  2026-10-21  [Bugfix][Pooling] Reject multimodal inputs in chunked embeddings (#62859)\ne8570ef75  2026-11-02  [Perf][Frontend] Validate plain embedding inputs before the full union (#65166)\necd600d91  2026-09-07  [Pooling] Honor max_embed_len for chunked embeddings (#55551)\n0cf266a46  2026-09-13  [Pooling] Support prompt embeddings in MRV2 decoder pooling (#56639)\n0f112d180  2026-10-08  [Bugfix][Pooling] Preserve cache_salt for chunked embeddings (#47696)\n1fd119def  2026-09-15  [Pooling] Cap max-length padding for chunked embeddings (#56505)\n887cf91e3  2026-09-21  [Pooling] Fix normalization of chunked long-text embeddings (#57498)\ne7edf17ce  2026-09-11  [EC] Automatically enable embedding inputs on EC/KV consumers (#56379)\n4a6a3272e  2026-08-27  [Bugfix][Frontend] Let pooling requests set padding (#51157)\n9b9eeb283  2026-10-28  [Doc] Fix long-text embedding example pooler config and GPU pinning (#64170)"
+    },
+    {
+     "id": "toolu_01AW4Hgzc7HxAQwkqEnzt4L2",
+     "name": "search_commits",
+     "content": "5fa7b7b01  2026-10-22  [Bugfix][Pooling] Keep the JinaVL score token when truncating score prompts (#62783)\n687db5974  2026-08-30  [Bugfix][Frontend] Truncate pooling prompts before padding them (#54364)\ne82e6d422  2026-10-28  [Bugfix][Pooling] Reject prompt-wide truncation for Jina ranking (#55200)\n28bf75c9a  2026-08-31  [Bugfix][Frontend] Truncate prompt_is_token_ids with the prompt (#54509)\nd74f4180c  2026-10-17  [Bugfix][Frontend] Detokenize echoed prompts after truncation (#61876)\nff0c3cb03  2026-09-01  [Bugfix][Frontend] Truncate the assistant tokens mask with the prompt (#54539)\n97a82d3c9  2026-10-20  [Rust Frontend] Truncate prompts against max_model_len like Python (#62642)\n8fd9eb85d  2026-08-31  [Bugfix][Frontend] Truncate prompt_token_offsets with the prompt (#54407)\n19c0e170d  2026-10-23  [Test][Pooling] Cover explicit right truncation for the JinaVL score token (#63146)\n0cf266a46  2026-09-13  [Pooling] Support prompt embeddings in MRV2 decoder pooling (#56639)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01BCtd16PPjF1jiPgYwdbYmn",
+     "name": "search_commits",
+     "args": {
+      "query": "pooling hang stuck running request embed truncation",
+      "after": "2026-09-01"
+     }
+    },
+    {
+     "id": "toolu_01VT2Jr1GxSnTBsT2sAbBwdV",
+     "name": "search_commits",
+     "args": {
+      "query": "[Bugfix] pooling offsets prompt lens after truncation",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 238,
+    "cache_creation_input_tokens": 1134,
+    "cache_read_input_tokens": 3309
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01BCtd16PPjF1jiPgYwdbYmn",
+     "name": "search_commits",
+     "content": "e82e6d422  2026-10-28  [Bugfix][Pooling] Reject prompt-wide truncation for Jina ranking (#55200)\nfdfa0a165  2026-09-07  [Pooling] Honor request_id from request bodies (#55665)\n19c0e170d  2026-10-23  [Test][Pooling] Cover explicit right truncation for the JinaVL score token (#63146)\n79d5c9379  2026-10-22  [Feature][Pooling] Serve late chunking through /v1/embeddings (#61772)\n5fa7b7b01  2026-10-22  [Bugfix][Pooling] Keep the JinaVL score token when truncating score prompts (#62783)\n1a3a7a8f0  2026-10-10  [Bugfix] Treat max_tokens as output upper bound, not input-space reservation (#57035)\n4ebf61ebd  2026-09-09  [Cohere] Bound remaining request priorities to the MessagePack int64 range (#56146)\n99af1568c  2026-11-10  [Misc] Normalize filename by replacing typing with types. (#66693)\n65a886c69  2026-10-21  [Bugfix][Pooling] Reject multimodal inputs in chunked embeddings (#62859)\ne6e84f350  2026-10-13  [Feature][Pooling] Add offline fixed-length late chunking (#60164)"
+    },
+    {
+     "id": "toolu_01VT2Jr1GxSnTBsT2sAbBwdV",
+     "name": "search_commits",
+     "content": "d74f4180c  2026-10-17  [Bugfix][Frontend] Detokenize echoed prompts after truncation (#61876)\n27b7757f6  2026-09-20  [Bugfix][Frontend] Bound the prompt after multimodal expansion (#57076)\n5fa7b7b01  2026-10-22  [Bugfix][Pooling] Keep the JinaVL score token when truncating score prompts (#62783)\ne82e6d422  2026-10-28  [Bugfix][Pooling] Reject prompt-wide truncation for Jina ranking (#55200)\nff0c3cb03  2026-09-01  [Bugfix][Frontend] Truncate the assistant tokens mask with the prompt (#54539)\n890563368  2026-09-01  [Bugfix][Frontend] Preserve token offset origins after left text pre-trimming (#54692)\n97a82d3c9  2026-10-20  [Rust Frontend] Truncate prompts against max_model_len like Python (#62642)\n43067f6df  2026-11-03  [Bugfix][KV Offload] Preserve SWA null-page offsets after store retry (#65279)\n84e5f3eda  2026-09-15  [Bugfix] Validate routed-expert prompt offsets before engine submission (#56844)\n19c0e170d  2026-10-23  [Test][Pooling] Cover explicit right truncation for the JinaVL score token (#63146)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01TL5RNR4sAMvaNcEV3rYc6a",
+     "name": "search_commits",
+     "args": {
+      "query": "pooling request max_model_len scheduler cannot chunk prefill budget",
+      "after": "2026-09-01"
+     }
+    },
+    {
+     "id": "toolu_01KbCMHmv5wAWepd57sT6HH5",
+     "name": "search_commits",
+     "args": {
+      "query": "embedding request never finishes engine",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 306,
+    "cache_creation_input_tokens": 1249,
+    "cache_read_input_tokens": 4443
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01TL5RNR4sAMvaNcEV3rYc6a",
+     "name": "search_commits",
+     "content": "947bd30e0  2026-11-04  [Bugfix][Scheduler] Respect disabled chunked prefill for multimodal requests (#65399)\ne6fc81bc7  2026-10-07  [Bugfix][Scheduler] Let pooling chunked prefill use full context (#48039)\nc64b15cde  2026-09-21  [Scheduler] Soften Long Prefill Tokens Threshhold (#57951)\n12b005eef  2026-10-13  [Bugfix] Don't split a multimodal item that a prefill chunk starts exactly on (#52412)\n92e379001  2026-10-20  [Rust Frontend] Cap request token histogram buckets at max_model_len (#62644)\nf1aeff600  2026-09-08  [Bugfix][EC Connector] Fail the request, not the engine, when a remote encoding cannot arrive (#55290)\n34b9899c8  2026-09-08  [CI] Increase ColQwen3 pooling test memory budget on H200 MIG (#55878)\n569adb5a9  2026-09-06  [Bugfix][KV Offload] Fix SWA store reachability during chunked prefill (#54362)\n38127f629  2026-10-19  [Multimodal][Docs] State that retried media downloads count toward the request budget (#62204)\necd600d91  2026-09-07  [Pooling] Honor max_embed_len for chunked embeddings (#55551)"
+    },
+    {
+     "id": "toolu_01KbCMHmv5wAWepd57sT6HH5",
+     "name": "search_commits",
+     "content": "a7b7bc1fb  2026-10-12  [Metrics] Count finished requests by watermark status (#58715)\n4d1c44780  2026-11-03  [Bugfix][KV Offload][P2P] Clean up both roles on request finish (#64686)\n429eb2278  2026-10-29  [Bugfix][KV Offload] Do not offload the partially computed block of a request that finished with an error (#63937)\n5abf85d27  2026-09-22  [Bugfix][Frontend] Validate mixed prompt embedding mask lengths (#57006)\nfc86a5fba  2026-11-02  [Bugfix][KV Offload][P2P] Avoid leaking failed IDs for finished requests (#64300)\n1b2505c03  2026-11-06  [Build][Bugfix] Never fall back from an x.yf CUDA arch to a lower minor (#66016)\n51d2a8559  2026-10-26  [Bugfix][KV Offload][P2P] Never block in ZmqConnection.send() (#63708)\nfedbc3b56  2026-09-28  [Bugfix][MRV2][Spec Decode] Reject draft slots that were never proposed (#58784)\nc68eb98b6  2026-09-28  [Bugfix][Frontend] Keep in-flight requests on the same DP engine (#59017)\n7cb9a88f5  2026-09-01  [Bugfix][Mooncake] Offload producer partial tails on request finish (#52832)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01ATbQ3E35T9qp92i3WTJSVN",
+     "name": "show_commit",
+     "args": {
+      "ref": "e6fc81bc7"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 169,
+    "cache_creation_input_tokens": 1343,
+    "cache_read_input_tokens": 5692
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01ATbQ3E35T9qp92i3WTJSVN",
+     "name": "show_commit",
+     "content": "commit e6fc81bc7\nmerged 2026-10-07T07:32:00Z\nauthor Tommy\nsubject [Bugfix][Scheduler] Let pooling chunked prefill use full context (#48039)\n\nSigned-off-by: Tommy <tran.tommy@hotmail.com>\nSigned-off-by: Harry Mellor <19981378+hmellor@users.noreply.github.com>\nCo-authored-by: OpenAI Codex <codex@openai.com>\nCo-authored-by: Harry Mellor <19981378+hmellor@users.noreply.github.com>\n\nfiles changed (3):\n  tests/v1/core/test_scheduler.py\n  tests/v1/core/utils.py\n  vllm/v1/core/sched/scheduler.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01QBHg22uThmZMsSLBHL59J8",
+     "name": "show_commit",
+     "args": {
+      "ref": "e6fc81bc7",
+      "diff_path": "vllm/v1/core/sched/scheduler.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 97,
+    "cache_creation_input_tokens": 428,
+    "cache_read_input_tokens": 7035
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01QBHg22uThmZMsSLBHL59J8",
+     "name": "show_commit",
+     "content": "commit e6fc81bc7\nmerged 2026-10-07T07:32:00Z\nauthor Tommy\nsubject [Bugfix][Scheduler] Let pooling chunked prefill use full context (#48039)\n\nSigned-off-by: Tommy <tran.tommy@hotmail.com>\nSigned-off-by: Harry Mellor <19981378+hmellor@users.noreply.github.com>\nCo-authored-by: OpenAI Codex <codex@openai.com>\nCo-authored-by: Harry Mellor <19981378+hmellor@users.noreply.github.com>\n\nfiles changed (3):\n  tests/v1/core/test_scheduler.py\n  tests/v1/core/utils.py\n  vllm/v1/core/sched/scheduler.py\n\ndiff of vllm/v1/core/sched/scheduler.py:\ndiff --git a/vllm/v1/core/sched/scheduler.py b/vllm/v1/core/sched/scheduler.py\nindex 8bdf91da8..f908a31a1 100644\n--- a/vllm/v1/core/sched/scheduler.py\n+++ b/vllm/v1/core/sched/scheduler.py\n@@ -147,9 +147,15 @@ class Scheduler(SchedulerInterface):\n             self.kv_events_config is not None\n             and self.kv_events_config.enable_kv_cache_events\n         )\n-        # Diffusion models may not sample any tokens for a denoising step.\n+        # Pooling and diffusion models do not append a sampled token after\n+        # prefill, so they should not reserve one context slot while scheduling.\n         self.num_sampled_tokens_per_step = (\n-            1 if not vllm_config.model_config.is_diffusion else 0\n+            0\n+            if (\n+                vllm_config.model_config.runner_type == \"pooling\"\n+                or vllm_config.model_config.is_diffusion\n+            )\n+            else 1\n         )\n \n         # Create KVConnector for the Scheduler. Note that each Worker\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01HxhXAXDY7FekCvFDaW9q9z",
+     "name": "search_commits",
+     "args": {
+      "query": "pooling partial prefill max_model_len reserve sampled token stuck",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 308,
+    "cache_creation_input_tokens": 773,
+    "cache_read_input_tokens": 7463
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01HxhXAXDY7FekCvFDaW9q9z",
+     "name": "search_commits",
+     "content": "7e583e615  2026-09-30  [Bugfix][Core] Fix mamba prefill checkpoint block reservation and prompt-end eviction in align mode (#59175)\nc3117c744  2026-10-23  [CPU][Bugfix] Skip KV cache memory reservation for pooling models (#59405)\ne96b490b1  2026-10-28  [Bugfix][Kimi-K3] Reserve KDA prefill workspace before profiling (#63989)\n90309f6b7  2026-10-27  [Bugfix][Qwen4Exp] Reserve QSA indexer prefill workspace during memory profiling (#60490)\nf2d8fbf45  2026-10-05  [CI/Build] Run the prefill token scoring test under batch invariance (#60056)\n92e379001  2026-10-20  [Rust Frontend] Cap request token histogram buckets at max_model_len (#62644)\n6a6f80479  2026-11-05  [Bugfix][MiniMax-M3.1] Reserve MSA Q8KV4 prefill workspace (#64856)\n62af3df73  2026-09-18  [Bugfix][MLA] Reserve sparse prefill buffers before KV cache sizing (#57575)\nc64b15cde  2026-09-21  [Scheduler] Soften Long Prefill Tokens Threshhold (#57951)\ne319f86f1  2026-10-03  [Feature] Per-row candidate IDs for prefill token scoring (M2 of #56860) (#56984)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01DEs6jwWGhUQuG3ohHcCVVX",
+     "name": "submit",
+     "args": {
+      "pr_number": 48039,
+      "confidence": "medium",
+      "reason": "The scheduler held back one context slot for a sampled token, which pooling runners never produce. An input truncated to exactly max_model_len (2048) could then get stuck partway through prefill. This PR sets num_sampled_tokens_per_step to 0 for pooling runners, which would explain a request that stays Running and makes no progress."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 285,
+    "cache_creation_input_tokens": 825,
+    "cache_read_input_tokens": 8236
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01DEs6jwWGhUQuG3ohHcCVVX",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.0833
+}

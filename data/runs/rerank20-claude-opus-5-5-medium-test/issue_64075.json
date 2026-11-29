@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:64075",
+ "answer": {
+  "pr_number": 64091
+ },
+ "raw": "and `deepseek_ocr2.py`. That matches the root cause in the report: `_encode_local_features` treats a zero patch sum as \"no patches\".\n\nThe similar-sounding #59417 was merged on 2026-10-02, before the report. The bug still reproduces on the reporter's checkout, so it did not fix this crash.\n\nPR: 64091",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 3814,
+    "output_tokens": 322
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.0217
+}

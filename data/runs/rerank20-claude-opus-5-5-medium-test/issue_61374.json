@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:61374",
+ "answer": {
+  "pr_number": 62133
+ },
+ "raw": "PR #62133, \"[Bugfix][Kernel] Fix OAI Triton MXFP4 MoE on SM110\", is the fix. It touches the same files as #58877 (the MXFP4 oracle, the experts file and `mxfp4_utils`). It is also dated October 27, 2026, after the October 13 report.\n\nPR: 62133",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 5348,
+    "output_tokens": 116
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.02371
+}

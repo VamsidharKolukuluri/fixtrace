@@ -1,0 +1,361 @@
+{
+ "task_id": "issue:62417",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 58231,
+  "confidence": "low",
+  "reason": "Weak guess. #58231 (merged 2026-10-19) fixes split top-p masking every token for very large logits, under thinking_token_budget + spec decode, so it is near this report. Its symptom (emitting token 0) and the fact that the bug also happens at temperature 0 don't fit the reported loops. No commit in the window clearly fixes DSpark corrupting chat/thinking output on the 1017 checkpoint."
+ },
+ "failed": null,
+ "seconds": 38.91,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01FKanGwpfqRbxyLizgz4s7j",
+     "name": "search_commits",
+     "args": {
+      "query": "dspark DeepSeek-V4.1 1017 draft",
+      "after": "2026-09-19"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 93,
+    "cache_creation_input_tokens": 3636,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01FKanGwpfqRbxyLizgz4s7j",
+     "name": "search_commits",
+     "content": "2cea89382  2026-10-19  [Bugfix][Rust Frontend] Match DeepSeek-V4.1 renderer to the 1017 reference encoding (#62200)\na281ad32f  2026-10-12  [EPLB] Add EPLB support to dspark draft models (DeepSeekV4) (#57549)\nddefe40e1  2026-10-19  [Bugfix][Frontend] Match DeepSeek-V4.1 encoder to the 1017 reference encoding (#62199)\ne34685dfc  2026-09-21  [ROCm][DSv4] Enable DSpark adaptive verification (#52362)\n19aba3e4d  2026-10-14  [Bugfix][RL] Load attention sinks through weight_loader for layerwise reload (#57797)\n8faac3dd2  2026-10-08  [Bugfix] [Spec Decode]   DeepSeek V4/V4.1 NVFP4: keep ignored MTP/DSpark experts on MXFP4 (#59655)\n365aaa77b  2026-10-15  [Bugfix][DSv4] Remap Quark MTP layer_quant_config onto draft prefixes (#56054)\ne719b41e2  2026-10-19  [ROCm][Perf][DSv4.1] Mono decode for the DSpark draft layers (#62131)\n32feecd91  2026-10-15  [CI] Pin DeepSeek-V4.1-Flash-NVFP4 eval to its FP8-Engram revision (#61763)\nc5bda658d  2026-10-13  [Model][MoE] Load MegaMoE experts directly into the DeepGEMM layout (#60096)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01K7emwqkH58qvwL9Z8sfJx2",
+     "name": "search_commits",
+     "args": {
+      "query": "dspark fix thinking corrupt output",
+      "after": "2026-10-15"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 86,
+    "cache_creation_input_tokens": 666,
+    "cache_read_input_tokens": 3636
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01K7emwqkH58qvwL9Z8sfJx2",
+     "name": "search_commits",
+     "content": "d1ad431de  2026-10-29  [Bugfix][Compile] Fix KV-cache corruption under whole-graph compile (revert #42129) (#64279)\nbeb72da79  2026-11-05  [Bugfix][Frontend] Accept Anthropic thinking.type=between_tools on the Messages API (#65954)\n49dbf7c44  2026-10-22  [Bugfix][Multimodal] Return 400 for structurally-corrupted PNG images (#62704)\nd81d6a93c  2026-10-27  [Bugfix][Multimodal] Return 400 for corrupt AVIF and BLP images (#63433)\n5c1939140  2026-10-29  [Frontend] Support thinking_token_budget in the Responses API (#63896)\n523d74e2a  2026-10-16  [Bugfix][LoRA] Fix garbage/NaN lora_expand output on SM90 with fp32 i\u2026 (#61906)\n783380af3  2026-10-16  [Bugfix] Fix NaN output of the Mamba2 chunk scan kernel on sm90 (#61718)\nd5bd3d1f9  2026-11-09  [Bugfix][Spec Decode] Fix non-deferred structured-output draft retrieval (#66081)\n18df4cd9a  2026-10-23  [ROCm][Bugfix] Fix Triton paged decode leaving output heads unwritten on gfx942 (#63268)\n08b989da9  2026-10-27  [Perf][DSpark] Stack DeepSeek V41 context WKV projections (#63063)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01EojDBc9N4GuRFhTAVuGot1",
+     "name": "search_commits",
+     "args": {
+      "query": "DSpark bugfix",
+      "after": "2026-10-17",
+      "limit": 25
+     }
+    },
+    {
+     "id": "toolu_013rXa1k3NYSMzMZ5R4g6WST",
+     "name": "search_commits",
+     "args": {
+      "query": "dspark",
+      "path": "spec_decode",
+      "after": "2026-10-17",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 289,
+    "cache_creation_input_tokens": 622,
+    "cache_read_input_tokens": 4302
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01EojDBc9N4GuRFhTAVuGot1",
+     "name": "search_commits",
+     "content": "bf45b38f0  2026-11-03  [Bugfix][Spec Decode] Muse Spark DSpark: initialize _context_kv_proj so the draft loads (#65125)\n08b989da9  2026-10-27  [Perf][DSpark] Stack DeepSeek V41 context WKV projections (#63063)\n3897f95cf  2026-10-20  [Docs] Use probabilistic DSpark sampling in Kimi-K3 GB300 recipes / [Docs] Kimi-K3 GB300 \u914d\u65b9\u4f7f\u7528\u6982\u7387\u5f0f DSpark \u91c7\u6837 (#62610)\n0bfeb8d0e  2026-10-22  [Bugfix][Spec Decode] DFlash/DSpark no longer drop the last prefix-cache block (mamba align context recompute) (#54163)\n5423fb8b9  2026-10-30  [Spec Decode][DSpark] Batch-sharded sequential block (#63886)\n7b77ed581  2026-10-31  [Spec Decode][ROCm] draft_lm_head_quantization for DSpark drafters (#64368)\n339017c3e  2026-11-07  [Spec Decode][DSpark] Fuse the Markov bias and block combine into Gumbel sampling (#64476)\n3d18166d4  2026-11-02  [Perf][DSpark][DSv4.1] Fuse the Markov sampling loop on NVIDIA by inverse CDF (#64442)\n1bd56eaef  2026-10-24  [CI][Kimi-K3] Expect no trailing-block drop in DSpark resend tests (#63449)\nc8dbb1cb2  2026-10-30  [Perf][Spec Decode] Split-vocabulary Triton argmax for the DSpark greedy draft (#57770)\n5f63ea461  2026-10-24  [Bugfix][Quantization][Spec Decode] Load ModelOpt mixed-precision DFlash and DSpark drafts (#63001)\nd292ac4cb  2026-11-02  [CI] Enroll Spec Decode AL DSpark and UMBP Connector Integration in automatic sharding (#64788)\nc50aca144  2026-10-24  [Doc][Recipe] MiniMax-M3.1-Flash: DEP2 + DEP4 PD on GB200/GB300, 7-token FLASHINFER_TS DSpark on NVIDIA (#63428)\nc6f6e6a98  2026-10-27  [GLM5.3 Perf] Enable dspark fp8 kv cache for draft model, 5.38 GB GPU Memory saved per rank (#63841)\nb4acf7bb2  2026-11-04  [GLM 5.3 Perf] Enable fp8 kv cache for glm 5.3 flash draft model dspark, 960MB GPU memory saved each rank (#65553)\nca8bd4c05  2026-11-04  [ROCm][Perf][MiniMax-M3.1] Score DSpark 7 decode locally below 3 requests instead of via indexer CP (#65432)\nb7f0dda50  2026-10-29  [ROCm][Kimi-K3] Allow DSpark adaptive verification with DCP on ROCM_AITER_MLA (#62990)\n84e17e1ba  2026-11-06  Minimax m3.1 dspark drafter monokernel (#65386)\n09109f962  2026-11-06  [Spec Decode] DSpark: sliding-window MLA draft layers (#63795)\n8bb114781  2026-11-06  [Kernel][Perf] Fused GDN MTP: Support DSpark K=8 and use idle SMs at small batch sizes (#65874)\naf6665b5d  2026-10-26  [Spec Decode] Support PCP with DSpark for DeepSeek-V4.1 (#61994)\n49c1a73a2  2026-11-05  [ROCm][Perf][DSv4.1] Run DSpark's fused Markov sampling on gfx950 with --monokernel (#63891)\ne719b41e2  2026-10-19  [ROCm][Perf][DSv4.1] Mono decode for the DSpark draft layers (#62131)\neff37e8e2  2026-11-02  [ROCm][MiniMax-M3.1] NVFP4 indexer: decode CP for DSpark 7 (#64448)\na34565bc7  2026-11-07  [Model Loader] Remove per-load completeness checks (#49459)"
+    },
+    {
+     "id": "toolu_013rXa1k3NYSMzMZ5R4g6WST",
+     "name": "search_commits",
+     "content": "5423fb8b9  2026-10-30  [Spec Decode][DSpark] Batch-sharded sequential block (#63886)\n7b77ed581  2026-10-31  [Spec Decode][ROCm] draft_lm_head_quantization for DSpark drafters (#64368)\n339017c3e  2026-11-07  [Spec Decode][DSpark] Fuse the Markov bias and block combine into Gumbel sampling (#64476)\nc8dbb1cb2  2026-10-30  [Perf][Spec Decode] Split-vocabulary Triton argmax for the DSpark greedy draft (#57770)\nd292ac4cb  2026-11-02  [CI] Enroll Spec Decode AL DSpark and UMBP Connector Integration in automatic sharding (#64788)\n09109f962  2026-11-06  [Spec Decode] DSpark: sliding-window MLA draft layers (#63795)\na34565bc7  2026-11-07  [Model Loader] Remove per-load completeness checks (#49459)\n14a5bb4ad  2026-10-30  [Model Loader] Run the model-level post-load hook once at the end of every load and reload (#64357)\ne3dc02e56  2026-11-10  [Spec Decode][MRV2] Add prefill_context_kv_only for P/D prefill instances (#65217)\n458334f00  2026-10-28  [MRV2][Spec Decode] Close DFlash/DSpark and adaptive-verification JIT warmup gaps (#63819)\n5f63ea461  2026-10-24  [Bugfix][Quantization][Spec Decode] Load ModelOpt mixed-precision DFlash and DSpark drafts (#63001)\n5a4377a10  2026-11-07  [Chore] Use upstream Transformers MiniMaxM3VLConfig (#61813)\n26cbb47d4  2026-10-26  [Spec Decode][Sampling] Batch-sharded draft logits (#63554)\n66875d312  2026-10-29  [Spec Decode] Batch-sharded draft logits refactor (#64356)\n42379a4c2  2026-10-30  [Model Runner V2][Spec Decode] Speculator config classes and custom speculators (#63205)\ndbd49af22  2026-10-28  [New Model] Add MiniMax-M3.1-Flash Model and Kernels (#64111)\nb6078025b  2026-10-21  [Docs] Point users at --disable-flashinfer-autotune (#61489)\n1a74cc7bb  2026-10-20  [ROCm][Perf][DSv4.1] Mono decode on MI300X and MI325X (gfx942) (#60731)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01DxQiw6Bi2QEwXbVVoE7yqz",
+     "name": "search_commits",
+     "args": {
+      "query": "SM120 speculative decode DSv4.1 sparse MLA garbage",
+      "after": "2026-10-10",
+      "limit": 20
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 191,
+    "cache_creation_input_tokens": 2765,
+    "cache_read_input_tokens": 4924
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01DxQiw6Bi2QEwXbVVoE7yqz",
+     "name": "search_commits",
+     "content": "7ecc83a98  2026-11-05  [Bugfix][DSv4.1] Declare 64-token kernel blocks for SM120 sparse backends (#60762)\n45d0ac9ee  2026-11-03  [Refactor][DSv4.1] Remove duplicated code (#64974)\ndbcf56882  2026-10-28  [Perf][SM120][MLA] Use compact FP8 KV rows for NoPE models (#58305)\n887eef12e  2026-11-02  [ROCm][DSv4.1][Perf] Route gfx942 sparse MLA prefill to AITER pa_prefill_sparse (#60102)\n292da21f9  2026-10-13  [HiSparse] Read GPU-resident KV directly for mixed and BF16 prefills (#60417)\n8d88bc5d8  2026-10-27  [ROCm][DSv4/4.1] Fuse inverse RoPE and MXFP8 quant into the aiter sparse MLA and sparse MLA gating changes (#60154)\n228b1e3d2  2026-10-27  [ROCm][DSV4.1][Perf] Single-launch DSA decode candidate mask (#59668)\n75be5c391  2026-11-10  [ROCm][CI] Stub owns_indexer and index_epoch in the merged-cache sparse MLA test (#66798)\ned6b8f4cd  2026-10-28  [Bugfix][DSv4.1] Keep the specialized decode's FlashInfer paths on newer FlashInfer (#63914)\n36f397281  2026-10-12  [Spec Decode] Skip metadata build for dflash/dspark when all model backends support it (#60692)\n31e90ac37  2026-10-13  [Attention] Enable FA4 sparse MQA decode on Blackwell (#55866)\n8977b13a1  2026-10-27  [Bugfix][Attention] Keep DSV4.1 sparse prefill out of FULL cudagraphs (#59986)\na2ad4b74b  2026-10-27  [Perf] Enable DeepGEMM sparse MQA logits on the FP8 indexer cache, DSv4.1 (#62011)\n4088c2838  2026-11-09  [Core][Kimi K3.1] KV cache and attention changes to serve Kimi K3.1 at TP8 (Kimi K3.1 split 3/5) (#66037)\n66b431888  2026-10-19  [PCP] Allow decode-only full CUDA graphs for DSv3.2/GLM-5.2/5.3 sparse MLA with DCP=1 (#62377)\n0951fc183  2026-10-15  [ROCm][DSv4.1] Disambiguate ROCm attention class names (#58689)\n7c3f7e550  2026-10-14  [Perf][DSv4.1] Length-aware candidate block selection in the decode indexer (#61039)\nb80941d3c  2026-11-03  [Bugfix][DSv4] Skip empty compressed indexer prefill chunks (#65046)\n54d9b1cb4  2026-10-15  [GLM5.3 Perf] Inplace update draft decode metadata, 1.7% E2E Throughput Improvement (#61873)\n523d74e2a  2026-10-16  [Bugfix][LoRA] Fix garbage/NaN lora_expand output on SM90 with fp32 i\u2026 (#61906)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01VsT39Do2n86DZHnourc6gy",
+     "name": "search_commits",
+     "args": {
+      "query": "DeepSeek-V4.1-Flash-1017",
+      "after": "2026-10-15",
+      "limit": 20
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 167,
+    "cache_creation_input_tokens": 1346,
+    "cache_read_input_tokens": 7689
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01VsT39Do2n86DZHnourc6gy",
+     "name": "search_commits",
+     "content": "2cea89382  2026-10-19  [Bugfix][Rust Frontend] Match DeepSeek-V4.1 renderer to the 1017 reference encoding (#62200)\n3ff10ddeb  2026-10-19  [Doc] Document DeepSeek-V4.1-Flash Dynamo sidecar serving / \u8bb0\u5f55 DeepSeek-V4.1-Flash Dynamo sidecar \u90e8\u7f72 (#62534)\n7822663cb  2026-10-24  [DeepSeek][ROCm] V4.1-Flash: enable --monokernel on MI325X (#62713)\n542bc671b  2026-11-02  [Docs] Add DeepSeek-V4.1-Flash MI325X AgentX preset (#64589)\n86fdabec0  2026-11-05  [Recipes] Update DeepSeek-V4.1-Flash AgentX presets for GB200 and B200 (#65986)\n39568e2ec  2026-10-20  [Doc] Document DeepSeek-V4.1-Flash B300 aggregate AgentX config (#62670)\n2296c12e4  2026-10-20  [Doc] Document DeepSeek-V4.1-Flash B300 Dynamo disaggregated profile (#62561)\nae3bc684e  2026-10-26  [Doc][ROCm] Update DeepSeek-V4.1-Flash MI355X AgentX scheduling profiles (#63665)\n74ba6384c  2026-10-23  [Doc][ROCm] Document DeepSeek-V4.1-Flash MI355X AgentX TP2 profiles (#63344)\nddefe40e1  2026-10-19  [Bugfix][Frontend] Match DeepSeek-V4.1 encoder to the 1017 reference encoding (#62199)\n3f9d18473  2026-10-31  [Docs][ROCm] Add DeepSeek-V4.1-Flash MI355X TP8 concurrency-1 AgentX preset (#64804)\n21e09ea95  2026-10-17  [Doc] Sync DeepSeek-V4.1-Flash recipe with vllm-project/recipes#1136, #1137 (#62179)\n6083fdeaa  2026-10-20  [Doc] Document the DeepSeek-V4.1-Flash B200 AgentX profile in the guide and command builder (#62541)\naa4ec2093  2026-10-21  [Doc] DeepSeek-V4.1-Flash: document B200 AgentX router and drop removed c64 points (#62954)\n4643f4185  2026-10-22  [Doc] DeepSeek-V4.1-Flash: fix TP4 c32 max-num-seqs in the B200 AgentX guide (#62971)\nbbf3d9219  2026-10-25  [Recipe] DeepSeek-V4.1-Flash: AgentX lanes as tuned presets (#63560)\n32feecd91  2026-10-15  [CI] Pin DeepSeek-V4.1-Flash-NVFP4 eval to its FP8-Engram revision (#61763)\nfc47cc8ff  2026-10-19  [Feature][PCP] Support APC and encoder-side SWA bounded replay for DeepSeek-V4.1-Flash (#62183)\n9d4192aaa  2026-10-20  [Bugfix][DeepSeek V4] Load redundant EPLB expert slots (#59611)\n7fc467825  2026-11-02  [Doc] Move the Ascend content of the recipes to vllm-ascend overlays (#65044)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01MYePcG2Mocv6rhxdkNy1Ei",
+     "name": "search_commits",
+     "args": {
+      "query": "engram speculative decoding",
+      "after": "2026-10-01",
+      "limit": 20
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 167,
+    "cache_creation_input_tokens": 1380,
+    "cache_read_input_tokens": 9035
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01MYePcG2Mocv6rhxdkNy1Ei",
+     "name": "search_commits",
+     "content": "e940c1f38  2026-11-04  [Spec Decode] Clean up AR speculator decode path (#65528)\n190df0b90  2026-11-03  [Spec Decode][MRV2] Suffix decoding speculator for Model Runner V2 (#60339)\n6ee9be6b3  2026-10-07  [Spec Decode] Rename AR speculators to StandaloneAR / TargetDependentAR (#60335)\n636da2476  2026-10-25  [Bugfix][Spec Decode] Keep speculator limits in sync after auto-fit (#60513)\nf01a76f95  2026-10-22  [ROCm][DSv4.1] Allocate offloaded Engram tables at their exact size (#63009)\nf352490fc  2026-11-03  [MRV2][Spec Decode] Refactor AR speculators and enable CUDA Graph for draft model (#60989)\n290582fbc  2026-10-26  [Bugfix][Multimodal] Respect meta initialization for Engram offload (#63068)\n763e3f7c9  2026-10-17  [Bugfix][Spec Decode] Disable dynamic speculative decoding for fixed-K proposers instead of crashing (#46399)\nc1dc2e9cf  2026-10-19  [Spec Decode][ROCm] Add FLy: entropy-gated deferred verification for draft-model speculative decoding (#53987)\n4c2d27764  2026-10-01  [Perf][DSv4.1] Faster Engram host lookups: sorted rows, inline big lookups (#59327)\ne7a5bdb45  2026-10-16  [ROCm][CI] Move Spec Decode Speculators + MTP to MI355 (#62053)\n26cbb47d4  2026-10-26  [Spec Decode][Sampling] Batch-sharded draft logits (#63554)\n083fbac02  2026-11-09  [Bugfix][Spec Decode] Propagate rope hf_overrides to MTP draft (#58094)\n586d2f732  2026-11-04  [ROCm][DSv4.1] Shard the Engram gate so TP ranks gather only the value slice (#63367)\n74c5cbcd7  2026-10-05  [Bugfix][MRV2][Spec Decode] Honor dynamic K in autoregressive speculators, 1.2~1.3x kernel perf improvement (#57053)\n4e0ad5720  2026-10-29  [Perf][DSv4.1] Share Engram host tables as host-NUMA cuMem across DP ranks (#62359)\n840c7c2f4  2026-10-01  [Bugfix][Engram] Fix intermittent Triton 3.8 crash in the lookup kernel (#59639)\nefaca9547  2026-10-09  [Perf][DSv4.1] Exchange packed FP8 Engram rows across DP and feed wkv MXFP8 (#59923)\nf7adac322  2026-11-10  [Bugfix][Spec Decode] Keep nested-config and YaRN drafts within their rotary cache (#63432)\n85e199e60  2026-10-26  [Perf][DSv4.1] Read GPU Engram tables from peers' HBM instead of DP collectives (#62091)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_011oQoox2ohkd3WubvaAdMT5",
+     "name": "search_commits",
+     "args": {
+      "query": "draft special tokens vocab thinking tokens spec decode mismatch",
+      "after": "2026-10-15",
+      "limit": 20
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 238,
+    "cache_creation_input_tokens": 1265,
+    "cache_read_input_tokens": 10415
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011oQoox2ohkd3WubvaAdMT5",
+     "name": "search_commits",
+     "content": "a512f0e72  2026-11-04  [Perf][Spec Decode] Skip vocab blocks with no target token in the resample kernel (#65100)\nba9a98b88  2026-11-04  [Perf] Muse Spark Open Specialized Decode: Optimized GB300 Decode (1.5x) (#64077)\n7cd7982df  2026-10-16  [Spec Decode] Don't reserve DFlash/DSpark draft slots in the scheduler token budget (#59468)\n0d6f92ae7  2026-10-29  [Bugfix][Spec Decode] Don't specialize MRV2 logits-stats kernels on num_logits (#64137)\nd8fdf4f61  2026-10-29  [MRV2][PP] Fix spec-decode draft/sampled-token broadcast issues (#64458)\n784d1fff0  2026-10-15  [MRV2][Spec Decode] Quantized draft lm_head for drafters that share the target head (#59973)\n322f90a2a  2026-10-30  [Bugfix][Spec Decode] Per-request draft retention for structured output under PP (#63219)\nc9fce07da  2026-11-06  [MRV2][Spec Decode] Fix mixed draft-model warmup token budget (#65270)\n3a092abe9  2026-11-09  [Rust Frontend] Keep special tokens' spelling in logprob tokens (#66477)\n820be160c  2026-10-27  [Spec Decode] Disable batch-sharded draft logits for PCP (#64151)\n9c345f095  2026-11-07  [Model] Kimi K3.1: model files and NVIDIA specialized decode (Kimi K3.1 split 1/5) (#66030)\nd8fad9202  2026-10-31  [Bugfix][Spec Decode] Honor draft moe/attention backend overrides for MRV2 standalone draft model (#64751)\n7b8706230  2026-10-28  [Bugfix][Spec Decode] Honor standalone draft load config (#61699)\nb14e2f279  2026-11-03  [Bugfix][Spec Decode] Use vllm.config.replace for the MRV1 DFlash draft config (#65350)\n43111fd1f  2026-10-27  [Bugfix][Spec Decode] Fix eagle draft sharing with a quantized lm_head (#53104)\n4088c2838  2026-11-09  [Core][Kimi K3.1] KV cache and attention changes to serve Kimi K3.1 at TP8 (Kimi K3.1 split 3/5) (#66037)\n083fbac02  2026-11-09  [Bugfix][Spec Decode] Propagate rope hf_overrides to MTP draft (#58094)\ncfc9f681e  2026-11-03  [Perf][Spec Decode] Pad DFlash draft inputs on extra programs of the same launch (#65488)\n385d1dab3  2026-10-21  [ROCm][Perf][MiniMax-M3] MonoKernel decode for M3 MXFP4 on MI355X (#62712)\n663e53564  2026-10-16  [Perf][Spec Decode] Skip bonus-logit reduction for short drafts in rejection sampling (#61451)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01URkzJtfCigni8FbdeV6CCf",
+     "name": "search_commits",
+     "args": {
+      "query": "DSpark rejection sampling penalties logits processors wrong tokens",
+      "after": "2026-10-17",
+      "limit": 20
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 460,
+    "cache_creation_input_tokens": 1336,
+    "cache_read_input_tokens": 11680
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01URkzJtfCigni8FbdeV6CCf",
+     "name": "search_commits",
+     "content": "8d3f6f7e7  2026-10-28  [Bugfix] Parenthesize penalties Triton chained `or` for Ascend backends (#64013)\n852989f58  2026-10-19  [Bugfix][Sampler] Fix split top-p masking every token for huge logits (thinking_token_budget + spec decode emits token 0) (#58231)\n26cbb47d4  2026-10-26  [Spec Decode][Sampling] Batch-sharded draft logits (#63554)\n66875d312  2026-10-29  [Spec Decode] Batch-sharded draft logits refactor (#64356)\na512f0e72  2026-11-04  [Perf][Spec Decode] Skip vocab blocks with no target token in the resample kernel (#65100)\ne82e6d422  2026-10-28  [Bugfix][Pooling] Reject prompt-wide truncation for Jina ranking (#55200)\nd7f68d4c7  2026-10-28  [Perf][MRV2] Skip idle sampler staged writes (#62748)\n3897f95cf  2026-10-20  [Docs] Use probabilistic DSpark sampling in Kimi-K3 GB300 recipes / [Docs] Kimi-K3 GB300 \u914d\u65b9\u4f7f\u7528\u6982\u7387\u5f0f DSpark \u91c7\u6837 (#62610)\n339017c3e  2026-11-07  [Spec Decode][DSpark] Fuse the Markov bias and block combine into Gumbel sampling (#64476)\n65a886c69  2026-10-21  [Bugfix][Pooling] Reject multimodal inputs in chunked embeddings (#62859)\n0d6f92ae7  2026-10-29  [Bugfix][Spec Decode] Don't specialize MRV2 logits-stats kernels on num_logits (#64137)\nd295942d0  2026-10-29  [Spec Decode] Support trace replay with speculative decoding (#63275)\n3d18166d4  2026-11-02  [Perf][DSpark][DSv4.1] Fuse the Markov sampling loop on NVIDIA by inverse CDF (#64442)\nc8dbb1cb2  2026-10-30  [Perf][Spec Decode] Split-vocabulary Triton argmax for the DSpark greedy draft (#57770)\ne6e416342  2026-10-22  [CPU] Warm up MRV2 Triton kernels at startup (#62888)\n5423fb8b9  2026-10-30  [Spec Decode][DSpark] Batch-sharded sequential block (#63886)\ned14230f4  2026-10-30  [Bugfix] Skip more weight formats in the tokenizer/processor snapshot (#63922)\nc50aca144  2026-10-24  [Doc][Recipe] MiniMax-M3.1-Flash: DEP2 + DEP4 PD on GB200/GB300, 7-token FLASHINFER_TS DSpark on NVIDIA (#63428)\nc1dc2e9cf  2026-10-19  [Spec Decode][ROCm] Add FLy: entropy-gated deferred verification for draft-model speculative decoding (#53987)\ne8ec12c5e  2026-11-02  [Bugfix][Spec Decode] V2 rejection sampler: return logprob_token_ids scores (#61219)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_0198AU4Jvhz9aWfEDY2Ek3Ht",
+     "name": "show_commit",
+     "args": {
+      "ref": "58231"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 122,
+    "cache_creation_input_tokens": 1581,
+    "cache_read_input_tokens": 13016
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0198AU4Jvhz9aWfEDY2Ek3Ht",
+     "name": "show_commit",
+     "content": "commit 852989f58\nmerged 2026-10-19T07:51:50Z\nauthor Gilad Zamoscinski\nsubject [Bugfix][Sampler] Fix split top-p masking every token for huge logits (thinking_token_budget + spec decode emits token 0) (#58231)\n\nSigned-off-by: Gilad Zamoscinski <gilad.z@taboola.com>\nCo-authored-by: Claude Opus 5.5 (1M context) <noreply@anthropic.com>\nCo-authored-by: tomeras91 <57313761+tomeras91@users.noreply.github.com>\n\nfiles changed (2):\n  tests/v1/sample/test_topk_topp_sampler.py\n  vllm/v1/sample/ops/topk_topp_triton.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01LUTUnMcGqJwVDzLcezGHgJ",
+     "name": "search_commits",
+     "args": {
+      "query": "Bugfix DSv4.1 spec decode verification multi-token decode SM120 FlashInfer sparse",
+      "after": "2026-10-19",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 367,
+    "cache_creation_input_tokens": 383,
+    "cache_read_input_tokens": 14597
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01LUTUnMcGqJwVDzLcezGHgJ",
+     "name": "search_commits",
+     "content": "7ecc83a98  2026-11-05  [Bugfix][DSv4.1] Declare 64-token kernel blocks for SM120 sparse backends (#60762)\n45d0ac9ee  2026-11-03  [Refactor][DSv4.1] Remove duplicated code (#64974)\ned6b8f4cd  2026-10-28  [Bugfix][DSv4.1] Keep the specialized decode's FlashInfer paths on newer FlashInfer (#63914)\n4da2a82a2  2026-10-28  [Bugfix][Attention] FlashInfer sparse MLA: launch at most 65535 tokens per trtllm-gen call  (#63791)\n35d01660f  2026-10-21  [XPU] Enable spec-decode adaptive verification without a confidence head (#62244)\ncebe10972  2026-10-29  [Spec Decode][GLM-5.3-Flash] Support adaptive verification (#60229)\n8697bbae4  2026-10-27  [Bugfix][Attention] Fix FlashInfer MLA DCP decode on ragged spec-decode batches (#59392)\n41f5146b5  2026-10-26  [Spec Decode] Replace torch.compile'd AV draft-budget selection with a Triton kernel (#63421)\n74ea8d37c  2026-11-02  [Bugfix][MRV2][Spec Decode] Keep P/D prompt tails on FULL graphs with adaptive verification (#65041)\n458334f00  2026-10-28  [MRV2][Spec Decode] Close DFlash/DSpark and adaptive-verification JIT warmup gaps (#63819)\n8977b13a1  2026-10-27  [Bugfix][Attention] Keep DSV4.1 sparse prefill out of FULL cudagraphs (#59986)\nc1dc2e9cf  2026-10-19  [Spec Decode][ROCm] Add FLy: entropy-gated deferred verification for draft-model speculative decoding (#53987)\ndbcf56882  2026-10-28  [Perf][SM120][MLA] Use compact FP8 KV rows for NoPE models (#58305)\nfdd90995d  2026-11-09  [ROCm][Spec Decode] Enable fused multi-step draft decode for ROCM_AITER_UNIFIED_ATTN (#63096)\n44e70e086  2026-11-03  [Spec Decode] Support XPress + Acceptance Estimator (#65175)\n852989f58  2026-10-19  [Bugfix][Sampler] Fix split top-p masking every token for huge logits (thinking_token_budget + spec decode emits token 0) (#58231)\ndd5f5eebd  2026-10-30  [Bugfix] Fix multi-layer MTP module selection for Qwen3.5 and Qwen3-Next (#62111)\n71e932063  2026-10-22  [Attention] Decode FlashInfer spec queries with fa2 on pre-SM90 GPUs (#60532)\n9bd5c2a05  2026-10-23  [Bugfix][DSv4.1] Seed the -1 sentinel in the prefill sparse index workspace (#60613)\nabf98672c  2026-11-03  [Core][CUDA Graph] Separate prefill (token) and decode (request) CUDA graph capture sizes (#63406)\n72a340466  2026-11-01  [Bugfix][DSv4.1] Autotune the sparse indexer's wq_b GEMM (#60543)\n738fc72f7  2026-11-10  [Bugfix][DSv4.1] Avoid runtime JIT of two prefill sparse-attention kernels (#66654)\n228b1e3d2  2026-10-27  [ROCm][DSV4.1][Perf] Single-launch DSA decode candidate mask (#59668)\n4088c2838  2026-11-09  [Core][Kimi K3.1] KV cache and attention changes to serve Kimi K3.1 at TP8 (Kimi K3.1 split 3/5) (#66037)\n190df0b90  2026-11-03  [Spec Decode][MRV2] Suffix decoding speculator for Model Runner V2 (#60339)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01SSab8yYzpu243Cf8xZzB7u",
+     "name": "search_commits",
+     "args": {
+      "query": "dspark draft weights loading mtp silently wrong checkpoint",
+      "after": "2026-10-17",
+      "limit": 20
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 255,
+    "cache_creation_input_tokens": 1797,
+    "cache_read_input_tokens": 14980
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01SSab8yYzpu243Cf8xZzB7u",
+     "name": "search_commits",
+     "content": "bf45b38f0  2026-11-03  [Bugfix][Spec Decode] Muse Spark DSpark: initialize _context_kv_proj so the draft loads (#65125)\na34565bc7  2026-11-07  [Model Loader] Remove per-load completeness checks (#49459)\n3f0bcc3d2  2026-11-04  [Bugfix] Fix GPTQ checkpoint loading for PLaMo3 (#62836)\n5f63ea461  2026-10-24  [Bugfix][Quantization][Spec Decode] Load ModelOpt mixed-precision DFlash and DSpark drafts (#63001)\n390836a39  2026-10-22  [Bugfix][Model] Load Granite Speech checkpoints saved by Transformers v5 (#63050)\ndfebb42d0  2026-11-07  [Perf][RL] Validate sparse weight patches in one pass (#66021)\n14a5bb4ad  2026-10-30  [Model Loader] Run the model-level post-load hook once at the end of every load and reload (#64357)\na91a1d06b  2026-10-27  [Bugfix][Model] Qwen3.8-Flash-Next: load checkpoints with quantized q/k/v and a BF16 QSA indexer (#62318)\n9b34fec74  2026-11-04  [Bugfix][ROCm][Qwen4Exp] Remap Quark layer names for the MTP draft model (#61770)\n0e7ce4596  2026-11-07  [Bugfix][Step5][Spec Decode] Skip VllmConfig re-validation for the MTP draft config (#66000)\nc6f6e6a98  2026-10-27  [GLM5.3 Perf] Enable dspark fp8 kv cache for draft model, 5.38 GB GPU Memory saved per rank (#63841)\nc8dbb1cb2  2026-10-30  [Perf][Spec Decode] Split-vocabulary Triton argmax for the DSpark greedy draft (#57770)\nb4acf7bb2  2026-11-04  [GLM 5.3 Perf] Enable fp8 kv cache for glm 5.3 flash draft model dspark, 960MB GPU memory saved each rank (#65553)\n083fbac02  2026-11-09  [Bugfix][Spec Decode] Propagate rope hf_overrides to MTP draft (#58094)\n66360a5cd  2026-11-03  [Model Loader] Direct reload: lay the checkpoint out where a relocated weight now starts (#65281)\n4683d4654  2026-11-07  [Sleep] Warn when level-2 sleep discards draft weights (#66165)\n026f6ab26  2026-10-17  [Model] DeepSeek-V4/V4.1 VL: stream language-model weights instead of sorting the checkpoint (#58857)\nbf4b3b5cb  2026-10-27  [CI][CPU] Initialize DFlash test FC after loading weights (#63973)\n7b8706230  2026-10-28  [Bugfix][Spec Decode] Honor standalone draft load config (#61699)\n6ba5dbeeb  2026-10-28  [Model] Support MTP drafts in the Transformers modeling backend (#61270)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01FqM2z8UU7aSFDaXReKupFN",
+     "name": "submit",
+     "args": {
+      "pr_number": 58231,
+      "confidence": "low",
+      "reason": "Weak guess. #58231 (merged 2026-10-19) fixes split top-p masking every token for very large logits, under thinking_token_budget + spec decode, so it is near this report. Its symptom (emitting token 0) and the fact that the bug also happens at temperature 0 don't fit the reported loops. No commit in the window clearly fixes DSpark corrupting chat/thinking output on the 1017 checkpoint."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 1010,
+    "cache_creation_input_tokens": 1385,
+    "cache_read_input_tokens": 16777
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01FqM2z8UU7aSFDaXReKupFN",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.18203
+}

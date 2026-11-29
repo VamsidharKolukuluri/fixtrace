@@ -1,0 +1,137 @@
+{
+ "task_id": "issue:65587",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 65627,
+  "confidence": "high",
+  "reason": "PR #65627 \"Keep FA sliding window active under batch invariance\" changes the FlashAttention metadata builder so that under VLLM_BATCH_INVARIANT the max_seq_len is pinned to max_model_len, and it adds a determinism test. This targets the FA sliding-window path under batch invariance that the report isolates; the diff is consistent with that, though I did not reproduce the failure."
+ },
+ "failed": null,
+ "seconds": 6.01,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Hq7qA9dhYnSpqasBSpPcEo",
+     "name": "search_commits",
+     "args": {
+      "query": "batch invariant FlashAttention sliding window CUDA graph",
+      "after": "2026-10-01",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_018xW5vsZhMa4apYj5pTV2VK",
+     "name": "search_commits",
+     "args": {
+      "query": "VLLM_BATCH_INVARIANT attention backend",
+      "after": "2026-10-01",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 263,
+    "cache_creation_input_tokens": 3925,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Hq7qA9dhYnSpqasBSpPcEo",
+     "name": "search_commits",
+     "content": "d1879210a  2026-11-08  [Bugfix][Attention] Keep FA sliding window active under batch invariance (#65627)\ne1f314164  2026-10-19  [Bugfix][V1] Null sliding-window block-table entries below the window (#60767)\n5b62a2853  2026-11-05  [Bugfix][KV Offload] Keep whole-chunk max_load_tokens caps with sliding window groups (#65631)\n829902026  2026-11-06  [Bugfix] Register the aten::mm out_dtype overloads for batch invariance (#60047)\n1d3f05aad  2026-10-26  [Bugfix][KV Offload] Do not store sliding-window chunks with null blocks (#63652)\n2339bd39d  2026-10-11  [Bugfix][Mooncake] Use the EAGLE replay boundary when retaining sliding-window tails (#61012)\n03e8300d2  2026-10-17  [Bugfix] Enable inductor batch-invariant mode under VLLM_BATCH_INVARIANT (#61118)\n5cadabfaf  2026-10-09  [Docs] Add Qwen2.5-Coder-7B-Instruct to batch invariance tested models (#46368)\n19b0efce3  2026-10-15  [Perf][Core] Skip the null head of sliding-window block tables (#61724)\ne0317b28c  2026-10-12  [Feature] Support batch invariance on ROCm (#52231)"
+    },
+    {
+     "id": "toolu_018xW5vsZhMa4apYj5pTV2VK",
+     "name": "search_commits",
+     "content": "03e8300d2  2026-10-17  [Bugfix] Enable inductor batch-invariant mode under VLLM_BATCH_INVARIANT (#61118)\n68fc39555  2026-10-13  [Bugfix] Keep GateLinear batch invariant under VLLM_BATCH_INVARIANT (#59985)\n6d30b7abd  2026-10-23  [Bugfix] Make online FP8 MoE experts batch-invariant under VLLM_BATCH_INVARIANT (#57092)\n90d6d871d  2026-10-17  [Attention] Add CuTe DSL backend selection for MLA context prefill (#62069)\nff53f3240  2026-10-05  [Attention][MLA] Support fp8_ds_mla KV cache for NoPE-512 models on SM90 (#59246)\n86b1c2ef1  2026-10-13  [Attention][DCP] Support a2a DCP comm backend for FlashMLA sparse (#61285)\n072d49bb6  2026-10-08  [Platform] Support platform-specific MLA prefill backend selection (#56959)\nd39d1b0f9  2026-11-04  [Bugfix][Attention] Stop advertising head_dim 64 in the b12x backend (#63012)\n1bbbb4cb7  2026-11-09  [Attention] Sync FA with upstream (54b044c8) (#65203)\n9499c949b  2026-10-20  [Quantizaiton][Feature] Pluggable KV Cache Data Types (#52670)"
+    }
+   ]
+  },
+  {
+   "text": "The top hit, #65627, matches the report's title almost exactly. I'll check what it changes.",
+   "calls": [
+    {
+     "id": "toolu_01BMG55tZ6xLscqjAjU6tNt4",
+     "name": "show_commit",
+     "args": {
+      "ref": "d1879210a"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 84,
+    "cache_creation_input_tokens": 1336,
+    "cache_read_input_tokens": 3925
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01BMG55tZ6xLscqjAjU6tNt4",
+     "name": "show_commit",
+     "content": "commit d1879210a\nmerged 2026-11-08T09:10:05+08:00\nauthor anhtra3889\nsubject [Bugfix][Attention] Keep FA sliding window active under batch invariance (#65627)\n\nSigned-off-by: anhtra3889 <288260823+anhtra3889@users.noreply.github.com>\nSigned-off-by: aoshen02 <aoshen02@users.noreply.github.com>\nCo-authored-by: anhtra3889 <288260823+anhtra3889@users.noreply.github.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: aoshen02 <aoshen02@users.noreply.github.com>\nCo-authored-by: aoshen02 <aoshen@inferact.ai>\n\nfiles changed (2):\n  tests/v1/determinism/test_batch_invariance.py\n  vllm/v1/attention/backends/flash_attn.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_011NWhDVDEX2oSLT6H8Pjrni",
+     "name": "show_commit",
+     "args": {
+      "ref": "d1879210a",
+      "diff_path": "vllm/v1/attention/backends/flash_attn.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 96,
+    "cache_creation_input_tokens": 402,
+    "cache_read_input_tokens": 5261
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011NWhDVDEX2oSLT6H8Pjrni",
+     "name": "show_commit",
+     "content": "commit d1879210a\nmerged 2026-11-08T09:10:05+08:00\nauthor anhtra3889\nsubject [Bugfix][Attention] Keep FA sliding window active under batch invariance (#65627)\n\nSigned-off-by: anhtra3889 <288260823+anhtra3889@users.noreply.github.com>\nSigned-off-by: aoshen02 <aoshen02@users.noreply.github.com>\nCo-authored-by: anhtra3889 <288260823+anhtra3889@users.noreply.github.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: aoshen02 <aoshen02@users.noreply.github.com>\nCo-authored-by: aoshen02 <aoshen@inferact.ai>\n\nfiles changed (2):\n  tests/v1/determinism/test_batch_invariance.py\n  vllm/v1/attention/backends/flash_attn.py\n\ndiff of vllm/v1/attention/backends/flash_attn.py:\ndiff --git a/vllm/v1/attention/backends/flash_attn.py b/vllm/v1/attention/backends/flash_attn.py\nindex d8e4bc9aa..2a8391cc8 100755\n--- a/vllm/v1/attention/backends/flash_attn.py\n+++ b/vllm/v1/attention/backends/flash_attn.py\n@@ -831,6 +831,8 @@ class FlashAttentionMetadataBuilder(AttentionMetadataBuilder[FlashAttentionMetad\n         num_actual_tokens = common_attn_metadata.num_actual_tokens\n         max_query_len = common_attn_metadata.max_query_len\n         max_seq_len = common_attn_metadata.max_seq_len\n+        if envs.VLLM_BATCH_INVARIANT:\n+            max_seq_len = self.model_config.max_model_len\n         query_start_loc = common_attn_metadata.query_start_loc\n         seq_lens = common_attn_metadata.seq_lens\n         block_table_tensor = common_attn_metadata.block_table_tensor\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_0161A2DavT7YTTsxCLfzhW3L",
+     "name": "submit",
+     "args": {
+      "pr_number": 65627,
+      "confidence": "high",
+      "reason": "PR #65627 \"Keep FA sliding window active under batch invariance\" changes the FlashAttention metadata builder so that under VLLM_BATCH_INVARIANT the max_seq_len is pinned to max_model_len, and it adds a determinism test. This targets the FA sliding-window path under batch invariance that the report isolates; the diff is consistent with that, though I did not reproduce the failure."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 290,
+    "cache_creation_input_tokens": 810,
+    "cache_read_input_tokens": 5663
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0161A2DavT7YTTsxCLfzhW3L",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00133
+}

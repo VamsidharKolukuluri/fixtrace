@@ -1,0 +1,135 @@
+{
+ "task_id": "issue:58227",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 59928,
+  "confidence": "medium",
+  "reason": "This PR changes vllm/parser/qwen3.py so the parser can recover a genuine tool call that comes after an unclosed `<tool_call>` / `<function=function_name` opener written in prose. Its regression tests use the report's pattern: a prose opener, then a real get_weather call that must come out as the last tool call. They don't include a `</think>` inside the open span, so that part of the report isn't directly tested."
+ },
+ "failed": null,
+ "seconds": 10.32,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_012jzq6493y8Q3SgaMtVTEEp",
+     "name": "search_commits",
+     "args": {
+      "query": "qwen3 parser unclosed tool_call think span",
+      "after": "2026-08-24"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 90,
+    "cache_creation_input_tokens": 2519,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_012jzq6493y8Q3SgaMtVTEEp",
+     "name": "search_commits",
+     "content": "3f466c852  2026-10-14  [Bugfix][Parser] Recover genuine tool calls after unclosed Qwen3 <function= opener in prose (#59928)\n0f0172d90  2026-11-05  [Bugfix][Parser] DeepSeek V4.1: don't leak a `<\uff5cDSML\uff5c tool_calls>` opener into content (#62517)\nd98c8c030  2026-09-08  [Bugfix] Parse DSML tool calls when the model omits the tool_calls wrapper (#55954)\n9e2570656  2026-09-10  [Bugfix] Tolerate misspelled DSML tool_calls wrapper (#56141)\n83db8c839  2026-09-25  [Feature][Frontend] Add granite_thinking_parser reasoning parser for Granite 4.2 (#55957)\nc7a683bde  2026-10-31  [Bugfix][Parser] Parse closed Qwen3 tool parameters once while streaming (#64675)\n5c1c90350  2026-10-17  [Perf][Parser] Stream Qwen3 tool argument values incrementally (12 KB call: 2.1 s to 11 ms) (#62027)\n3a9bfc209  2026-08-27  [Bugfix][Parser] Scope reasoning-end detection to the current turn via turn-boundary tokens (#54089)\n4a8c0da9e  2026-10-29  [KV Offload] Reject secondary tiers on engines that span nodes (#62930)\n24bfbd5d4  2026-09-15  [Refactor] Derive is_reasoning_end from the engine grammar (#56200)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_013iixn8ETgC4hw4RUrpmx5R",
+     "name": "search_commits",
+     "args": {
+      "query": "Qwen3 unclosed tool_call opener prose genuine call",
+      "after": "2026-09-20"
+     }
+    },
+    {
+     "id": "toolu_01M7N8W6vhNui53hui1Ca9rM",
+     "name": "show_commit",
+     "args": {
+      "ref": "59928"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 171,
+    "cache_creation_input_tokens": 646,
+    "cache_read_input_tokens": 2519
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_013iixn8ETgC4hw4RUrpmx5R",
+     "name": "search_commits",
+     "content": "3f466c852  2026-10-14  [Bugfix][Parser] Recover genuine tool calls after unclosed Qwen3 <function= opener in prose (#59928)\n0f0172d90  2026-11-05  [Bugfix][Parser] DeepSeek V4.1: don't leak a `<\uff5cDSML\uff5c tool_calls>` opener into content (#62517)\n5c1c90350  2026-10-17  [Perf][Parser] Stream Qwen3 tool argument values incrementally (12 KB call: 2.1 s to 11 ms) (#62027)\nbf049ddb8  2026-10-06  [Docs] Run pr-checklist before opening a PR (#60235)\n4b1c04e76  2026-10-26  [Doc] Update Muse Spark Open  (#63651)\n3497d72a7  2026-10-19  [Frontend] Add Muse Spark Open reasoning and tool parsers (#62207)\n39983a5e7  2026-10-16  [Kernel] Add FP32 router GEMM support for Step-5 Preview and Muse Spark Open (#62126)\n36ed4327d  2026-10-29  [Kernel] Add CUDA routing kernel for Muse Spark Open (#64553)\nfaccd2f9d  2026-10-23  [Rust Frontend] End prefilled Kimi K3 reasoning at the response opener like Python (#63062)\nafd07e4dd  2026-10-23  [Rust Frontend] Accept Gemma 4 tool calls without the call prefix like Python (#63059)"
+    },
+    {
+     "id": "toolu_01M7N8W6vhNui53hui1Ca9rM",
+     "name": "show_commit",
+     "content": "commit 3f466c852\nmerged 2026-10-14T13:01:25+03:00\nauthor Abhay Joshi\nsubject [Bugfix][Parser] Recover genuine tool calls after unclosed Qwen3 <function= opener in prose (#59928)\n\nSigned-off-by: Abhay Joshi <105213625+abhayjoshi201@users.noreply.github.com>\nSigned-off-by: Artem Perevedentsev <aperevedents@nvidia.com>\nCo-authored-by: Gemini <noreply@google.com>\nCo-authored-by: Artem Perevedentsev <aperevedents@nvidia.com>\n\nfiles changed (2):\n  tests/parser/engine/test_qwen3.py\n  vllm/parser/qwen3.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01U1eWxRjdoRTbk5L44J7HEm",
+     "name": "show_commit",
+     "args": {
+      "ref": "59928",
+      "diff_path": "tests/parser/engine/test_qwen3.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 108,
+    "cache_creation_input_tokens": 1010,
+    "cache_read_input_tokens": 3165
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01U1eWxRjdoRTbk5L44J7HEm",
+     "name": "show_commit",
+     "content": "commit 3f466c852\nmerged 2026-10-14T13:01:25+03:00\nauthor Abhay Joshi\nsubject [Bugfix][Parser] Recover genuine tool calls after unclosed Qwen3 <function= opener in prose (#59928)\n\nSigned-off-by: Abhay Joshi <105213625+abhayjoshi201@users.noreply.github.com>\nSigned-off-by: Artem Perevedentsev <aperevedents@nvidia.com>\nCo-authored-by: Gemini <noreply@google.com>\nCo-authored-by: Artem Perevedentsev <aperevedents@nvidia.com>\n\nfiles changed (2):\n  tests/parser/engine/test_qwen3.py\n  vllm/parser/qwen3.py\n\ndiff of tests/parser/engine/test_qwen3.py:\ndiff --git a/tests/parser/engine/test_qwen3.py b/tests/parser/engine/test_qwen3.py\nindex 7bdddb2fa..fda047d42 100644\n--- a/tests/parser/engine/test_qwen3.py\n+++ b/tests/parser/engine/test_qwen3.py\n@@ -274,6 +274,53 @@ class TestNonStreaming:\n             ' \"multiSelect\": false, \"answer\": null}]',\n         }\n \n+    @pytest.mark.parametrize(\n+        \"unclosed_func\",\n+        [\"<function=function_name\", \"<function=function_name>\"],\n+    )\n+    def test_regression_issue_58227(self, parser, mock_request, unclosed_func):\n+        \"\"\"Regression issue 58227\n+        Check cases:\n+        * <function=...<tool_call>\n+        * <function=abc>...<function=\n+        \"\"\"\n+        text = (\n+            f\"Use <tool_call>\\n{unclosed_func}\\n\"\n+            \"Wait, let me call the real tool via <tool_call>:\\n\"\n+            \"<tool_call>\\n\"\n+            \"<function=get_weather>\\n\"\n+            \"<parameter=city>Tokyo</parameter>\\n\"\n+            \"</function>\\n\"\n+            \"</tool_call>\"\n+        )\n+        result = parser.extract_tool_calls(text, mock_request)\n+\n+        assert result.tools_called is True\n+        assert result.tool_calls[-1].function.name == \"get_weather\"\n+        assert json.loads(result.tool_calls[-1].function.arguments) == {\n+            \"city\": \"Tokyo\",\n+        }\n+\n+    def test_tool_call_tag_is_ok_inside_parameter(self, parser, mock_request):\n+        \"\"\"Regression issue 58227\n+        Check that <tool_call> tag is ok inside parameter value\n+        \"\"\"\n+        text = (\n+            \"<tool_call>\\n\"\n+            \"<function=write_file>\\n\"\n+            \"<parameter=content>Document <tool_call> usage</parameter>\\n\"\n+            \"</function>\\n\"\n+            \"</tool_call>\"\n+        )\n+        result = parser.extract_tool_calls(text, mock_request)\n+\n+        assert result.tools_called is True\n+        assert len(result.tool_calls) == 1\n+        assert result.tool_calls[0].function.name == \"write_file\"\n+        assert json.loads(result.tool_calls[0].function.arguments) == {\n+            \"content\": \"Document <tool_call> usage\",\n+        }\n+\n \n class TestStreaming:\n     def test_basic_streaming(self, parser, mock_request):\n@@ -635,6 +682,69 @@ class TestStreaming:\n         assert \"Bash\" in names\n         assert \"Read\" in names\n \n+    @pytest.mark.parametrize(\n+        \"unclosed_func\",\n+        [\"<function=function_name\", \"<function=function_name>\"],\n+    )\n+    def test_streaming_regression_issue_58227(\n+        self, parser, mock_request, unclosed_func\n+    ):\n+        \"\"\"Regression issue 58227\n+        Check cases:\n+        * <function=...<tool_call>\n+        * <function=abc>...<function=\n+        \"\"\"\n+        chunks = [\n+            \"Use <tool_call>\\n\",\n+            f\"{unclosed_func}\\n\",\n+            \"Wait, let me call the real tool via \",\n+            \"<tool_call>\",\n+            \":\\n\",\n+            \"<tool_call>\\n\",\n+            \"<function=get_weather>\\n\",\n+            \"<parameter=city>Tokyo</parameter>\\n\",\n+            \"</function>\\n\",\n+            \"</tool_call>\",\n+        ]\n+        results = simulate_tool_streaming(parser, mock_request, chunks)\n+\n+        calls_by_index: dict[int, dict[str, str]] = {}\n+        for delta, _ in results:\n+            if delta and delta.tool_calls:\n+                for tc in delta.tool_calls:\n+                    entry = calls_by_index.setdefault(\n+                        tc.index, {\"name\": \"\", \"arguments\": \"\"}\n+                    )\n+                    if tc.function:\n+                        if tc.function.name:\n+                            entry[\"name\"] += tc.function.name\n+                        if tc.function.arguments:\n+                            entry[\"arguments\"] += tc.function.arguments\n+\n+        last_call = calls_by_index[max(calls_by_index)]\n+        assert last_call[\"name\"] == \"get_weather\"\n+        assert json.loads(last_call[\"arguments\"]) == {\"city\": \"Tokyo\"}\n+\n+    def test_streaming_tool_call_tag_is_ok_inside_parameter(self, parser, mock_request):\n+        \"\"\"Regression issue 58227\n+        Check that <tool_call> tag is ok inside parameter value\n+        \"\"\"\n+        chunks = [\n+            \"<tool_call>\\n\",\n+            \"<function=write_file>\\n\",\n+            \"<parameter=content>Document \",\n+            \"<tool_call>\",\n+            \" usage</parameter>\\n\",\n+            \"</function>\\n\",\n+            \"</tool_call>\",\n+        ]\n+        results = simulate_tool_streaming(parser, mock_request, chunks)\n+\n+        assert collect_function_name(results) == \"write_file\"\n+        assert json.loads(collect_tool_arguments(results)) == {\n+            \"content\": \"Document <tool_call> usage\",\n+        }\n+\n \n class TestArgConverter:\n     \"\"\"Direct tests for the Qwen3 arg_converter with multi-line values.\"\"\"\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01BHsLPmnjcNoNJe9i8E84BX",
+     "name": "submit",
+     "args": {
+      "pr_number": 59928,
+      "confidence": "medium",
+      "reason": "This PR changes vllm/parser/qwen3.py so the parser can recover a genuine tool call that comes after an unclosed `<tool_call>` / `<function=function_name` opener written in prose. Its regression tests use the report's pattern: a prose opener, then a real get_weather call that must come out as the last tool call. They don't include a `</think>` inside the open span, so that part of the report isn't directly tested."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 293,
+    "cache_creation_input_tokens": 2239,
+    "cache_read_input_tokens": 4175
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01BHsLPmnjcNoNJe9i8E84BX",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.04732
+}

@@ -1,0 +1,174 @@
+{
+ "task_id": "issue:56521",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 57328,
+  "confidence": "medium",
+  "reason": "\"Fix intermittent ROCR host segfault\" (#57328) changes only Dockerfile.rocm_base, moving ROCM_RUNTIME_COMMIT from the buggy b539bf7 to af70edc. That fits the report's suggestion to move the ROCr pin past the InterceptQueue staging-buffer fix. Not checked: whether af70edc actually contains rocm-systems#4066."
+ },
+ "failed": null,
+ "seconds": 18.69,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01UC1EpsbFG2KniBSpDDF3ZV",
+     "name": "search_commits",
+     "args": {
+      "query": "ROCPROFILER_QUEUE_INTERPOSITION Dockerfile.rocm_base",
+      "after": "2026-08-12"
+     }
+    },
+    {
+     "id": "toolu_01W6xoHZdGrGXEDaagqyb2Ge",
+     "name": "file_history",
+     "args": {
+      "path": "docker/Dockerfile.rocm_base"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 166,
+    "cache_creation_input_tokens": 4346,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01UC1EpsbFG2KniBSpDDF3ZV",
+     "name": "search_commits",
+     "content": "610bfc58e  2026-08-22  [ROCm] Ship rocprofiler-sdk 1.3.2 in Dockerfile.rocm_base to fix torch.profiler traces (#53182)\n76d392991  2026-10-01  [Docker] Compile Python bytecode at image build time (#55422)\n295c062db  2026-10-08  Remove sudo from dockerfile command (#60488)\nf25c580af  2026-08-27  [XPU][Dockerfile] Update UCX install (#53817)\n06334fae2  2026-09-07  [Build] Remove obsolete TPU Dockerfile (#55376)\n9df9b0b0a  2026-08-14  [ROCm]: Drop pybind11 from Dockerfile.rocm to prevent version mismatch (#52400)\nffcabb8c7  2026-10-26  [docker] add vllm-openai-efa target (#58768)\n42a3dd5fe  2026-09-30  [ROcm][BugFix][The Rock] Update The Rock dockerfile to most recent Triton 3.8 (#59287)\nc9331d806  2026-08-25  [CI] Preserve Rust Docker cache across commits (#53290)\n8b365ff94  2026-09-25  [ROCm][Build] Filter crate tags from vLLM version detection (#57744)"
+    },
+    {
+     "id": "toolu_01W6xoHZdGrGXEDaagqyb2Ge",
+     "name": "file_history",
+     "content": "3a104103a  2026-11-10  [ROCm] AITER bump to v0.1.29 (#66596)\nc2c7158a0  2026-11-06  [ROCm] Bump AITER to v0.1.28.post1 (#65937)\n617135eed  2026-10-30  [Test][UMBP][6/10] Add embedded runtime and MORI integration coverage (#61794)\n7495e9e5a  2026-10-30  [ROCm] Bump AITER to v0.1.27 (#63774)\nbba4d9afe  2026-10-29  [ROCm] Revamp CI/release deployment: collapse image tiers, unify build pipeline (#61939)\nb1ab16c54  2026-10-20  [ROCm] Bump AITER to v1.26.0 (#62486)\n3e96f9cf6  2026-10-19  [ROCm][CI] Bump the ROCm 10 image to torch 2.13 (#62276)\nb2456c622  2026-10-17  [ROCm][CI] Make ROCm 10.0 the default image; keep ROCm 7.2 as -rocm72 (#58761)\n273a04964  2026-10-14  [ROCm] Bump AITER to v0.1.25 and relax the DSv4.1 mono MoE tolerance (#61697)\nec8a37256  2026-10-14  [ROCm][Bugfix] Pin AITER back to v0.1.24.post1 for DSv4.1 mono decode numerics (#61559)\n7a9d3db89  2026-10-13  [ROCm] Bump ROCm base images to AITER v1.25.0 (#61230)\nac8c2130a  2026-10-05  [ROCm] Bump AITER to 0.1.24.post1 (#59794)\n467d81d9a  2026-09-29  [ROCm] Upgrade MoRI version on rocm dockers required for WideEP DP16 DI CI enablement and fixes for combine API (#56073)\n31afa4f1b  2026-09-27  [ROCm] Bump AITER to v0.1.23 (#58867)\ne440b75bb  2026-09-25  [ROCm] Bump torch 2.13, triton 3.8, torchaudio, torchvision (#50605)\n... 9 older commits not shown"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01UstyaYLtHgyHvUQoU5K7a7",
+     "name": "search_commits",
+     "args": {
+      "query": "ROCm queue interposition segfault hsa runtime intercept",
+      "after": "2026-09-01"
+     }
+    },
+    {
+     "id": "toolu_011i5MN4JCSmptpsBU7Cu3aF",
+     "name": "search_commits",
+     "args": {
+      "query": "ROCm runtime commit bump ROCr heap overflow staging buffer",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 189,
+    "cache_creation_input_tokens": 1438,
+    "cache_read_input_tokens": 4346
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01UstyaYLtHgyHvUQoU5K7a7",
+     "name": "search_commits",
+     "content": "b205750fe  2026-09-02  [Bugfix][ROCm][Build] fix profiler hang due to queue interposition bug (#54171)\n4c6c1a40b  2026-09-18  [ROCm][Bugfix] Fix intermittent ROCR host segfault (#57328)\n5b54aea9e  2026-11-09  [CI][Deps] Bump truststore to 0.10.5 to stop the OpenSSL segfault in HF downloads (#66425)\n8b06a343e  2026-09-24  [Bugfix][CPU][MoE] Fix out-of-bounds write and segfault when router weights are fp32 (#56168)\n73029d424  2026-09-01  [CI][ROCm] Calibrate AMD test timeouts from nightly runtimes (#54695)\n9e905f745  2026-09-01  [Bugfix] Account for client queue time in serve benchmarks (#54136)\ne161a0798  2026-10-08  [Perf][Core] Reduce free KV cache queue overhead (#60269)\n666d42c22  2026-11-07  [CI][ROCm][UMBP] Run the load setup store outside the 200 ms runtime (#66329)\n330c5bffe  2026-10-26  [Bugfix][KV Events] Prevent replay truncation when the send queue fills (#63224)\n7691ff6e5  2026-11-10  [ROCm][DSv4.1] Avoid runtime JIT for offset combine_topk_swa_indices inputs (#64001)"
+    },
+    {
+     "id": "toolu_011i5MN4JCSmptpsBU7Cu3aF",
+     "name": "search_commits",
+     "content": "4c6c1a40b  2026-09-18  [ROCm][Bugfix] Fix intermittent ROCR host segfault (#57328)\n4ed4c4433  2026-10-08  [Bugfix][HiSparse] Drop the unaccounted, write-only prefill mirror staging buffer (#60429)\n78e2f7960  2026-10-26  [Perf][MRV2] Stage buffer contents by reference and copy straight into UVA (#63633)\n38537331d  2026-09-19  [Bugfix][DSA] Avoid runtime JIT for offset candidate end buffers (#57667)\nfc2b6ab45  2026-10-24  [Perf][MRV2] Parallelize staged writes across 1024-element chunks (#62698)\nebaa81247  2026-10-27  [Bugfix][HiSparse] Pad staged prefill KV to avoid a trtllm-gen out-of-bounds read (#61659)\n0fddee1f5  2026-10-28  [CI] Bump GitHub Actions versions and replace node20 pre-commit/action (#64328)\nf4bf6a93b  2026-10-28  [CI] Bump pre-commit hooks (except ruff) (#64349)\n2eae56c4b  2026-10-29  [ROCm][CI] Update ROCm AITER nightly staging index (#64610)\n528fa835f  2026-09-17  [ROCm] Stage large pageable H2D copies instead of registering them (#56343)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01FDkXU7roTrVfVSA7CvntCQ",
+     "name": "show_commit",
+     "args": {
+      "ref": "4c6c1a40b"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 56,
+    "cache_creation_input_tokens": 1255,
+    "cache_read_input_tokens": 5784
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01FDkXU7roTrVfVSA7CvntCQ",
+     "name": "show_commit",
+     "content": "commit 4c6c1a40b\nmerged 2026-09-18T03:13:45-07:00\nauthor Matt\nsubject [ROCm][Bugfix] Fix intermittent ROCR host segfault (#57328)\n\nSigned-off-by: Matthew Wong <Matthew.Wong2@amd.com>\n\nfiles changed (1):\n  docker/Dockerfile.rocm_base"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01X5ukFTJL1YBnyKifxxBZaP",
+     "name": "show_commit",
+     "args": {
+      "ref": "4c6c1a40b",
+      "diff_path": "docker/Dockerfile.rocm_base"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 94,
+    "cache_creation_input_tokens": 188,
+    "cache_read_input_tokens": 7039
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01X5ukFTJL1YBnyKifxxBZaP",
+     "name": "show_commit",
+     "content": "commit 4c6c1a40b\nmerged 2026-09-18T03:13:45-07:00\nauthor Matt\nsubject [ROCm][Bugfix] Fix intermittent ROCR host segfault (#57328)\n\nSigned-off-by: Matthew Wong <Matthew.Wong2@amd.com>\n\nfiles changed (1):\n  docker/Dockerfile.rocm_base\n\ndiff of docker/Dockerfile.rocm_base:\ndiff --git a/docker/Dockerfile.rocm_base b/docker/Dockerfile.rocm_base\nindex d842a7b07..fa0a88fd2 100644\n--- a/docker/Dockerfile.rocm_base\n+++ b/docker/Dockerfile.rocm_base\n@@ -15,7 +15,7 @@ ARG MORI_BRANCH=\"v1.1.0\"\n ARG MORI_REPO=\"https://github.com/ROCm/mori.git\"\n ARG ROCM_SYSTEMS_REPO=\"https://github.com/ROCm/rocm-systems.git\"\n ARG ROCPROFILER_SDK_COMMIT=\"2b22ab0195cc1461cd9abf3b969e9dd7c10af350\"\n-ARG ROCM_RUNTIME_COMMIT=\"b539bf7eebfd99ad0a69668caa1f4037034d501f\"\n+ARG ROCM_RUNTIME_COMMIT=\"af70edc91f1dc5d228fd4c076df99e65e49c4521\"\n \n # Sccache configuration (only used in release pipeline)\n ARG USE_SCCACHE\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_018qRTzHuMhmwEtWY1dWjJfY",
+     "name": "submit",
+     "args": {
+      "pr_number": 57328,
+      "confidence": "medium",
+      "reason": "\"Fix intermittent ROCR host segfault\" (#57328) changes only Dockerfile.rocm_base, moving ROCM_RUNTIME_COMMIT from the buggy b539bf7 to af70edc. That fits the report's suggestion to move the ROCr pin past the InterceptQueue staging-buffer fix. Not checked: whether af70edc actually contains rocm-systems#4066."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 836,
+    "cache_creation_input_tokens": 644,
+    "cache_read_input_tokens": 7227
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_018qRTzHuMhmwEtWY1dWjJfY",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.0711
+}

@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:60537",
+ "answer": {
+  "pr_number": 63594
+ },
+ "raw": "ug is exactly that: for the native-renderer path, the probe looks only at the missing `--chat-template` override (`None`) instead of what the DeepSeek V4.1 encoder can do. It lands after the report date and touches `vllm/entrypoints/anthropic/serving.py`, where the faulty detection lives.\n\nPR: 63594",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 5992,
+    "output_tokens": 154
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.02705
+}

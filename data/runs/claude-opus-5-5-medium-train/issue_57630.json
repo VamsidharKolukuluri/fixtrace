@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:57630",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 57633,
+  "confidence": "high",
+  "reason": "The commit subject is \"Fix multimodal embedding merge in Llama 4 and Mistral Large 3 EAGLE drafters\". That is the exact fix the report proposes for these two drafters, and it was merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 4.15,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01CnH39edWk8tkVAGCv23Bhu",
+     "name": "search_commits",
+     "args": {
+      "query": "EAGLE Llama4 Mistral Large 3 embed_input_ids multimodal drafter",
+      "after": "2026-08-19"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 106,
+    "cache_creation_input_tokens": 2653,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01CnH39edWk8tkVAGCv23Bhu",
+     "name": "search_commits",
+     "content": "581692cc0  2026-10-09  [Bugfix][Spec Decode] Fix multimodal embedding merge in Llama 4 and Mistral Large 3 EAGLE drafters (#57633)\n20d7dd9ac  2026-11-04  [Bugfix][Spec Decode] Initialize Mistral EAGLE weight-loader state (#65449)\n5cdbd0520  2026-10-29  [Docs] Add Mistral-Large-4-1T-A52B recipe (#64527)\n564ac0de1  2026-10-31  [Docs][ROCm] Mistral Large 4 recipe: adds TP4 and lowest-latency presets  (#64792)\n10579b71e  2026-10-30  [Docs][ROCm] Mistral Large 4 recipe: ROCm image tag, MI355X, TP4 replica launch (#64544)\n7b77ed581  2026-10-31  [Spec Decode][ROCm] draft_lm_head_quantization for DSpark drafters (#64368)\n2bdae2a5a  2026-09-18  [fix] Mistral-Large-3 accuracy regression on `main` (#57563)\n76f3249fb  2026-09-01  [Mypy] Fix typing for M models (#54262)\n84e17e1ba  2026-11-06  Minimax m3.1 dspark drafter monokernel (#65386)\neffdea9a5  2026-09-30  [MM][Mistral] Add compile support for Pixtral vision encoders (#57168)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01KWPmLifGBLiwfrsrA8iDpQ",
+     "name": "submit",
+     "args": {
+      "pr_number": 57633,
+      "confidence": "high",
+      "reason": "The commit subject is \"Fix multimodal embedding merge in Llama 4 and Mistral Large 3 EAGLE drafters\". That is the exact fix the report proposes for these two drafters, and it was merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 170,
+    "cache_creation_input_tokens": 623,
+    "cache_read_input_tokens": 2653
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01KWPmLifGBLiwfrsrA8iDpQ",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02245
+}

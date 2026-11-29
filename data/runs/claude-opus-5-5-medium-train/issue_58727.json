@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:58727",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 58754,
+  "confidence": "high",
+  "reason": "The subject matches the bug directly (\"Detect Anthropic inline-system merge against the resolved chat template\"), and it was merged on 2026-09-26, the day after the report was filed."
+ },
+ "failed": null,
+ "seconds": 5.15,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Y3Xm6NqYgNLQU4GubvizT3",
+     "name": "search_commits",
+     "args": {
+      "query": "anthropic merge inline system chat template tokenizer detect",
+      "after": "2026-08-25"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 92,
+    "cache_creation_input_tokens": 4127,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Y3Xm6NqYgNLQU4GubvizT3",
+     "name": "search_commits",
+     "content": "dfab50433  2026-09-26  [Bugfix][Frontend] Detect Anthropic inline-system merge against the resolved chat template (#58754)\nb766f1598  2026-10-28  [Bugfix][Frontend] fix Anthropic inline-system probe crashing startup (#64020)\n971378f46  2026-10-29  [Bugfix][Frontend] Probe non-jinja renderers for inline system message support (Anthropic API) (#63594)\n61349e342  2026-09-29  [Misc] Avoid repeated warnings for merged Anthropic system messages (#59172)\n1b95bc6c6  2026-11-02  [Rust Frontend][1/3] Map developer messages to system for templates without the developer role (#63901)\nd95d1dcfb  2026-09-29  [Bugfix][Frontend] Force reasoning mode for GLM-5.3 chat templates in the GLM MoE parser (#56994)\n741edeebe  2026-09-29  [Bugfix][CI] Assert the logger call the Anthropic merge warning makes (#59202)\n32e0f4077  2026-11-10  [Bugfix][Pooling] Keep CLIP and SigLIP special tokens for chat text embeddings (#66417)\n5d35ce393  2026-10-27  [Frontend][Mistral] Forward response_format to mistral-common chat templating (#63812)\n76f5e4701  2026-11-05  [Rust Frontend] Choose chat content format by probing the template (#65293)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_018sWVBDmFbL6QsU6zJnHMBG",
+     "name": "submit",
+     "args": {
+      "pr_number": 58754,
+      "confidence": "high",
+      "reason": "The subject matches the bug directly (\"Detect Anthropic inline-system merge against the resolved chat template\"), and it was merged on 2026-09-26, the day after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 153,
+    "cache_creation_input_tokens": 608,
+    "cache_read_input_tokens": 4127
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_018sWVBDmFbL6QsU6zJnHMBG",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02942
+}

@@ -1,0 +1,106 @@
+{
+ "task_id": "issue:60970",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 60979,
+  "confidence": "high",
+  "reason": "PR #60979 \"Qwen3_ASR: Handle ragged Qwen audio batches from Rust frontend\" modifies vllm/model_executor/models/qwen3_asr.py (and the Qwen2.5-Omni thinker that shares the path), matching the rank-3 input_features failure on unequal-length audio batches from the Rust frontend."
+ },
+ "failed": null,
+ "seconds": 3.9,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_014hDE4mdi1zHinXAK1kU5wR",
+     "name": "search_commits",
+     "args": {
+      "query": "Qwen3-ASR input_features rank 3 expected 2"
+     }
+    },
+    {
+     "id": "toolu_01HLz5jTBCNJVkBr7t97tQ9e",
+     "name": "search_commits",
+     "args": {
+      "query": "Rust frontend multimodal input_features per-clip batched audio"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 133,
+    "cache_creation_input_tokens": 2860,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_014hDE4mdi1zHinXAK1kU5wR",
+     "name": "search_commits",
+     "content": "f7a3a7265  2026-10-12  [Bugfix][Multimodal] Fix Qwen3-ASR audio preprocessing parity (#57146)\nfae0ac86a  2026-11-06  [Model] Use the upstream config for Qwen3-ASR (#66097)\na9b727a61  2026-10-27  [UX] Remove `--hf-overrides` necessity for Qwen3-ASR-ForceAligner (#63274)\nb1f229fb7  2026-10-05  [Model] Declare SupportsEagle3 on Qwen3ASRForConditionalGeneration (#52824)\n5113cf9d1  2026-09-26  [Mypy] Fix mypy typing for Qwen and Qianfan models (#58046)\nc1249873a  2026-10-22  [CI] Expect 400 from /v1/embeddings for bge-m3 token_embed (#63067)\n1bd56eaef  2026-10-24  [CI][Kimi-K3] Expect no trailing-block drop in DSpark resend tests (#63449)\nddbe9beb7  2026-11-03  [Test][KV Offload] Update stale partial-tail scheduler expectations (#64993)\n1d331f834  2026-09-29  [Bugfix] Suppress HarmonyError Unexpected token while expecting start token 200006 (#59254)\n946690f39  2026-11-09  [ROCm][CI] Fix stale W4A16 intermediate_pad expectation in AITER MXFP4 padding test (#66548)"
+    },
+    {
+     "id": "toolu_01HLz5jTBCNJVkBr7t97tQ9e",
+     "name": "search_commits",
+     "content": "426f3bd36  2026-10-13  [Bugfix][Model][Rust Frontend] Qwen3_ASR: Handle ragged Qwen audio batches from Rust frontend (#60979)\n59f152728  2026-09-21  [Bugfix] Fix Whisper engine crash on audio clips longer than 30s (#57769)\n35f6047c1  2026-09-16  [XPU][Bugfix] Fix Qwen2-Audio ValueError on audio clips longer than 30s (#56912)\naaa67b754  2026-10-23  [Rust Frontend] Refactor rust frontend for latest `llm-multimodal` v1.14 crate (#59854)\ncf78797cb  2026-09-24  [Rust Frontend] Pass vision preprocessing context for Nemotron-H (#57634)\na6c47fbbf  2026-09-22  [Rust Frontend] Separate multimodal instrumentation from request timing (#58084)\n0f09c4b7c  2026-10-22  [Bugfix] Apply default multimodal LoRA per batch conversation (#62906)\n96c80f8af  2026-10-30  [Perf][Frontend] Build run-batch TypeAdapters once instead of per request (#63005)\n7173c64e2  2026-10-13  [Security] Bound decoded and downloaded media per request (#61226)\n3f898e55c  2026-11-09  [Rust Frontend][Perf] Reduce per-request output channel memory (#65629)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Wp3A8NGjyqEkcekEfb14Wu",
+     "name": "show_commit",
+     "args": {
+      "ref": "426f3bd36"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 89,
+    "cache_creation_input_tokens": 1213,
+    "cache_read_input_tokens": 2860
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Wp3A8NGjyqEkcekEfb14Wu",
+     "name": "show_commit",
+     "content": "commit 426f3bd36\nmerged 2026-10-13T10:49:39Z\nauthor noone-zhhh\nsubject [Bugfix][Model][Rust Frontend] Qwen3_ASR: Handle ragged Qwen audio batches from Rust frontend (#60979)\n\nSigned-off-by: zh98 <workallday.zhh@gmail.com>\nCo-authored-by: Isotr0py <Isotr0py@outlook.com>\n\nfiles changed (2):\n  vllm/model_executor/models/qwen2_5_omni_thinker.py\n  vllm/model_executor/models/qwen3_asr.py"
+    }
+   ]
+  },
+  {
+   "text": "The commit touches `qwen3_asr.py`, the file named in the report, and its title matches the ragged-batch failure from the Rust frontend. I'm submitting it.",
+   "calls": [
+    {
+     "id": "toolu_01CPV4gQGZyqH8A2i7qeMg9W",
+     "name": "submit",
+     "args": {
+      "pr_number": 60979,
+      "confidence": "high",
+      "reason": "PR #60979 \"Qwen3_ASR: Handle ragged Qwen audio batches from Rust frontend\" modifies vllm/model_executor/models/qwen3_asr.py (and the Qwen2.5-Omni thinker that shares the path), matching the rank-3 input_features failure on unequal-length audio batches from the Rust frontend."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 267,
+    "cache_creation_input_tokens": 301,
+    "cache_read_input_tokens": 4073
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01CPV4gQGZyqH8A2i7qeMg9W",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00086
+}

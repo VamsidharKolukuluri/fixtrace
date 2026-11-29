@@ -1,0 +1,94 @@
+{
+ "task_id": "issue:55750",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 56844,
+  "confidence": "high",
+  "reason": "This commit adds checks for the routed-expert prompt offset before the request is sent to the engine. It changes scheduler.py (where the traceback's assertion fails) and input_processor.py, which matches the reported crash."
+ },
+ "failed": null,
+ "seconds": 8.82,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_016CPTHCy6ZiuL327HveoYjX",
+     "name": "search_commits",
+     "args": {
+      "query": "routed_experts_prompt_start validate prompt length"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 64,
+    "cache_creation_input_tokens": 2897,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_016CPTHCy6ZiuL327HveoYjX",
+     "name": "search_commits",
+     "content": "e00a034ad  2026-08-21  (security) fix: enforce decoder prompt-length validation for skip-che\u2026 (#46588)\n5abf85d27  2026-09-22  [Bugfix][Frontend] Validate mixed prompt embedding mask lengths (#57006)\n202d497aa  2026-10-02  [Bugfix][Watermarking] Keep draft prompt lengths valid under CUDA graphs (#59779)\n63550515b  2026-08-13  [Bugfix] Correct prompt lengths for timed_traces benchmark (#45423)\n47e2b610b  2026-10-22  [Bugfix][Core] Validate prompt token ids when skip_tokenizer_init is set (#62911)\n82a48b7c1  2026-11-03  [Bugfix] Validate global model seed range (#65127)\n92dc3dd39  2026-10-16  [Bugfix] Honor OPT token embedding width for prompt embeddings (#61736)\n84e5f3eda  2026-09-15  [Bugfix] Validate routed-expert prompt offsets before engine submission (#56844)\nc6843d397  2026-09-29  [Bugfix][Frontend] Validate reused prompt token ids; render messages for media and echo (#55771)\n323a29d8f  2026-09-16  [Bugfix] Unreadable `prompt_embeds` payload should be a 400, not a 500 (#55451)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01D46fAsKjaSsHRhKtfNafX2",
+     "name": "show_commit",
+     "args": {
+      "ref": "84e5f3eda"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 55,
+    "cache_creation_input_tokens": 548,
+    "cache_read_input_tokens": 2897
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01D46fAsKjaSsHRhKtfNafX2",
+     "name": "show_commit",
+     "content": "commit 84e5f3eda\nmerged 2026-09-15T09:17:41+08:00\nauthor aoshen02\nsubject [Bugfix] Validate routed-expert prompt offsets before engine submission (#56844)\n\nSigned-off-by: aoshen02 <aoshen@inferact.ai>\nCo-authored-by: Bhushan Asati <bhushanasati25@gmail.com>\nCo-authored-by: Megha Agarwal <19240983+meghaagr13@users.noreply.github.com>\n\nfiles changed (4):\n  tests/test_request_input_bounds.py\n  tests/v1/core/test_scheduler.py\n  vllm/v1/core/sched/scheduler.py\n  vllm/v1/engine/input_processor.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01XFqHUWfJp4G8B2s2TeDEFZ",
+     "name": "submit",
+     "args": {
+      "pr_number": 56844,
+      "confidence": "high",
+      "reason": "This commit adds checks for the routed-expert prompt offset before the request is sent to the engine. It changes scheduler.py (where the traceback's assertion fails) and input_processor.py, which matches the reported crash."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 469,
+    "cache_creation_input_tokens": 309,
+    "cache_read_input_tokens": 3445
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01XFqHUWfJp4G8B2s2TeDEFZ",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03183
+}

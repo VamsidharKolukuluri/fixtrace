@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:55501",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 56017,
+  "confidence": "high",
+  "reason": "Commit subject matches exactly: warn when serving original Qwen3 reranker without chat template, merged 2026-09-11 after the report."
+ },
+ "failed": null,
+ "seconds": 3.01,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01WuFMu5JPDmqrgrRWqputQA",
+     "name": "search_commits",
+     "args": {
+      "query": "qwen3 reranker score template warning default",
+      "after": "2026-08-06"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 86,
+    "cache_creation_input_tokens": 2749,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01WuFMu5JPDmqrgrRWqputQA",
+     "name": "search_commits",
+     "content": "912dfb375  2026-09-11  [Bugfix][Scoring] Warn when serving original Qwen3 reranker without chat template (#56017)\na1cd0ec65  2026-10-09  [Model] Add zerank-2 reranker (#60415)\nbb35e2587  2026-09-25  [Pooling] Preserve reranker tokenization with document limits (#57666)\n0ad5652a5  2026-09-01  [Bugfix][Frontend] Restore the chat template content format mismatch warning (#54622)\na72c04646  2026-09-15  [Bugfix] Avoid nested rerank cancellation handlers (#55602)\nf3b77eff6  2026-10-01  [Rust][Benchmark] Warn when temperature is left to the server default (#59247)\n4ab99ff13  2026-10-16  [Bugfix][Frontend] Honor the constructor chat template in offline scoring (#61990)\ne41d5d554  2026-10-08  [Bugfix] Don't warn about missing watermark config for default requests (#60412)\n93dc587bd  2026-10-26  [Bugfix] Fix Qwen3-VL reranker crash on missing tie_word_embeddings in text config (#59989)\n5a2633f63  2026-11-05  [Bugfix][Frontend] Use the default template of multi-template processors (#63606)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_011uksqNoRb3FcSCyURTG6Qj",
+     "name": "submit",
+     "args": {
+      "pr_number": 56017,
+      "confidence": "high",
+      "reason": "Commit subject matches exactly: warn when serving original Qwen3 reranker without chat template, merged 2026-09-11 after the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 139,
+    "cache_creation_input_tokens": 550,
+    "cache_read_input_tokens": 2749
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011uksqNoRb3FcSCyURTG6Qj",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02157
+}

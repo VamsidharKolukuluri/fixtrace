@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:56370",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 56377,
+  "confidence": "high",
+  "reason": "Subject matches the proposed fix exactly: disables SP/async TP under batch invariance and adds a TP regression test."
+ },
+ "failed": null,
+ "seconds": 4.01,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01CefTPCd9AJVmK64zQ6t8jC",
+     "name": "search_commits",
+     "args": {
+      "query": "batch invariant sequence parallelism disable enable_sp",
+      "after": "2026-08-12"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 92,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4486
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01CefTPCd9AJVmK64zQ6t8jC",
+     "name": "search_commits",
+     "content": "0c87a197b  2026-09-26  [Bugfix] Disable sequence parallelism / async TP under batch invariance and add a TP regression test (#56377)\n170592a93  2026-08-13  [Bugfix] Disable sequence parallelism for Dots3 NOTE (#52172)\nffe3bb3c7  2026-09-02  [Hardware][XPU] Register matmul and linear batch-invariant kernels for XPU (#49209)\nf59bb0bd8  2026-08-24  [Refactor] Refactor batch invariance folder (#53619)\ncbee82324  2026-10-07  [Docs][RL] Move pause/resume and batch invariance examples to examples/rl (#59949)\n785b99011  2026-10-02  [Distributed] Enable custom all-reduce under VLLM_BATCH_INVARIANT (#58623)\n213e64562  2026-11-04  [MiniMax-M3] Support sequence parallelism with pipeline parallelism (#65537)\n829902026  2026-11-06  [Bugfix] Register the aten::mm out_dtype overloads for batch invariance (#60047)\n6e517b15c  2026-10-02  [Docs] Add ERNIE 4.5 to batch invariance tested models (#58476)\n58ad1f3b8  2026-09-07  [Docs] Add OLMo 2 to batch-invariance tested models (#55691)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01AnYVoHMFQx5pNiWtveHSFQ",
+     "name": "submit",
+     "args": {
+      "pr_number": 56377,
+      "confidence": "high",
+      "reason": "Subject matches the proposed fix exactly: disables SP/async TP under batch invariance and adds a TP regression test."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 133,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 5060
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01AnYVoHMFQx5pNiWtveHSFQ",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00643
+}

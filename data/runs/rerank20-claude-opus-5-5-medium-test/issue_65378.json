@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:65378",
+ "answer": {
+  "pr_number": 65413
+ },
+ "raw": "PR #65413 matches the report directly. It sizes the extensible KV cache from UMA-corrected free memory, and it touches `mem_utils.py` and `extensible_kv_cache.py`, the two files the proposed fix names.\n\nPR: 65413",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 4792,
+    "output_tokens": 85
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.02087
+}

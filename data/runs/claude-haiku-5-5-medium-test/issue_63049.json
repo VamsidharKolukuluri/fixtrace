@@ -1,0 +1,106 @@
+{
+ "task_id": "issue:63049",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 63054,
+  "confidence": "high",
+  "reason": "PR #63054 \"[Bugfix][ROCm] Use 64-bit row offsets in the Triton W4A16 GEMM\" changes vllm/model_executor/kernels/linear/mixed_precision/triton_w4a16.py (the kernel in the report) and adds a test, matching the int32 row-offset overflow described. The sibling #64614 targets the RDNA hybrid kernel, so #63054 is the MI300X/Triton path fix."
+ },
+ "failed": null,
+ "seconds": 4.13,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01TxosvkfW4yb7BUvsD49ULx",
+     "name": "search_commits",
+     "args": {
+      "query": "triton w4a16 gemm int32 overflow offs_m"
+     }
+    },
+    {
+     "id": "toolu_01T9p6HUEcnJSDLVCap68j1u",
+     "name": "search_commits",
+     "args": {
+      "query": "TritonW4A16 int64 row offsets"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 126,
+    "cache_creation_input_tokens": 2426,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01TxosvkfW4yb7BUvsD49ULx",
+     "name": "search_commits",
+     "content": "689effee6  2026-10-18  [Bugfix][Attention] Fix Triton MLA decode int32 overflow and logits workspace accounting (#61938)\nf81a414fa  2026-10-30  [Bugfix][ROCm] Use 64-bit row offsets in the Triton W4A16 GEMM (#63054)\nac16e0caa  2026-11-03  [ROCm][Perf] W4A16: retune int4 skinny GEMM decode tuples for gfx115x (#65322)\n83909ad84  2026-10-27  [ROCm][Perf] W4A16: widen skinny GEMM LDS activation loads to b128 (#57015)\ne83222396  2026-10-13  [ROCm][Perf] W4A16: speed up skinny GEMM decode, including speculative batches (#57199)\n3d23773f1  2026-11-02  [Bugfix][ROCm] Use 64-bit row offsets in the RDNA hybrid W4A16 GEMM (#64614)\nb267fe488  2026-10-06  [ROCm][Perf] W4A16: pad gfx11 weight and activation strides (#56301)\n4ac0d0eac  2026-10-03  [ROCm][RDNA3] Fix W4A16 split-K accuracy and determinism (#54706)\n96bbaa300  2026-10-23  [ROCm][RDNA][Perf] W4A16: packed fp16 prefill dequant and tiles for gfx1151 (#60644)\n2f6f7861b  2026-10-30  [Bugfix] Fix int32 token offset overflows in Qwen3.5 attention and GDN prefill kernels (#63761)"
+    },
+    {
+     "id": "toolu_01T9p6HUEcnJSDLVCap68j1u",
+     "name": "search_commits",
+     "content": "58f245c69  2026-10-31  [Kernel] Qwen4Exp: compute HyperConnection and PLE gate row offsets in int64 (#64820)\ned7ae705a  2026-10-09  [Bugfix][MRV2] Use int64 index mappings to fix row-offset overflow (#60736)\n283d76d56  2026-10-07  [Bugfix] Widen ep_gather output offset to int64 (#58373)\n16070ed7e  2026-09-24  [Minimax-M3][Perf] Use triton_mrope for vision tower + int64 offset fix for triton_mrope (#58526)\nf81a414fa  2026-10-30  [Bugfix][ROCm] Use 64-bit row offsets in the Triton W4A16 GEMM (#63054)\n3d23773f1  2026-11-02  [Bugfix][ROCm] Use 64-bit row offsets in the RDNA hybrid W4A16 GEMM (#64614)\n2f6f7861b  2026-10-30  [Bugfix] Fix int32 token offset overflows in Qwen3.5 attention and GDN prefill kernels (#63761)\n53624fc95  2026-10-30  [Perf][DSv4.1] Bump FlashMLA to pass int64 positions to MegaAttn (#61971)\n24f632ca7  2026-10-15  [Bugfix] Engage indexer TP row sharding on total rows, not per-rank rows (#61647)\n96a6a37e8  2026-11-05  [ROCm][Build][2/5] Speed up ROCm build: split the topk softplus-sqrt instantiations per dtype (#62717)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01LvSmt11FFXS9c3dQcZEWdJ",
+     "name": "show_commit",
+     "args": {
+      "ref": "f81a414fa"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 139,
+    "cache_creation_input_tokens": 1308,
+    "cache_read_input_tokens": 2426
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01LvSmt11FFXS9c3dQcZEWdJ",
+     "name": "show_commit",
+     "content": "commit f81a414fa\nmerged 2026-10-30T01:34:21Z\nauthor Park Soobin\nsubject [Bugfix][ROCm] Use 64-bit row offsets in the Triton W4A16 GEMM (#63054)\n\nSigned-off-by: subin9 <subin8636@naver.com>\n\nfiles changed (2):\n  tests/kernels/quantization/test_triton_w4a16.py\n  vllm/model_executor/kernels/linear/mixed_precision/triton_w4a16.py"
+    }
+   ]
+  },
+  {
+   "text": "The commit touches the exact kernel file named in the report and the matching test, so I'm submitting it.",
+   "calls": [
+    {
+     "id": "toolu_01MNdSQgWsjgPELfkeEyzX6o",
+     "name": "submit",
+     "args": {
+      "pr_number": 63054,
+      "confidence": "high",
+      "reason": "PR #63054 \"[Bugfix][ROCm] Use 64-bit row offsets in the Triton W4A16 GEMM\" changes vllm/model_executor/kernels/linear/mixed_precision/triton_w4a16.py (the kernel in the report) and adds a test, matching the int32 row-offset overflow described. The sibling #64614 targets the RDNA hybrid kernel, so #63054 is the MI300X/Triton path fix."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 277,
+    "cache_creation_input_tokens": 312,
+    "cache_read_input_tokens": 3734
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01MNdSQgWsjgPELfkeEyzX6o",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00084
+}

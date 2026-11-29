@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:62121",
+ "answer": {
+  "pr_number": 64495
+ },
+ "raw": "ng/processor.py`, exactly where that check-then-read lives.\n- **Why not #51488:** it only rejects new requests while generation is paused. That doesn't close the race, which also happens through `/reset_mm_cache`.\n- **Why not #62738:** it only changes the error type used in the renderers.\n\nPR: 64495",
+ "gold_in_candidates": false,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 5098,
+    "output_tokens": 484
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.03007
+}

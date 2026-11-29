@@ -1,0 +1,176 @@
+{
+ "task_id": "issue:56772",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 56799,
+  "confidence": "medium",
+  "reason": "I didn't find any other commit after the report that targets this failure, but I haven't confirmed that #56799 resolves it. In the offloading config, it turns on the replicated (compact) row layout when canonical_layout is set and every per-layer spec inside the groups is MLAAttentionSpec. That would make the row width the same across TP sizes, which is the \"compact canonical rows\" fix the report asks for. I'm assuming, not checking, that the DSA indexer cache also uses MLAAttentionSpec. I only read the config diff, not the worker change."
+ },
+ "failed": null,
+ "seconds": 19.36,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Afv1NDYRVYueaZCKbg8d1f",
+     "name": "search_commits",
+     "args": {
+      "query": "canonical layout secondary transfer row size TP offloading",
+      "after": "2026-08-15"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 91,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4280
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Afv1NDYRVYueaZCKbg8d1f",
+     "name": "search_commits",
+     "content": "9854b580d  2026-09-17  [Bugfix][KV Offload] Compact canonical MLA rows (#56799)\ndf09c7673  2026-09-02  [KV Connector][Offloading] Look through UniformTypeKVCacheSpecs in the canonical portability gate (#51690)\nc5d840ff6  2026-08-31  [KV Connector][Offloading] Certify attention-only hybrids in the canonical portability gate (#51689)\n40b40d1d3  2026-09-17  [Bugfix][KV Offload] Register the offload region in chunks (#51081)\n24f632ca7  2026-10-15  [Bugfix] Engage indexer TP row sharding on total rows, not per-rank rows (#61647)\n4a8c0da9e  2026-10-29  [KV Offload] Reject secondary tiers on engines that span nodes (#62930)\nbc01b9b83  2026-11-06  [Tests] Add TP2 PCP2 canonical mapping byte coverage (#62529)\n08567505b  2026-10-07  [Bugfix][KV Offload] Restore KVCR construction through the secondary-tier factory (#58088)\n2b1f75c80  2026-10-25  [Bugfix][KV Offload] Treat failed secondary-tier stores as back-pressure (#61780)\n80ca61b6d  2026-11-03  [KV Offload] Refactor cpu offloading - calculate gpu pointers and introduce fs ABC (#56076)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_019aBpAddZDbP42BruGvHowp",
+     "name": "show_commit",
+     "args": {
+      "ref": "56799"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 50,
+    "cache_creation_input_tokens": 600,
+    "cache_read_input_tokens": 4280
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_019aBpAddZDbP42BruGvHowp",
+     "name": "show_commit",
+     "content": "commit 9854b580d\nmerged 2026-09-17T06:24:06+03:00\nauthor Itay Etelis\nsubject [Bugfix][KV Offload] Compact canonical MLA rows (#56799)\n\nSigned-off-by: Itay Etelis <92247226+Etelis@users.noreply.github.com>\nCo-authored-by: Or Ozeri <oro@il.ibm.com>\n\nfiles changed (4):\n  tests/v1/kv_connector/unit/offloading_connector/test_config.py\n  tests/v1/kv_connector/unit/offloading_connector/test_worker.py\n  vllm/distributed/kv_transfer/kv_connector/v1/offloading/config.py\n  vllm/distributed/kv_transfer/kv_connector/v1/offloading/worker.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01PfsRUW3UUpmH1UQfsgX78U",
+     "name": "show_commit",
+     "args": {
+      "ref": "56799",
+      "diff_path": "vllm/distributed/kv_transfer/kv_connector/v1/offloading/config.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 146,
+    "cache_creation_input_tokens": 321,
+    "cache_read_input_tokens": 4880
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01PfsRUW3UUpmH1UQfsgX78U",
+     "name": "show_commit",
+     "content": "commit 9854b580d\nmerged 2026-09-17T06:24:06+03:00\nauthor Itay Etelis\nsubject [Bugfix][KV Offload] Compact canonical MLA rows (#56799)\n\nSigned-off-by: Itay Etelis <92247226+Etelis@users.noreply.github.com>\nCo-authored-by: Or Ozeri <oro@il.ibm.com>\n\nfiles changed (4):\n  tests/v1/kv_connector/unit/offloading_connector/test_config.py\n  tests/v1/kv_connector/unit/offloading_connector/test_worker.py\n  vllm/distributed/kv_transfer/kv_connector/v1/offloading/config.py\n  vllm/distributed/kv_transfer/kv_connector/v1/offloading/worker.py\n\ndiff of vllm/distributed/kv_transfer/kv_connector/v1/offloading/config.py:\ndiff --git a/vllm/distributed/kv_transfer/kv_connector/v1/offloading/config.py b/vllm/distributed/kv_transfer/kv_connector/v1/offloading/config.py\nindex c4e6d0f2a..ca503d4e6 100644\n--- a/vllm/distributed/kv_transfer/kv_connector/v1/offloading/config.py\n+++ b/vllm/distributed/kv_transfer/kv_connector/v1/offloading/config.py\n@@ -233,6 +233,20 @@ def build_offloading_config(\n             and parallel_config.world_size == tp_size\n         )\n \n+    if canonical_layout and is_parallelism_agnostic:\n+        replicated_layout = (\n+            all(\n+                type(spec) is MLAAttentionSpec\n+                for _, group in selected_groups\n+                for spec in iter_layer_specs(group.kv_cache_spec)\n+            )\n+            and parallel_config.nnodes_within_dp == 1\n+            and (\n+                parallel_config.world_size == 1\n+                or parallel_config.distributed_executor_backend == \"mp\"\n+            )\n+        )\n+\n     kv_events_config = vllm_config.kv_events_config\n     cache_dtype = (\n         vllm_config.model_config.dtype\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01JE6zMMViovwWDnWu6utGDc",
+     "name": "search_commits",
+     "args": {
+      "query": "canonical payload transfer length secondary tier P2P FS block_len",
+      "after": "2026-09-10"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 166,
+    "cache_creation_input_tokens": 892,
+    "cache_read_input_tokens": 5201
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01JE6zMMViovwWDnWu6utGDc",
+     "name": "search_commits",
+     "content": "e2aabc8b1  2026-10-14  [Bugfix][KV Offload][P2P] Keep store pins and AbortAck until NIXL transfers stop (#59790)\n1757f6720  2026-10-25  [Bugfix][KV Offload] Treat an already-published fs block as stored (#61390)\n08567505b  2026-10-07  [Bugfix][KV Offload] Restore KVCR construction through the secondary-tier factory (#58088)\na1cfd2c1b  2026-10-28  [Bugfix][KV Offload][P2P] Retain unconfirmed source WRITEs across session teardown (#64250)\na2fb48273  2026-10-14  [KVConnector][P2P] Register peers off the scheduler thread (#57139)\n3f1bcfd82  2026-10-15  [Bugfix][KV Offload] Bound unanswered P2P lookup waits (#56836)\n4bd75e952  2026-10-19  [Bugfix][KV Offload][P2P] Report NIXL submission failures and escalate persistent faults to session teardown (#60374)\n2b1f75c80  2026-10-25  [Bugfix][KV Offload] Treat failed secondary-tier stores as back-pressure (#61780)\nfc86a5fba  2026-11-02  [Bugfix][KV Offload][P2P] Avoid leaking failed IDs for finished requests (#64300)\n9f8c539a3  2026-11-05  [Bugfix][KV Offload][P2P] Abort inbound loads when draining for a cache reset (#65124)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01QZe1YwSKJCpUy1JnPh4Hgp",
+     "name": "search_commits",
+     "args": {
+      "query": "canonical MLA DSA indexer cross-TP secondary",
+      "after": "2026-09-10"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 93,
+    "cache_creation_input_tokens": 703,
+    "cache_read_input_tokens": 6093
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01QZe1YwSKJCpUy1JnPh4Hgp",
+     "name": "search_commits",
+     "content": "317081fb6  2026-10-28  [Bugfix][DSA] Reserve the decode indexer logits in the memory profile (#62860)\n1efcaa98f  2026-11-05  [Perf][DSA] Token-sharded sparse-MLA prefill under TP; remove indexer row sharding (#63956)\n125751230  2026-09-15  [DSA] Wire DeepGEMM sparse MQA logits into the DeepSeek V4.1 indexer (#56254)\n24f632ca7  2026-10-15  [Bugfix] Engage indexer TP row sharding on total rows, not per-rank rows (#61647)\n3e8e1364f  2026-10-11  [Perf][GLM-5.3-Flash] Shard long-context indexer prefill rows across TP (#54951)\n9ef37771b  2026-09-24  [Bugfix][DSA] Bound DeepSelect sentinel columns in the sparse top-k remap (#58215)\n38537331d  2026-09-19  [Bugfix][DSA] Avoid runtime JIT for offset candidate end buffers (#57667)\n65711a161  2026-11-10  [ROCm][Perf] Skip DSA indexer scoring for short dense-MHA prefills (#61942)\nc105af429  2026-10-28  [Perf][DSA] Rank the prefill indexer logits with DeepSelect in BF16 (#62240)\n30d403236  2026-10-05  [Model][GLM-5.3-Flash] Support DCP for the kpool sparse indexer (#59211)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01CHsmf9HTwSfGqMXxHjNMKZ",
+     "name": "submit",
+     "args": {
+      "pr_number": 56799,
+      "confidence": "medium",
+      "reason": "I didn't find any other commit after the report that targets this failure, but I haven't confirmed that #56799 resolves it. In the offloading config, it turns on the replicated (compact) row layout when canonical_layout is set and every per-layer spec inside the groups is MLAAttentionSpec. That would make the row width the same across TP sizes, which is the \"compact canonical rows\" fix the report asks for. I'm assuming, not checking, that the DSA indexer cache also uses MLAAttentionSpec. I only read the config diff, not the worker change."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 525,
+    "cache_creation_input_tokens": 623,
+    "cache_read_input_tokens": 6796
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01CHsmf9HTwSfGqMXxHjNMKZ",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.04348
+}

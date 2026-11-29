@@ -1,0 +1,121 @@
+{
+ "task_id": "issue:64758",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 64759,
+  "confidence": "high",
+  "reason": "PR #64759 \"[Bugfix][Kimi-K3] Pin FlashKDA and FlashMLA with NaN fixes\" moves both kernel pins (cmake/external_projects/flashkda.cmake and flashmla.cmake) to versions containing the NaN fixes. The report names exactly these two kernels (FlashKDA 17a037d and FlashMLA 5dceadb) as the source of the NaN spread and the decode race, and says that fixing both kernels removes the bad requests. I did not inspect the pinned hashes in the diff."
+ },
+ "failed": null,
+ "seconds": 5.06,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01WQ1G9qb5BtBWYjkA1yKT3n",
+     "name": "search_commits",
+     "args": {
+      "query": "FlashKDA NaN leak varlen prefill",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01SbNQ9pp6yss2fAdr3KfY9V",
+     "name": "search_commits",
+     "args": {
+      "query": "FlashMLA SM90 decode NaN PDL race",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01GuBwD2ZKDd4djEowY7F87v",
+     "name": "search_commits",
+     "args": {
+      "query": "Kimi-K3 token 0 NaN logits fix",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 320,
+    "cache_creation_input_tokens": 4563,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01WQ1G9qb5BtBWYjkA1yKT3n",
+     "name": "search_commits",
+     "content": "3b6eeb060  2026-11-02  [Bugfix][Kimi-K3] Pin FlashKDA and FlashMLA with NaN fixes (#64759)\n3dc6def36  2026-10-16  [Attention][Spec Decode] Enable varlen Mamba2 decode for adaptive verification (#53036)\n602811546  2026-10-31  [Perf][GLM-5.3-Flash] Update FlashKDA pin, consume row-strided QKV directly (#61614)\n523d74e2a  2026-10-16  [Bugfix][LoRA] Fix garbage/NaN lora_expand output on SM90 with fp32 i\u2026 (#61906)\n18751bc6a  2026-10-08  [ROCm][CI] Add coverage for AiterExperts token padding: inf/nan garbage rows (#59334)\n24324ef0f  2026-10-25  [CI] Fix the Qwen2 embed memory leak and HfRunner no-cache logprobs (#63537)\na487973b6  2026-11-02  [ROCm][CI] Fix Muse Spark RoPE cache leak between tests (#65140)\n0f0172d90  2026-11-05  [Bugfix][Parser] DeepSeek V4.1: don't leak a `<\uff5cDSML\uff5c tool_calls>` opener into content (#62517)\n783380af3  2026-10-16  [Bugfix] Fix NaN output of the Mamba2 chunk scan kernel on sm90 (#61718)\ne18e2c70c  2026-10-29  [Bugfix][ROCm][DSv4.1] Guard NaN scores in gfx942 mono routing (#63816)"
+    },
+    {
+     "id": "toolu_01SbNQ9pp6yss2fAdr3KfY9V",
+     "name": "search_commits",
+     "content": "187f1a27d  2026-11-02  [Bugfix][Kernel] Only set PDL launch attr for MoE top-k gating on SM90+ (#65059)\n523d74e2a  2026-10-16  [Bugfix][LoRA] Fix garbage/NaN lora_expand output on SM90 with fp32 i\u2026 (#61906)\n3b6eeb060  2026-11-02  [Bugfix][Kimi-K3] Pin FlashKDA and FlashMLA with NaN fixes (#64759)\n783380af3  2026-10-16  [Bugfix] Fix NaN output of the Mamba2 chunk scan kernel on sm90 (#61718)\nb579949ed  2026-10-22  [Perf] Enable small-head FlashMLA sparse prefill for DS V4.1 on SM90 (#61615)\n7dca18e20  2026-11-05  [Perf] Enable native small-head kernels in SM90 sparse FlashMLA (#64510)\nff53f3240  2026-10-05  [Attention][MLA] Support fp8_ds_mla KV cache for NoPE-512 models on SM90 (#59246)\n4d82b5691  2026-11-06  [BugFix] Fix/spec decode insert resampled race (#66048)\nb510857d3  2026-10-18  [Bugfix][Build] Build fused GDN MTP decode for SM80-SM90 with CUDA < 13 (#60896)\n94f56ce92  2026-10-27  [Perf] Tune the Triton packed GDN decode tile on SM90 (#63864)"
+    },
+    {
+     "id": "toolu_01GuBwD2ZKDd4djEowY7F87v",
+     "name": "search_commits",
+     "content": "3b6eeb060  2026-11-02  [Bugfix][Kimi-K3] Pin FlashKDA and FlashMLA with NaN fixes (#64759)\nb42f25b00  2026-10-29  [Bugfix][NVFP4] Fix NaN logits and garbage output from uninitialized fused act+quant scales (#63382)\n458ba2edf  2026-10-08  [ROCm][Kimi-K3] Fuse AttnRes output with per-token FP8 input quantization (#59069)\n165152f66  2026-10-20  [Doc] Fix Kimi-K3 GB300 disaggregated selector and guide gaps (#62710)\nde53c2dee  2026-11-02  [Bugfix][ROCm] Fix Kimi K3 online quantization with padded projections (#61950)\n2de0531d8  2026-10-22  [Bugfix][Frontend][Kimi K3] Fix Kimi K3 XTML marker leakage in responses API (#62507)\nd848c4ed3  2026-10-01  [ROCm][Triton] Migrate Kimi-K3 kernels from make_block_ptr to tensor \u2026 (#58769)\n852989f58  2026-10-19  [Bugfix][Sampler] Fix split top-p masking every token for huge logits (thinking_token_budget + spec decode emits token 0) (#58231)\n18751bc6a  2026-10-08  [ROCm][CI] Add coverage for AiterExperts token padding: inf/nan garbage rows (#59334)\n36229e133  2026-10-01  [Rust Frontend] Token-aware marker parsing for Kimi K3 (#58358)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01TJeMVnMF2M7LzWsqujXMBY",
+     "name": "show_commit",
+     "args": {
+      "ref": "3b6eeb060"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 133,
+    "cache_creation_input_tokens": 2066,
+    "cache_read_input_tokens": 4563
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01TJeMVnMF2M7LzWsqujXMBY",
+     "name": "show_commit",
+     "content": "commit 3b6eeb060\nmerged 2026-11-02T16:22:30Z\nauthor simon-veitner-redhat\nsubject [Bugfix][Kimi-K3] Pin FlashKDA and FlashMLA with NaN fixes (#64759)\n\nSigned-off-by: Simon Veitner <sveitner@redhat.com>\nCo-authored-by: Claude Opus 5.5 (1M context) <noreply@anthropic.com>\n\nfiles changed (2):\n  cmake/external_projects/flashkda.cmake\n  cmake/external_projects/flashmla.cmake"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01N8N4uu2CzmW22XZSPyv78y",
+     "name": "submit",
+     "args": {
+      "pr_number": 64759,
+      "confidence": "high",
+      "reason": "PR #64759 \"[Bugfix][Kimi-K3] Pin FlashKDA and FlashMLA with NaN fixes\" moves both kernel pins (cmake/external_projects/flashkda.cmake and flashmla.cmake) to versions containing the NaN fixes. The report names exactly these two kernels (FlashKDA 17a037d and FlashMLA 5dceadb) as the source of the NaN spread and the decode race, and says that fixing both kernels removes the bad requests. I did not inspect the pinned hashes in the diff."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 368,
+    "cache_creation_input_tokens": 334,
+    "cache_read_input_tokens": 6629
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01N8N4uu2CzmW22XZSPyv78y",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00139
+}

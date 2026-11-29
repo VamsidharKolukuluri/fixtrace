@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:55322",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 55369,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: \"Resolve n_predict from text_config for Qwen3.5 multimodal MTP\". It was merged 2026-09-07, three days after the report was filed."
+ },
+ "failed": null,
+ "seconds": 4.11,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01NT1pAbTqu1AZXe9SfVL2aB",
+     "name": "search_commits",
+     "args": {
+      "query": "qwen3_5 mtp n_predict text_config mtp_num_hidden_layers",
+      "after": "2026-08-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 102,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4427
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01NT1pAbTqu1AZXe9SfVL2aB",
+     "name": "search_commits",
+     "content": "b339d75a4  2026-09-07  [Bugfix][Spec Decode] Resolve n_predict from text_config for Qwen3.5 multimodal MTP (#55369)\nf120f1dbf  2026-10-23  [Bugfix][ROCm][MiniMax-M3] Reject IndexCache overrides that miss text_config (#63082)\n924707f1b  2026-09-27  [CI] Split (H200 MIG 35GB) Spec Decode Speculators + MTP into 4 named jobs (#57237)\n76081b9ee  2026-10-16  [Bugfix][Model] Honor quantization config in Inkling MTP (#61921)\n276db94fb  2026-09-22  [Bugfix][Model][Spec Decode] Defer disposable GLM MTP head (#55442)\n87deddc7a  2026-09-02  [CI][Spec Decode] Add MTP placeholder-token regression coverage (#54893)\ndd5f5eebd  2026-10-30  [Bugfix] Fix multi-layer MTP module selection for Qwen3.5 and Qwen3-Next (#62111)\n29b6280ec  2026-11-10  [Bugfix][GLM-5.3] Build the MTP eh_proj low-latency GEMM plan (#65704)\ne572e02d2  2026-10-07  [UX] Skip checkpoint shards an MTP head does not load  (#60152)\nf6877f563  2026-09-28  [Bugfix][Spec Decode] Implement get_top_tokens() on the ROCm DeepSeek V4 MTP drafter (#57568)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_0159o5tivpwhebxgdB3DxEXU",
+     "name": "submit",
+     "args": {
+      "pr_number": 55369,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: \"Resolve n_predict from text_config for Qwen3.5 multimodal MTP\". It was merged 2026-09-07, three days after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 159,
+    "cache_creation_input_tokens": 654,
+    "cache_read_input_tokens": 4427
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0159o5tivpwhebxgdB3DxEXU",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.01028
+}

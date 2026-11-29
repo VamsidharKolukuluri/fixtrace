@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:61114",
+ "answer": {
+  "pr_number": 61161
+ },
+ "raw": "is bug directly. The report shows block verification reusing (seed, position)-keyed uniforms across rounds, which biases the sampled output. That commit, dated 2026-10-15 (after the report), changes the Gumbel sampling code and adds rejection sampler tests, which fits the cause described.\n\nPR: 61161",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 5790,
+    "output_tokens": 132
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.0258
+}

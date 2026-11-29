@@ -1,0 +1,120 @@
+{
+ "task_id": "issue:59605",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 59632,
+  "confidence": "medium",
+  "reason": "The report asks for SM12x (GB10/SM121) skinny-GEMM plans keyed by TP2 local shapes in qwen4_exp low_latency_gemm.py. PR #59632 \"Add SM121 TP=2 skinny-GEMM plans\" touches only that file and adds exactly that. A sibling PR #59753 (SM121 TP=1 plans, merged earlier) covers the TP1 half, but the report's TP2 table matches #59632."
+ },
+ "failed": null,
+ "seconds": 5.86,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017NoCwdR11puqqXGAvzVhUp",
+     "name": "search_commits",
+     "args": {
+      "query": "qwen4_exp low latency gemm SM12x skinny",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01HyrUzPFFtmBMiibbyiosrs",
+     "name": "search_commits",
+     "args": {
+      "query": "Qwen4Exp skinny GEMM plans SM121 GB10",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 242,
+    "cache_creation_input_tokens": 3417,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017NoCwdR11puqqXGAvzVhUp",
+     "name": "search_commits",
+     "content": "4ed438b79  2026-10-01  [Perf][Qwen4Exp] Add SM100 low-latency decode GEMM plans (#59214)\n1ca0dfb97  2026-10-29  [Perf][GLM-5.3] Enable GLM low-latency BF16 GEMM on SM100 (#64481)\n38955340b  2026-10-22  [Perf][GLM-5.3] Enable GLM low-latency BF16 GEMM on SM107 (#62843)\nc04c79e50  2026-10-05  [Performance] Add SM121 TP=2 skinny-GEMM plans (#59632)\n3765000a3  2026-10-29  [Perf][Qwen3.8] Add SM100 skinny GEMM plans for TP=1 (#64482)\n900b8b08e  2026-10-31  [Perf][Qwen3.8] Add SM103 skinny GEMM plans for TP=1 (#64650)\nf590eb244  2026-10-02  [Perf][Qwen4Exp] Add SM121 TP=1 skinny-GEMM plans (#59753)\n55b80221e  2026-10-05  [Perf][Qwen4Exp] Keep the HC up projection on the skinny GEMM path (#60027)\n0c1e89ceb  2026-09-11  [Bugfix][Kimi-K3] Fix KDA projection overlap on Hopper (#55426)\n3ba9907a1  2026-09-02  [Kimi-K3] Overlap low-M TP8 KDA projections (#54697)"
+    },
+    {
+     "id": "toolu_01HyrUzPFFtmBMiibbyiosrs",
+     "name": "search_commits",
+     "content": "f590eb244  2026-10-02  [Perf][Qwen4Exp] Add SM121 TP=1 skinny-GEMM plans (#59753)\nc04c79e50  2026-10-05  [Performance] Add SM121 TP=2 skinny-GEMM plans (#59632)\n96fc2da31  2026-10-13  [Perf][Qwen4Exp] Add SM121 TP=2 merged QSA projection plans (#61437)\ne5196e295  2026-10-31  [Perf][glm5next] Add SM121 TP=2 skinny-GEMM plans for GLM-5.3-Flash (#62956)\n4ed438b79  2026-10-01  [Perf][Qwen4Exp] Add SM100 low-latency decode GEMM plans (#59214)\n55b80221e  2026-10-05  [Perf][Qwen4Exp] Keep the HC up projection on the skinny GEMM path (#60027)\n900b8b08e  2026-10-31  [Perf][Qwen3.8] Add SM103 skinny GEMM plans for TP=1 (#64650)\n3765000a3  2026-10-29  [Perf][Qwen3.8] Add SM100 skinny GEMM plans for TP=1 (#64482)\n82e89e994  2026-10-09  [Perf][Qwen4Exp] Retune H200 M=4 merged QSA LL-GEMM plan (#60776)\n5f2edcec9  2026-11-05  [ROCm][Build][4/5] Speed up ROCm build: instantiate the int4 skinny GEMM per output width (#63364)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01DPQUYf6HM37CmMKq9Ndfc8",
+     "name": "show_commit",
+     "args": {
+      "ref": "c04c79e50"
+     }
+    },
+    {
+     "id": "toolu_012TumFHtiMtktnB1gP6i1Kz",
+     "name": "show_commit",
+     "args": {
+      "ref": "f590eb244"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 215,
+    "cache_creation_input_tokens": 1368,
+    "cache_read_input_tokens": 3417
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01DPQUYf6HM37CmMKq9Ndfc8",
+     "name": "show_commit",
+     "content": "commit c04c79e50\nmerged 2026-10-05T18:27:51+08:00\nauthor sudhanshu shukla\nsubject [Performance] Add SM121 TP=2 skinny-GEMM plans (#59632)\n\nSigned-off-by: sudhanshu shukla <sudhanshu112233shukla@users.noreply.github.com>\nCo-authored-by: sudhanshu shukla <sudhanshu112233shukla@users.noreply.github.com>\nCo-authored-by: Thien Tran <gau.nernst@yahoo.com.sg>\n\nfiles changed (1):\n  vllm/models/qwen4_exp/nvidia/low_latency_gemm.py"
+    },
+    {
+     "id": "toolu_012TumFHtiMtktnB1gP6i1Kz",
+     "name": "show_commit",
+     "content": "commit f590eb244\nmerged 2026-10-02T17:17:45Z\nauthor Stefano Castagnetta\nsubject [Perf][Qwen4Exp] Add SM121 TP=1 skinny-GEMM plans (#59753)\n\nSigned-off-by: Stefano Castagnetta <scastagnetta@nvidia.com>\nCo-authored-by: Benjamin Chislett <bchislett@nvidia.com>\n\nfiles changed (2):\n  tests/kernels/test_bf16_skinny_gemm.py\n  vllm/models/qwen4_exp/nvidia/low_latency_gemm.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01XRBmnHCEkUMZMxr79sgQGa",
+     "name": "submit",
+     "args": {
+      "pr_number": 59632,
+      "confidence": "medium",
+      "reason": "The report asks for SM12x (GB10/SM121) skinny-GEMM plans keyed by TP2 local shapes in qwen4_exp low_latency_gemm.py. PR #59632 \"Add SM121 TP=2 skinny-GEMM plans\" touches only that file and adds exactly that. A sibling PR #59753 (SM121 TP=1 plans, merged earlier) covers the TP1 half, but the report's TP2 table matches #59632."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 519,
+    "cache_creation_input_tokens": 706,
+    "cache_read_input_tokens": 4785
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01XRBmnHCEkUMZMxr79sgQGa",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00126
+}

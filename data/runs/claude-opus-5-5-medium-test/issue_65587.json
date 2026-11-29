@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:65587",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 65627,
+  "confidence": "high",
+  "reason": "Merged shortly after the report. It changes flash_attn.py so the FA sliding window stays active under batch invariance, and adds a batch-invariance determinism test. That lines up with the Gemma-2 sliding-window + FLASH_ATTN failure in the report."
+ },
+ "failed": null,
+ "seconds": 6.01,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_014oZKziQ4vQDT6k4YqH8otB",
+     "name": "search_commits",
+     "args": {
+      "query": "batch invariant flash attention sliding window cuda graph",
+      "after": "2026-10-05"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 91,
+    "cache_creation_input_tokens": 3925,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_014oZKziQ4vQDT6k4YqH8otB",
+     "name": "search_commits",
+     "content": "d1879210a  2026-11-08  [Bugfix][Attention] Keep FA sliding window active under batch invariance (#65627)\ne1f314164  2026-10-19  [Bugfix][V1] Null sliding-window block-table entries below the window (#60767)\ne0317b28c  2026-10-12  [Feature] Support batch invariance on ROCm (#52231)\n9226d6e59  2026-11-03  [Feature] Support batch invariance for ShortConv (LFM2) models (#62367)\n692cf2d75  2026-11-09  [Bugfix][Kernel] Preserve batch invariance in Triton unified attention on SM100 (#60531)\n09109f962  2026-11-06  [Spec Decode] DSpark: sliding-window MLA draft layers (#63795)\nfd928e5f3  2026-10-08  [Bugfix] Check batch-invariance support for every attention backend (#60271)\n5b62a2853  2026-11-05  [Bugfix][KV Offload] Keep whole-chunk max_load_tokens caps with sliding window groups (#65631)\n829902026  2026-11-06  [Bugfix] Register the aten::mm out_dtype overloads for batch invariance (#60047)\n1d3f05aad  2026-10-26  [Bugfix][KV Offload] Do not store sliding-window chunks with null blocks (#63652)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01MQtAaK8ujjHXYRsoSxT48P",
+     "name": "show_commit",
+     "args": {
+      "ref": "d1879210a"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 53,
+    "cache_creation_input_tokens": 564,
+    "cache_read_input_tokens": 3925
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01MQtAaK8ujjHXYRsoSxT48P",
+     "name": "show_commit",
+     "content": "commit d1879210a\nmerged 2026-11-08T09:10:05+08:00\nauthor anhtra3889\nsubject [Bugfix][Attention] Keep FA sliding window active under batch invariance (#65627)\n\nSigned-off-by: anhtra3889 <288260823+anhtra3889@users.noreply.github.com>\nSigned-off-by: aoshen02 <aoshen02@users.noreply.github.com>\nCo-authored-by: anhtra3889 <288260823+anhtra3889@users.noreply.github.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: aoshen02 <aoshen02@users.noreply.github.com>\nCo-authored-by: aoshen02 <aoshen@inferact.ai>\n\nfiles changed (2):\n  tests/v1/determinism/test_batch_invariance.py\n  vllm/v1/attention/backends/flash_attn.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_0133N2PpqjY2PfFXuxeZLxBS",
+     "name": "submit",
+     "args": {
+      "pr_number": 65627,
+      "confidence": "high",
+      "reason": "Merged shortly after the report. It changes flash_attn.py so the FA sliding window stays active under batch invariance, and adds a batch-invariance determinism test. That lines up with the Gemma-2 sliding-window + FLASH_ATTN failure in the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 203,
+    "cache_creation_input_tokens": 371,
+    "cache_read_input_tokens": 4489
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0133N2PpqjY2PfFXuxeZLxBS",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03295
+}

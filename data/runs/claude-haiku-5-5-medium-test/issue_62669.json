@@ -1,0 +1,108 @@
+{
+ "task_id": "issue:62669",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 62709,
+  "confidence": "high",
+  "reason": "PR #62709 \"[Docs] Use release tags for documentation source links\", merged 2026-10-20 (the report's filing date), changes the docs URL hook so source links point at release tags instead of main, which is exactly the permalink issue reported."
+ },
+ "failed": null,
+ "seconds": 3.91,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017fR4enTmZmgaFoqJGPEytj",
+     "name": "search_commits",
+     "args": {
+      "query": "docs links permalink main branch release tag github blob",
+      "after": "2026-09-15"
+     }
+    },
+    {
+     "id": "toolu_01DZRZhXDNC53D6V6VXfHDbs",
+     "name": "search_commits",
+     "args": {
+      "query": "doc references repository links pinned version instead of main",
+      "after": "2026-09-15"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 222,
+    "cache_creation_input_tokens": 2286,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017fR4enTmZmgaFoqJGPEytj",
+     "name": "search_commits",
+     "content": "76c9e23ce  2026-10-20  [Docs] Use release tags for documentation source links (#62709)\nd36158f91  2026-10-14  [CI] Merge the target branch into stale PRs on /ci run (#61592)\n4d77f0b23  2026-11-05  [ROCm][CI] Cache a PR's ROCm base image for main with `/ci rocm cache` (#65276)\n717cf8434  2026-10-24  [CI] Label recipe PRs and link their recipes.vllm.ai preview (#63248)\n00ba900aa  2026-10-30  [XPU] Use GitHub release page index URL for vllm-xpu-kernels (#64633)\n69d54eb07  2026-10-12  [Docs] Fix broken llm-d.ai links on the llm-d integration page (#61022)\n3eab4a476  2026-11-06  [ROCm][CI] Let /ci rocm cache start its main build on AMD CI (#65988)\n33f68ea7f  2026-11-03  [Doc] Point to the vllm-state-transition-verifier branch from the NCCL weight transfer docs (#65292)\n7105440c4  2026-10-23  [Doc] MiniMax-M3: use the autotune flag the pinned GB200 nightly accepts, fix golden-AL links (#63394)\n75d14e84e  2026-10-30  [Docs] Fix dead links to moved llm-d, Dynamo, TPU, Ray and Tensorizer pages (#64666)"
+    },
+    {
+     "id": "toolu_01DZRZhXDNC53D6V6VXfHDbs",
+     "name": "search_commits",
+     "content": "7105440c4  2026-10-23  [Doc] MiniMax-M3: use the autotune flag the pinned GB200 nightly accepts, fix golden-AL links (#63394)\n533d81b4b  2026-10-06  [ZenCPU][Test] Add zentorch/torch version pin consistency test (#52888)\n90b773993  2026-11-05  [Build] Update DeepGEMM pin to latest main (#65494)\n32a4dbfda  2026-11-03  [CI] Pin existing dependency hashes and enforce immutable references (#64241)\n81f1baa73  2026-11-03  [ROCm][CI] Untrusted base builds wait for main's images instead of rebuilding them (#63949)\n76c9e23ce  2026-10-20  [Docs] Use release tags for documentation source links (#62709)\n69d54eb07  2026-10-12  [Docs] Fix broken llm-d.ai links on the llm-d integration page (#61022)\n831dd9267  2026-11-05  [CI] Use a repository-scoped Docker Hub secret for release publishing (#65895)\n1bd28e713  2026-11-09  [docker] Install AWS EFA in the main image; build DeepEP-EFA separately (#65576)\n75d14e84e  2026-10-30  [Docs] Fix dead links to moved llm-d, Dynamo, TPU, Ray and Tensorizer pages (#64666)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01HSxqALKUhxRzFUaq4kpat9",
+     "name": "show_commit",
+     "args": {
+      "ref": "76c9e23ce"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 127,
+    "cache_creation_input_tokens": 1267,
+    "cache_read_input_tokens": 2286
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01HSxqALKUhxRzFUaq4kpat9",
+     "name": "show_commit",
+     "content": "commit 76c9e23ce\nmerged 2026-10-20T17:15:07Z\nauthor LiRenHao\nsubject [Docs] Use release tags for documentation source links (#62709)\n\nSigned-off-by: stdlibstring <159357369p@gmail.com>\nSigned-off-by: Harry Mellor <19981378+hmellor@users.noreply.github.com>\nCo-authored-by: Harry Mellor <19981378+hmellor@users.noreply.github.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (1):\n  docs/mkdocs/hooks/url_schemes.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_011cYTqWLEzXgcssJ19HRz3X",
+     "name": "submit",
+     "args": {
+      "pr_number": 62709,
+      "confidence": "high",
+      "reason": "PR #62709 \"[Docs] Use release tags for documentation source links\", merged 2026-10-20 (the report's filing date), changes the docs URL hook so source links point at release tags instead of main, which is exactly the permalink issue reported."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 172,
+    "cache_creation_input_tokens": 378,
+    "cache_read_input_tokens": 3553
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011cYTqWLEzXgcssJ19HRz3X",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00081
+}

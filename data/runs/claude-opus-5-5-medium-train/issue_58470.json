@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:58470",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 58471,
+  "confidence": "high",
+  "reason": "The subject matches the report exactly: under an MLA target, NIXL now shards a GQA draft's KV by head."
+ },
+ "failed": null,
+ "seconds": 5.12,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01HsCXTvjtukfBHRNvcPDGE6",
+     "name": "search_commits",
+     "args": {
+      "query": "NIXL MLA target GQA draft TP mapping head-sharded",
+      "after": "2026-08-24"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 96,
+    "cache_creation_input_tokens": 2870,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01HsCXTvjtukfBHRNvcPDGE6",
+     "name": "search_commits",
+     "content": "45ce4050b  2026-10-20  [Bugfix][KV Connector][NIXL] Shard a GQA draft's KV by head under an MLA target (#58471)\nd2906091b  2026-09-09  [Bugfix] Fix Mooncake heterogeneous TP with replicated GQA heads (#52516)\n33212db2c  2026-10-15  [KV Connector][NIXL] Reject NVFP4 KV cache with heterogeneous TP head split (#61865)\nca66f0906  2026-11-02  [MiniMax-M3.1][P/D] NIXL KV-head re-sharding for per-head-contiguous NVFP4 pages (#64475)\n784d1fff0  2026-10-15  [MRV2][Spec Decode] Quantized draft lm_head for drafters that share the target head (#59973)\n24f632ca7  2026-10-15  [Bugfix] Engage indexer TP row sharding on total rows, not per-rank rows (#61647)\n1efcaa98f  2026-11-05  [Perf][DSA] Token-sharded sparse-MLA prefill under TP; remove indexer row sharding (#63956)\ne5377e672  2026-08-27  [Bugfix][Model] Fix K3 DSpark config for 96-head drafts (#54005)\n7f4793eaa  2026-08-29  [Nixl][PD] DCP support for MLA models   (#50611)\n3e8e1364f  2026-10-11  [Perf][GLM-5.3-Flash] Shard long-context indexer prefill rows across TP (#54951)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01T5F8GHBq8VkpRdqhzAnXeg",
+     "name": "submit",
+     "args": {
+      "pr_number": 58471,
+      "confidence": "high",
+      "reason": "The subject matches the report exactly: under an MLA target, NIXL now shards a GQA draft's KV by head."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 131,
+    "cache_creation_input_tokens": 637,
+    "cache_read_input_tokens": 2870
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01T5F8GHBq8VkpRdqhzAnXeg",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02267
+}

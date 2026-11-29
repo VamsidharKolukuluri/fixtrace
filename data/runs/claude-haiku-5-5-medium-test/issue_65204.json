@@ -1,0 +1,135 @@
+{
+ "task_id": "issue:65204",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": "8cf127736",
+  "confidence": "high",
+  "reason": "The bug is the pre-warmup granule alignment in align_extensible_kv_cache_capacity rounding the reserved block count to 0. PR #65225 (\"Pad extensible KV cache segments instead of rounding the block count\", merged 2026-11-03) removes granule_aligned_kv_cache_blocks and align_extensible_kv_cache_capacity from kv_cache_planning.py and pads segments instead, so the block count is no longer forced to a granule multiple."
+ },
+ "failed": null,
+ "seconds": 6.03,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01MtVMk7E3j24Ee8DVJboyF6",
+     "name": "search_commits",
+     "args": {
+      "query": "extensible KV cache granule alignment connector",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01RqiNyDH2P64Fv6YAguC6yh",
+     "name": "search_commits",
+     "args": {
+      "query": "align_extensible_kv_cache_capacity",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 196,
+    "cache_creation_input_tokens": 3947,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01MtVMk7E3j24Ee8DVJboyF6",
+     "name": "search_commits",
+     "content": "0b5a44fe0  2026-11-03  [Bugfix][KV Connector] Mooncake store: register the committed blocks of an extensible KV cache (#65331)\n80e2e486f  2026-11-08  [Bugfix][KV Connector] Keep same-host NIXL on NVLink with the extensible KV cache (#65137)\nbb86df34d  2026-11-03  [Bugfix][ROCm] Raise the extensible KV cache margin floor to 3 GiB (#65418)\n260b0c6d7  2026-11-03  [Bugfix] Size the extensible KV cache from UMA-corrected free memory (#65413)\na8e96e18b  2026-11-06  [Bugfix] Fix startup illegal memory access from unaligned extensible KV cache segments (#65554)\n8cf127736  2026-11-03  [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\ndd5299b11  2026-11-10  [Bugfix][Core] Re-prepare model state after extensible KV cache extension (Kimi-K3 AMD specialized decode) (#66370)\nfd0c471b3  2026-11-08  [Bugfix][ROCm] Size the extensible KV cache from exact VRAM use, not 2 MB-rounded free memory (#63401)\n31f84f6b9  2026-11-04  [GLM 5.3 Perf] Align draft model kv cache dtype align with target, 50% GPU Memory saved for each draft model (#65198)\ne3883b7a7  2026-10-27  [KV Offload] Align KVCR cache recency with request prefixes (#60469)"
+    },
+    {
+     "id": "toolu_01RqiNyDH2P64Fv6YAguC6yh",
+     "name": "search_commits",
+     "content": "No commits match (searched 2637 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01KfiQoUc4ugC1sGAbiaQqut",
+     "name": "show_commit",
+     "args": {
+      "ref": "8cf127736"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 97,
+    "cache_creation_input_tokens": 831,
+    "cache_read_input_tokens": 3947
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01KfiQoUc4ugC1sGAbiaQqut",
+     "name": "show_commit",
+     "content": "commit 8cf127736\nmerged 2026-11-03T00:56:40Z\nauthor Nick Hill\nsubject [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\n\nSigned-off-by: Nick Hill <nickhill123@gmail.com>\nCo-authored-by: Vegetog <110553275+Vegetog@users.noreply.github.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (12):\n  tests/v1/core/test_kv_cache_planning.py\n  tests/v1/engine/test_engine_args.py\n  tests/v1/worker/test_extensible_kv_cache.py\n  tests/v1/worker/test_gpu_worker.py\n  vllm/config/kv_transfer.py\n  vllm/config/vllm.py\n  vllm/utils/extensible_tensor.py\n  vllm/v1/core/kv_cache_planning.py\n  vllm/v1/engine/core.py\n  vllm/v1/worker/extensible_kv_cache.py\n  vllm/v1/worker/gpu/model_runner.py\n  vllm/v1/worker/gpu_worker.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01YbZWkKVNtUKfgwmXL1rLnE",
+     "name": "show_commit",
+     "args": {
+      "ref": "8cf127736",
+      "diff_path": "vllm/v1/core/kv_cache_planning.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 175,
+    "cache_creation_input_tokens": 534,
+    "cache_read_input_tokens": 4778
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01YbZWkKVNtUKfgwmXL1rLnE",
+     "name": "show_commit",
+     "content": "commit 8cf127736\nmerged 2026-11-03T00:56:40Z\nauthor Nick Hill\nsubject [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\n\nSigned-off-by: Nick Hill <nickhill123@gmail.com>\nCo-authored-by: Vegetog <110553275+Vegetog@users.noreply.github.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (12):\n  tests/v1/core/test_kv_cache_planning.py\n  tests/v1/engine/test_engine_args.py\n  tests/v1/worker/test_extensible_kv_cache.py\n  tests/v1/worker/test_gpu_worker.py\n  vllm/config/kv_transfer.py\n  vllm/config/vllm.py\n  vllm/utils/extensible_tensor.py\n  vllm/v1/core/kv_cache_planning.py\n  vllm/v1/engine/core.py\n  vllm/v1/worker/extensible_kv_cache.py\n  vllm/v1/worker/gpu/model_runner.py\n  vllm/v1/worker/gpu_worker.py\n\ndiff of vllm/v1/core/kv_cache_planning.py:\ndiff --git a/vllm/v1/core/kv_cache_planning.py b/vllm/v1/core/kv_cache_planning.py\nindex 4cd30e409..86e101500 100644\n--- a/vllm/v1/core/kv_cache_planning.py\n+++ b/vllm/v1/core/kv_cache_planning.py\n@@ -11,7 +11,6 @@ from typing import TYPE_CHECKING, Any\n \n from vllm.config import SpeculativeConfig, VllmConfig\n from vllm.logger import init_logger\n-from vllm.utils.extensible_tensor import granule_aligned_blocks\n from vllm.utils.math_utils import cdiv, round_up\n from vllm.utils.mem_utils import format_gib\n from vllm.utils.torch_utils import get_dtype_size\n@@ -1775,66 +1774,16 @@ def shrink_kv_cache_configs(\n         kv_cache_config.num_blocks = num_blocks\n \n \n-def granule_aligned_kv_cache_blocks(\n-    num_blocks: int, kv_cache_configs: list[KVCacheConfig], commit_granule: int\n-) -> int:\n-    \"\"\"Round num_blocks down so every worker's KV cache segments (one per\n-    layer or one overall, num_blocks blocks of one tensor's block stride)\n-    span whole commit granules. A KV connector registers each committed\n-    segment for RDMA, which cannot span several physical chunks.\"\"\"\n-    strides = {\n-        tensor.block_stride\n-        for kv_cache_config in kv_cache_configs\n-        for tensor in kv_cache_config.kv_cache_tensors\n-    }\n-    return granule_aligned_blocks(num_blocks, strides, commit_granule)\n-\n-\n-def align_extensible_kv_cache_capacity(\n-    vllm_config: VllmConfig,\n-    kv_cache_configs: list[KVCacheConfig],\n-    scheduler_kv_cache_config: KVCacheConfig,\n-    commit_granule: int,\n-) -> None:\n-    \"\"\"Lower the reserved capacity to a granule-aligned block count, so that\n-    segment offsets (multiples of the capacity) sit on granule boundaries.\"\"\"\n-    num_blocks = granule_aligned_kv_cache_blocks(\n-        scheduler_kv_cache_config.num_blocks, kv_cache_configs, commit_granule\n-    )\n-    if num_blocks >= scheduler_kv_cache_config.num_blocks:\n-        return\n-    for kv_cache_config in kv_cache_configs + [scheduler_kv_cache_config]:\n-        old_num_blocks = kv_cache_config.num_blocks\n-        shrink_kv_cache_configs(vllm_config, [kv_cache_config], num_blocks)\n-        # Unlike the post-warmup shrink, this happens before allocation: the\n-        # placements must describe the smaller reservation. Layer-outermost\n-        # tensors place layers `num_blocks` blocks apart.\n-        kv_cache_config.kv_cache_tensors = [\n-            replace(\n-                tensor,\n-                layer_stride=num_blocks * tensor.block_stride,\n-                offset=tensor.offset // old_num_blocks * num_blocks,\n-            )\n-            if tensor.layer_stride == old_num_blocks * tensor.block_stride\n-            else tensor\n-            for tensor in kv_cache_config.kv_cache_tensors\n-        ]\n-    vllm_config.cache_config.num_gpu_blocks = num_blocks\n-\n-\n def finalize_extensible_kv_cache(\n     vllm_config: VllmConfig,\n     kv_cache_configs: list[KVCacheConfig],\n     scheduler_kv_cache_config: KVCacheConfig,\n     compilation_times: list[\"CompilationTimes\"],\n-    commit_granule: int | None = None,\n ) -> int:\n     \"\"\"Settle the KV cache size from the memory workers measured after warmup.\n \n     Every rank must agree on one block count, so the minimum becomes the\n-    scheduler's num_blocks; the caller commits it on the workers. With\n-    commit_granule (set when a KV connector is configured) the count is\n-    also granule-aligned, see `granule_aligned_kv_cache_blocks`.\n+    scheduler's num_blocks; the caller commits it on the workers.\n     \"\"\"\n     # No measurements: the elastic-EP scale-up path skips warmup. Elastic EP\n     # leaves the extensible KV cache off, so this branch is not reached; it\n@@ -1846,10 +1795,6 @@ def finalize_extensible_kv_cache(\n     )\n     num_blocks = min(block_counts, default=scheduler_kv_cache_config.num_blocks)\n     num_blocks = min(num_blocks, scheduler_kv_cache_config.num_blocks)\n-    if commit_granule is not None:\n-        num_blocks = granule_aligned_kv_cache_blocks(\n-            num_blocks, kv_cache_configs, commit_granule\n-        )\n     shrink_kv_cache_configs(\n         vllm_config, kv_cache_configs + [scheduler_kv_cache_config], num_blocks\n     )\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_016LZFabpCub7h2egZzcGNZs",
+     "name": "submit",
+     "args": {
+      "pr_number": "8cf127736",
+      "confidence": "high",
+      "reason": "The bug is the pre-warmup granule alignment in align_extensible_kv_cache_capacity rounding the reserved block count to 0. PR #65225 (\"Pad extensible KV cache segments instead of rounding the block count\", merged 2026-11-03) removes granule_aligned_kv_cache_blocks and align_extensible_kv_cache_capacity from kv_cache_planning.py and pads segments instead, so the block count is no longer forced to a granule multiple."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 294,
+    "cache_creation_input_tokens": 2424,
+    "cache_read_input_tokens": 5312
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_016LZFabpCub7h2egZzcGNZs",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00149
+}

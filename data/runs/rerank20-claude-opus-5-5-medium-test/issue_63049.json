@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:63049",
+ "answer": {
+  "pr_number": 63054
+ },
+ "raw": "bit. That is exactly the int32 overflow in `offs_m * stride_am` and `offs_m * stride_cm` described in the report. It was merged on 2026-10-30, after the bug was filed.\n\nPR #64614 makes the same kind of change, but in the separate RDNA hybrid W4A16 GEMM, not the kernel named in the report.\n\nPR: 63054",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 4364,
+    "output_tokens": 211
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.02168
+}

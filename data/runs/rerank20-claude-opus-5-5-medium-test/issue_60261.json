@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:60261",
+ "answer": {
+  "pr_number": 60514
+ },
+ "raw": " FlashInfer sampling when nvcc is missing\", 2026-10-27, after the report) fixes this. It makes DeepGEMM selection decline when no CUDA toolkit is present, so block-FP8 models fall back to CUTLASS. PR #60438 handles nvcc being older than 12.9, not nvcc being absent, so it is not the match.\n\nPR: 60514",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 2873,
+    "output_tokens": 147
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.01443
+}

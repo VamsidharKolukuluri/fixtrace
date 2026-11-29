@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:57593",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 63148,
+  "confidence": "high",
+  "reason": "The commit subject \"Share non-streaming chat message assembly with batch derender\" matches what the issue proposes."
+ },
+ "failed": null,
+ "seconds": 3.44,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_0152HXYmf3bBBG9T82QYLEjM",
+     "name": "search_commits",
+     "args": {
+      "query": "share non-streaming chat message assembly derender _parse_and_assemble",
+      "after": "2026-08-19"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 96,
+    "cache_creation_input_tokens": 3604,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0152HXYmf3bBBG9T82QYLEjM",
+     "name": "search_commits",
+     "content": "e879223b5  2026-10-23  [Frontend] Share non-streaming chat message assembly with batch derender (#63148)\nf95913775  2026-10-24  [Bugfix][Frontend] Apply batch tool_choice rules to streamed tool calls (#63345)\n3fb1cd796  2026-10-05  [Frontend] Extract parse and assembly out of batch chat derender (#60073)\n5ea2c7ff1  2026-10-21  [Frontend] Share ChatStreamProcessor between chat streaming and derender (#62706)\n5a92788a1  2026-11-06  [Bugfix] Read generate usage.prompt_tokens in non-streaming derender (#64781)\nb7b20b1b8  2026-10-15  [Bugfix][Frontend] Leave the final stop token out of chat derender text (#61757)\nf4114e068  2026-10-12  [Bugfix][Frontend] Preserve token IDs in chat derender responses (#61065)\neec140387  2026-11-09  [Bugfix] Report reasoning and cached tokens in chat derender usage (#64041)\n027b6f3a2  2026-09-28  [Bugfix][Frontend] Use a fresh parser per choice in non-streaming chat completions (#58939)\n8b47e8b22  2026-09-25  [Perf][Frontend] Defer reasoning usage recounts for non-continuous chat streams (#56067)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Pu5t3c86xPg2JDn6LoU7zR",
+     "name": "submit",
+     "args": {
+      "pr_number": 63148,
+      "confidence": "high",
+      "reason": "The commit subject \"Share non-streaming chat message assembly with batch derender\" matches what the issue proposes."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 175,
+    "cache_creation_input_tokens": 584,
+    "cache_read_input_tokens": 3604
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Pu5t3c86xPg2JDn6LoU7zR",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.0271
+}

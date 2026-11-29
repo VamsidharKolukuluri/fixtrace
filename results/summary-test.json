@@ -1,0 +1,124 @@
+{
+ "split": "test",
+ "n_tasks": 120,
+ "systems": {
+  "bm25": {
+   "n": 120,
+   "accuracy": 0.4583333333333333,
+   "recall@5": 0.7583333333333333,
+   "recall@10": 0.85,
+   "recall@20": 0.9083333333333333,
+   "recall@50": 0.9583333333333334
+  },
+  "claude-haiku-5-5-medium": {
+   "n": 120,
+   "accuracy": 0.9416666666666667,
+   "accuracy_ci": [
+    0.9,
+    0.9833333333333333
+   ],
+   "answered": 119,
+   "precision_when_answered": 0.9495798319327731,
+   "no_submit": 0,
+   "failed": 0,
+   "mean_turns": 3.8916666666666666,
+   "mean_tool_calls": 4.45,
+   "mean_seconds": 6.117249999999999,
+   "cost_usd": 0.16
+  },
+  "claude-opus-5-5-medium": {
+   "n": 120,
+   "accuracy": 0.9583333333333334,
+   "accuracy_ci": [
+    0.9166666666666666,
+    0.9916666666666667
+   ],
+   "answered": 119,
+   "precision_when_answered": 0.9663865546218487,
+   "no_submit": 0,
+   "failed": 0,
+   "mean_turns": 2.9,
+   "mean_tool_calls": 2.25,
+   "mean_seconds": 6.7100833333333325,
+   "cost_usd": 3.82
+  },
+  "rerank20-claude-opus-5-5-medium": {
+   "n": 120,
+   "accuracy": 0.8833333333333333,
+   "accuracy_ci": [
+    0.825,
+    0.9416666666666667
+   ],
+   "answered": 113,
+   "precision_when_answered": 0.9380530973451328,
+   "no_submit": 0,
+   "failed": 0,
+   "mean_turns": 1.0,
+   "mean_tool_calls": 0.0,
+   "mean_seconds": 0.0,
+   "cost_usd": 2.46
+  }
+ },
+ "paired": {
+  "bm25 - claude-haiku-5-5-medium": {
+   "n": 120,
+   "diff": -0.48333333333333334,
+   "ci": [
+    -0.575,
+    -0.39166666666666666
+   ],
+   "a_only": 1,
+   "b_only": 59
+  },
+  "bm25 - claude-opus-5-5-medium": {
+   "n": 120,
+   "diff": -0.5,
+   "ci": [
+    -0.5916666666666667,
+    -0.4083333333333333
+   ],
+   "a_only": 2,
+   "b_only": 62
+  },
+  "bm25 - rerank20-claude-opus-5-5-medium": {
+   "n": 120,
+   "diff": -0.425,
+   "ci": [
+    -0.5166666666666667,
+    -0.3333333333333333
+   ],
+   "a_only": 1,
+   "b_only": 52
+  },
+  "claude-haiku-5-5-medium - claude-opus-5-5-medium": {
+   "n": 120,
+   "diff": -0.016666666666666666,
+   "ci": [
+    -0.058333333333333334,
+    0.025
+   ],
+   "a_only": 2,
+   "b_only": 4
+  },
+  "claude-haiku-5-5-medium - rerank20-claude-opus-5-5-medium": {
+   "n": 120,
+   "diff": 0.058333333333333334,
+   "ci": [
+    0.0,
+    0.11666666666666667
+   ],
+   "a_only": 10,
+   "b_only": 3
+  },
+  "claude-opus-5-5-medium - rerank20-claude-opus-5-5-medium": {
+   "n": 120,
+   "diff": 0.075,
+   "ci": [
+    0.016666666666666666,
+    0.13333333333333333
+   ],
+   "a_only": 11,
+   "b_only": 2
+  }
+ }
+}

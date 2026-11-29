@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:64758",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 64759,
+  "confidence": "high",
+  "reason": "The fix is commit 3b6eeb060, \"[Bugfix][Kimi-K3] Pin FlashKDA and FlashMLA with NaN fixes\" (#64759), merged 2026-11-02, three days after the report. Its subject names both kernels the report blames for the NaN problem. I did not open the commit to check its files or diff."
+ },
+ "failed": null,
+ "seconds": 4.47,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01GiHTs8RJRvLN49aTgmvSHs",
+     "name": "search_commits",
+     "args": {
+      "query": "FlashKDA NaN leak varlen tail",
+      "after": "2026-09-30"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 89,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4563
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01GiHTs8RJRvLN49aTgmvSHs",
+     "name": "search_commits",
+     "content": "3b6eeb060  2026-11-02  [Bugfix][Kimi-K3] Pin FlashKDA and FlashMLA with NaN fixes (#64759)\n3dc6def36  2026-10-16  [Attention][Spec Decode] Enable varlen Mamba2 decode for adaptive verification (#53036)\n602811546  2026-10-31  [Perf][GLM-5.3-Flash] Update FlashKDA pin, consume row-strided QKV directly (#61614)\n523d74e2a  2026-10-16  [Bugfix][LoRA] Fix garbage/NaN lora_expand output on SM90 with fp32 i\u2026 (#61906)\n18751bc6a  2026-10-08  [ROCm][CI] Add coverage for AiterExperts token padding: inf/nan garbage rows (#59334)\n893d65b0a  2026-11-03  [Bugfix][Step5] Size the KV block to the CSA tail ring (#65153)\n24324ef0f  2026-10-25  [CI] Fix the Qwen2 embed memory leak and HfRunner no-cache logprobs (#63537)\na487973b6  2026-11-02  [ROCm][CI] Fix Muse Spark RoPE cache leak between tests (#65140)\n0f0172d90  2026-11-05  [Bugfix][Parser] DeepSeek V4.1: don't leak a `<\uff5cDSML\uff5c tool_calls>` opener into content (#62517)\n783380af3  2026-10-16  [Bugfix] Fix NaN output of the Mamba2 chunk scan kernel on sm90 (#61718)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01TprvGqy43CeYta7TtvNSXm",
+     "name": "submit",
+     "args": {
+      "pr_number": 64759,
+      "confidence": "high",
+      "reason": "The fix is commit 3b6eeb060, \"[Bugfix][Kimi-K3] Pin FlashKDA and FlashMLA with NaN fixes\" (#64759), merged 2026-11-02, three days after the report. Its subject names both kernels the report blames for the NaN problem. I did not open the commit to check its files or diff."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 206,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 5210
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01TprvGqy43CeYta7TtvNSXm",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00788
+}

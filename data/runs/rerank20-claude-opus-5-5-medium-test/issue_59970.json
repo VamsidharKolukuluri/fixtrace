@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:59970",
+ "answer": {
+  "pr_number": 60229
+ },
+ "raw": " separates prefill and decode capture sizes but doesn't keep mixed batches out of FULL graphs.\n- #63819 and #61509 deal with warmup and memory accounting.\n- The rest are docs, rotary-cache, KV-layout or performance changes.\n\nIf #60229 does not touch that builder file, the answer would be `PR: none`.",
+ "gold_in_candidates": false,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 4773,
+    "output_tokens": 953
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.03815
+}

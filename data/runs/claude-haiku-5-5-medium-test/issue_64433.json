@@ -1,0 +1,406 @@
+{
+ "task_id": "issue:64433",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 64471,
+  "confidence": "low",
+  "reason": "PR #64471 (\"[Bugfix][Rust Frontend] Accept empty message content like the Python frontend\") directly addresses the second half of the report, the Rust 400 \"message content cannot be empty\" on empty user content. I did not find a merged PR that fixes the first half, Rust dropping request tools for tool_choice \"none\". The closest candidate, #62741, added the --exclude-tools-when-tool-choice-none path with the flag defaulting to false, so it does not explain the report. The submission covers only the empty-content part of the report."
+ },
+ "failed": null,
+ "seconds": 21.46,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01VTVBu916hfwwc1csWqSE4H",
+     "name": "search_commits",
+     "args": {
+      "query": "exclude tools when tool_choice none",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01XyGrUNKV9aY23NjhPVUgL5",
+     "name": "search_commits",
+     "args": {
+      "query": "render empty message content validation",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 182,
+    "cache_creation_input_tokens": 2533,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01VTVBu916hfwwc1csWqSE4H",
+     "name": "search_commits",
+     "content": "caec40bce  2026-11-04  [Rust Frontend] Drop tool calls under tool_choice=none for split tool parsers (#65377)\nfc9b7e654  2026-10-21  [XPU][Test] Relax streaming/non-streaming equality in mistral tool_choice=none test (#62638)\n6ae1051bd  2026-10-21  [Rust Frontend] Support --exclude-tools-when-tool-choice-none (#62741)\n57988c08c  2026-11-10  [Doc] Named and required tool_choice need a tool parser (#64663)\n5c5f1263f  2026-11-09  [Bugfix][Frontend] Normalize Chat Completions tools and tool_choice validation (#65744)\n83c9a547b  2026-10-18  [CI][Release] Fix release wheel builds: stop excluding tracked recipes/ from Docker context (#62221)\nf95913775  2026-10-24  [Bugfix][Frontend] Apply batch tool_choice rules to streamed tool calls (#63345)\nfdfc171a7  2026-10-08  [Bugfix][ToolParser] Stream every tool call when one delta completes several (#60354)\n6ad2e06c4  2026-10-06  fix: exclude flashinfer-jit-cache from wheel install_requires (#60052)\nd6fe5dca6  2026-10-07  [Bugfix][Parser] Emit buffered post-reasoning text when no tool parser is configured (#58911)"
+    },
+    {
+     "id": "toolu_01XyGrUNKV9aY23NjhPVUgL5",
+     "name": "search_commits",
+     "content": "d656b8fa5  2026-11-04  [Bugfix][Rust Frontend] Accept empty message content like the Python frontend (#64471)\n1b99dc5e8  2026-10-23  [Rust Frontend] Render empty tool call arguments as an empty object like Python (#63314)\n29e0386eb  2026-11-05  [Rust Frontend] Accept refusal content parts in assistant messages (#65621)\nc5422f4c4  2026-10-13  [Test][Renderer] Cover the reasoning -> reasoning_content mirror in chat message parsing (#56129)\n60a7d568f  2026-10-23  [Feature] [Frontend] [Reasoning] Support Prompt Embeds inputs for reasoning traces (#62765)\n3c8245b73  2026-10-19  [Bugfix][Frontend] Align DeepSeek V4.1 images with rendered content (#60792)\n971378f46  2026-10-29  [Bugfix][Frontend] Probe non-jinja renderers for inline system message support (Anthropic API) (#63594)\n28c57456d  2026-10-01  [Bugfix][Frontend] Accept Anthropic tool_addition and tool_removal content blocks (#57693)\n68098c7c4  2026-10-20  [Rust Frontend] Accept empty stream_options without streaming (#62643)\nace90aeb2  2026-10-27  [Rust Frontend] Separate DeepSeek V4 content blocks like deepseek-recipe (#63762)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Jh4y4rEQ4XkmrJQ1CYBHvW",
+     "name": "search_commits",
+     "args": {
+      "query": "Rust Frontend tools dropped tool_choice none render prompt",
+      "limit": 10,
+      "after": "2026-10-28"
+     }
+    },
+    {
+     "id": "toolu_01QukCytAmsLACKXs3y3QDjj",
+     "name": "show_commit",
+     "args": {
+      "ref": "d656b8fa5"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 302,
+    "cache_creation_input_tokens": 1255,
+    "cache_read_input_tokens": 2533
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Jh4y4rEQ4XkmrJQ1CYBHvW",
+     "name": "search_commits",
+     "content": "caec40bce  2026-11-04  [Rust Frontend] Drop tool calls under tool_choice=none for split tool parsers (#65377)\n5c5f1263f  2026-11-09  [Bugfix][Frontend] Normalize Chat Completions tools and tool_choice validation (#65744)\n537d919f5  2026-11-04  [Rust Frontend] Coerce replayed tool-call arguments that are not an object (#65371)\n57988c08c  2026-11-10  [Doc] Named and required tool_choice need a tool parser (#64663)\n76a0ccc20  2026-11-05  [Rust Frontend] Pass assistant and tool content parts to HF templates like Python (#65623)\n9ee62c8c1  2026-11-09  [Rust Frontend] Support tool_reference content parts (#66106)\ndb9277766  2026-11-04  [Rust Frontend] Drop incomplete tool-call markup at the end of output like Python (#65375)\n0ee57d457  2026-11-09  [Bugfix][Frontend] Render messages for return_prompt_text with reused prompt token ids (#66403)\nd8a794579  2026-10-30  [Rust Frontend] Report prompt logprobs on streamed completions echo like Python (#64220)\na70e48deb  2026-10-30  [Rust Frontend] Reject chat templates for native renderers (#64274)"
+    },
+    {
+     "id": "toolu_01QukCytAmsLACKXs3y3QDjj",
+     "name": "show_commit",
+     "content": "commit d656b8fa5\nmerged 2026-11-04T22:00:51+08:00\nauthor my-git9\nsubject [Bugfix][Rust Frontend] Accept empty message content like the Python frontend (#64471)\n\nSigned-off-by: xin.li <xin.li@daocloud.io>\nCo-authored-by: Trae Agent <noreply@trae.ai>\nCo-authored-by: vllm-agent <claw@inferact.ai>\nCo-authored-by: Bugen Zhao <i@bugenzhao.com>\n\nfiles changed (2):\n  rust/src/server/src/routes/openai/utils/types.rs\n  rust/src/server/src/routes/tests.rs"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01C23T26cyjVeApAjPBuvdKT",
+     "name": "show_commit",
+     "args": {
+      "ref": "5c5f1263f"
+     }
+    },
+    {
+     "id": "toolu_01SnZcJCRrvRKEq3gGW2MsB9",
+     "name": "show_commit",
+     "args": {
+      "ref": "6ae1051bd"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 228,
+    "cache_creation_input_tokens": 1058,
+    "cache_read_input_tokens": 3788
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01C23T26cyjVeApAjPBuvdKT",
+     "name": "show_commit",
+     "content": "commit 5c5f1263f\nmerged 2026-11-09T17:21:29-05:00\nauthor yzong-rh\nsubject [Bugfix][Frontend] Normalize Chat Completions tools and tool_choice validation (#65744)\n\nSigned-off-by: Yifan Zong <yzong@redhat.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (3):\n  tests/entrypoints/scale_out/derender/test_derender.py\n  tests/tool_use/test_chat_completion_request_validations.py\n  vllm/entrypoints/openai/chat_completion/protocol.py"
+    },
+    {
+     "id": "toolu_01SnZcJCRrvRKEq3gGW2MsB9",
+     "name": "show_commit",
+     "content": "commit 6ae1051bd\nmerged 2026-10-21T17:37:10+08:00\nauthor Woosuk Kwon\nsubject [Rust Frontend] Support --exclude-tools-when-tool-choice-none (#62741)\n\nSigned-off-by: Woosuk Kwon <woosuk@inferact.ai>\nSigned-off-by: Bugen Zhao <i@bugenzhao.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: Bugen Zhao <i@bugenzhao.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (18):\n  rust/src/chat/src/lib.rs\n  rust/src/chat/src/output/default/mod.rs\n  rust/src/chat/src/output/harmony/mod.rs\n  rust/src/chat/src/output/structured.rs\n  rust/src/chat/src/renderer/deepseek.rs\n  rust/src/chat/src/renderer/deepseek_v32/encoding.rs\n  rust/src/chat/src/renderer/harmony/mod.rs\n  rust/src/chat/src/renderer/hf/mod.rs\n  rust/src/chat/src/renderer/inkling/mod.rs\n  rust/src/chat/src/request.rs\n  rust/src/chat/tests/chat.rs\n  rust/src/cmd/src/cli.rs\n  rust/src/cmd/src/cli/tests.rs\n  rust/src/cmd/src/cli/unsupported.rs\n  rust/src/server/examples/external_engine_openai_qwen.rs\n  rust/src/server/src/config.rs\n  rust/src/server/src/lib.rs\n  rust/src/server/src/render.rs"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Nwdab5Fih5qjL4QuUHVp5c",
+     "name": "search_commits",
+     "args": {
+      "query": "exclude-tools-when-tool-choice-none default Rust render tools tool_choice none keep tools",
+      "limit": 10,
+      "after": "2026-10-28"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 182,
+    "cache_creation_input_tokens": 1105,
+    "cache_read_input_tokens": 4846
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Nwdab5Fih5qjL4QuUHVp5c",
+     "name": "search_commits",
+     "content": "caec40bce  2026-11-04  [Rust Frontend] Drop tool calls under tool_choice=none for split tool parsers (#65377)\nd8a13402f  2026-11-03  [Bugfix] Keep default max_tokens in rendered sampling_params (#65389)\n57988c08c  2026-11-10  [Doc] Named and required tool_choice need a tool parser (#64663)\ne3bf8105a  2026-11-05  [Rust Frontend] Keep whitespace in HY tool-call argument names (#65851)\n52bc0c150  2026-11-05  [Rust Frontend] Keep developer messages in place for templates without the role (#65294)\n8afb5e9ff  2026-11-10  [Bugfix][Frontend] Keep is_embed when round-tripping rendered placeholders (#54548)\n537d919f5  2026-11-04  [Rust Frontend] Coerce replayed tool-call arguments that are not an object (#65371)\n5c5f1263f  2026-11-09  [Bugfix][Frontend] Normalize Chat Completions tools and tool_choice validation (#65744)\nf60edccd0  2026-10-28  [Bugfix] Omit null `annotations` and `usage.prompt_tokens_details` in chat completions (#64177)\n9ee62c8c1  2026-11-09  [Rust Frontend] Support tool_reference content parts (#66106)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_011pf3HGMF1YQM7JND4svfaD",
+     "name": "show_commit",
+     "args": {
+      "ref": "caec40bce"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 83,
+    "cache_creation_input_tokens": 662,
+    "cache_read_input_tokens": 5951
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011pf3HGMF1YQM7JND4svfaD",
+     "name": "show_commit",
+     "content": "commit caec40bce\nmerged 2026-11-04T11:58:21+08:00\nauthor Bugen Zhao\nsubject [Rust Frontend] Drop tool calls under tool_choice=none for split tool parsers (#65377)\n\nSigned-off-by: Bugen Zhao <i@bugenzhao.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (1):\n  rust/src/chat/src/output/default/mod.rs"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01FVEcHvnxvYNn5BgNCTbzrS",
+     "name": "search_commits",
+     "args": {
+      "query": "tool_choice none tools prompt rendering exclude",
+      "path": "rust/src/chat",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01NxncZpQBenFhR3M6wmdund",
+     "name": "file_history",
+     "args": {
+      "path": "rust/src/chat/src/request.rs",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 255,
+    "cache_creation_input_tokens": 279,
+    "cache_read_input_tokens": 6613
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01FVEcHvnxvYNn5BgNCTbzrS",
+     "name": "search_commits",
+     "content": "caec40bce  2026-11-04  [Rust Frontend] Drop tool calls under tool_choice=none for split tool parsers (#65377)\n6ae1051bd  2026-10-21  [Rust Frontend] Support --exclude-tools-when-tool-choice-none (#62741)\n537d919f5  2026-11-04  [Rust Frontend] Coerce replayed tool-call arguments that are not an object (#65371)\n8fa5ae844  2026-10-15  [Frontend] Let an unset `--tool-strict-level` fall back to the tool parser's default (#61328)\n76a0ccc20  2026-11-05  [Rust Frontend] Pass assistant and tool content parts to HF templates like Python (#65623)\n9ee62c8c1  2026-11-09  [Rust Frontend] Support tool_reference content parts (#66106)\n6bbad6acd  2026-10-06  [Rust Frontend] Pass tool defer_loading through to chat templates (#60203)\n76f5e4701  2026-11-05  [Rust Frontend] Choose chat content format by probing the template (#65293)\n153a17166  2026-10-16  [Frontend] Add the Beam reasoning and tool parsers (#62052)\ne0ca7d9cc  2026-10-21  [Rust Frontend] Report prompts over max_model_len like Python (#62824)"
+    },
+    {
+     "id": "toolu_01NxncZpQBenFhR3M6wmdund",
+     "name": "file_history",
+     "content": "9ee62c8c1  2026-11-09  [Rust Frontend] Support tool_reference content parts (#66106)\n52bc0c150  2026-11-05  [Rust Frontend] Keep developer messages in place for templates without the role (#65294)\n6de8c7ba5  2026-10-30  [Rust Frontend] Support return_prompt_text (#64526)\n6ae1051bd  2026-10-21  [Rust Frontend] Support --exclude-tools-when-tool-choice-none (#62741)\n29a26e5b0  2026-10-20  [Rust Frontend] Support --trust-request-chat-template (#62673)\n6bbad6acd  2026-10-06  [Rust Frontend] Pass tool defer_loading through to chat templates (#60203)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01QSUnhYcchxqxCE2hv21ZH6",
+     "name": "search_commits",
+     "args": {
+      "query": "Rust Frontend tool_choice none default tools kept like Python",
+      "limit": 10,
+      "after": "2026-10-29"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 366,
+    "cache_creation_input_tokens": 1035,
+    "cache_read_input_tokens": 6892
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01QSUnhYcchxqxCE2hv21ZH6",
+     "name": "search_commits",
+     "content": "caec40bce  2026-11-04  [Rust Frontend] Drop tool calls under tool_choice=none for split tool parsers (#65377)\n76a0ccc20  2026-11-05  [Rust Frontend] Pass assistant and tool content parts to HF templates like Python (#65623)\nd656b8fa5  2026-11-04  [Bugfix][Rust Frontend] Accept empty message content like the Python frontend (#64471)\n5611db596  2026-11-04  [Bugfix][Rust Frontend] Accept assistant turns without content like Python (#64492)\nd8a794579  2026-10-30  [Rust Frontend] Report prompt logprobs on streamed completions echo like Python (#64220)\ne517bc134  2026-11-04  [Rust Frontend] Omit unset usage prompt_tokens_details and message annotations like Python (#65374)\n2b313cd97  2026-10-30  [Rust Frontend] Export UMBP connector transfer metrics like Python (#64512)\ndb9277766  2026-11-04  [Rust Frontend] Drop incomplete tool-call markup at the end of output like Python (#65375)\n22a25cfac  2026-11-05  [Rust Frontend] Export vllm:cache_config_info like Python (#65635)\n85a4d15d6  2026-11-05  [Rust Frontend] Accept an empty tools array like OpenAI (#65854)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01SzutjJGLNj6qSP9tKjVbC3",
+     "name": "show_commit",
+     "args": {
+      "ref": "6ae1051bd",
+      "diff_path": "rust/src/chat/src/request.rs"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 155,
+    "cache_creation_input_tokens": 849,
+    "cache_read_input_tokens": 7927
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01SzutjJGLNj6qSP9tKjVbC3",
+     "name": "show_commit",
+     "content": "commit 6ae1051bd\nmerged 2026-10-21T17:37:10+08:00\nauthor Woosuk Kwon\nsubject [Rust Frontend] Support --exclude-tools-when-tool-choice-none (#62741)\n\nSigned-off-by: Woosuk Kwon <woosuk@inferact.ai>\nSigned-off-by: Bugen Zhao <i@bugenzhao.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: Bugen Zhao <i@bugenzhao.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (18):\n  rust/src/chat/src/lib.rs\n  rust/src/chat/src/output/default/mod.rs\n  rust/src/chat/src/output/harmony/mod.rs\n  rust/src/chat/src/output/structured.rs\n  rust/src/chat/src/renderer/deepseek.rs\n  rust/src/chat/src/renderer/deepseek_v32/encoding.rs\n  rust/src/chat/src/renderer/harmony/mod.rs\n  rust/src/chat/src/renderer/hf/mod.rs\n  rust/src/chat/src/renderer/inkling/mod.rs\n  rust/src/chat/src/request.rs\n  rust/src/chat/tests/chat.rs\n  rust/src/cmd/src/cli.rs\n  rust/src/cmd/src/cli/tests.rs\n  rust/src/cmd/src/cli/unsupported.rs\n  rust/src/server/examples/external_engine_openai_qwen.rs\n  rust/src/server/src/config.rs\n  rust/src/server/src/lib.rs\n  rust/src/server/src/render.rs\n\ndiff of rust/src/chat/src/request.rs:\ndiff --git a/rust/src/chat/src/request.rs b/rust/src/chat/src/request.rs\nindex d9a0ec4ec..2c54bdd93 100644\n--- a/rust/src/chat/src/request.rs\n+++ b/rust/src/chat/src/request.rs\n@@ -542,6 +542,17 @@ impl ResolvedToolContext {\n     pub fn parsing_enabled(&self) -> bool {\n         !matches!(self.tool_choice, ChatToolChoice::None) && !self.effective_tools.is_empty()\n     }\n+\n+    /// Drop request-level tools when `tool_choice` is `none`, so they are not\n+    /// rendered into the prompt. Message-scoped tools stay, as they are part of\n+    /// the chat history.\n+    pub(crate) fn exclude_initial_tools_if_none(&mut self) {\n+        if matches!(self.tool_choice, ChatToolChoice::None) {\n+            // `new` places request-level tools first in `effective_tools`.\n+            self.effective_tools.drain(..self.initial_tools.len());\n+            self.initial_tools.clear();\n+        }\n+    }\n }\n \n impl Default for ResolvedToolContext {\n@@ -681,6 +692,22 @@ impl ChatRequest {\n         self.tool_context.parsing_enabled()\n     }\n \n+    /// Return how many parsed tool calls may be surfaced, or `None` for no\n+    /// limit.\n+    ///\n+    /// With tool parsing off (e.g. `tool_choice=none`), calls a parser still\n+    /// recognizes are dropped rather than surfaced, matching Python's parser\n+    /// engine.\n+    pub(crate) fn max_tool_calls(&self) -> Option<usize> {\n+        if !self.tool_parsing_enabled() {\n+            Some(0)\n+        } else if !self.parallel_tool_calls() {\n+            Some(1)\n+        } else {\n+            None\n+        }\n+    }\n+\n     pub(crate) fn parse_template_bool(&self, key: &str) -> Result<Option<bool>> {\n         match self.chat_options.template_kwargs.get(key) {\n             None => Ok(None),\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_012txJpkTyKVTZHvHPJgTyWC",
+     "name": "search_commits",
+     "args": {
+      "query": "exclude_initial_tools tool_choice none",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01Hpv9PHgSfCTCTArVyukHFs",
+     "name": "search_commits",
+     "args": {
+      "query": "exclude-tools-when-tool-choice-none",
+      "limit": 10,
+      "after": "2026-10-22"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 329,
+    "cache_creation_input_tokens": 1538,
+    "cache_read_input_tokens": 8776
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_012txJpkTyKVTZHvHPJgTyWC",
+     "name": "search_commits",
+     "content": "caec40bce  2026-11-04  [Rust Frontend] Drop tool calls under tool_choice=none for split tool parsers (#65377)\nfc9b7e654  2026-10-21  [XPU][Test] Relax streaming/non-streaming equality in mistral tool_choice=none test (#62638)\n57988c08c  2026-11-10  [Doc] Named and required tool_choice need a tool parser (#64663)\n5c5f1263f  2026-11-09  [Bugfix][Frontend] Normalize Chat Completions tools and tool_choice validation (#65744)\nbacbbe187  2026-10-09  [Bugfix][NIXL] Guard record_transfer against None telemetry (#57734)\naa0c433a3  2026-10-14  [Frontend] Accept `--reasoning-parser none` as the unset default (#61525)\nf95913775  2026-10-24  [Bugfix][Frontend] Apply batch tool_choice rules to streamed tool calls (#63345)\n8082b62f3  2026-10-13  [Mooncake] Allow Mamba cache mode `none` for capacity-only workers (#60712)\nf60edccd0  2026-10-28  [Bugfix] Omit null `annotations` and `usage.prompt_tokens_details` in chat completions (#64177)\n6ae1051bd  2026-10-21  [Rust Frontend] Support --exclude-tools-when-tool-choice-none (#62741)"
+    },
+    {
+     "id": "toolu_01Hpv9PHgSfCTCTArVyukHFs",
+     "name": "search_commits",
+     "content": "caec40bce  2026-11-04  [Rust Frontend] Drop tool calls under tool_choice=none for split tool parsers (#65377)\na0544b13f  2026-10-23  [Docs][Mistral] Note that required and named tool choice may not produce a call (#63178)\nf60edccd0  2026-10-28  [Bugfix] Omit null `annotations` and `usage.prompt_tokens_details` in chat completions (#64177)\ncb95d994f  2026-11-05  [Perf][ToolParser] Scan required-tool streaming deltas incrementally (#60882)\n8321d1119  2026-10-28  [CI] Exclude nvidia-cuda-cccl from the ROCm test lockfile (#64302)\n000a53c27  2026-11-09  [Bugfix][Qwen4Exp] Exclude the HC padding shard from the loaded-shard check (#66461)\n71294c2e9  2026-10-26  [Bugfix][KV Offload][P2P] Exclude rc_gda lanes from the P2P NIXL agent (#63498)\n3f4527305  2026-10-26  [Bugfix][Tool Parser] Anchor Jamba streamed tool arguments to what was sent (#55669)\n44302539f  2026-10-23  [Bugfix][Tool Parser] Preserve large integer tool arguments (#55743)\n6d0189348  2026-10-30  [ROCm][Bugfix] Skip AITER tuned GEMM when M*N >= 2^31 on gfx950 (#64567)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01DZ3wcM6hid7pSWr5oYBx9r",
+     "name": "search_commits",
+     "args": {
+      "query": "exclude tools tool_choice none flag",
+      "path": "rust/src/cmd",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 331,
+    "cache_creation_input_tokens": 1402,
+    "cache_read_input_tokens": 10314
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01DZ3wcM6hid7pSWr5oYBx9r",
+     "name": "search_commits",
+     "content": "6ae1051bd  2026-10-21  [Rust Frontend] Support --exclude-tools-when-tool-choice-none (#62741)\n552868555  2026-10-20  [Rust Frontend] Make unhandled `vllm serve` frontend flags explicit (#62431)\nea8052b0f  2026-11-04  [Rust Frontend] Accept Python underscore and dotted flag forms under vllm-rs serve (#65370)\n8fa5ae844  2026-10-15  [Frontend] Let an unset `--tool-strict-level` fall back to the tool parser's default (#61328)\n5caabdbb6  2026-10-19  [Frontend] Consolidate startup utils. (#62390)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Pgcghn6XkxtXTLh21uBQZM",
+     "name": "show_commit",
+     "args": {
+      "ref": "6ae1051bd",
+      "diff_path": "rust/src/server/src/render.rs"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 182,
+    "cache_creation_input_tokens": 576,
+    "cache_read_input_tokens": 11716
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Pgcghn6XkxtXTLh21uBQZM",
+     "name": "show_commit",
+     "content": "commit 6ae1051bd\nmerged 2026-10-21T17:37:10+08:00\nauthor Woosuk Kwon\nsubject [Rust Frontend] Support --exclude-tools-when-tool-choice-none (#62741)\n\nSigned-off-by: Woosuk Kwon <woosuk@inferact.ai>\nSigned-off-by: Bugen Zhao <i@bugenzhao.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: Bugen Zhao <i@bugenzhao.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (18):\n  rust/src/chat/src/lib.rs\n  rust/src/chat/src/output/default/mod.rs\n  rust/src/chat/src/output/harmony/mod.rs\n  rust/src/chat/src/output/structured.rs\n  rust/src/chat/src/renderer/deepseek.rs\n  rust/src/chat/src/renderer/deepseek_v32/encoding.rs\n  rust/src/chat/src/renderer/harmony/mod.rs\n  rust/src/chat/src/renderer/hf/mod.rs\n  rust/src/chat/src/renderer/inkling/mod.rs\n  rust/src/chat/src/request.rs\n  rust/src/chat/tests/chat.rs\n  rust/src/cmd/src/cli.rs\n  rust/src/cmd/src/cli/tests.rs\n  rust/src/cmd/src/cli/unsupported.rs\n  rust/src/server/examples/external_engine_openai_qwen.rs\n  rust/src/server/src/config.rs\n  rust/src/server/src/lib.rs\n  rust/src/server/src/render.rs\n\ndiff of rust/src/server/src/render.rs:\ndiff --git a/rust/src/server/src/render.rs b/rust/src/server/src/render.rs\nindex 2d311d154..3aefcafb2 100644\n--- a/rust/src/server/src/render.rs\n+++ b/rust/src/server/src/render.rs\n@@ -37,6 +37,7 @@ pub struct RenderConfig {\n     pub chat_template: Option<String>,\n     pub default_chat_template_kwargs: HashMap<String, Value>,\n     pub trust_request_chat_template: bool,\n+    pub exclude_tools_when_tool_choice_none: bool,\n     pub chat_template_content_format: ChatTemplateContentFormatOption,\n     pub max_model_len: Option<u32>,\n     pub max_logprobs: Option<i32>,\n@@ -96,7 +97,8 @@ async fn build_state(config: &RenderConfig) -> Result<Arc<RenderState>> {\n             config.tool_call_parser.clone(),\n             config.reasoning_parser.clone(),\n         )\n-        .with_tool_strict_level(config.tool_strict_level);\n+        .with_tool_strict_level(config.tool_strict_level)\n+        .with_exclude_tools_when_tool_choice_none(config.exclude_tools_when_tool_choice_none);\n     Ok(Arc::new(RenderState {\n         model: config.model.clone(),\n         served_model_names,\n@@ -172,6 +174,7 @@ mod tests {\n                 chat_template: None,\n                 default_chat_template_kwargs: HashMap::new(),\n                 trust_request_chat_template: false,\n+                exclude_tools_when_tool_choice_none: false,\n                 chat_template_content_format: ChatTemplateContentFormatOption::Auto,\n                 max_model_len: Some(128),\n                 max_logprobs: None,\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01QipU2BpzkuKEdLftcZxkQS",
+     "name": "submit",
+     "args": {
+      "pr_number": 64471,
+      "confidence": "low",
+      "reason": "PR #64471 (\"[Bugfix][Rust Frontend] Accept empty message content like the Python frontend\") directly addresses the second half of the report, the Rust 400 \"message content cannot be empty\" on empty user content. I did not find a merged PR that fixes the first half, Rust dropping request tools for tool_choice \"none\". The closest candidate, #62741, added the --exclude-tools-when-tool-choice-none path with the flag defaulting to false, so it does not explain the report. The submission covers only the empty-content part of the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 436,
+    "cache_creation_input_tokens": 1461,
+    "cache_read_input_tokens": 12292
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01QipU2BpzkuKEdLftcZxkQS",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00405
+}

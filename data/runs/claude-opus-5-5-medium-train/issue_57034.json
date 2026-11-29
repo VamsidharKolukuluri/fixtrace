@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:57034",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 58149,
+  "confidence": "high",
+  "reason": "Commit 'Read ModelState max_model_len from model config' modifies model_states/interface.py, fixing exactly the stale cached max_model_len in ModelState after auto-fit."
+ },
+ "failed": null,
+ "seconds": 6.34,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_0118Tvu14iNoRC1boRp64Ko3",
+     "name": "search_commits",
+     "args": {
+      "query": "update_max_model_len model_state stale max_model_len",
+      "after": "2026-08-15"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 90,
+    "cache_creation_input_tokens": 3687,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0118Tvu14iNoRC1boRp64Ko3",
+     "name": "search_commits",
+     "content": "fd7701142  2026-11-06  [Bugfix][Frontend] Count prompts over max_model_len in Anthropic count_tokens (#65697)\n71a239284  2026-09-22  [Bugfix][V1] Read ModelState max_model_len from model config (#58149)\n76c0c6530  2026-08-27  [Bugfix][Scheduler] Don't pad spec decode up to `max_model_len` (#53962)\n92e379001  2026-10-20  [Rust Frontend] Cap request token histogram buckets at max_model_len (#62644)\n2b08392a5  2026-10-27  [Bugfix][Spec Decode] Apply the draft max_model_len limit before model config hooks (#63853)\n97a82d3c9  2026-10-20  [Rust Frontend] Truncate prompts against max_model_len like Python (#62642)\ne0ca7d9cc  2026-10-21  [Rust Frontend] Report prompts over max_model_len like Python (#62824)\nb1c66e554  2026-10-23  [ROCm][Model] Muse Spark: share one RoPE cache sized by max_model_len (#62757)\n2186b89a9  2026-10-09  [Bugfix][Model] Voxtral realtime: fix boot OOM and engine crash at max_model_len (#45022)\n89faadf7a  2026-10-23  [MRV2] Remove stale experimental README (#63370)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01FyT3QmDaR7iYC4b45TS6yg",
+     "name": "show_commit",
+     "args": {
+      "ref": "71a239284"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 52,
+    "cache_creation_input_tokens": 575,
+    "cache_read_input_tokens": 3687
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01FyT3QmDaR7iYC4b45TS6yg",
+     "name": "show_commit",
+     "content": "commit 71a239284\nmerged 2026-09-22T19:45:04Z\nauthor hcl\nsubject [Bugfix][V1] Read ModelState max_model_len from model config (#58149)\n\nSigned-off-by: Chenglun Hu <chenglunhu@gmail.com>\nSigned-off-by: mgoin <mgoin64@gmail.com>\nCo-authored-by: mgoin <mgoin64@gmail.com>\n\nfiles changed (2):\n  tests/v1/worker/test_mamba_hybrid_model_state.py\n  vllm/v1/worker/gpu/model_states/interface.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01S58uvNdyv6HQg2iWa7s6yh",
+     "name": "submit",
+     "args": {
+      "pr_number": 58149,
+      "confidence": "high",
+      "reason": "Commit 'Read ModelState max_model_len from model config' modifies model_states/interface.py, fixing exactly the stale cached max_model_len in ModelState after auto-fit."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 392,
+    "cache_creation_input_tokens": 260,
+    "cache_read_input_tokens": 4262
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01S58uvNdyv6HQg2iWa7s6yh",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03491
+}

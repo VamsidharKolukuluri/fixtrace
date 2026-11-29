@@ -1,0 +1,364 @@
+{
+ "task_id": "issue:54906",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 58784,
+  "confidence": "low",
+  "reason": "Low-confidence guess: a Model Runner V2 spec-decode bug fix in the rejection sampler, merged after the report. Its diff was not checked, and no commit found explicitly fixes thinking_token_budget under MTP; the budget code only got a refactor (#56497)."
+ },
+ "failed": null,
+ "seconds": 30.1,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_016BYTZnSXKq7qc67fyHJa1H",
+     "name": "search_commits",
+     "args": {
+      "query": "thinking token budget spec decode model runner v2",
+      "after": "2026-08-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 88,
+    "cache_creation_input_tokens": 3709,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_016BYTZnSXKq7qc67fyHJa1H",
+     "name": "search_commits",
+     "content": "72c0d6765  2026-08-07  [Feat] Support thinking_token_budget in Model Runner V2 (#46727)\nc9fce07da  2026-11-06  [MRV2][Spec Decode] Fix mixed draft-model warmup token budget (#65270)\n27930df9c  2026-08-06  [Model Runner V2] Fix -1 placeholder draft token ids in rejection sam\u2026 (#50939)\nc94cdd0ae  2026-08-15  [Bugfix][Sampling] Clear empty side on thinking-budget asymmetric SWAP (#49613)\n7cd7982df  2026-10-16  [Spec Decode] Don't reserve DFlash/DSpark draft slots in the scheduler token budget (#59468)\nef42093a3  2026-09-28  [Model Runner V2][Spec Decode] Support spec decode with draft model (#43091)\n252405138  2026-09-04  [Bugfix][Spec Decode] Honour the draft's attention_backend on Model Runner V2 (#54826)\n9c2d21046  2026-09-08  [Bugfix][Spec Decode] Honour the draft's moe_backend on Model Runner V2 (#54788)\n4d2a68d64  2026-08-16  [Bugfix][Spec Decode][Structured Output] DSpark: fix the grammar bitmask mapping when the draft budget is zero (#52436)\nd8fdf4f61  2026-10-29  [MRV2][PP] Fix spec-decode draft/sampled-token broadcast issues (#64458)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01FEaCaQs2FsUg98G3X19xGS",
+     "name": "search_commits",
+     "args": {
+      "query": "thinking_budget speculative MTP rejection sampler",
+      "after": "2026-09-01"
+     }
+    },
+    {
+     "id": "toolu_015fCTBvtyADuhG2cemu28xB",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/worker/gpu/sample/thinking_budget.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 159,
+    "cache_creation_input_tokens": 623,
+    "cache_read_input_tokens": 3709
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01FEaCaQs2FsUg98G3X19xGS",
+     "name": "search_commits",
+     "content": "c1dc2e9cf  2026-10-19  [Spec Decode][ROCm] Add FLy: entropy-gated deferred verification for draft-model speculative decoding (#53987)\n26cbb47d4  2026-10-26  [Spec Decode][Sampling] Batch-sharded draft logits (#63554)\nd295942d0  2026-10-29  [Spec Decode] Support trace replay with speculative decoding (#63275)\n0f8b39815  2026-09-30  [watermarking] add context deduplication support to speculative decoding (#56807)\ne8ec12c5e  2026-11-02  [Bugfix][Spec Decode] V2 rejection sampler: return logprob_token_ids scores (#61219)\na512f0e72  2026-11-04  [Perf][Spec Decode] Skip vocab blocks with no target token in the resample kernel (#65100)\n66875d312  2026-10-29  [Spec Decode] Batch-sharded draft logits refactor (#64356)\nfedbc3b56  2026-09-28  [Bugfix][MRV2][Spec Decode] Reject draft slots that were never proposed (#58784)\n70be6aae1  2026-10-01  [Feature][Spec Decode] Support sampling mask replay for MRV2 MTP (#59359)\n663e53564  2026-10-16  [Perf][Spec Decode] Skip bonus-logit reduction for short drafts in rejection sampling (#61451)"
+    },
+    {
+     "id": "toolu_015fCTBvtyADuhG2cemu28xB",
+     "name": "file_history",
+     "content": "5302d1fe4  2026-09-19  [Model Runner V2] Support custom logits processors (#56497)\n72c0d6765  2026-08-07  [Feat] Support thinking_token_budget in Model Runner V2 (#46727)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01WDbFFZ2WCLwvBdFGD2Erw5",
+     "name": "search_commits",
+     "args": {
+      "query": "thinking budget spec decode ignored",
+      "after": "2026-09-02",
+      "limit": 20
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 134,
+    "cache_creation_input_tokens": 791,
+    "cache_read_input_tokens": 4332
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01WDbFFZ2WCLwvBdFGD2Erw5",
+     "name": "search_commits",
+     "content": "41f5146b5  2026-10-26  [Spec Decode] Replace torch.compile'd AV draft-budget selection with a Triton kernel (#63421)\n7cd7982df  2026-10-16  [Spec Decode] Don't reserve DFlash/DSpark draft slots in the scheduler token budget (#59468)\n8faac3dd2  2026-10-08  [Bugfix] [Spec Decode]   DeepSeek V4/V4.1 NVFP4: keep ignored MTP/DSpark experts on MXFP4 (#59655)\nc9fce07da  2026-11-06  [MRV2][Spec Decode] Fix mixed draft-model warmup token budget (#65270)\n5c1939140  2026-10-29  [Frontend] Support thinking_token_budget in the Responses API (#63896)\nd5d8ccaae  2026-10-23  [XPU] temporarily ignore test_cumem.py::test_basic_cumem (#63084)\nf0c50148a  2026-10-20  [Bugfix][Pooling] Ignore token stream intervals for pooling (#55226)\ne1faffbaa  2026-10-20  [CI][XPU] Ignore test_weight_cache.py in Intel CI (#62422)\nab593678b  2026-10-15  [CI][XPU] Ignore test_reload.py on Intel CI (#61740)\ndfaabf91a  2026-10-08  [XPU] [CI] Fix stale ignore path for weight_transfer_metrics tests on Intel CI (#60558)\n924707f1b  2026-09-27  [CI] Split (H200 MIG 35GB) Spec Decode Speculators + MTP into 4 named jobs (#57237)\nef42093a3  2026-09-28  [Model Runner V2][Spec Decode] Support spec decode with draft model (#43091)\ndca96bf97  2026-09-12  [Bugfix][Spec Decode] Avoid fastsafetensors deadlock for PP draft models (#54416)\n0384e7269  2026-09-16  [UX] Add thinking support to `vllm chat` (#57045)\n19b6ff62f  2026-09-17  [ROCm][Bugfix] Ignore descales for unquantized AITER caches (#56726)\ne940c1f38  2026-11-04  [Spec Decode] Clean up AR speculator decode path (#65528)\n7b77ed581  2026-10-31  [Spec Decode][ROCm] draft_lm_head_quantization for DSpark drafters (#64368)\n44e70e086  2026-11-03  [Spec Decode] Support XPress + Acceptance Estimator (#65175)\n61968a50d  2026-11-06  [Bugfix][Spec Decode] Avoid catastrophic cancellation in the acceptance estimator (#65229)\nfacd9a74a  2026-09-03  [Model Runner V2][Spec Decode] Skip DP sync for all speculator uniform decodes (#54856)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01XozVZfg4VmAyJVY2GHnfq1",
+     "name": "search_commits",
+     "args": {
+      "query": "logits processors speculative decoding Model Runner V2 apply draft",
+      "after": "2026-09-02",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 167,
+    "cache_creation_input_tokens": 1152,
+    "cache_read_input_tokens": 5123
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01XozVZfg4VmAyJVY2GHnfq1",
+     "name": "search_commits",
+     "content": "ef42093a3  2026-09-28  [Model Runner V2][Spec Decode] Support spec decode with draft model (#43091)\n37cf71255  2026-10-23  [Spec Decode] Keep drafters within their rotary cache on the V2 model runner (#63251)\n2b08392a5  2026-10-27  [Bugfix][Spec Decode] Apply the draft max_model_len limit before model config hooks (#63853)\nd0948f754  2026-10-12  [Bug] Honor spec decode draft model config (#61240)\n820be160c  2026-10-27  [Spec Decode] Disable batch-sharded draft logits for PCP (#64151)\nd8fad9202  2026-10-31  [Bugfix][Spec Decode] Honor draft moe/attention backend overrides for MRV2 standalone draft model (#64751)\n29be2f256  2026-10-26  [Bugfix][Spec Decode] Preserve DP replica index for standalone draft models (#62301)\n9c2d21046  2026-09-08  [Bugfix][Spec Decode] Honour the draft's moe_backend on Model Runner V2 (#54788)\n252405138  2026-09-04  [Bugfix][Spec Decode] Honour the draft's attention_backend on Model Runner V2 (#54826)\n7b8706230  2026-10-28  [Bugfix][Spec Decode] Honor standalone draft load config (#61699)\n5302d1fe4  2026-09-19  [Model Runner V2] Support custom logits processors (#56497)\nfacd9a74a  2026-09-03  [Model Runner V2][Spec Decode] Skip DP sync for all speculator uniform decodes (#54856)\n66875d312  2026-10-29  [Spec Decode] Batch-sharded draft logits refactor (#64356)\n74c5cbcd7  2026-10-05  [Bugfix][MRV2][Spec Decode] Honor dynamic K in autoregressive speculators, 1.2~1.3x kernel perf improvement (#57053)\n3bb0a03f3  2026-09-14  [Model Runner V2] Acceptance estimation for adaptive verification (#52228)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01M8PedoN5PcnpTDqbbGqXT4",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/worker/gpu/sample",
+      "limit": 30
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 106,
+    "cache_creation_input_tokens": 910,
+    "cache_read_input_tokens": 6275
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01M8PedoN5PcnpTDqbbGqXT4",
+     "name": "file_history",
+     "content": "0f0b352dd  2026-11-09  [Bugfix][Spec Decode][XPU] greedy_argmax: treat NaN as -inf on the torch fallback (#64897)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n339017c3e  2026-11-07  [Spec Decode][DSpark] Fuse the Markov bias and block combine into Gumbel sampling (#64476)\na512f0e72  2026-11-04  [Perf][Spec Decode] Skip vocab blocks with no target token in the resample kernel (#65100)\nfebcc8ca7  2026-11-03  [Bugfix][Watermarking] Skip incomplete opening contexts (#61194)\ne8ec12c5e  2026-11-02  [Bugfix][Spec Decode] V2 rejection sampler: return logprob_token_ids scores (#61219)\n16d667348  2026-11-02  [MRV2] Cap torch.topk rows in chunked prompt logprobs (#64914)\n42258ca4a  2026-10-31  [ModelRunner V2] Reduce peak memory of chunked prompt logprobs (#64841)\nc8dbb1cb2  2026-10-30  [Perf][Spec Decode] Split-vocabulary Triton argmax for the DSpark greedy draft (#57770)\n5423fb8b9  2026-10-30  [Spec Decode][DSpark] Batch-sharded sequential block (#63886)\n322f90a2a  2026-10-30  [Bugfix][Spec Decode] Per-request draft retention for structured output under PP (#63219)\n66875d312  2026-10-29  [Spec Decode] Batch-sharded draft logits refactor (#64356)\nd295942d0  2026-10-29  [Spec Decode] Support trace replay with speculative decoding (#63275)\n8d3f6f7e7  2026-10-28  [Bugfix] Parenthesize penalties Triton chained `or` for Ascend backends (#64013)\nd7f68d4c7  2026-10-28  [Perf][MRV2] Skip idle sampler staged writes (#62748)\ne1e77a279  2026-10-27  [Bugfix] Bound prefix cache reuse by the first requested prompt score (#60960)\n26cbb47d4  2026-10-26  [Spec Decode][Sampling] Batch-sharded draft logits (#63554)\n7050ef881  2026-10-24  [Sampling] Add adaptive verification support to batch-sharded sampling (#58466)\ne6e416342  2026-10-22  [CPU] Warm up MRV2 Triton kernels at startup (#62888)\n6540d5c8f  2026-10-18  [Bugfix][Spec Decode][Structured Output] Drive grammar masks from GPU logit counts (#52477)\n7b6310c10  2026-10-16  [Perf][Sampler] Speed up the small-batch split top-p pipeline (#61996)\nd92a4f25f  2026-10-15  [watermarking] Add DFlash support to dual-key gumbel-max watermarking (#59554)\n9edcc7fa7  2026-10-15  [Bugfix][Spec Decode] Avoid reusing random draws across block verification rounds (#61161)\ned7ae705a  2026-10-09  [Bugfix][MRV2] Use int64 index mappings to fix row-offset overflow (#60736)\ne319f86f1  2026-10-03  [Feature] Per-row candidate IDs for prefill token scoring (M2 of #56860) (#56984)\n70be6aae1  2026-10-01  [Feature][Spec Decode] Support sampling mask replay for MRV2 MTP (#59359)\n34c458d27  2026-10-01  [Bugfix] Don't let a structured-output request sample from an unmasked row (#54442)\n0f8b39815  2026-09-30  [watermarking] add context deduplication support to speculative decoding (#56807)\nb721a4c70  2026-09-28  [Feature] Add fixed-token prefill scoring (#54335)\n... 27 older commits not shown"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01A8NU9nJe5YGY3eg1u2826v",
+     "name": "find_files",
+     "args": {
+      "pattern": "*thinking*budget*"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 89,
+    "cache_creation_input_tokens": 1570,
+    "cache_read_input_tokens": 7185
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01A8NU9nJe5YGY3eg1u2826v",
+     "name": "find_files",
+     "content": "benchmarks/kernels/benchmark_thinking_budget.py\ntests/entrypoints/openai/chat_completion/test_thinking_token_budget.py\ntests/entrypoints/openai/chat_completion/test_thinking_token_budget_validation.py\ntests/v1/sample/test_thinking_token_budget_params.py\ntests/v1/worker/test_gpu_thinking_budget.py\nvllm/v1/worker/gpu/sample/thinking_budget.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01CoJAoPbjMbfNccw6SvzqKS",
+     "name": "file_history",
+     "args": {
+      "path": "tests/v1/worker/test_gpu_thinking_budget.py"
+     }
+    },
+    {
+     "id": "toolu_01KCmDc5MnG7gHkE2dNg7bjR",
+     "name": "file_history",
+     "args": {
+      "path": "tests/entrypoints/openai/chat_completion/test_thinking_token_budget.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 142,
+    "cache_creation_input_tokens": 256,
+    "cache_read_input_tokens": 8755
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01CoJAoPbjMbfNccw6SvzqKS",
+     "name": "file_history",
+     "content": "f4edf9f0f  2026-10-23  [XPU] Enable kernel/sampler unit tests on Intel XPU (#62419)\n5302d1fe4  2026-09-19  [Model Runner V2] Support custom logits processors (#56497)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)\n6664d397b  2026-08-17  [Performance][MRV2] Cache logits-processing request state (#52329)\n72c0d6765  2026-08-07  [Feat] Support thinking_token_budget in Model Runner V2 (#46727)"
+    },
+    {
+     "id": "toolu_01KCmDc5MnG7gHkE2dNg7bjR",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n5c1939140  2026-10-29  [Frontend] Support thinking_token_budget in the Responses API (#63896)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)\n72c0d6765  2026-08-07  [Feat] Support thinking_token_budget in Model Runner V2 (#46727)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01EFYFBx22FhkgkVAkbpQGmn",
+     "name": "show_commit",
+     "args": {
+      "ref": "5302d1fe4"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 133,
+    "cache_creation_input_tokens": 696,
+    "cache_read_input_tokens": 9011
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01EFYFBx22FhkgkVAkbpQGmn",
+     "name": "show_commit",
+     "content": "commit 5302d1fe4\nmerged 2026-09-19T17:46:49Z\nauthor David Cheung\nsubject [Model Runner V2] Support custom logits processors (#56497)\n\nSigned-off-by: David Cheung <d7cheung@gmail.com>\nSigned-off-by: Nick Hill <nickhill123@gmail.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: Nick Hill <nickhill123@gmail.com>\n\nfiles changed (32):\n  docs/features/custom_logitsprocs.md\n  tests/test_config.py\n  tests/test_sampling_params.py\n  tests/v1/engine/test_input_processor_trace_replay.py\n  tests/v1/logits_processors/test_custom_offline.py\n  tests/v1/logits_processors/test_custom_online.py\n  tests/v1/worker/test_gpu_bad_words.py\n  tests/v1/worker/test_gpu_batch_shard.py\n  tests/v1/worker/test_gpu_logit_bias.py\n  tests/v1/worker/test_gpu_logits_processors.py\n  tests/v1/worker/test_gpu_model_runner_v2_eplb.py\n  tests/v1/worker/test_gpu_rejection_sampler_chunking.py\n  tests/v1/worker/test_gpu_sampler_flags.py\n  tests/v1/worker/test_gpu_thinking_budget.py\n  tests/v1/worker/test_logits_processor_loader.py\n  vllm/config/vllm.py\n  vllm/model_executor/models/diffusion_gemma.py\n  vllm/sampling_params.py\n  vllm/v1/engine/input_processor.py\n  vllm/v1/watermarking/gpu_sampler.py\n  vllm/v1/worker/gpu/model_runner.py\n  vllm/v1/worker/gpu/sample/bad_words.py\n  vllm/v1/worker/gpu/sample/batch_shard.py\n  vllm/v1/worker/gpu/sample/logit_bias.py\n  vllm/v1/worker/gpu/sample/logits_processor/__init__.py\n  vllm/v1/worker/gpu/sample/logits_processor/interface.py\n  vllm/v1/worker/gpu/sample/logits_processor/loader.py\n  vllm/v1/worker/gpu/sample/penalties.py\n  vllm/v1/worker/gpu/sample/sampler.py\n  vllm/v1/worker/gpu/sample/states.py\n  vllm/v1/worker/gpu/sample/thinking_budget.py\n  vllm/v1/worker/gpu/spec_decode/rejection_sampler.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_018cJiCNZbhCnBTqw6JXf7Sy",
+     "name": "show_commit",
+     "args": {
+      "ref": "5302d1fe4",
+      "diff_path": "vllm/v1/worker/gpu/sample/thinking_budget.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 266,
+    "cache_creation_input_tokens": 1057,
+    "cache_read_input_tokens": 9707
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_018cJiCNZbhCnBTqw6JXf7Sy",
+     "name": "show_commit",
+     "content": "commit 5302d1fe4\nmerged 2026-09-19T17:46:49Z\nauthor David Cheung\nsubject [Model Runner V2] Support custom logits processors (#56497)\n\nSigned-off-by: David Cheung <d7cheung@gmail.com>\nSigned-off-by: Nick Hill <nickhill123@gmail.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: Nick Hill <nickhill123@gmail.com>\n\nfiles changed (32):\n  docs/features/custom_logitsprocs.md\n  tests/test_config.py\n  tests/test_sampling_params.py\n  tests/v1/engine/test_input_processor_trace_replay.py\n  tests/v1/logits_processors/test_custom_offline.py\n  tests/v1/logits_processors/test_custom_online.py\n  tests/v1/worker/test_gpu_bad_words.py\n  tests/v1/worker/test_gpu_batch_shard.py\n  tests/v1/worker/test_gpu_logit_bias.py\n  tests/v1/worker/test_gpu_logits_processors.py\n  tests/v1/worker/test_gpu_model_runner_v2_eplb.py\n  tests/v1/worker/test_gpu_rejection_sampler_chunking.py\n  tests/v1/worker/test_gpu_sampler_flags.py\n  tests/v1/worker/test_gpu_thinking_budget.py\n  tests/v1/worker/test_logits_processor_loader.py\n  vllm/config/vllm.py\n  vllm/model_executor/models/diffusion_gemma.py\n  vllm/sampling_params.py\n  vllm/v1/engine/input_processor.py\n  vllm/v1/watermarking/gpu_sampler.py\n  vllm/v1/worker/gpu/model_runner.py\n  vllm/v1/worker/gpu/sample/bad_words.py\n  vllm/v1/worker/gpu/sample/batch_shard.py\n  vllm/v1/worker/gpu/sample/logit_bias.py\n  vllm/v1/worker/gpu/sample/logits_processor/__init__.py\n  vllm/v1/worker/gpu/sample/logits_processor/interface.py\n  vllm/v1/worker/gpu/sample/logits_processor/loader.py\n  vllm/v1/worker/gpu/sample/penalties.py\n  vllm/v1/worker/gpu/sample/sampler.py\n  vllm/v1/worker/gpu/sample/states.py\n  vllm/v1/worker/gpu/sample/thinking_budget.py\n  vllm/v1/worker/gpu/spec_decode/rejection_sampler.py\n\ndiff of vllm/v1/worker/gpu/sample/thinking_budget.py:\ndiff --git a/vllm/v1/worker/gpu/sample/thinking_budget.py b/vllm/v1/worker/gpu/sample/thinking_budget.py\nindex eca792986..48c960cbe 100644\n--- a/vllm/v1/worker/gpu/sample/thinking_budget.py\n+++ b/vllm/v1/worker/gpu/sample/thinking_budget.py\n@@ -9,6 +9,7 @@ from vllm.sampling_params import SamplingParams\n from vllm.triton_utils import tl, triton\n from vllm.utils.torch_utils import async_tensor_h2d\n from vllm.v1.worker.gpu.buffer_utils import UvaBackedTensor\n+from vllm.v1.worker.gpu.sample.logits_processor import LogitsContext\n from vllm.v1.worker.gpu.states import RequestState\n \n if TYPE_CHECKING:\n@@ -78,11 +79,12 @@ class ThinkingBudgetState:\n             end_ids, dtype=torch.int32, device=self.device\n         )\n \n-    def add_request(self, req_idx: int, sampling_params: SamplingParams) -> None:\n+    def add_request(self, req_idx: int, sampling_params: SamplingParams) -> bool:\n         if not self.enabled:\n-            return\n+            return False\n         budget = sampling_params.thinking_token_budget\n-        self.use_thinking_budget[req_idx] = budget is not None\n+        use_thinking_budget = budget is not None\n+        self.use_thinking_budget[req_idx] = use_thinking_budget\n         if budget is None:\n             budget = -1\n         else:\n@@ -91,6 +93,7 @@ class ThinkingBudgetState:\n         if self.thinking_token_budget.np[req_idx] != budget:\n             self.thinking_token_budget.np[req_idx] = budget\n             self._budget_dirty = True\n+        return use_thinking_budget\n \n     def apply_staged_writes(self) -> None:\n         if not self.enabled:\n@@ -107,27 +110,20 @@ class ThinkingBudgetState:\n             self.thinking_token_budget.copy_to_uva()\n             self._budget_dirty = False\n \n-    def apply(\n-        self,\n-        logits: torch.Tensor,\n-        expanded_idx_mapping: torch.Tensor,\n-        idx_mapping: torch.Tensor,\n-        idx_mapping_np: np.ndarray,\n-        input_ids: torch.Tensor,\n-        expanded_local_pos: torch.Tensor,\n-    ) -> None:\n+    def apply(self, logits: torch.Tensor, ctx: LogitsContext) -> None:\n+        idx_mapping_np = ctx.idx_mapping_np\n         if not self.enabled or not np.any(self.use_thinking_budget[idx_mapping_np]):\n             return\n \n         apply_thinking_budget(\n             logits,\n-            idx_mapping,\n-            expanded_idx_mapping,\n+            ctx.idx_mapping,\n+            ctx.expanded_idx_mapping,\n             self.thinking_token_budget.gpu,\n             self.req_states.all_token_ids.gpu,\n             self.req_states.total_len.gpu,\n-            input_ids,\n-            expanded_local_pos,\n+            ctx.input_ids,\n+            ctx.expanded_local_pos,\n             self.cached_last_start,\n             self.cached_last_end,\n             self.cached_scan_pos,\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01L4cpfDs52XVk7CLb2qwVmj",
+     "name": "search_commits",
+     "args": {
+      "query": "MTP thinking budget end token forced draft",
+      "after": "2026-09-02",
+      "path": "vllm/v1/worker/gpu",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 299,
+    "cache_creation_input_tokens": 2423,
+    "cache_read_input_tokens": 10764
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01L4cpfDs52XVk7CLb2qwVmj",
+     "name": "search_commits",
+     "content": "c9fce07da  2026-11-06  [MRV2][Spec Decode] Fix mixed draft-model warmup token budget (#65270)\n41f5146b5  2026-10-26  [Spec Decode] Replace torch.compile'd AV draft-budget selection with a Triton kernel (#63421)\n083fbac02  2026-11-09  [Bugfix][Spec Decode] Propagate rope hf_overrides to MTP draft (#58094)\n493d4b3c0  2026-09-17  [bugfix] Mark draft tokens to rebuilt their embeddings. (#57356)\n857ddac4e  2026-10-14  [Perf][MRV2] Skip empty draft-token resets on request admission (#61640)\n5acd95906  2026-09-09  [Bugfix] Exclude DP token padding from draft attention metadata (#55458)\n9dcf6bf34  2026-09-11  [BugFix] Fix DP token padding in dflash attention metadata (#56181)\n784d1fff0  2026-10-15  [MRV2][Spec Decode] Quantized draft lm_head for drafters that share the target head (#59973)\nd8fdf4f61  2026-10-29  [MRV2][PP] Fix spec-decode draft/sampled-token broadcast issues (#64458)\n322f90a2a  2026-10-30  [Bugfix][Spec Decode] Per-request draft retention for structured output under PP (#63219)\nc723a831a  2026-09-22  [Fast Start] Cache the MTP draft model in a separate daemon group (#57312)\nd2983f2f1  2026-09-21  [Bugfix][Spec Decode] Stop dummy draft decode steps from writing KV through stale block-table rows (#56734)\nee85faa12  2026-11-05  [Bugfix] Restore engine memory budget after IPC fallback (#63488)\n5302d1fe4  2026-09-19  [Model Runner V2] Support custom logits processors (#56497)\nd8fad9202  2026-10-31  [Bugfix][Spec Decode] Honor draft moe/attention backend overrides for MRV2 standalone draft model (#64751)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Ay4nYAh68A7RHnZE2U9cmR",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/worker/gpu/spec_decode/rejection_sampler.py",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 197,
+    "cache_creation_input_tokens": 1038,
+    "cache_read_input_tokens": 13187
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Ay4nYAh68A7RHnZE2U9cmR",
+     "name": "file_history",
+     "content": "aac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\na512f0e72  2026-11-04  [Perf][Spec Decode] Skip vocab blocks with no target token in the resample kernel (#65100)\nfebcc8ca7  2026-11-03  [Bugfix][Watermarking] Skip incomplete opening contexts (#61194)\ne8ec12c5e  2026-11-02  [Bugfix][Spec Decode] V2 rejection sampler: return logprob_token_ids scores (#61219)\n322f90a2a  2026-10-30  [Bugfix][Spec Decode] Per-request draft retention for structured output under PP (#63219)\n66875d312  2026-10-29  [Spec Decode] Batch-sharded draft logits refactor (#64356)\nd295942d0  2026-10-29  [Spec Decode] Support trace replay with speculative decoding (#63275)\n26cbb47d4  2026-10-26  [Spec Decode][Sampling] Batch-sharded draft logits (#63554)\nc1dc2e9cf  2026-10-19  [Spec Decode][ROCm] Add FLy: entropy-gated deferred verification for draft-model speculative decoding (#53987)\n70be6aae1  2026-10-01  [Feature][Spec Decode] Support sampling mask replay for MRV2 MTP (#59359)\n34c458d27  2026-10-01  [Bugfix] Don't let a structured-output request sample from an unmasked row (#54442)\n0f8b39815  2026-09-30  [watermarking] add context deduplication support to speculative decoding (#56807)\nfedbc3b56  2026-09-28  [Bugfix][MRV2][Spec Decode] Reject draft slots that were never proposed (#58784)\nafec265bc  2026-09-23  [MRV2] Miscellaneous code cleanup (#57980)\n5302d1fe4  2026-09-19  [Model Runner V2] Support custom logits processors (#56497)\n7ee8a6dd0  2026-09-12  [watermarking] Dual-key gumbel-max watermarking for speculative decoding support (#56122)\nd5cadcee8  2026-08-25  [Feature][DSpark]: Logprobs adaptive verification (#52242)\n7f7a32cfe  2026-08-12  [Spec Decode] DSpark confidence-scheduled verification (#47808)\n72c0d6765  2026-08-07  [Feat] Support thinking_token_budget in Model Runner V2 (#46727)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017gdbgU5uRqwfUUVqideKnM",
+     "name": "submit",
+     "args": {
+      "pr_number": 58784,
+      "confidence": "low",
+      "reason": "Low-confidence guess: a Model Runner V2 spec-decode bug fix in the rejection sampler, merged after the report. Its diff was not checked, and no commit found explicitly fixes thinking_token_budget under MTP; the budget code only got a refactor (#56497)."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 832,
+    "cache_creation_input_tokens": 1099,
+    "cache_read_input_tokens": 14225
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017gdbgU5uRqwfUUVqideKnM",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.14743
+}

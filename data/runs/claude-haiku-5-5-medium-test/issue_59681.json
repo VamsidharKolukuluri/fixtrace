@@ -1,0 +1,135 @@
+{
+ "task_id": "issue:59681",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 59751,
+  "confidence": "high",
+  "reason": "PR #59751 (commit 30ab42823) changes FlashInferMLASparseTRTLLMMetadataBuilder from AttentionCGSupport.ALWAYS to UNIFORM_BATCH and adds get_varlen_cudagraph_max_query_len limited to decode, so FULL graphs are no longer captured for prefill/mixed batches. That is exactly the failure in the report, where a 512-token prefill was replayed into a FULL graph built for ALWAYS support."
+ },
+ "failed": null,
+ "seconds": 6.4,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01984hAETMzdb5UKoZgmZkao",
+     "name": "search_commits",
+     "args": {
+      "query": "FlashInfer sparse MLA cudagraph FULL prefill",
+      "after": "2026-08-25"
+     }
+    },
+    {
+     "id": "toolu_01C4XHKoRgrE56TF1FoE6rjb",
+     "name": "search_commits",
+     "args": {
+      "query": "AttentionCGSupport sparse MLA cudagraph support level",
+      "after": "2026-08-25"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 252,
+    "cache_creation_input_tokens": 3277,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01984hAETMzdb5UKoZgmZkao",
+     "name": "search_commits",
+     "content": "8977b13a1  2026-10-27  [Bugfix][Attention] Keep DSV4.1 sparse prefill out of FULL cudagraphs (#59986)\n30ab42823  2026-10-06  [Bugfix][Attention] Restrict FlashInfer sparse MLA FULL graphs to decode (#59751)\n23110a0c9  2026-09-24  [Bugfix] Capture prefill kernels for mixed FULL graphs (#58275)\nc37f86e57  2026-09-29  [Bugfix] GLM-5.3-Flash: fp8 plan dtype on SM90 sparse MLA, and right-size the indexer prefill workspace (#55222)\n292da21f9  2026-10-13  [HiSparse] Read GPU-resident KV directly for mixed and BF16 prefills (#60417)\n836bb3839  2026-09-15  [Bugfix] Prevent out-of-bounds access in FlashInfer SM90 sparse MLA mixed batches (#56969)\n4da2a82a2  2026-10-28  [Bugfix][Attention] FlashInfer sparse MLA: launch at most 65535 tokens per trtllm-gen call  (#63791)\n66b431888  2026-10-19  [PCP] Allow decode-only full CUDA graphs for DSv3.2/GLM-5.2/5.3 sparse MLA with DCP=1 (#62377)\n29e58d1bb  2026-11-04  [Bugfix][Attention] Keep FlashInfer TRTLLM prefill query offsets in a persistent buffer (#65598)\nc8d7a7dd1  2026-09-27  [Perf][Attention] Remove D2H sync from FlashInfer SM90 sparse MLA plan under async scheduling (#58684)"
+    },
+    {
+     "id": "toolu_01C4XHKoRgrE56TF1FoE6rjb",
+     "name": "search_commits",
+     "content": "c88f4824f  2026-09-25  [GLM5.3 Perf] Optimize glm 5.3 metadata op, 1.6~4.8x kernel level performance improvement (#58450)\nbca1bc651  2026-11-02  [Attention][DCP] Support DCP on the FlashMLA sparse bf16 KV path (#61609)\n86b1c2ef1  2026-10-13  [Attention][DCP] Support a2a DCP comm backend for FlashMLA sparse (#61285)\n50b21a266  2026-10-12  [Perf] [Feat] [ROCm] Add densemha support to ROCm AITER Sparse MLA (#49263)\n8977b13a1  2026-10-27  [Bugfix][Attention] Keep DSV4.1 sparse prefill out of FULL cudagraphs (#59986)\nc843f0cab  2026-09-23  [Bugfix][SM120][MLA] Support NoPE sparse MLA (GLM-5.3-Flash) on the FlashInfer SM120 backend (#55277)\ne47655618  2026-09-07  [ROCm][CI] Add attention-sink support to ROCm AITER sparse MLA (#54404)\n51918e252  2026-09-15  [Bugfix][SparseMLA] Fix piecewise cudagraph capture crash in index group (#56825)\nff53f3240  2026-10-05  [Attention][MLA] Support fp8_ds_mla KV cache for NoPE-512 models on SM90 (#59246)\n8486f1ebf  2026-10-01  [Perf][PCP] Shard decode requests across PCP ranks (#52162)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01H3D3fVqFYVCzjCP4icEcjt",
+     "name": "show_commit",
+     "args": {
+      "ref": "30ab42823"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 162,
+    "cache_creation_input_tokens": 1478,
+    "cache_read_input_tokens": 3277
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01H3D3fVqFYVCzjCP4icEcjt",
+     "name": "show_commit",
+     "content": "commit 30ab42823\nmerged 2026-10-06T04:13:23Z\nauthor Tianyu Guo\nsubject [Bugfix][Attention] Restrict FlashInfer sparse MLA FULL graphs to decode (#59751)\n\nSigned-off-by: Tianyu Guo <guoty@inferact.ai>\n\nfiles changed (3):\n  tests/v1/attention/test_dspark_noncausal_sparse_mla.py\n  tests/v1/worker/test_attn_utils.py\n  vllm/v1/attention/backends/mla/flashinfer_mla_sparse.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_016KFb1GdD6JdtbrfadgMfeW",
+     "name": "show_commit",
+     "args": {
+      "ref": "30ab42823",
+      "diff_path": "vllm/v1/attention/backends/mla/flashinfer_mla_sparse.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 106,
+    "cache_creation_input_tokens": 365,
+    "cache_read_input_tokens": 4755
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_016KFb1GdD6JdtbrfadgMfeW",
+     "name": "show_commit",
+     "content": "commit 30ab42823\nmerged 2026-10-06T04:13:23Z\nauthor Tianyu Guo\nsubject [Bugfix][Attention] Restrict FlashInfer sparse MLA FULL graphs to decode (#59751)\n\nSigned-off-by: Tianyu Guo <guoty@inferact.ai>\n\nfiles changed (3):\n  tests/v1/attention/test_dspark_noncausal_sparse_mla.py\n  tests/v1/worker/test_attn_utils.py\n  vllm/v1/attention/backends/mla/flashinfer_mla_sparse.py\n\ndiff of vllm/v1/attention/backends/mla/flashinfer_mla_sparse.py:\ndiff --git a/vllm/v1/attention/backends/mla/flashinfer_mla_sparse.py b/vllm/v1/attention/backends/mla/flashinfer_mla_sparse.py\nindex 05af2de79..4ebda5017 100644\n--- a/vllm/v1/attention/backends/mla/flashinfer_mla_sparse.py\n+++ b/vllm/v1/attention/backends/mla/flashinfer_mla_sparse.py\n@@ -26,6 +26,7 @@ from vllm.v1.attention.backend import (\n     AttentionType,\n     MLAAttentionImpl,\n     MultipleOf,\n+    max_decode_query_len,\n )\n from vllm.v1.attention.backends.mla.index_group import HiSparseMLAIndexGroup\n from vllm.v1.attention.backends.mla.sparse_utils import (\n@@ -34,7 +35,7 @@ from vllm.v1.attention.backends.mla.sparse_utils import (\n     triton_convert_req_index_to_global_index,\n     triton_filter_and_convert_dcp_index,\n )\n-from vllm.v1.kv_cache_interface import AttentionSpec\n+from vllm.v1.kv_cache_interface import AttentionSpec, KVCacheSpec\n \n if TYPE_CHECKING:\n     from vllm.model_executor.models.deepseek_v2 import Indexer\n@@ -272,7 +273,16 @@ class FlashInferMLASparseMetadataBuilder(\n class FlashInferMLASparseTRTLLMMetadataBuilder(FlashInferMLASparseMetadataBuilder):\n     \"\"\"Metadata builder for the SM100 TRT-LLM sparse MLA kernel.\"\"\"\n \n-    _cudagraph_support: ClassVar[AttentionCGSupport] = AttentionCGSupport.ALWAYS\n+    _cudagraph_support: ClassVar[AttentionCGSupport] = AttentionCGSupport.UNIFORM_BATCH\n+\n+    @classmethod\n+    def get_varlen_cudagraph_max_query_len(\n+        cls,\n+        vllm_config: VllmConfig,\n+        kv_cache_spec: KVCacheSpec,\n+    ) -> int | None:\n+        # Decode uses device request boundaries; prefill metadata is not graph-safe.\n+        return max_decode_query_len(vllm_config)\n \n     def __init__(\n         self,\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_019NjzvN3kNAZxjzpzGFh28m",
+     "name": "submit",
+     "args": {
+      "pr_number": 59751,
+      "confidence": "high",
+      "reason": "PR #59751 (commit 30ab42823) changes FlashInferMLASparseTRTLLMMetadataBuilder from AttentionCGSupport.ALWAYS to UNIFORM_BATCH and adds get_varlen_cudagraph_max_query_len limited to decode, so FULL graphs are no longer captured for prefill/mixed batches. That is exactly the failure in the report, where a 512-token prefill was replayed into a FULL graph built for ALWAYS support."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 314,
+    "cache_creation_input_tokens": 1192,
+    "cache_read_input_tokens": 5120
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_019NjzvN3kNAZxjzpzGFh28m",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00134
+}

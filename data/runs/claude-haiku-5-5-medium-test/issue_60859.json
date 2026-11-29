@@ -1,0 +1,177 @@
+{
+ "task_id": "issue:60859",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 60885,
+  "confidence": "high",
+  "reason": "PR #60885 \"Reject mismatched float16/bfloat16 KV cache dtype\" merged 2026-10-15 (after the report's filing date) touches vllm/config/cache.py and vllm/config/vllm.py, adding a config-time check that an explicit float16/bfloat16 kv_cache_dtype must match the model dtype. That is exactly the cross-field validation the report asks for, turning the mid-warmup flash_api.cpp assertion into an early rejection."
+ },
+ "failed": null,
+ "seconds": 7.62,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01XS7YpCFU9J5kQhnH64z9jz",
+     "name": "search_commits",
+     "args": {
+      "query": "kv_cache_dtype query dtype flash attention same dtype",
+      "after": "2026-09-01"
+     }
+    },
+    {
+     "id": "toolu_01G9knCGJqFtitwoAWCNvFJU",
+     "name": "search_commits",
+     "args": {
+      "query": "validate kv_cache_dtype model dtype compatibility",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 222,
+    "cache_creation_input_tokens": 4013,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01XS7YpCFU9J5kQhnH64z9jz",
+     "name": "search_commits",
+     "content": "2edbb32e5  2026-09-25  [Bugfix][GLM-5.3-Flash] SM90 sparse MLA: index_kpool mismatch leads to corruption via unread query token (#58704)\nc37f86e57  2026-09-29  [Bugfix] GLM-5.3-Flash: fp8 plan dtype on SM90 sparse MLA, and right-size the indexer prefill workspace (#55222)\nf26d9f432  2026-10-11  [Bugfix][GLM-5.3-Flash] Honor `--mamba-ssm-cache-dtype` for the KDA recurrent state (#59147)\nefd001756  2026-10-06  [ROCm] Disable AITER attention query quantization on RDNA3 (#57750)\n71e932063  2026-10-22  [Attention] Decode FlashInfer spec queries with fa2 on pre-SM90 GPUs (#60532)\n3e851a780  2026-10-14  [Bugfix][Attention] Make the query contiguous for TRTLLM ragged MLA prefill (#61634)\n1768273c1  2026-09-10  [Perf][GLM-5.3-Flash] Decode hot-path cleanups: strided KDA recurrent inputs, NoPE MQA query without concat, no duplicate router GEMM (#55736)\n06265beb2  2026-10-14  [ROCm] Enable fp8 query for Triton attention (#60296)\n29e58d1bb  2026-11-04  [Bugfix][Attention] Keep FlashInfer TRTLLM prefill query offsets in a persistent buffer (#65598)\n0fc0cefb4  2026-10-08  [Bugfix] Don't int-sort attention-type names in --kv-cache-dtype-skip-layers for packed KV dtypes (#60364)"
+    },
+    {
+     "id": "toolu_01G9knCGJqFtitwoAWCNvFJU",
+     "name": "search_commits",
+     "content": "a37c402f3  2026-10-01  [weight loader] add dtype equality validation between parameter and weight (#51792)\n3fb676bfa  2026-09-09  [ROCm][CI] Fix moe layer tests for fp8 dtype compatibility (#56106)\n38dc8ee50  2026-10-07  [Bugfix] Validate tool-parser/tokenizer compatibility at startup (#59749)\nad8a6065f  2026-10-09  [Bugfix] Validate guidance tokenizer compatibility before EngineCore (#52298)\nd79b52b18  2026-10-12  [Misc] Consolidate csrc shared headers and prune dead code (#60721)\nf26d9f432  2026-10-11  [Bugfix][GLM-5.3-Flash] Honor `--mamba-ssm-cache-dtype` for the KDA recurrent state (#59147)\nae66f9a97  2026-09-30  [Hardware][PowerPC] Prioritize bfloat16 for auto dtype on PowerPC (#58528)\n78161c28d  2026-10-31  [Bugfix][Model] Fix CohereASR FP16 attention bias dtype (#54399)\n0c90804c0  2026-09-20  [Bugfix] DiffusionGemma: cast the self-conditioning soft embed to the buffer dtype (#57462)\n52a8cc531  2026-10-14  [ROCm][CI] Add dtype to the KDA metadata test's fake model config (#61650)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01RxyHPHT3QTkaYFMdGJxQxC",
+     "name": "search_commits",
+     "args": {
+      "query": "cast query to kv cache dtype flash attn fp16 kv cache bf16 model",
+      "after": "2026-09-25",
+      "limit": 15
+     }
+    },
+    {
+     "id": "toolu_01XDxPBZkpbkKPbLxkjZMDuD",
+     "name": "search_commits",
+     "args": {
+      "query": "kv cache dtype float16 mismatch model dtype bfloat16",
+      "after": "2026-09-25",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 294,
+    "cache_creation_input_tokens": 1406,
+    "cache_read_input_tokens": 4013
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01RxyHPHT3QTkaYFMdGJxQxC",
+     "name": "search_commits",
+     "content": "011fa68ca  2026-10-15  [ROCm][Perf] Pad fp16/bf16 GEMM weight row stride for L2 cache (#55090)\n78161c28d  2026-10-31  [Bugfix][Model] Fix CohereASR FP16 attention bias dtype (#54399)\nf26d9f432  2026-10-11  [Bugfix][GLM-5.3-Flash] Honor `--mamba-ssm-cache-dtype` for the KDA recurrent state (#59147)\nf9b0a11fe  2026-10-22  [Bugfix][CPU] Reject unsupported --kv-cache-dtype at CPU attention backend selection (#62665)\n0fc0cefb4  2026-10-08  [Bugfix] Don't int-sort attention-type names in --kv-cache-dtype-skip-layers for packed KV dtypes (#60364)\n4ff028d77  2026-10-05  [Bugfix][Qwen4Exp] Honor --kv-cache-dtype-skip-layers in QSA attention (#60023)\n31f84f6b9  2026-11-04  [GLM 5.3 Perf] Align draft model kv cache dtype align with target, 50% GPU Memory saved for each draft model (#65198)\n48f17b77b  2026-10-15  [Bugfix] Reject mismatched float16/bfloat16 KV cache dtype (#60885)\n21d93d0d8  2026-10-05  [Attention][Model] FP8 KV cache for Triton DiffKV and MiMo-V2.6-Flash (#58128)\n2a038794e  2026-10-22  [Bugfix][Attention] Fix FA4 FP8 descale strides for singleton KV heads (#58304)\n2f18d13cf  2026-10-13  [GLM5.3 Perf] Enable fp8 kv cache for GLM5.3 Flash by default, 9.8% E2E Throughput Improvement (#61228)\n87d9996ab  2026-10-07  [ROCm][Perf][GLM-5.3-Flash] BF16 splitk kernel for sparse MLA decode (#58584)\n8530a778f  2026-11-01  [Core][Attention] Resolve per-layer KV dtype in attention runtime (#56155)\ndb914cad5  2026-11-05  [Bugfix][ROCm] Take the AITER MLA KV cache dtype from the group's spec (#63117)\nb4acf7bb2  2026-11-04  [GLM 5.3 Perf] Enable fp8 kv cache for glm 5.3 flash draft model dspark, 960MB GPU memory saved each rank (#65553)"
+    },
+    {
+     "id": "toolu_01XDxPBZkpbkKPbLxkjZMDuD",
+     "name": "search_commits",
+     "content": "48f17b77b  2026-10-15  [Bugfix] Reject mismatched float16/bfloat16 KV cache dtype (#60885)\nae66f9a97  2026-09-30  [Hardware][PowerPC] Prioritize bfloat16 for auto dtype on PowerPC (#58528)\nf0a5f111f  2026-10-09  [XPU] Add tuned Mamba SSU configs for Intel Arc Pro B60 (#56765)\n49c330739  2026-11-06  [Bugfix] Fix DP ViT all-gather dtype mismatch when the first parameter is fp32 (#65808)\n4cf1307e7  2026-10-08  [XPU] Add tuned Mamba SSU configs for 2 more B70 shapes (#57565)\n0fc0cefb4  2026-10-08  [Bugfix] Don't int-sort attention-type names in --kv-cache-dtype-skip-layers for packed KV dtypes (#60364)\nd79b52b18  2026-10-12  [Misc] Consolidate csrc shared headers and prune dead code (#60721)\n4ff028d77  2026-10-05  [Bugfix][Qwen4Exp] Honor --kv-cache-dtype-skip-layers in QSA attention (#60023)\n31f84f6b9  2026-11-04  [GLM 5.3 Perf] Align draft model kv cache dtype align with target, 50% GPU Memory saved for each draft model (#65198)\nf9b0a11fe  2026-10-22  [Bugfix][CPU] Reject unsupported --kv-cache-dtype at CPU attention backend selection (#62665)\n8530a778f  2026-11-01  [Core][Attention] Resolve per-layer KV dtype in attention runtime (#56155)\ndb914cad5  2026-11-05  [Bugfix][ROCm] Take the AITER MLA KV cache dtype from the group's spec (#63117)\n21ef2e5b0  2026-11-09  [Bugfix][Model] Fix Inkling NVIDIA sconv cache block-size mismatch (#51951)\nf26d9f432  2026-10-11  [Bugfix][GLM-5.3-Flash] Honor `--mamba-ssm-cache-dtype` for the KDA recurrent state (#59147)\nd0d681e40  2026-10-26  [ROCm][Perf] Make MXFP4 the default indexer K cache dtype for DeepSeek-V4 (#63669)"
+    }
+   ]
+  },
+  {
+   "text": "Commit 48f17b77b (\"Reject mismatched float16/bfloat16 KV cache dtype\") looks like the direct fix. Let me check it.",
+   "calls": [
+    {
+     "id": "toolu_01SuwnEcMknmn4ziv6fx5SWS",
+     "name": "show_commit",
+     "args": {
+      "ref": "48f17b77b"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 106,
+    "cache_creation_input_tokens": 2098,
+    "cache_read_input_tokens": 5419
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01SuwnEcMknmn4ziv6fx5SWS",
+     "name": "show_commit",
+     "content": "commit 48f17b77b\nmerged 2026-10-15T08:06:59Z\nauthor Akshat Anand\nsubject [Bugfix] Reject mismatched float16/bfloat16 KV cache dtype (#60885)\n\nSigned-off-by: cipheraxat <cipheraxat@users.noreply.github.com>\nCo-authored-by: cipheraxat <cipheraxat@users.noreply.github.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\nfiles changed (3):\n  tests/test_config.py\n  vllm/config/cache.py\n  vllm/config/vllm.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01AxwpQ2cX73wdg7ZFDbDJZp",
+     "name": "show_commit",
+     "args": {
+      "ref": "48f17b77b",
+      "diff_path": "vllm/config/cache.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 87,
+    "cache_creation_input_tokens": 325,
+    "cache_read_input_tokens": 7517
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01AxwpQ2cX73wdg7ZFDbDJZp",
+     "name": "show_commit",
+     "content": "commit 48f17b77b\nmerged 2026-10-15T08:06:59Z\nauthor Akshat Anand\nsubject [Bugfix] Reject mismatched float16/bfloat16 KV cache dtype (#60885)\n\nSigned-off-by: cipheraxat <cipheraxat@users.noreply.github.com>\nCo-authored-by: cipheraxat <cipheraxat@users.noreply.github.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\nfiles changed (3):\n  tests/test_config.py\n  vllm/config/cache.py\n  vllm/config/vllm.py\n\ndiff of vllm/config/cache.py:\ndiff --git a/vllm/config/cache.py b/vllm/config/cache.py\nindex 9bb716621..fb00622ed 100644\n--- a/vllm/config/cache.py\n+++ b/vllm/config/cache.py\n@@ -121,6 +121,7 @@ class CacheConfig:\n \n     cache_dtype: CacheDType = \"auto\"\n     \"\"\"Data type for kv cache storage. If \"auto\", will use model data type.\n+    An explicit float16 or bfloat16 must match the model data type.\n     CUDA 11.8+ supports fp8 (=fp8_e4m3) and fp8_e5m2. ROCm (AMD GPU) supports\n     fp8 (=fp8_e4m3). Intel Gaudi (HPU) supports fp8 (using fp8_inc).\n     Some models (namely DeepSeekV3.2) default to fp8, set to bfloat16 to use\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01E8KBWGxeG8fPWeQiuVvLe9",
+     "name": "submit",
+     "args": {
+      "pr_number": 60885,
+      "confidence": "high",
+      "reason": "PR #60885 \"Reject mismatched float16/bfloat16 KV cache dtype\" merged 2026-10-15 (after the report's filing date) touches vllm/config/cache.py and vllm/config/vllm.py, adding a config-time check that an explicit float16/bfloat16 kv_cache_dtype must match the model dtype. That is exactly the cross-field validation the report asks for, turning the mid-warmup flash_api.cpp assertion into an early rejection."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 286,
+    "cache_creation_input_tokens": 628,
+    "cache_read_input_tokens": 7842
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01E8KBWGxeG8fPWeQiuVvLe9",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00181
+}

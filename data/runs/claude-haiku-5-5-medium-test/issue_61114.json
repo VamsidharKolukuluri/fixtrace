@@ -1,0 +1,108 @@
+{
+ "task_id": "issue:61114",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 61161,
+  "confidence": "high",
+  "reason": "PR #61161, \"Avoid reusing random draws across block verification rounds\", merged 2026-10-15, changes vllm/v1/worker/gpu/spec_decode/rejection_sampler_utils.py (the file in the report) and adds tests to test_rejection_sampler_utils.py. Its title matches the report's root cause: position-keyed uniforms reused across rounds in block verification."
+ },
+ "failed": null,
+ "seconds": 4.32,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01TXsaxSgdkf2r7sYVfB9gAh",
+     "name": "search_commits",
+     "args": {
+      "query": "block verification rejection sample uniform seed position",
+      "after": "2026-09-01"
+     }
+    },
+    {
+     "id": "toolu_01QFgRHXda6P4du18fUccT1G",
+     "name": "search_commits",
+     "args": {
+      "query": "rejection_sample block verification bias",
+      "path": "rejection_sampler_utils"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 226,
+    "cache_creation_input_tokens": 4321,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01TXsaxSgdkf2r7sYVfB9gAh",
+     "name": "search_commits",
+     "content": "ac28877f0  2026-10-12  [Bugfix] Fix out-of-bounds lookahead in adaptive block verification (#60945)\n9edcc7fa7  2026-10-15  [Bugfix][Spec Decode] Avoid reusing random draws across block verification rounds (#61161)\nc1dc2e9cf  2026-10-19  [Spec Decode][ROCm] Add FLy: entropy-gated deferred verification for draft-model speculative decoding (#53987)\na512f0e72  2026-11-04  [Perf][Spec Decode] Skip vocab blocks with no target token in the resample kernel (#65100)\n7050ef881  2026-10-24  [Sampling] Add adaptive verification support to batch-sharded sampling (#58466)\n663e53564  2026-10-16  [Perf][Spec Decode] Skip bonus-logit reduction for short drafts in rejection sampling (#61451)\ndb1bfdd4f  2026-09-20  [Bugfix][GLM-5.3-Flash] Address kpool tail blocks by the padded indexer stride in the NVIDIA prefill seed kernel (#57477)\n8be3ca35f  2026-09-17  [ROCm][CI] Fix AMD CI pipeline upload rejected by an invalid block-step key (#57375)\nd295942d0  2026-10-29  [Spec Decode] Support trace replay with speculative decoding (#63275)\ne548298f8  2026-09-22  [Bugfix][Structured Outputs] Reject empty `structural_tag` at request validation (#47450)"
+    },
+    {
+     "id": "toolu_01QFgRHXda6P4du18fUccT1G",
+     "name": "search_commits",
+     "content": "ac28877f0  2026-10-12  [Bugfix] Fix out-of-bounds lookahead in adaptive block verification (#60945)\n9edcc7fa7  2026-10-15  [Bugfix][Spec Decode] Avoid reusing random draws across block verification rounds (#61161)\nc1dc2e9cf  2026-10-19  [Spec Decode][ROCm] Add FLy: entropy-gated deferred verification for draft-model speculative decoding (#53987)\na512f0e72  2026-11-04  [Perf][Spec Decode] Skip vocab blocks with no target token in the resample kernel (#65100)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\nfc2c801ad  2026-09-30  Disable mypy `arg-type` and `assignment` checks in tests (#59428)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01JYhVU181gXFvC2rc8obFqh",
+     "name": "show_commit",
+     "args": {
+      "ref": "9edcc7fa7"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 107,
+    "cache_creation_input_tokens": 1160,
+    "cache_read_input_tokens": 4321
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01JYhVU181gXFvC2rc8obFqh",
+     "name": "show_commit",
+     "content": "commit 9edcc7fa7\nmerged 2026-10-15T14:46:38-07:00\nauthor DimensionSTP\nsubject [Bugfix][Spec Decode] Avoid reusing random draws across block verification rounds (#61161)\n\nSigned-off-by: DimensionSTP <65501090+DimensionSTP@users.noreply.github.com>\nCo-authored-by: Kevin H. Luu <khluu000@gmail.com>\n\nfiles changed (8):\n  tests/v1/spec_decode/test_dspark_topk.py\n  tests/v1/spec_decode/test_lilicorr.py\n  tests/v1/spec_decode/test_rejection_sampler_utils.py\n  tests/watermarking/test_gumbel.py\n  vllm/v1/worker/gpu/sample/gumbel.py\n  vllm/v1/worker/gpu/sample/watermark.py\n  vllm/v1/worker/gpu/spec_decode/dflash2/speculator.py\n  vllm/v1/worker/gpu/spec_decode/rejection_sampler_utils.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01GKK4HyaxZ9iuFnHej5F9w7",
+     "name": "submit",
+     "args": {
+      "pr_number": 61161,
+      "confidence": "high",
+      "reason": "PR #61161, \"Avoid reusing random draws across block verification rounds\", merged 2026-10-15, changes vllm/v1/worker/gpu/spec_decode/rejection_sampler_utils.py (the file in the report) and adds tests to test_rejection_sampler_utils.py. Its title matches the report's root cause: position-keyed uniforms reused across rounds in block verification."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 253,
+    "cache_creation_input_tokens": 475,
+    "cache_read_input_tokens": 5481
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01GKK4HyaxZ9iuFnHej5F9w7",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00114
+}

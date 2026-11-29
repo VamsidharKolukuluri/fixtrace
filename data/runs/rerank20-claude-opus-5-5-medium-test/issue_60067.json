@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:60067",
+ "answer": {
+  "pr_number": 59029
+ },
+ "raw": "not yet in a release. One caveat: the reporter's model is a decoder used for pooling, so I am assuming \"encoder-only\" covers that case.\n\nThe other scheduler changes merged after the report deal with multimodal splitting, preemption, speculative decoding or drafting, none of which matches.\n\nPR: 59029",
+ "gold_in_candidates": false,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 4185,
+    "output_tokens": 539
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.02752
+}

@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:57002",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 57148,
+  "confidence": "high",
+  "reason": "The commit \"Enable LoRA support for ModernBertModel\" was merged on 2026-09-16, one day after the report was filed."
+ },
+ "failed": null,
+ "seconds": 3.73,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_019iEM8j7s95nvbSmyawRoeD",
+     "name": "search_commits",
+     "args": {
+      "query": "ModernBert LoRA support"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 57,
+    "cache_creation_input_tokens": 1822,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_019iEM8j7s95nvbSmyawRoeD",
+     "name": "search_commits",
+     "content": "ca542ee15  2026-09-16  [Model][LoRA] Enable LoRA support for ModernBertModel (#57148)\ne8888b2d6  2026-08-24  [Model] Add FP8 quantization support for ModernBERT (#53101)\nd9fbe526c  2026-08-25  [ROCm][CI] Skip ModernBERT FP8 MTEB test when no FP8 ScaledMM kernel exists (#53589)\n0748d3bd5  2026-09-20  [Model][LoRA] Enable LoRA support for VoyageQwen3BidirectionalEmbedModel (#57708)\ne2d334008  2026-10-21  [LoRA][Step5] Support LoRA for Step5 (#62498)\ndd4c84107  2026-09-13  [LoRA] Add LoRA support for DeepSeek-V4 Flash Vision (#55897)\n864844651  2026-09-07  [XPU][LoRA] Support LoRA for DeepSeek V4 on XPU (#53689)\n460c08bc8  2026-08-24  [LoRA] Add Qwen3-Omni multimodal LoRA support (#52786)\n7b7e5cbfc  2026-08-25  [Bugfix][LoRA] Restore tower and connector LoRA support for LFM2-VL (#53519)\na31ec3a68  2026-09-15  [LoRA][Nemotron] Add LoRA support for Nemotron VL models (for the language model only) (#56231)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017pEEN9v6wVShwYpyRnHDTd",
+     "name": "submit",
+     "args": {
+      "pr_number": 57148,
+      "confidence": "high",
+      "reason": "The commit \"Enable LoRA support for ModernBertModel\" was merged on 2026-09-16, one day after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 136,
+    "cache_creation_input_tokens": 569,
+    "cache_read_input_tokens": 1822
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017pEEN9v6wVShwYpyRnHDTd",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.0162
+}

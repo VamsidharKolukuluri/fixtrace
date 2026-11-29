@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:59868",
+ "answer": {
+  "pr_number": 60142
+ },
+ "raw": "PR #60142 matches the reported failure: its subject is fixing the Qwen4Exp FP8 PLE pinned lookup kernel failing to compile below SM89, and sm_86 falls below that. It also touches the PLE n-gram embedding code and Triton importing.\n\nPR: 60142",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 5331,
+    "output_tokens": 99
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.0233
+}

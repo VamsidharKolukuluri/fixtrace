@@ -1,0 +1,135 @@
+{
+ "task_id": "issue:59998",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 59999,
+  "confidence": "high",
+  "reason": "PR #59999 \"[Bugfix] FlashInfer: declare only KV layouts it can address\" changes FlashInferBackend.supported_kv_cache_layouts so non-SM100 GPUs return get_flashinfer_kv_cache_layouts() instead of the base None/any-layout default, which is exactly the path the report describes letting LHBNC reach the assert in get_flashinfer_layout_string."
+ },
+ "failed": null,
+ "seconds": 6.01,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01TSyyTQNuJjssR9EZ3k7vJq",
+     "name": "search_commits",
+     "args": {
+      "query": "FlashInfer KV cache layout LHBNC supported_kv_cache_layouts",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01BEXSDbq9cJhon1RbgwbdyQ",
+     "name": "search_commits",
+     "args": {
+      "query": "flashinfer layout string assert LHBNC no FlashInfer equivalent",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 190,
+    "cache_creation_input_tokens": 2339,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01TSyyTQNuJjssR9EZ3k7vJq",
+     "name": "search_commits",
+     "content": "bcca76e7d  2026-09-08  [Test] Dequantize NVFP4 KV cache scales in the layout the kernel writes (#55908)\n3a228c1fe  2026-11-03  [Bugfix] FlashInfer: declare only KV layouts it can address (#59999)\nedad8b03c  2026-10-28  [Bugfix] Merge supported KV cache layouts across pipeline stages instead of asserting they match (#61294)\n575cc1faf  2026-11-04  [Bugfix][UMBP] Copy every KV cache layout's per-head runs (#64677)\n554340f3d  2026-10-07  [Attention] Support NVFP4 KV cache on SM8x and SM12x with FlashInfer (#46963)\nfff10d207  2026-10-08  [Attention] Allow an NVFP4 KV cache on SM90 with fa2 (#60620)\n29468dde8  2026-09-25  [Bugfix][KV Cache][MLA] Align packed block strides for V3.2 sparse MLA (#55528)\nf7999d2e4  2026-10-02  [Bugfix][HiSparse] Size the KV cache from the groups HiSparse allocates (#59450)\ndbcf56882  2026-10-28  [Perf][SM120][MLA] Use compact FP8 KV rows for NoPE models (#58305)\nd6a1677d5  2026-09-16  [Model][DSv4.1] FlashMLA mega attention and the NVFP4 compressed KV cache (#56935)"
+    },
+    {
+     "id": "toolu_01BEXSDbq9cJhon1RbgwbdyQ",
+     "name": "search_commits",
+     "content": "edad8b03c  2026-10-28  [Bugfix] Merge supported KV cache layouts across pipeline stages instead of asserting they match (#61294)\n3a228c1fe  2026-11-03  [Bugfix] FlashInfer: declare only KV layouts it can address (#59999)\n3cfa8ae3a  2026-11-09  [CI][Test] Add pipeline-parallel equivalence tests for text models (#66291)\nf48cc6262  2026-11-02  [Bugfix][Benchmark] Keep numeric-string prompts as strings in CustomDataset (#65083)\ne2cb5ee46  2026-10-02  [CI] Replace shellcheck-suppressed patterns flagged in #52572 with clean equivalents (#53341)\n741edeebe  2026-09-29  [Bugfix][CI] Assert the logger call the Anthropic merge warning makes (#59202)\nbcca76e7d  2026-09-08  [Test] Dequantize NVFP4 KV cache scales in the layout the kernel writes (#55908)\nb040321b3  2026-09-25  fix: perf: use startswith(x, i) instead of string slicing to avoid O(N^2) (#52580)\n885592732  2026-10-21  [CI] Assert CPU scheduler metadata is present in group-head test (#62831)\n6c73b08de  2026-09-08  [Bugfix] reject string file on translation like transcription (#55618)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01QyZyZm5VBeik8vK32Mu2UZ",
+     "name": "show_commit",
+     "args": {
+      "ref": "3a228c1fe"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 106,
+    "cache_creation_input_tokens": 1255,
+    "cache_read_input_tokens": 2339
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01QyZyZm5VBeik8vK32Mu2UZ",
+     "name": "show_commit",
+     "content": "commit 3a228c1fe\nmerged 2026-11-03T00:14:18+02:00\nauthor Hyunmok Choi\nsubject [Bugfix] FlashInfer: declare only KV layouts it can address (#59999)\n\nSigned-off-by: hyunnnchoi <hyunmok.choi@gmail.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (3):\n  tests/v1/attention/test_attention_backends.py\n  vllm/v1/attention/backends/flashinfer.py\n  vllm/v1/attention/backends/utils.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_013iAHGfTDp5V4AqRk9Rpjc2",
+     "name": "show_commit",
+     "args": {
+      "ref": "3a228c1fe",
+      "diff_path": "vllm/v1/attention/backends/flashinfer.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 132,
+    "cache_creation_input_tokens": 344,
+    "cache_read_input_tokens": 3594
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_013iAHGfTDp5V4AqRk9Rpjc2",
+     "name": "show_commit",
+     "content": "commit 3a228c1fe\nmerged 2026-11-03T00:14:18+02:00\nauthor Hyunmok Choi\nsubject [Bugfix] FlashInfer: declare only KV layouts it can address (#59999)\n\nSigned-off-by: hyunnnchoi <hyunmok.choi@gmail.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (3):\n  tests/v1/attention/test_attention_backends.py\n  vllm/v1/attention/backends/flashinfer.py\n  vllm/v1/attention/backends/utils.py\n\ndiff of vllm/v1/attention/backends/flashinfer.py:\ndiff --git a/vllm/v1/attention/backends/flashinfer.py b/vllm/v1/attention/backends/flashinfer.py\nindex 52372ade5..d9436384a 100755\n--- a/vllm/v1/attention/backends/flashinfer.py\n+++ b/vllm/v1/attention/backends/flashinfer.py\n@@ -77,6 +77,7 @@ from vllm.v1.attention.backend import (\n )\n from vllm.v1.attention.backends.utils import (\n     get_dcp_local_seq_lens,\n+    get_flashinfer_kv_cache_layouts,\n     get_flashinfer_layout_string,\n     get_kv_cache_dtype_from_layers,\n     get_num_attention_heads_from_layers,\n@@ -727,13 +728,15 @@ class FlashInferBackend(AttentionBackend):\n         ) and supports_trtllm_attention(is_prefill=True)\n \n     @classmethod\n-    def supported_kv_cache_layouts(cls) -> tuple[KVCacheLayout, ...] | None:\n+    def supported_kv_cache_layouts(cls) -> tuple[KVCacheLayout, ...]:\n         capability = current_platform.get_device_capability()\n         if capability is not None and capability.major == 10:\n             # The trtllm-gen kernels consume head-major block interiors; the L/B\n             # nesting outside the block is immaterial to them.\n             return (KVCacheLayout.LBHNC, KVCacheLayout.BLHNC)\n-        return super().supported_kv_cache_layouts()\n+        # FlashInfer addresses a layer's cache as NHD or HND pages, so it cannot\n+        # consume LHBNC, which puts the head dim outside the block dim.\n+        return get_flashinfer_kv_cache_layouts()\n \n     forward_includes_kv_cache_update: bool = False\n \n"
+    }
+   ]
+  },
+  {
+   "text": "The fix is PR #59999. Its diff changes `FlashInferBackend.supported_kv_cache_layouts()` so that non-SM100 GPUs no longer return `None` (\"any layout\"), and instead return the set FlashInfer can address. That removes the path that let LHBNC through to the assert.",
+   "calls": [
+    {
+     "id": "toolu_01Jdbr6fuRVh3FoYmDow6N8J",
+     "name": "submit",
+     "args": {
+      "pr_number": 59999,
+      "confidence": "high",
+      "reason": "PR #59999 \"[Bugfix] FlashInfer: declare only KV layouts it can address\" changes FlashInferBackend.supported_kv_cache_layouts so non-SM100 GPUs return get_flashinfer_kv_cache_layouts() instead of the base None/any-layout default, which is exactly the path the report describes letting LHBNC reach the assert in get_flashinfer_layout_string."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 330,
+    "cache_creation_input_tokens": 1043,
+    "cache_read_input_tokens": 3938
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Jdbr6fuRVh3FoYmDow6N8J",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.0011
+}

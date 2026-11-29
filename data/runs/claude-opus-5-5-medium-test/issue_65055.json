@@ -1,0 +1,81 @@
+{
+ "task_id": "issue:65055",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 65059,
+  "confidence": "high",
+  "reason": "Commit 187f1a27d, \"Only set PDL launch attr for MoE top-k gating on SM90+\", changes topk_softmax_kernels.cu. That is the fix the report proposes, and it merged the same day the report was filed."
+ },
+ "failed": null,
+ "seconds": 5.92,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Y8vtFpMW9PsZWbh3kGqSrA",
+     "name": "search_commits",
+     "args": {
+      "query": "topk softmax PDL SM90 launch attribute",
+      "after": "2026-10-01"
+     }
+    },
+    {
+     "id": "toolu_01WC7w77UE5mUAZGqSgjNwMn",
+     "name": "file_history",
+     "args": {
+      "path": "csrc/moe/topk_softmax_kernels.cu"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 153,
+    "cache_creation_input_tokens": 4656,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Y8vtFpMW9PsZWbh3kGqSrA",
+     "name": "search_commits",
+     "content": "187f1a27d  2026-11-02  [Bugfix][Kernel] Only set PDL launch attr for MoE top-k gating on SM90+ (#65059)\n3c9beb82d  2026-10-19  [Perf] Enable PDL for fused MoE top-k gating (#59737)\n8b60d5994  2026-11-06  [Bugfix][MoE] Respect padded row strides in top-k routing (#57823)\n47fd76e4c  2026-10-15  [ROCm][Perf] Route softmax MoE top-k, including fused shared-expert sigmoid, through AITER topk_gating (#56226)\na94b768d9  2026-10-29  [Kernel][MiniMax-M3] Enable SM90 split-K in the Triton indexer (#64037)\n25fc60723  2026-10-31  [Perf][Kernel] Single-launch fused scoring+top-k kernel for sparse-indexer prefill, without materializing logits (#60618)\n8b10bda57  2026-10-30  [Kernel] Add size-gated PDL to silu_and_mul_nvfp4_quant (#64494)\nba77c4c13  2026-10-08  [Bugfix][Attention] Preserve small FP8 softmax weights in Triton attention (#60156)\nb510857d3  2026-10-18  [Bugfix][Build] Build fused GDN MTP decode for SM80-SM90 with CUDA < 13 (#60896)\n94f56ce92  2026-10-27  [Perf] Tune the Triton packed GDN decode tile on SM90 (#63864)"
+    },
+    {
+     "id": "toolu_01WC7w77UE5mUAZGqSgjNwMn",
+     "name": "file_history",
+     "content": "8b60d5994  2026-11-06  [Bugfix][MoE] Respect padded row strides in top-k routing (#57823)\n187f1a27d  2026-11-02  [Bugfix][Kernel] Only set PDL launch attr for MoE top-k gating on SM90+ (#65059)\n3c9beb82d  2026-10-19  [Perf] Enable PDL for fused MoE top-k gating (#59737)\ndde9aca41  2026-10-19  Add Step-5 Preview support (#61727)\nd79b52b18  2026-10-12  [Misc] Consolidate csrc shared headers and prune dead code (#60721)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_019CwxUTd1EK2FN2TmR5TjFe",
+     "name": "submit",
+     "args": {
+      "pr_number": 65059,
+      "confidence": "high",
+      "reason": "Commit 187f1a27d, \"Only set PDL launch attr for MoE top-k gating on SM90+\", changes topk_softmax_kernels.cu. That is the fix the report proposes, and it merged the same day the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 171,
+    "cache_creation_input_tokens": 966,
+    "cache_read_input_tokens": 4656
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_019CwxUTd1EK2FN2TmR5TjFe",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03555
+}

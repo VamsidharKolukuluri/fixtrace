@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:61319",
+ "answer": {
+  "pr_number": 62841
+ },
+ "raw": "al attention ranges.\n- #9 is ROCm-only.\n- #15 changes multi-GPU all-reduce, which a single-engine repro without tensor parallelism wouldn't exercise.\n- #18 fixes top-p masking, which doesn't apply at temperature 0.\n- #20 is a cuDNN graph-replay issue, and the bug persists with graphs off.\n\nPR: 62841",
+ "gold_in_candidates": false,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 5708,
+    "output_tokens": 741
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.03765
+}

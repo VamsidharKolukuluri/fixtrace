@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:56981",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 57146,
+  "confidence": "high",
+  "reason": "The subject, \"Fix Qwen3-ASR audio preprocessing parity\", lines up exactly with the report, and the commit was merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 4.63,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_019UaRrRHqHjucUmymmq5tm4",
+     "name": "search_commits",
+     "args": {
+      "query": "Qwen3-ASR feature extractor audio token count padding",
+      "after": "2026-08-15"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 93,
+    "cache_creation_input_tokens": 3615,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_019UaRrRHqHjucUmymmq5tm4",
+     "name": "search_commits",
+     "content": "f7a3a7265  2026-10-12  [Bugfix][Multimodal] Fix Qwen3-ASR audio preprocessing parity (#57146)\n3b45d053b  2026-09-02  [Bugfix][Model] Fix CohereASR streaming audio-token estimate (unit + subsampling) (#53829)\na9b727a61  2026-10-27  [UX] Remove `--hf-overrides` necessity for Qwen3-ASR-ForceAligner (#63274)\n7a67941c1  2026-08-30  [Rust Frontend][gRPC] Add audio and video media inputs (#53760)\nfae0ac86a  2026-11-06  [Model] Use the upstream config for Qwen3-ASR (#66097)\n426f3bd36  2026-10-13  [Bugfix][Model][Rust Frontend] Qwen3_ASR: Handle ragged Qwen audio batches from Rust frontend (#60979)\necfa7bb37  2026-08-24  [MM] Cache common token sequences (#53560)\ne7e8deb86  2026-10-20  [Perf][Multimodal] Keep audio encoder padding masks broadcastable (#62469)\n5113cf9d1  2026-09-26  [Mypy] Fix mypy typing for Qwen and Qianfan models (#58046)\n21db9ecf2  2026-10-29  [Model] Support Ming3-ASR (inclusionAI/Ming-3.0-asr-tiny) (#63585)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Fub1znUWGxJpUNmGVpvQSb",
+     "name": "submit",
+     "args": {
+      "pr_number": 57146,
+      "confidence": "high",
+      "reason": "The subject, \"Fix Qwen3-ASR audio preprocessing parity\", lines up exactly with the report, and the commit was merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 145,
+    "cache_creation_input_tokens": 610,
+    "cache_read_input_tokens": 3615
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Fub1znUWGxJpUNmGVpvQSb",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02663
+}

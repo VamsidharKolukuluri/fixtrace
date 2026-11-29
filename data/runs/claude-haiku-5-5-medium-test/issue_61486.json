@@ -1,0 +1,133 @@
+{
+ "task_id": "issue:61486",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 62675,
+  "confidence": "high",
+  "reason": "Commit c6b2d6ecb (#62675, \"Pad Qwen4Exp PLE n-gram inputs for piecewise CUDA graph replays\") changes vllm/models/qwen4_exp/amd/model_state.py exactly as the report proposes: it fills the unused tail of ple_query_start_loc with num_tokens (non-decreasing zero-length padding) and makes ngram_context use the full fixed-size buffer instead of a request-count slice, so PIECEWISE replays no longer read stale entries. Caveat: its merge date is after the report's filing date, but the content matches the described bug closely."
+ },
+ "failed": null,
+ "seconds": 6.62,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01AKhW4TTjW4WzcQ9h5VHeCr",
+     "name": "search_commits",
+     "args": {
+      "query": "qwen4_exp amd PLE ngram query_start_loc stale cudagraph"
+     }
+    },
+    {
+     "id": "toolu_01ReNvajgMot9YVDbfuv5qXB",
+     "name": "search_commits",
+     "args": {
+      "query": "Qwen4Exp AMD model_state ple_query_start_loc"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 142,
+    "cache_creation_input_tokens": 3561,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01AKhW4TTjW4WzcQ9h5VHeCr",
+     "name": "search_commits",
+     "content": "267eee54b  2026-09-24  [Qwen4Exp][ROCm] PLE n-gram table CPU offload (#57497)\n4e0681ed5  2026-10-14  [Quantization] Support packed NVFP4 Qwen4Exp PLE embeddings (#56273)\ne2414ec1d  2026-10-08  [ROCm][Qwen4Exp] Use fused PLE Triton kernels on the AMD backend (#60021)\n494663940  2026-10-18  [Qwen4Exp] Clean up HC and PLE implementations for Qwen3.8-Flash-Next (#61454)\n91dab0eb7  2026-09-30  [ROCm][Perf] Allocate the pinned PLE prefetch buffer lazily (#58797)\nedca360f1  2026-10-05  [Bugfix][Qwen4Exp] Load PLE tables unquantized under Quark checkpoints (#59443)\n4f52fa35e  2026-10-05  [Bugfix] Fix Qwen4Exp PLE embedding rejecting INC (AutoRound) checkpoints (#59990)\nb44a48cef  2026-10-30  [Qwen4Exp] PLE disk offload (#59958)\n48d8880d0  2026-09-25  [Bugfix][Qwen4Exp] Keep pinned PLE prefetch ids out of the CUDA graph pool (#58489)\n931a0d5ba  2026-11-10  [Model][Core] Share the CPU-offloaded Qwen4Exp PLE table across co-located DP replicas (#60390)"
+    },
+    {
+     "id": "toolu_01ReNvajgMot9YVDbfuv5qXB",
+     "name": "search_commits",
+     "content": "c2bc94918  2026-11-05  [Bugfix] Honor checkpoint FP8 KV scales in Qwen4Exp QSA (#65812)\nd9503dc50  2026-10-07  [Bugfix][Qwen4Exp] Derive the QSA head_dim from the unsharded head count (#59945)\nc6b2d6ecb  2026-11-08  [Bugfix][ROCm] Pad Qwen4Exp PLE n-gram inputs for piecewise CUDA graph replays (#62675)\ne2414ec1d  2026-10-08  [ROCm][Qwen4Exp] Use fused PLE Triton kernels on the AMD backend (#60021)\n9b34fec74  2026-11-04  [Bugfix][ROCm][Qwen4Exp] Remap Quark layer names for the MTP draft model (#61770)\n45fd60d4d  2026-10-28  [ROCm][Qwen4Exp] Enable fp8 KV and indexer caches on the AMD QSA path (#61529)\n58f245c69  2026-10-31  [Kernel] Qwen4Exp: compute HyperConnection and PLE gate row offsets in int64 (#64820)\n5c1eb11cb  2026-10-27  [Bugfix] Allow pipeline parallelism for Qwen4Exp PLE models and their MTP drafter (#60234)\nd492ee786  2026-10-30  [Qwen4Exp] Remove FlashAttention dependency and standardize QSA naming (#64110)\n267eee54b  2026-09-24  [Qwen4Exp][ROCm] PLE n-gram table CPU offload (#57497)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01PTF5TSCUpiMq99rtAHqoQf",
+     "name": "show_commit",
+     "args": {
+      "ref": "c6b2d6ecb"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 212,
+    "cache_creation_input_tokens": 1306,
+    "cache_read_input_tokens": 3561
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01PTF5TSCUpiMq99rtAHqoQf",
+     "name": "show_commit",
+     "content": "commit c6b2d6ecb\nmerged 2026-11-08T14:32:06Z\nauthor yhcheong (vllmellm)\nsubject [Bugfix][ROCm] Pad Qwen4Exp PLE n-gram inputs for piecewise CUDA graph replays (#62675)\n\nSigned-off-by: vllmellm <vllm.ellm@embeddedllm.com>\n\nfiles changed (2):\n  tests/models/qwen4_exp/test_config.py\n  vllm/models/qwen4_exp/amd/model_state.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01AcPajDH6xEEowjVksh18ex",
+     "name": "show_commit",
+     "args": {
+      "ref": "c6b2d6ecb",
+      "diff_path": "vllm/models/qwen4_exp/amd/model_state.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 102,
+    "cache_creation_input_tokens": 397,
+    "cache_read_input_tokens": 4867
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01AcPajDH6xEEowjVksh18ex",
+     "name": "show_commit",
+     "content": "commit c6b2d6ecb\nmerged 2026-11-08T14:32:06Z\nauthor yhcheong (vllmellm)\nsubject [Bugfix][ROCm] Pad Qwen4Exp PLE n-gram inputs for piecewise CUDA graph replays (#62675)\n\nSigned-off-by: vllmellm <vllm.ellm@embeddedllm.com>\n\nfiles changed (2):\n  tests/models/qwen4_exp/test_config.py\n  vllm/models/qwen4_exp/amd/model_state.py\n\ndiff of vllm/models/qwen4_exp/amd/model_state.py:\ndiff --git a/vllm/models/qwen4_exp/amd/model_state.py b/vllm/models/qwen4_exp/amd/model_state.py\nindex dc8c959ec..0aca7c283 100644\n--- a/vllm/models/qwen4_exp/amd/model_state.py\n+++ b/vllm/models/qwen4_exp/amd/model_state.py\n@@ -36,6 +36,8 @@ class Qwen4ExpModelState(MambaHybridModelState):\n         if self.ngram_context_len <= 0:\n             raise ValueError(\"N-gram embedding requires context length >= 1.\")\n         self.ngram_eos_token_id = int(config.eos_token_id)\n+        # PLE runs inside captured regions, so these buffers keep a fixed shape\n+        # and address as the active request count changes between replays.\n         self.ngram_context = torch.full(\n             (self.max_num_reqs, self.ngram_context_len),\n             self.ngram_eos_token_id,\n@@ -60,8 +62,7 @@ class Qwen4ExpModelState(MambaHybridModelState):\n         req_states: RequestState,\n     ) -> torch.Tensor:\n         num_reqs = input_batch.num_reqs\n-        num_reqs_padded = input_batch.num_reqs_after_padding\n-        context = self.ngram_context[:num_reqs_padded]\n+        context = self.ngram_context\n         context.fill_(self.ngram_eos_token_id)\n         if num_reqs == 0:\n             return context\n@@ -93,8 +94,12 @@ class Qwen4ExpModelState(MambaHybridModelState):\n             return model_inputs\n \n         num_reqs_padded = input_batch.num_reqs_after_padding\n-        query_start_loc = self.ple_query_start_loc[: num_reqs_padded + 1]\n+        buffer = self.ple_query_start_loc\n+        query_start_loc = buffer[: num_reqs_padded + 1]\n         query_start_loc.copy_(input_batch.query_start_loc[: num_reqs_padded + 1])\n+        # Unused capacity must be zero-length requests; the replay searches the\n+        # whole buffer at the request count it was captured with.\n+        buffer[num_reqs_padded + 1 :].fill_(input_batch.num_tokens)\n         model_inputs.update(\n             query_start_loc=query_start_loc,\n             ngram_context=self._prepare_ngram_context(input_batch, req_states),\n@@ -110,7 +115,8 @@ class Qwen4ExpModelState(MambaHybridModelState):\n         if not self.uses_ngram_embedding:\n             return model_inputs\n \n-        query_start_loc = self.ple_query_start_loc[: num_reqs + 1]\n+        buffer = self.ple_query_start_loc\n+        query_start_loc = buffer[: num_reqs + 1]\n         query_start_loc[0] = 0\n         tokens_per_req, num_extra_tokens = divmod(num_tokens, num_reqs)\n         query_lens = torch.full(\n@@ -122,8 +128,9 @@ class Qwen4ExpModelState(MambaHybridModelState):\n         if num_extra_tokens > 0:\n             query_lens[-num_extra_tokens:] += 1\n         torch.cumsum(query_lens, dim=0, out=query_start_loc[1:])\n+        buffer[num_reqs + 1 :].fill_(num_tokens)\n \n-        ngram_context = self.ngram_context[:num_reqs]\n+        ngram_context = self.ngram_context\n         ngram_context.fill_(self.ngram_eos_token_id)\n         model_inputs.update(\n             query_start_loc=query_start_loc,\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01LKpSwa4G9agQceDckfPREW",
+     "name": "submit",
+     "args": {
+      "pr_number": 62675,
+      "confidence": "high",
+      "reason": "Commit c6b2d6ecb (#62675, \"Pad Qwen4Exp PLE n-gram inputs for piecewise CUDA graph replays\") changes vllm/models/qwen4_exp/amd/model_state.py exactly as the report proposes: it fills the unused tail of ple_query_start_loc with num_tokens (non-decreasing zero-length padding) and makes ngram_context use the full fixed-size buffer instead of a request-count slice, so PIECEWISE replays no longer read stale entries. Caveat: its merge date is after the report's filing date, but the content matches the described bug closely."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 419,
+    "cache_creation_input_tokens": 1592,
+    "cache_read_input_tokens": 5264
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01LKpSwa4G9agQceDckfPREW",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00143
+}

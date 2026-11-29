@@ -1,0 +1,135 @@
+{
+ "task_id": "issue:60518",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 61759,
+  "confidence": "high",
+  "reason": "PR #61759 changes OpenCV get_video_metadata so that when CAP_PROP_FRAME_COUNT is <= 0 (streamed WebM/MKV, raw H.264) it counts frames with a sequential demux pass instead of trusting the negative header value, and skips the edit-list check in that case. This is the fix the report asks for (its \"count the frames with a sequential pass\" option)."
+ },
+ "failed": null,
+ "seconds": 5.61,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_014kwMrvhrifVBLmpCtteYbm",
+     "name": "search_commits",
+     "args": {
+      "query": "opencv video total_num_frames negative frame count",
+      "after": "2026-09-01"
+     }
+    },
+    {
+     "id": "toolu_01JQ3RFTHYeTfrtozDciKnit",
+     "name": "search_commits",
+     "args": {
+      "query": "video loader frame count fallback sequential read CAP_PROP_FRAME_COUNT",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 228,
+    "cache_creation_input_tokens": 3310,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_014kwMrvhrifVBLmpCtteYbm",
+     "name": "search_commits",
+     "content": "3f1b04e04  2026-10-18  [Bugfix] Fix Opencv video backend frames count missing for WebM video inputs (#61759)\n295ac4e52  2026-09-11  [Bugfix][Multimodal] Parse decoded video frame lists as a single video (#55326)\nd7aa93b37  2026-10-26  [Rust Frontend] Update multimodal video frames sampling API (#63661)\n65ed0a264  2026-09-29  [Bugfix][GLM-5.3-Flash] Take video placeholder timestamps from the pixel path's frame sampler (#55647)\n9f3644bbd  2026-11-10  [Bugfix][Model] MiMo-V2 omni: label video grids with the sampled frames' media time (#66201)\n194da61de  2026-10-08  [Bugfix] Reject negative --device-ids indices instead of selecting the wrong device (#49053)\na8d1aa9c9  2026-09-18  [Bugfix][Multimodal] Frame the multi-modal hash digest input (#54283)\nef8870b09  2026-11-05  [Bugfix][Multimodal] Encoder CUDA graph: cap each graph's frame slots at its token budget (#65761)\ndfe4a3025  2026-11-02  [Model] Nemotron-3.5-Transcribe: pack the audio tower's valid frames for MMEncoderAttention (#64944)\n22258a26b  2026-09-11  [Multimodal] Use GPU NVDEC for EPD encoder-only instance video media IO (#53675)"
+    },
+    {
+     "id": "toolu_01JQ3RFTHYeTfrtozDciKnit",
+     "name": "search_commits",
+     "content": "3f1b04e04  2026-10-18  [Bugfix] Fix Opencv video backend frames count missing for WebM video inputs (#61759)\n295ac4e52  2026-09-11  [Bugfix][Multimodal] Parse decoded video frame lists as a single video (#55326)\nd7aa93b37  2026-10-26  [Rust Frontend] Update multimodal video frames sampling API (#63661)\n65ed0a264  2026-09-29  [Bugfix][GLM-5.3-Flash] Take video placeholder timestamps from the pixel path's frame sampler (#55647)\n9f3644bbd  2026-11-10  [Bugfix][Model] MiMo-V2 omni: label video grids with the sampled frames' media time (#66201)\nee85faa12  2026-11-05  [Bugfix] Restore engine memory budget after IPC fallback (#63488)\n24aa1191f  2026-10-13  [ROCm][Bugfix] Run the AITER AR+RMSNorm fallback test on the platform\u2026 (#61350)\na8d1aa9c9  2026-09-18  [Bugfix][Multimodal] Frame the multi-modal hash digest input (#54283)\n5423fb8b9  2026-10-30  [Spec Decode][DSpark] Batch-sharded sequential block (#63886)\na15dbbd63  2026-09-21  [XPU][CI] fallback to 7-args of moe_align_block_size (#57855)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01NogtHrXgfgbYpJjevfioW5",
+     "name": "show_commit",
+     "args": {
+      "ref": "3f1b04e04"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 83,
+    "cache_creation_input_tokens": 1317,
+    "cache_read_input_tokens": 3310
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01NogtHrXgfgbYpJjevfioW5",
+     "name": "show_commit",
+     "content": "commit 3f1b04e04\nmerged 2026-10-18T10:37:39Z\nauthor Isotr0py\nsubject [Bugfix] Fix Opencv video backend frames count missing for WebM video inputs (#61759)\n\nSigned-off-by: Isotr0py <Isotr0py@outlook.com>\n\nfiles changed (3):\n  tests/multimodal/test_video.py\n  tests/multimodal/utils.py\n  vllm/multimodal/video_decoders/opencv.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01CCGe6nyU8qeYaNfM6BU6dD",
+     "name": "show_commit",
+     "args": {
+      "ref": "3f1b04e04",
+      "diff_path": "vllm/multimodal/video_decoders/opencv.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 98,
+    "cache_creation_input_tokens": 249,
+    "cache_read_input_tokens": 4627
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01CCGe6nyU8qeYaNfM6BU6dD",
+     "name": "show_commit",
+     "content": "commit 3f1b04e04\nmerged 2026-10-18T10:37:39Z\nauthor Isotr0py\nsubject [Bugfix] Fix Opencv video backend frames count missing for WebM video inputs (#61759)\n\nSigned-off-by: Isotr0py <Isotr0py@outlook.com>\n\nfiles changed (3):\n  tests/multimodal/test_video.py\n  tests/multimodal/utils.py\n  vllm/multimodal/video_decoders/opencv.py\n\ndiff of vllm/multimodal/video_decoders/opencv.py:\ndiff --git a/vllm/multimodal/video_decoders/opencv.py b/vllm/multimodal/video_decoders/opencv.py\nindex 3ca141c73..88d7fb837 100644\n--- a/vllm/multimodal/video_decoders/opencv.py\n+++ b/vllm/multimodal/video_decoders/opencv.py\n@@ -38,7 +38,9 @@ def decode_opencv(\n         int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)),\n         int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)),\n     )\n-    source = loader_cls._prepare_source(OpenCVVideoBackendMixin.get_video_metadata(cap))\n+    source = loader_cls._prepare_source(\n+        OpenCVVideoBackendMixin.get_video_metadata(data)\n+    )\n     frame_idx = loader_cls.compute_frames_index_to_sample(\n         source=source, target=target, **sampling_kwargs\n     )\n@@ -74,10 +76,34 @@ class OpenCVVideoBackendMixin:\n             raise ValueError(\"Could not open video stream\")\n         return cap\n \n+    @classmethod\n+    def demux_count_frames(cls, data: bytes) -> int:\n+        \"\"\"Count frames with OpenCV's demuxer-only mode.\"\"\"\n+        # NOTE: buf must stay referenced until after release().\n+        # OpenCV's Python stream binding does not safely own the stream object\n+        buf = BytesIO(data)\n+        demux_cap = cv2.VideoCapture(\n+            buf, cls.get_cv2_video_api(), [cv2.CAP_PROP_FORMAT, -1]\n+        )\n+        count = 0\n+        while demux_cap.grab():\n+            count += 1\n+        demux_cap.release()\n+        if count == 0:\n+            raise ValueError(\"Could not determine the number of video frames\")\n+        return count\n+\n     @staticmethod\n-    def get_video_metadata(cap: \"cv2.VideoCapture\") -> VideoSourceMetadata:\n+    def get_video_metadata(data: bytes) -> VideoSourceMetadata:\n+        cap = OpenCVVideoBackendMixin.open_video_capture(data)\n         total_frames_num = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))\n         original_fps = cap.get(cv2.CAP_PROP_FPS)\n+        if total_frames_num <= 0:\n+            # Streamed WebM/MKV and raw H.264 miss frame count in headers;\n+            # We need to use demux frames count for retrieval\n+            total_frames_num = OpenCVVideoBackendMixin.demux_count_frames(data)\n+            duration = total_frames_num / original_fps if original_fps > 0 else 0\n+            return VideoSourceMetadata(total_frames_num, original_fps, duration)\n         # CAP_PROP_FRAME_COUNT counts every physical sample in the container,\n         # overstating the presentable frames when an mp4 edit list hides the\n         # decode lead-in (e.g. a lossless `ffmpeg -ss ... -c copy` trim).\n@@ -87,7 +113,7 @@ class OpenCVVideoBackendMixin:\n         # may land mid-stream on corrupt files, so only trust it when the\n         # stream really ends there. A one-frame tolerance keeps mere header\n         # miscounts from being \"corrected\".\n-        if total_frames_num > 0 and cap.set(cv2.CAP_PROP_POS_AVI_RATIO, 1.0):\n+        if cap.set(cv2.CAP_PROP_POS_AVI_RATIO, 1.0):\n             visible_frames = int(cap.get(cv2.CAP_PROP_POS_FRAMES))\n             at_stream_end = not cap.grab()\n             cap.set(cv2.CAP_PROP_POS_FRAMES, 0)\n"
+    }
+   ]
+  },
+  {
+   "text": "This commit matches the report: it adds a sequential demux count when the header frame count is non-positive, which is the exact failure in the report (negative `CAP_PROP_FRAME_COUNT` from WebM/MKV piped and raw H.264).",
+   "calls": [
+    {
+     "id": "toolu_01RAUV9du7nbNtAPHixqg3Yk",
+     "name": "submit",
+     "args": {
+      "pr_number": 61759,
+      "confidence": "high",
+      "reason": "PR #61759 changes OpenCV get_video_metadata so that when CAP_PROP_FRAME_COUNT is <= 0 (streamed WebM/MKV, raw H.264) it counts frames with a sequential demux pass instead of trusting the negative header value, and skips the edit-list check in that case. This is the fix the report asks for (its \"count the frames with a sequential pass\" option)."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 304,
+    "cache_creation_input_tokens": 1654,
+    "cache_read_input_tokens": 4876
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01RAUV9du7nbNtAPHixqg3Yk",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.0013
+}

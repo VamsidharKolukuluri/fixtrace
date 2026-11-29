@@ -1,0 +1,371 @@
+{
+ "task_id": "issue:53961",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": null,
+  "confidence": "low",
+  "reason": "#51726 added the >=160GiB tier on 2026-08-11. The diff of #57378 shows that tier was gone by 2026-10-14, but none of my searches found the commit that removed it or gated it away from MI300X. I couldn't list the older arg_utils.py commits from Aug 26 to Sep 21, where it most likely is."
+ },
+ "failed": null,
+ "seconds": 34.51,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01XPye93ydcnnUnAXnm5DxWz",
+     "name": "search_commits",
+     "args": {
+      "query": "max_num_batched_tokens default MI300X device memory tier",
+      "after": "2026-08-11"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 93,
+    "cache_creation_input_tokens": 2601,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01XPye93ydcnnUnAXnm5DxWz",
+     "name": "search_commits",
+     "content": "b2dc864bb  2026-08-30  [Bugfix][Spec Decode] Keep default CUDA graph sizes memory-safe (#54418)\n9409f59e0  2026-08-16  [Core] Add CuMemAllocator.discard() for tag-selective GPU memory release (#52514)\n6dc34b633  2026-09-22  [CPU] Add device-memory-utilization CLI alias (#56547)\n01f1f58f1  2026-09-20  [ROCm][CI] Query HIP device memory for test GPU teardown waits. (#57450)\nef47a897e  2026-08-18  [Core] Make prefix-cache NONE_HASH deterministic by default (#51875)\n2631afd3f  2026-10-14  [Bugfix][Platform] Fall back to torch when device-level NVML memory is unsupported (GB10) (#57378)\n2cd6c664c  2026-08-26  [MoE] enable all2all fi_one_sided by default (#53311)\n1c47ebfc5  2026-10-09  [Docs] Fix VLLM_CPU_KVCACHE_SPACE default and units (#60053)\n6a962071b  2026-08-19  [Distributed] Enable FlashInfer all-reduce by default (#52998)\ne05201aa2  2026-10-12  [XPU] refine memory release for sleep mode (#61158)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01C9MfsQ5BM5tXPXfsZkLyjz",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/engine/arg_utils.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 82,
+    "cache_creation_input_tokens": 563,
+    "cache_read_input_tokens": 2601
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01C9MfsQ5BM5tXPXfsZkLyjz",
+     "name": "file_history",
+     "content": "dc74b8cbb  2026-11-09  [Core] Add max_async_kv_loads_per_step to cap new async KV loads per step (#61725)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n73864f836  2026-11-08  [Bugfix][Mamba] Validate CLI stochastic rounding against the platform (#66315)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nb2094acc8  2026-11-06  [feature] shuffle safetensor weight files (#42837)\n2a777ce26  2026-11-04  [Core] Add cache-aware admission ordering (#54625)\n56e993a68  2026-11-03  [Core][KV Connector] Start capped async KV loads while the batch is full (#65319)\na12e12220  2026-11-03  [ROCm][Kernel] New \"hip\" GDN backend for gfx1151 (#56307)\n6ad164f7a  2026-11-02  [Mamba] Postpone --mamba-cache-mode removal to v0.34.0 (#64838)\n860da3daf  2026-11-01  [Core] Extensible KV cache (#56492)\nd731ff928  2026-10-30  [Doc] Fix %% rendering in CLI reference for --safetensors-load-strategy (#46335)\n4d95f222e  2026-10-27  [Feature][Core] Enable best-effort NUMA binding by default (#61258)\n05a303fdc  2026-10-27  [Core][Frontend] Process checkpoint lifecycle with HTTP prepare/status/resume (#62570)\na50259bb3  2026-10-23  [vLLM IR] Deprecate ir_op_priority ahead of vLLM IR removal (#63371)\nd0eb5d2f2  2026-10-22  [Frontend] Expose --sleep-mode-backend on the CLI (#63138)\n1c8799197  2026-10-21  [Feat][Frontend] Add Watchdog for Engine and Worker Monitoring (#55700)\n9499c949b  2026-10-20  [Quantizaiton][Feature] Pluggable KV Cache Data Types (#52670)\n38168d5b8  2026-10-19  [XPU] [Feature] Adding triton/sycl GDN toggle (#56835)\n81e42c998  2026-10-15  [Feature][Frontend] Control the log level of request JSON body using env var (#60630)\naa0c433a3  2026-10-14  [Frontend] Accept `--reasoning-parser none` as the unset default (#61525)\n2631afd3f  2026-10-14  [Bugfix][Platform] Fall back to torch when device-level NVML memory is unsupported (GB10) (#57378)\ncc2a6eea1  2026-10-13  [ROCm][Perf][DSv4.1] Mono decode on every backbone layer (#61082)\n2cc2e68d1  2026-10-13  [Core][Mamba] Remove leftovers of mamba_cache_mode=\"all\" (#60043)\nc75cb63cd  2026-10-12  [Qwen4Exp] support Sequence Parallelism for Qwen3.8-Flash-Next (#56322)\ne1a508625  2026-10-12  [Attention] Remove cascade attention (#61126)\n04b02fc8a  2026-10-09  [Core] shm tensor arena for efficient cpu->gpu worker broadcast (#51207)\n0fc0cefb4  2026-10-08  [Bugfix] Don't int-sort attention-type names in --kv-cache-dtype-skip-layers for packed KV dtypes (#60364)\n194da61de  2026-10-08  [Bugfix] Reject negative --device-ids indices instead of selecting the wrong device (#49053)\n548597367  2026-10-07  [ROCm][Perf] Add AITER FlyDSL GDN prefill backend (#57560)\n385d86a6c  2026-10-06  [Attention] Add UltraQuant 4-bit KV cache backend (FlyDSL D=256) (#57057)\n09e0ce3d8  2026-10-06  [Bugfix][Frontend] Apply model-default reasoning parser in GPU-less render server (#54835)\n5e56e9af2  2026-10-04  [Feature] Release the CUDA graph pool on sleep (#59160)\n111f71a6d  2026-10-02  [feat] FlashInfer CuteDSL MegaMoE integration  (#54049)\n37d617409  2026-10-01  [Metrics] Add --custom-histogram-buckets to override histogram bucket families (#48867)\n953f90d25  2026-09-28  [LoRA] Support variable num_labels for sequence classification (#57766)\n45d56c0ba  2026-09-25  [Core] Model console logging as CLI configuration (#57205)\n6697a7dd3  2026-09-23  [Scheduler] Tune --long-prefill-token-threshold adaptiveness (#58459)\n6dc34b633  2026-09-22  [CPU] Add device-memory-utilization CLI alias (#56547)\n639461eda  2026-09-22  [RL][Sleep] Retain frozen weights across level-2 sleep (#57891)\ndc479a2d8  2026-09-21  [Bugfix] Fix external LB DP rank handling when replicas share nodes (#53743)\n... 45 older commits not shown"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_011Prvt6HydfVq23Nj1fwDvt",
+     "name": "search_commits",
+     "args": {
+      "query": "default max_num_batched_tokens B200 B300 160GiB ROCm",
+      "after": "2026-08-20",
+      "path": "arg_utils"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 123,
+    "cache_creation_input_tokens": 1958,
+    "cache_read_input_tokens": 3164
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011Prvt6HydfVq23Nj1fwDvt",
+     "name": "search_commits",
+     "content": "aa0c433a3  2026-10-14  [Frontend] Accept `--reasoning-parser none` as the unset default (#61525)\n72aedcc42  2026-08-21  [DCP] Default query replication for GLM sparse attention (#50382)\n76ffb0d37  2026-09-21  [Model][Engram] Share host tables across co-located DP replicas by default (#57651)\n09e0ce3d8  2026-10-06  [Bugfix][Frontend] Apply model-default reasoning parser in GPU-less render server (#54835)\ncc4210f67  2026-09-09  [Perf] Improve BF16x3 router GEMM accuracy and make it default on sm100 (#55899)\n4d95f222e  2026-10-27  [Feature][Core] Enable best-effort NUMA binding by default (#61258)\nb2094acc8  2026-11-06  [feature] shuffle safetensor weight files (#42837)\na12e12220  2026-11-03  [ROCm][Kernel] New \"hip\" GDN backend for gfx1151 (#56307)\n463aa5e30  2026-08-21  [ROCm][Perf] Kimi-K3 Fused kernels for KDA prefill (#52606)\n592e06f2a  2026-08-21  Revert \"[ROCm][Perf] Kimi-K3 Fused kernels for KDA prefill\" (#53294)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01KKpKyu5gwe2FWcamMvfkv1",
+     "name": "search_commits",
+     "args": {
+      "query": "batched tokens default MI300X ROCm revert tier",
+      "after": "2026-08-20"
+     }
+    },
+    {
+     "id": "toolu_0148SkEGrHCsYxdsTfDibvHq",
+     "name": "show_commit",
+     "args": {
+      "ref": "51726"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 180,
+    "cache_creation_input_tokens": 595,
+    "cache_read_input_tokens": 5122
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01KKpKyu5gwe2FWcamMvfkv1",
+     "name": "search_commits",
+     "content": "2521446ac  2026-10-14  [ROCm][Perf] Enqueue the default chain first in CSA/HCA at small batch sizes for DeepSeek-V4 (#61378)\n0f09c4b7c  2026-10-22  [Bugfix] Apply default multimodal LoRA per batch conversation (#62906)\n8cf9de908  2026-09-13  [Test][Determinism] Cover VLM batch invariance in default execution mode (#56528)\nb978df329  2026-09-16  Revert \"[Frontend] Omit absent fields from /inference/v1/generate stream chunks\" (#57302)\nd77cf8115  2026-10-07  [Bugfix][Frontend] Honor default penalties in batch chat completions (#60307)\neec3c36a4  2026-10-02  [ROCm][BugFix] Revert AITER PA gluon decode from ROCM_AITER_FA (#54805)\n9afb878a5  2026-09-06  [Bugfix][KV Offload] Skip cleaned-up async lookup batches (#55075)\ncf971b419  2026-09-28  [Bugfix] Revert \"[ROCm][Perf] Replace torch.topk in DSA candidate block selection\" (#59125)\nd8a13402f  2026-11-03  [Bugfix] Keep default max_tokens in rendered sampling_params (#65389)\n127143e27  2026-09-11  Revert \"[Rocm][Kimi-k3] Fix pipeline_parallel support for the kimik3 DCP mode  (#53664)\" (#56429)"
+    },
+    {
+     "id": "toolu_0148SkEGrHCsYxdsTfDibvHq",
+     "name": "show_commit",
+     "content": "commit 4988df2eb\nmerged 2026-08-11T11:09:34-04:00\nauthor Wentao Ye\nsubject [Config] Update default `_max_num_batched_tokens` from 8192 to 16384 (#51726)\n\nSigned-off-by: yewentao256 <zhyanwentao@126.com>\n\nfiles changed (2):\n  tests/v1/engine/test_engine_args.py\n  vllm/engine/arg_utils.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01ToiYh11vccNwKRXm4wjk8m",
+     "name": "search_commits",
+     "args": {
+      "query": "_max_num_batched_tokens default",
+      "after": "2026-08-12",
+      "path": "test_engine_args"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 111,
+    "cache_creation_input_tokens": 914,
+    "cache_read_input_tokens": 5717
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01ToiYh11vccNwKRXm4wjk8m",
+     "name": "search_commits",
+     "content": "017e9f444  2026-08-17  Promote `prefix_cache_retention_interval` to an argument and change the default to 0 (#52216)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01QyLkzarQMZTJaPgkaqUjzh",
+     "name": "file_history",
+     "args": {
+      "path": "tests/v1/engine/test_engine_args.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 63,
+    "cache_creation_input_tokens": 163,
+    "cache_read_input_tokens": 6631
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01QyLkzarQMZTJaPgkaqUjzh",
+     "name": "file_history",
+     "content": "80e2e486f  2026-11-08  [Bugfix][KV Connector] Keep same-host NIXL on NVLink with the extensible KV cache (#65137)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n8cf127736  2026-11-03  [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\n860da3daf  2026-11-01  [Core] Extensible KV cache (#56492)\n37d617409  2026-10-01  [Metrics] Add --custom-histogram-buckets to override histogram bucket families (#48867)\ndc479a2d8  2026-09-21  [Bugfix] Fix external LB DP rank handling when replicas share nodes (#53743)\n017e9f444  2026-08-17  Promote `prefix_cache_retention_interval` to an argument and change the default to 0 (#52216)\n64ca614fe  2026-08-13  [Bugfix] Fix `--data-parallel-start-rank 0` being treated as unset in `create_engine_config` (#47692)\n4988df2eb  2026-08-11  [Config] Update default `_max_num_batched_tokens` from 8192 to 16384 (#51726)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01XFfbFLSxjtGQwSfXnsszgw",
+     "name": "search_commits",
+     "args": {
+      "query": "DeepSeek-V4 MI300X max_num_batched_tokens KV cache 1M",
+      "after": "2026-08-20"
+     }
+    },
+    {
+     "id": "toolu_01NCYQigrKdyomsUNz43jmZA",
+     "name": "search_commits",
+     "args": {
+      "query": "device memory threshold vendor ROCm default scheduler tokens",
+      "after": "2026-08-20",
+      "path": "vllm/platforms"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 277,
+    "cache_creation_input_tokens": 491,
+    "cache_read_input_tokens": 6794
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01XFfbFLSxjtGQwSfXnsszgw",
+     "name": "search_commits",
+     "content": "fc8f10792  2026-09-03  Fix DeepSeek V4 FlashMLA auto KV cache dtype (#45091)\n6ecd97f1b  2026-09-15  [Perf][DSpark] Add KV-only context insertion across V4.1 cache formats (#56441)\nf8460ef23  2026-10-15  [Kernel][DSv4.1] Bump FlashMLA to the 2026.09.30 release and its interleaved V4.1 KV cache (#61371)\ne6eb0d120  2026-09-14  [Model][DSv4.1] Store the whole KV in MXFP8 (FlashMLA V4.1 record) (#56893)\n6b68db441  2026-08-20  [ROCm] Fix DeepSeek V4 indexer numerics and coverage (#50803)\n50d812b66  2026-09-18  [Perf][DSV4.1] Optimize MegaMoE staging and NVFP4 cache gathers (#57604)\n5463fe496  2026-09-30  [KV-Offloading][TP] : Expand replicated_layout detection to multi-group MLA  (#57652)\n1dc2d854c  2026-09-18  [Feat][Model] Support encoder-side SWA-bounded replay for DeepSeek-V4.1-Flash (#56227)\n6ddbab03d  2026-09-08  [4/N][warmup][DSv4] Migrate common attention kernels (#50176)\n44af287eb  2026-09-27  [ROCm][Perf] Enable layer-aware CSA2 multi-stream overlap for DeepSeek-V4.1-Flash (#57407)"
+    },
+    {
+     "id": "toolu_01NCYQigrKdyomsUNz43jmZA",
+     "name": "search_commits",
+     "content": "fd0c471b3  2026-11-08  [Bugfix][ROCm] Size the extensible KV cache from exact VRAM use, not 2 MB-rounded free memory (#63401)\n2631afd3f  2026-10-14  [Bugfix][Platform] Fall back to torch when device-level NVML memory is unsupported (GB10) (#57378)\n1c47ebfc5  2026-10-09  [Docs] Fix VLLM_CPU_KVCACHE_SPACE default and units (#60053)\nd0d681e40  2026-10-26  [ROCm][Perf] Make MXFP4 the default indexer K cache dtype for DeepSeek-V4 (#63669)\n9da5f2d31  2026-10-20  [ROCm] Enable the rms_norm_gated custom op by default (Qwen3.8-27B) (#60250)\nb2456c622  2026-10-17  [ROCm][CI] Make ROCm 10.0 the default image; keep ROCm 7.2 as -rocm72 (#58761)\ndbb7fffdd  2026-08-31  [ROCm][MLA][DCP] Support causal multi-token verification (#51705)\n055539017  2026-11-09  [XPU] All-to-all Expert-Parallellism backend for batched MoE (#46871)\n260b0c6d7  2026-11-03  [Bugfix] Size the extensible KV cache from UMA-corrected free memory (#65413)\ndcfc17e0b  2026-09-24  [XPU] enable XPU GRAPH by default (#51600)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01VStXSMXFEzAAAET1RPpWF1",
+     "name": "search_commits",
+     "args": {
+      "query": "default GPU memory usage context",
+      "after": "2026-08-24",
+      "before": "2026-09-21",
+      "path": "vllm/engine/arg_utils.py",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 252,
+    "cache_creation_input_tokens": 1416,
+    "cache_read_input_tokens": 7285
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01VStXSMXFEzAAAET1RPpWF1",
+     "name": "search_commits",
+     "content": "4ac452ad9  2026-09-01  [Core] Release NCCL communicator memory in sleep mode (#51485)\ncc4210f67  2026-09-09  [Perf] Improve BF16x3 router GEMM accuracy and make it default on sm100 (#55899)\n1dc2d854c  2026-09-18  [Feat][Model] Support encoder-side SWA-bounded replay for DeepSeek-V4.1-Flash (#56227)\nd154d90d6  2026-08-24  [Model Runner V2] batch-sharded sample (#50465)\n0b7f11a1e  2026-09-21  [AuxOutput] Add block-keyed storage for routed-expert outputs (#45635)\nea40bb9e9  2026-09-09  [feature] Watermarked generation and detection (Gumbel-max algorithm) (#54053)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n658c8131c  2026-09-12  [Elastic EP] Reuse CUDA graphs across reconfiguration (#54985)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01MyvZtok8eMgmt1FL24oRuD",
+     "name": "search_commits",
+     "args": {
+      "query": "[ROCm] max_num_batched_tokens",
+      "after": "2026-08-11",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 149,
+    "cache_creation_input_tokens": 629,
+    "cache_read_input_tokens": 8701
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01MyvZtok8eMgmt1FL24oRuD",
+     "name": "search_commits",
+     "content": "b2456c622  2026-10-17  [ROCm][CI] Make ROCm 10.0 the default image; keep ROCm 7.2 as -rocm72 (#58761)\n56b549537  2026-09-02  [ROCm][AMD][Installation] Add mooncake build to rocm base image (#52650)\n36bc69488  2026-09-23  [ROCm][CI] Include Python tooling in ROCm CI artifacts (#58271)\n9df9b0b0a  2026-08-14  [ROCm]: Drop pybind11 from Dockerfile.rocm to prevent version mismatch (#52400)\n5f2edcec9  2026-11-05  [ROCm][Build][4/5] Speed up ROCm build: instantiate the int4 skinny GEMM per output width (#63364)\n7a160c6fe  2026-09-28  [ROCm][CI] Pin OpenTelemetry to LMCache's cap in the ROCm images (#59051)\n7a9d3db89  2026-10-13  [ROCm] Bump ROCm base images to AITER v1.25.0 (#61230)\n2eae56c4b  2026-10-29  [ROCm][CI] Update ROCm AITER nightly staging index (#64610)\nc0adee923  2026-09-01  [ROCm][CI] Add ROCm misc ops and env tests (#53279)\ne47356c63  2026-09-02  [ROCm][Installation] Add mooncake package to image using public wheels (#55002)\n84e59a3b7  2026-11-02  [ROCm][Build][1/5] Speed up ROCm build: generate the paged attention instantiations from one variant list (#62716)\nce775739e  2026-10-28  [CI][ROCm] Drop nvidia-cuda-cccl from the ROCm test lockfile again (#64377)\n3a104103a  2026-11-10  [ROCm] AITER bump to v0.1.29 (#66596)\nb1ab16c54  2026-10-20  [ROCm] Bump AITER to v1.26.0 (#62486)\n7ba3df63c  2026-09-28  [ROCm][Refactor] Move DeepSeek-V4/V4.1 multi-stream overlap gate to ROCm platform (#58983)\nbba4d9afe  2026-10-29  [ROCm] Revamp CI/release deployment: collapse image tiers, unify build pipeline (#61939)\n9d61ade7f  2026-10-21  [ROCm] Revert \"[ROCm][Build] Compile paged attention kernels in parallel (7.6x faster attention build) (#62475)\" (#62983)\n4d77f0b23  2026-11-05  [ROCm][CI] Cache a PR's ROCm base image for main with `/ci rocm cache` (#65276)\n035acf120  2026-11-06  [ROCm][Build][3/5] Speed up ROCm build: split the skinny GEMMs per kernel family and trim torch headers (#62718)\ncc1a6d313  2026-10-22  [ROCm][Build] Reland #62475: paged attention kernel split with `--offload-compress` => x4-x7 wheel build speedup on ROCm (#63105)\nfcd317cf3  2026-09-30  [ROCm][DSv4][Perf] Use the shared prefill chunk plan in the ROCm sparse prefill (#58405)\n8ee406903  2026-09-30  [ROCm][DSv4.1][Perf] Use the shared prefill chunk plan in the ROCm sparse prefill (#58539)\n35f92d2ab  2026-09-24  [ROCm] Credit ROCm/aiter for the block32 GEMM's packed kernel and in-launch split-K (#58659)\nf3c163892  2026-08-13  [ROCm] Enable V2 model runner for Kimi-K3 on ROCm (#51653)\n2f59050ed  2026-09-12  [XPU][CI] Skip ROCm test on non-ROCm platforms (#56555)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_011z79NtKDQuRF9UCatETg54",
+     "name": "search_commits",
+     "args": {
+      "query": "profile_run peak memory DeepSeek V4 KV cache init failure",
+      "after": "2026-08-20",
+      "before": "2026-10-15"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 190,
+    "cache_creation_input_tokens": 1511,
+    "cache_read_input_tokens": 9330
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011z79NtKDQuRF9UCatETg54",
+     "name": "search_commits",
+     "content": "fc8f10792  2026-09-03  Fix DeepSeek V4 FlashMLA auto KV cache dtype (#45091)\n4274ae956  2026-10-08  [Bugfix][EC Connector] Release shared memory on NIXL setup failure (#59875)\nc351fd3c6  2026-09-13  [Core] Fix ValueError on KV load failure with a hybrid KV cache (#50388)\n6ddbab03d  2026-09-08  [4/N][warmup][DSv4] Migrate common attention kernels (#50176)\n118525485  2026-09-21  [Bugfix][KV Connector] Propagate cache reset failure during sleep (#54581)\n6ecd97f1b  2026-09-15  [Perf][DSpark] Add KV-only context insertion across V4.1 cache formats (#56441)\n9b959b865  2026-09-10  [Model] DeepSeek-V4.1-Flash Model Definitions (#56228)\nf8460ef23  2026-10-15  [Kernel][DSv4.1] Bump FlashMLA to the 2026.09.30 release and its interleaved V4.1 KV cache (#61371)\ne6eb0d120  2026-09-14  [Model][DSv4.1] Store the whole KV in MXFP8 (FlashMLA V4.1 record) (#56893)\n6b68db441  2026-08-20  [ROCm] Fix DeepSeek V4 indexer numerics and coverage (#50803)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_012TczK2Lunuzq4A292jnCXM",
+     "name": "show_commit",
+     "args": {
+      "ref": "2631afd3f",
+      "diff_path": "vllm/engine/arg_utils.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 177,
+    "cache_creation_input_tokens": 696,
+    "cache_read_input_tokens": 10841
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_012TczK2Lunuzq4A292jnCXM",
+     "name": "show_commit",
+     "content": "commit 2631afd3f\nmerged 2026-10-14T12:45:29Z\nauthor hcl\nsubject [Bugfix][Platform] Fall back to torch when device-level NVML memory is unsupported (GB10) (#57378)\n\nSigned-off-by: hclsys <chenglunhu@gmail.com>\nSigned-off-by: Chenglun Hu <chenglunhu@gmail.com>\nCo-authored-by: Harry Mellor <19981378+hmellor@users.noreply.github.com>\n\nfiles changed (3):\n  tests/engine/test_arg_utils.py\n  vllm/engine/arg_utils.py\n  vllm/platforms/cuda.py\n\ndiff of vllm/engine/arg_utils.py:\ndiff --git a/vllm/engine/arg_utils.py b/vllm/engine/arg_utils.py\nindex e0cfb3b6d..8f285317e 100644\n--- a/vllm/engine/arg_utils.py\n+++ b/vllm/engine/arg_utils.py\n@@ -2937,10 +2937,14 @@ class EngineArgs:\n         try:\n             device_memory = current_platform.get_device_total_memory()\n             device_name = current_platform.get_device_name().lower()\n+            # GB10 (DGX Spark, cc 12.1) has the memory but not the compute of\n+            # a large discrete GPU, keep it on the small tier.\n+            is_gb10 = current_platform.is_device_capability((12, 1))\n         except Exception:\n             # This is only used to set default_max_num_batched_tokens\n             device_memory = 0\n             device_name = \"\"\n+            is_gb10 = False\n \n         # NOTE(Kuntai): Setting large `max_num_batched_tokens` for A100 reduces\n         # throughput, see PR #17885 for more details.\n@@ -2955,7 +2959,11 @@ class EngineArgs:\n                 UsageContext.LLM_CLASS: 1024,\n                 UsageContext.OPENAI_API_SERVER: 1024,\n             }\n-        elif device_memory >= 70 * GiB_bytes and \"a100\" not in device_name:\n+        elif (\n+            device_memory >= 70 * GiB_bytes\n+            and \"a100\" not in device_name\n+            and not is_gb10\n+        ):\n             # For GPUs like H100 and H200, use larger offline defaults.\n             default_max_num_batched_tokens = {\n                 UsageContext.LLM_CLASS: 16384,\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01GoiZtjmATTsQF8bPECSY3r",
+     "name": "submit",
+     "args": {
+      "pr_number": null,
+      "confidence": "low",
+      "reason": "#51726 added the >=160GiB tier on 2026-08-11. The diff of #57378 shows that tier was gone by 2026-10-14, but none of my searches found the commit that removed it or gated it away from MI300X. I couldn't list the older arg_utils.py commits from Aug 26 to Sep 21, where it most likely is."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 868,
+    "cache_creation_input_tokens": 1041,
+    "cache_read_input_tokens": 11537
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01GoiZtjmATTsQF8bPECSY3r",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.12985
+}

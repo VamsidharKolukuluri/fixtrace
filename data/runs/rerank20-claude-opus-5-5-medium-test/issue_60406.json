@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:60406",
+ "answer": {
+  "pr_number": 61090
+ },
+ "raw": "nger dies at startup.\n- **What it doesn't fix:** it doesn't swap in a CUDA 12.x torchcodec build for the cu129 image, but it does fix the startup failure reported.\n- **No other candidate fits:** none touches the torchcodec dependency or this import path in a way that would stop the crash.\n\nPR: 61090",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 3458,
+    "output_tokens": 428
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.02239
+}

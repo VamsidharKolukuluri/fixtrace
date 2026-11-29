@@ -1,0 +1,148 @@
+{
+ "task_id": "issue:56389",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 59166,
+  "confidence": "medium",
+  "reason": "Since the report was filed, this is the only bugfix to dsv4_topk.py. It fixes how DSpark CUDA-graph padding rows are handled in the DeepSeek-V4.1 MoE fused top-k: it adds an is_padding mask to _dsv4_topk_kernel and fused_topk_bias, so padded rows get weight 0 and expert id -1. Larger max_num_seqs means more padded rows, which fits the reported crash."
+ },
+ "failed": null,
+ "seconds": 9.17,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01W4uJVnxeu6zSbmRgrpy6dZ",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/layers/fused_moe/router/dsv4_topk.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 75,
+    "cache_creation_input_tokens": 2995,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01W4uJVnxeu6zSbmRgrpy6dZ",
+     "name": "file_history",
+     "content": "ad8d39cba  2026-10-14  [Bugfix] Fix DSpark graph-padding handling in the DeepSeek-V4.1 MoE fused top-k (#59166)\n09fe178db  2026-09-24  Revert \"[DSpark] Support pipeline-parallel targets in aggregated serving (#56956)\" (#58484)\n157bcb7c4  2026-09-23  [DSpark] Support pipeline-parallel targets in aggregated serving (#56956)\n1356635d8  2026-09-02  [New model][Multimodal] Add DeepSeek-V4-Flash-Vision-Exp support (#54566)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01XNGPPj1nUihBoHgez3Etd4",
+     "name": "show_commit",
+     "args": {
+      "ref": "59166"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 64,
+    "cache_creation_input_tokens": 298,
+    "cache_read_input_tokens": 2995
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01XNGPPj1nUihBoHgez3Etd4",
+     "name": "show_commit",
+     "content": "commit ad8d39cba\nmerged 2026-10-14T07:49:52+08:00\nauthor Chauncey\nsubject [Bugfix] Fix DSpark graph-padding handling in the DeepSeek-V4.1 MoE fused top-k (#59166)\n\nSigned-off-by: chaunceyjiang <chaunceyjiang@gmail.com>\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>\n\nfiles changed (5):\n  tests/kernels/moe/test_topk_softplus_sqrt.py\n  tests/v1/spec_decode/test_dflash_prepare_inputs.py\n  vllm/model_executor/layers/fused_moe/router/dsv4_topk.py\n  vllm/model_executor/layers/fused_moe/router/fused_topk_bias_router.py\n  vllm/v1/worker/gpu/spec_decode/dflash/speculator.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01VvForh2J5vFnM99tL4oEKy",
+     "name": "show_commit",
+     "args": {
+      "ref": "59166",
+      "diff_path": "vllm/model_executor/layers/fused_moe/router/dsv4_topk.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 119,
+    "cache_creation_input_tokens": 387,
+    "cache_read_input_tokens": 3293
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01VvForh2J5vFnM99tL4oEKy",
+     "name": "show_commit",
+     "content": "commit ad8d39cba\nmerged 2026-10-14T07:49:52+08:00\nauthor Chauncey\nsubject [Bugfix] Fix DSpark graph-padding handling in the DeepSeek-V4.1 MoE fused top-k (#59166)\n\nSigned-off-by: chaunceyjiang <chaunceyjiang@gmail.com>\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>\n\nfiles changed (5):\n  tests/kernels/moe/test_topk_softplus_sqrt.py\n  tests/v1/spec_decode/test_dflash_prepare_inputs.py\n  vllm/model_executor/layers/fused_moe/router/dsv4_topk.py\n  vllm/model_executor/layers/fused_moe/router/fused_topk_bias_router.py\n  vllm/v1/worker/gpu/spec_decode/dflash/speculator.py\n\ndiff of vllm/model_executor/layers/fused_moe/router/dsv4_topk.py:\ndiff --git a/vllm/model_executor/layers/fused_moe/router/dsv4_topk.py b/vllm/model_executor/layers/fused_moe/router/dsv4_topk.py\nindex dbd29f3d0..71cd605af 100644\n--- a/vllm/model_executor/layers/fused_moe/router/dsv4_topk.py\n+++ b/vllm/model_executor/layers/fused_moe/router/dsv4_topk.py\n@@ -31,7 +31,7 @@ def can_use_dsv4_topk(\n         and correction_bias.is_contiguous()\n         and topk == _TOPK\n         and renormalize\n-        and indices_dtype in (torch.int32, torch.uint32, torch.int64)\n+        and indices_dtype in (torch.int32, torch.int64)\n     )\n \n \n@@ -41,6 +41,7 @@ if current_platform.is_cuda():\n     def _dsv4_topk_kernel(\n         gating_output_ptr,\n         correction_bias_ptr,\n+        is_padding_ptr,\n         topk_weights_ptr,\n         topk_ids_ptr,\n         routed_scaling_factor,\n@@ -49,6 +50,7 @@ if current_platform.is_cuda():\n         image_sentinel_lo,\n         NUM_EXPERTS: tl.constexpr,\n         BLOCK_N: tl.constexpr,\n+        HAS_PADDING: tl.constexpr,\n         HAS_VL: tl.constexpr,\n         launch_pdl: tl.constexpr,\n     ):\n@@ -106,6 +108,11 @@ if current_platform.is_cuda():\n         output_mask = topk_offsets < 6\n         output_offsets = row * 6 + topk_offsets\n \n+        if HAS_PADDING:\n+            is_padding = tl.load(is_padding_ptr + row)\n+            selected_weights = tl.where(is_padding, 0.0, selected_weights)\n+            selected_ids = tl.where(is_padding, -1, selected_ids)\n+\n         if launch_pdl:\n             tl.extra.cuda.gdc_launch_dependents()\n \n@@ -118,11 +125,20 @@ def dsv4_topk(\n     correction_bias: torch.Tensor,\n     indices_dtype: torch.dtype,\n     routed_scaling_factor: float,\n+    is_padding: torch.Tensor | None = None,\n     input_ids: torch.Tensor | None = None,\n     bias_vl: torch.Tensor | None = None,\n     image_sentinel_lo: int = 0,\n ) -> tuple[torch.Tensor, torch.Tensor]:\n     num_tokens, num_experts = gating_output.shape\n+    if is_padding is not None:\n+        assert is_padding.dtype == torch.bool\n+        assert is_padding.shape == (num_tokens,)\n+        assert is_padding.device == gating_output.device\n+        assert is_padding.is_contiguous()\n+        assert indices_dtype in (torch.int32, torch.int64), (\n+            \"Padding requires a signed indices dtype for the -1 sentinel.\"\n+        )\n     has_vl = bias_vl is not None and image_sentinel_lo > 0\n     if bias_vl is not None:\n         assert input_ids is not None, \"bias_vl routing requires input_ids\"\n@@ -136,6 +152,7 @@ def dsv4_topk(\n         _dsv4_topk_kernel[(num_tokens,)](\n             gating_output,\n             correction_bias,\n+            is_padding,\n             topk_weights,\n             topk_ids,\n             routed_scaling_factor,\n@@ -144,6 +161,7 @@ def dsv4_topk(\n             image_sentinel_lo,\n             NUM_EXPERTS=num_experts,\n             BLOCK_N=triton.next_power_of_2(num_experts),\n+            HAS_PADDING=is_padding is not None,\n             HAS_VL=has_vl,\n             num_warps=1,\n             launch_pdl=current_platform.is_arch_support_pdl(),\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_015tRHCEHqJm6cgMWHrY8RmG",
+     "name": "search_commits",
+     "args": {
+      "query": "dsv4_topk illegal memory access DSpark padding",
+      "after": "2026-08-12"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 212,
+    "cache_creation_input_tokens": 1869,
+    "cache_read_input_tokens": 3680
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_015tRHCEHqJm6cgMWHrY8RmG",
+     "name": "search_commits",
+     "content": "a447955ac  2026-08-25  [Kimi Bug] Fix k3 torch.AcceleratorError: CUDA error: an illegal memory access was encountered (#53773)\nbfb443a6b  2026-09-08  [Kimi Bug] Fix kda ima `Triton Error [CUDA]: an illegal memory access was encountered` (#55924)\n109669cfb  2026-10-23  [Bugfix][Kernel] Fix cooperative_topk illegal memory access on NaN scores (#63118)\n32636580a  2026-09-18  [Bugfix][MLA] TritonMLA: fix illegal memory access on causal multi-token decode (#51065)\na8e96e18b  2026-11-06  [Bugfix] Fix startup illegal memory access from unaligned extensible KV cache segments (#65554)\n6abadc2aa  2026-10-02  [ROCm][CI] Add test coverage for VLLM_ROCM_MOE_PADDING memory-stride padding transparency (#59332)\nc676e4930  2026-09-14  [Spec Decode] Fix Qwen3 DSpark d2t requirement for padded-vocab drafts (#55133)\nc6f6e6a98  2026-10-27  [GLM5.3 Perf] Enable dspark fp8 kv cache for draft model, 5.38 GB GPU Memory saved per rank (#63841)\nb4acf7bb2  2026-11-04  [GLM 5.3 Perf] Enable fp8 kv cache for glm 5.3 flash draft model dspark, 960MB GPU memory saved each rank (#65553)\nad8d39cba  2026-10-14  [Bugfix] Fix DSpark graph-padding handling in the DeepSeek-V4.1 MoE fused top-k (#59166)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01GUfJk4TAFL8SvGDbRvW8Pe",
+     "name": "submit",
+     "args": {
+      "pr_number": 59166,
+      "confidence": "medium",
+      "reason": "Since the report was filed, this is the only bugfix to dsv4_topk.py. It fixes how DSpark CUDA-graph padding rows are handled in the DeepSeek-V4.1 MoE fused top-k: it adds an is_padding mask to _dsv4_topk_kernel and fused_topk_bias, so padded rows get weight 0 and expert id -1. Larger max_num_seqs means more padded rows, which fits the reported crash."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 263,
+    "cache_creation_input_tokens": 832,
+    "cache_read_input_tokens": 5549
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01GUfJk4TAFL8SvGDbRvW8Pe",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.04972
+}

@@ -1,0 +1,107 @@
+{
+ "task_id": "issue:63285",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 63286,
+  "confidence": "high",
+  "reason": "PR #63286, \"[Bugfix][LoRA] Load the head of SEQ_CLS adapters saved without modules_to_save\", merged 2026-10-29, is the only fix-titled commit matching the report. It touches vllm/lora/peft_helper.py, the PEFT config handling that the report points to, where the missing modules_to_save for classifier/score heads is the root cause."
+ },
+ "failed": null,
+ "seconds": 4.11,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01KHhRtzUF2rugMkZxjpfucU",
+     "name": "search_commits",
+     "args": {
+      "query": "LoRA classifier score modules_to_save SEQ_CLS adapter load",
+      "after": "2026-09-20"
+     }
+    },
+    {
+     "id": "toolu_011s9ss32teyBwKsgpDstAmX",
+     "name": "search_commits",
+     "args": {
+      "query": "parse_fine_tuned_lora_name classifier lora B without lora A"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 167,
+    "cache_creation_input_tokens": 2656,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01KHhRtzUF2rugMkZxjpfucU",
+     "name": "search_commits",
+     "content": "dc9278ee2  2026-10-29  [Bugfix][LoRA] Load the head of SEQ_CLS adapters saved without modules_to_save (#63286)\nf1ac0cf20  2026-10-26  [XPU][UT] Allow HF reference models to load LoRA adapters by adding PEFT to XPU test dependencies (#63694)\ne8e43c6a0  2026-10-21  [LoRA] Support BERT token classification heads (#61391)\n1ee69dde9  2026-10-09  [Bugfix][LoRA] Reject PEFT adapter features vLLM does not implement (#60225)\n201e537d9  2026-10-09  [Bugfix][LoRA] Validate incompatible MoE adapter formats (#59924)\nf5aa164b5  2026-10-29  [Bugfix][LoRA] Refuse adapters with LoRA on modules vLLM does not wrap (#63489)\n105a4e097  2026-09-29  [Bugfix][Frontend] Reject LoRA adapters named after a served model (#59286)\n4eb15aa36  2026-10-28  [Rust Frontend] Return 404 for a missing LoRA adapter path like Python (#63961)\n953f90d25  2026-09-28  [LoRA] Support variable num_labels for sequence classification (#57766)\n7e005d0f9  2026-10-22  [Model][LoRA] Enable LoRA support for BERT cross-encoders (#61279)"
+    },
+    {
+     "id": "toolu_011s9ss32teyBwKsgpDstAmX",
+     "name": "search_commits",
+     "content": "dc9278ee2  2026-10-29  [Bugfix][LoRA] Load the head of SEQ_CLS adapters saved without modules_to_save (#63286)\ne8e43c6a0  2026-10-21  [LoRA] Support BERT token classification heads (#61391)\n37891a98e  2026-10-18  [Bugfix] Reject LoRA at config time for models without SupportsLoRA (#61884)\n953f90d25  2026-09-28  [LoRA] Support variable num_labels for sequence classification (#57766)\nffdde24f5  2026-10-09  [Docs] Document adaptive verification without a confidence head (#60913)\nf358f0578  2026-11-06  [Ray][Metrics] Keep Ray metrics usable without Ray Serve (#64164)\nafd07e4dd  2026-10-23  [Rust Frontend] Accept Gemma 4 tool calls without the call prefix like Python (#63059)\nc0c02786a  2026-10-22  [Bugfix][Model] Build the skipped DeepSeek-VL2 vision tower without meta .item() (#63192)\n8730884ab  2026-10-30  [CI][ROCm] Check skinny-GEMM guard dispatch without torch.profiler (#64655)\na9b727a61  2026-10-27  [UX] Remove `--hf-overrides` necessity for Qwen3-ASR-ForceAligner (#63274)"
+    }
+   ]
+  },
+  {
+   "text": "The first result, #63286, matches the report directly. I'll check its files to confirm.",
+   "calls": [
+    {
+     "id": "toolu_018hCAbXiZkSe6B9v6NUG3qH",
+     "name": "show_commit",
+     "args": {
+      "ref": "dc9278ee2"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 82,
+    "cache_creation_input_tokens": 1208,
+    "cache_read_input_tokens": 2656
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_018hCAbXiZkSe6B9v6NUG3qH",
+     "name": "show_commit",
+     "content": "commit dc9278ee2\nmerged 2026-10-29T09:10:57+08:00\nauthor Park Soobin\nsubject [Bugfix][LoRA] Load the head of SEQ_CLS adapters saved without modules_to_save (#63286)\n\nSigned-off-by: subin9 <101092510+subin9@users.noreply.github.com>\nCo-authored-by: linitra24 <renshuang.zhou@daocloud.io>\n\nfiles changed (1):\n  vllm/lora/peft_helper.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Rv9au1omMfkf4VdbPy4GWz",
+     "name": "submit",
+     "args": {
+      "pr_number": 63286,
+      "confidence": "high",
+      "reason": "PR #63286, \"[Bugfix][LoRA] Load the head of SEQ_CLS adapters saved without modules_to_save\", merged 2026-10-29, is the only fix-titled commit matching the report. It touches vllm/lora/peft_helper.py, the PEFT config handling that the report points to, where the missing modules_to_save for classifier/score heads is the root cause."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 305,
+    "cache_creation_input_tokens": 255,
+    "cache_read_input_tokens": 3864
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Rv9au1omMfkf4VdbPy4GWz",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00086
+}

@@ -1,0 +1,133 @@
+{
+ "task_id": "issue:60093",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 60098,
+  "confidence": "high",
+  "reason": "PR #60098 changes vllm/lora/model_manager.py so that _is_3d_moe_model is false when enable_moe_shared_loras is set, routing shared-outer MoE LoRAs to FusedMoEWithLoRA instead of FusedMoE3DWithLoRA. That is the wrapper mismatch described in the report (lora_a_stacked missing on the 3D wrapper). It merged 2026-10-08, after the report date."
+ },
+ "failed": null,
+ "seconds": 7.01,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01YESLzGjLxFvDHJBksoK7rn",
+     "name": "search_commits",
+     "args": {
+      "query": "enable_moe_shared_loras FusedMoE3DWithLoRA"
+     }
+    },
+    {
+     "id": "toolu_01WAfhPpASiRHctTL9CBmpmf",
+     "name": "search_commits",
+     "args": {
+      "query": "shared moe loras 3D weight wrapper selection"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 133,
+    "cache_creation_input_tokens": 3196,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01YESLzGjLxFvDHJBksoK7rn",
+     "name": "search_commits",
+     "content": "No commits match (searched 4162 commits in the window)."
+    },
+    {
+     "id": "toolu_01WAfhPpASiRHctTL9CBmpmf",
+     "name": "search_commits",
+     "content": "b6ed63d2a  2026-11-09  [Bugfix][LoRA] Use 3D MoE LoRA wrapper for Gemma4 (#64437)\ne58f8dde7  2026-10-08  [Bugfix] Use FusedMoEWithLoRA for shared MoE LoRAs on 3D models (#60098)\n14d593115  2026-10-26  [Bugfix][LoRA] Fix double pinning of 3D MoE LoRA and EP dummy LoRA sizing (#61636)\nc81eb3e69  2026-09-16  [LoRA] Support modules_to_save for sequence classification (#53555)\n7bac28707  2026-10-22  [Bugfix][LoRA] Disable shared-expert aux stream with fully-sharded LoRA (#61284)\nb5d418630  2026-09-11  [Bugfix][LoRA] Use stored rsLoRA scaling factor in MoE expert packing (#55548)\n7dc44a001  2026-10-24  [Bugfix][LoRA][MoE] Process reloaded weights of LoRA-wrapped MoE layers (#63319)\n7dc170543  2026-10-19  [Bugfix][LoRA] Apply text-only LoRAs to the LM of multimodal wrappers (#62224)\nc03d46c7a  2026-11-05  [Bugfix][LoRA] Align GPT-OSS MXFP4 LoRA TP shards with base weights (#65825)\n1648e80a6  2026-11-09  [Bugfix][LoRA] Fix MoE LoRA correctness under DP + EP (#66486)"
+    }
+   ]
+  },
+  {
+   "text": "The top candidate, #60098, looks like a direct match. I'll check what it touches.",
+   "calls": [
+    {
+     "id": "toolu_01LVFzz56pTwRReYin5W172t",
+     "name": "show_commit",
+     "args": {
+      "ref": "e58f8dde7"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 189,
+    "cache_creation_input_tokens": 759,
+    "cache_read_input_tokens": 3196
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01LVFzz56pTwRReYin5W172t",
+     "name": "show_commit",
+     "content": "commit e58f8dde7\nmerged 2026-10-08T15:04:32+08:00\nauthor ARAVINDHAN T\nsubject [Bugfix] Use FusedMoEWithLoRA for shared MoE LoRAs on 3D models (#60098)\n\nSigned-off-by: ARAVINDHAN T <arvindhant01@gmail.com>\nCo-authored-by: linitra24 <renshuang.zhou@daocloud.io>\n\nfiles changed (2):\n  vllm/config/lora.py\n  vllm/lora/model_manager.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01NtLEfiWNtirEEMGetgi1hd",
+     "name": "show_commit",
+     "args": {
+      "ref": "e58f8dde7",
+      "diff_path": "vllm/lora/model_manager.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 91,
+    "cache_creation_input_tokens": 378,
+    "cache_read_input_tokens": 3955
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01NtLEfiWNtirEEMGetgi1hd",
+     "name": "show_commit",
+     "content": "commit e58f8dde7\nmerged 2026-10-08T15:04:32+08:00\nauthor ARAVINDHAN T\nsubject [Bugfix] Use FusedMoEWithLoRA for shared MoE LoRAs on 3D models (#60098)\n\nSigned-off-by: ARAVINDHAN T <arvindhant01@gmail.com>\nCo-authored-by: linitra24 <renshuang.zhou@daocloud.io>\n\nfiles changed (2):\n  vllm/config/lora.py\n  vllm/lora/model_manager.py\n\ndiff of vllm/lora/model_manager.py:\ndiff --git a/vllm/lora/model_manager.py b/vllm/lora/model_manager.py\nindex 802e5b923..b97a0a412 100644\n--- a/vllm/lora/model_manager.py\n+++ b/vllm/lora/model_manager.py\n@@ -144,20 +144,18 @@ class LoRAModelManager:\n             else set()\n         )\n \n-        # When the engine is started with enable_mixed_moe_lora_format=True\n-        # we force the universal 2D wrapper (FusedMoEWithLoRA) regardless of\n-        # the model's 3D flag, so 2D and 3D adapters can coexist.\n+        # Mixed-format and shared-outer adapters both use FusedMoEWithLoRA.\n+        # FusedMoE3DWithLoRA only implements the fused gate/up PEFT pair.\n         self._enable_mixed_moe_lora_format = (\n             is_moe and lora_config.enable_mixed_moe_lora_format\n         )\n+        self._enable_moe_shared_loras = is_moe and lora_config.enable_moe_shared_loras\n         self._is_3d_moe_model = (\n             self._is_moe\n             and self.model.is_3d_moe_weight\n             and not self._enable_mixed_moe_lora_format\n+            and not self._enable_moe_shared_loras\n         )\n-        # Shared MoE adapters: w13 lora_A / w2 lora_B shared across experts,\n-        # stored as pre-stacked experts.w{1,2,3} tensors (startup opt-in).\n-        self._enable_moe_shared_loras = is_moe and lora_config.enable_moe_shared_loras\n         self.packed_modules_mapping = process_packed_modules_mapping(\n             self.model,\n             force_2d_moe=self._enable_mixed_moe_lora_format,\n"
+    }
+   ]
+  },
+  {
+   "text": "The fix matches the bug. Before this commit, `_is_3d_moe_model` stayed true when `enable_moe_shared_loras` was on, so 3D models got `FusedMoE3DWithLoRA`, which never builds `lora_a_stacked`. The commit adds `not self._enable_moe_shared_loras` to that condition, so shared-outer adapters go through `FusedMoEWithLoRA`. It merged 2026-10-08, after the report was filed on 2026-10-05.",
+   "calls": [
+    {
+     "id": "toolu_011GgLL56pExT6eW7ytA95yh",
+     "name": "submit",
+     "args": {
+      "pr_number": 60098,
+      "confidence": "high",
+      "reason": "PR #60098 changes vllm/lora/model_manager.py so that _is_3d_moe_model is false when enable_moe_shared_loras is set, routing shared-outer MoE LoRAs to FusedMoEWithLoRA instead of FusedMoE3DWithLoRA. That is the wrapper mismatch described in the report (lora_a_stacked missing on the 3D wrapper). It merged 2026-10-08, after the report date."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 475,
+    "cache_creation_input_tokens": 920,
+    "cache_read_input_tokens": 4333
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011GgLL56pExT6eW7ytA95yh",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00122
+}

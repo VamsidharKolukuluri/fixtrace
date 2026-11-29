@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:59642",
+ "answer": {
+  "pr_number": 56531
+ },
+ "raw": "on-capable row through the speculative path so that recurrent state stays consistent. It touches `gdn_attn.py`, mamba hybrid state and prefill-tail classification. Its tests include a case for GDN rows with zero draft tokens, which matches the first decode step after a P/D remote KV load.\n\nPR: 56531",
+ "gold_in_candidates": false,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 4019,
+    "output_tokens": 372
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.02352
+}

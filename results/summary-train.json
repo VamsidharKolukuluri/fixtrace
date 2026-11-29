@@ -1,0 +1,42 @@
+{
+ "split": "train",
+ "n_tasks": 200,
+ "systems": {
+  "bm25": {
+   "n": 200,
+   "accuracy": 0.415,
+   "recall@5": 0.67,
+   "recall@10": 0.73,
+   "recall@20": 0.83,
+   "recall@50": 0.89
+  },
+  "claude-opus-5-5-medium": {
+   "n": 200,
+   "accuracy": 0.93,
+   "accuracy_ci": [
+    0.895,
+    0.965
+   ],
+   "answered": 199,
+   "precision_when_answered": 0.9346733668341709,
+   "no_submit": 0,
+   "failed": 0,
+   "mean_turns": 3.45,
+   "mean_tool_calls": 2.9,
+   "mean_seconds": 8.2238,
+   "cost_usd": 7.57
+  }
+ },
+ "paired": {
+  "bm25 - claude-opus-5-5-medium": {
+   "n": 200,
+   "diff": -0.515,
+   "ci": [
+    -0.585,
+    -0.445
+   ],
+   "a_only": 1,
+   "b_only": 104
+  }
+ }
+}

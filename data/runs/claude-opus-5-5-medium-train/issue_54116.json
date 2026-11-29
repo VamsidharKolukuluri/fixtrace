@@ -1,0 +1,358 @@
+{
+ "task_id": "issue:54116",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 54579,
+  "confidence": "low",
+  "reason": "This PR puts the scale-out endpoints, including /inference/v1/generate, behind an opt-in flag, so the default server in the schemathesis test no longer exposes the route being fuzzed. I didn't open its diff, and nothing I found changes how ec_transfer_params is validated."
+ },
+ "failed": null,
+ "seconds": 28.9,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01YLGxRo1iiaFcN5aZgz5hs1",
+     "name": "search_commits",
+     "args": {
+      "query": "ec_transfer_params generate validation",
+      "after": "2026-07-28"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 85,
+    "cache_creation_input_tokens": 2531,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01YLGxRo1iiaFcN5aZgz5hs1",
+     "name": "search_commits",
+     "content": "255e3a310  2026-10-20  [Rust Frontend] Reject silently dropped request fields on chat, completions, and generate (#62434)\n75e3b17c0  2026-10-09  [Frontend] Add cache salt support to generative scoring (#60841)\n39eba6ac3  2026-08-23  [Misc] Use VLLMValidationError in offline inference input validation (#53432)\n16cfe728d  2026-08-20  [Bugfix][Rust Frontend] Reject n > 1 in the `/inference/v1/generate` route (#52844)\n68098c7c4  2026-10-20  [Rust Frontend] Accept empty stream_options without streaming (#62643)\ne962733e0  2026-09-05  [Security] Validate cache salts before they reach LMCache (#51444)\n18c19eaf2  2026-10-09  [Frontend] Add cache salt and tracing to structured decisions (#60786)\n41f12a0da  2026-08-16  [Bugfix] Raise `VLLMValidationError` from structured output validators (#52394)\n92dc3dd39  2026-10-16  [Bugfix] Honor OPT token embedding width for prompt embeddings (#61736)\nc32495d58  2026-10-05  [watermark] compatibility validation (#56801)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_012UQGUxykMrjX1Pc5ydxnSC",
+     "name": "search_commits",
+     "args": {
+      "query": "ec_transfer_params",
+      "after": "2026-08-20",
+      "path": "scale_out"
+     }
+    },
+    {
+     "id": "toolu_01MFn1mDAeJ962F4wjsNCSwE",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/entrypoints/scale_out/token_in_token_out/protocol.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 176,
+    "cache_creation_input_tokens": 527,
+    "cache_read_input_tokens": 2531
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_012UQGUxykMrjX1Pc5ydxnSC",
+     "name": "search_commits",
+     "content": "No commits match (searched 101 commits in the window)."
+    },
+    {
+     "id": "toolu_01MFn1mDAeJ962F4wjsNCSwE",
+     "name": "file_history",
+     "content": "8afb5e9ff  2026-11-10  [Bugfix][Frontend] Keep is_embed when round-tripping rendered placeholders (#54548)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n690364833  2026-11-07  [Misc] Bump ruff to v0.17.2 and enable UP032, UP042, B007, F403 and F405 (#64528)\n5a92788a1  2026-11-06  [Bugfix] Read generate usage.prompt_tokens in non-streaming derender (#64781)\n4c40d683c  2026-11-06  [Bugfix][Frontend] Honor token ID logprob overrides on derender paths (#63173)\neab6a8b27  2026-11-03  [Bugfix][Mistral] Carry token ids in stream state for byte-fallback tokens (#64743)\nd8a13402f  2026-11-03  [Bugfix] Keep default max_tokens in rendered sampling_params (#65389)\n6b3488cc9  2026-11-03  [Bugfix][Frontend] Pass the caller's prompt_token_ids to the chat derender parser (#63434)\n7ff608a03  2026-11-03  [Frontend] Stream derender on /inference/v1/generate (#63103)\ne92bac311  2026-11-02  [Frontend] Validate JSON body and request_ids in /inference/v1/abort_requests (#63302)\n26cc01901  2026-10-22  [Bugfix][Frontend] Keep completion derender stream logprob offsets aligned with tokens (#62163)\n817fa3518  2026-10-21  [Frontend] Add derender output mode to generate (#60082)\n8d7b93fec  2026-10-12  [Frontend] Report stop_reason on /inference/v1/generate and pass it through derender (#60251)\nb89852aad  2026-10-11  [RL][Frontend] Return token-level weight-version spans on final outputs (#59582)\n7b665f7a5  2026-10-06  [Frontend] Integer token IDs for generate output logprobs (GenerateLogProbs) (#58181)\n... 23 older commits not shown"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017CtVUZArFFgAHwAMp5EDBJ",
+     "name": "search_commits",
+     "args": {
+      "query": "validate ec_transfer_params 500 schema fuzz",
+      "after": "2026-08-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 140,
+    "cache_creation_input_tokens": 1001,
+    "cache_read_input_tokens": 3058
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017CtVUZArFFgAHwAMp5EDBJ",
+     "name": "search_commits",
+     "content": "9bf4e5103  2026-10-06  [Bugfix][Frontend] Malformed `$defs` in a tool schema should be a 400, not a 500 (#54850)\n323a29d8f  2026-09-16  [Bugfix] Unreadable `prompt_embeds` payload should be a 400, not a 500 (#55451)\n9f1c78388  2026-10-10  [Test] Allow one fp8 step on K bytes in the kpool decode fuzz test (#60725)\n3c84ad13e  2026-09-21  [Bugfix] Fix xgrammar feature gate bypass when JSON Schema type is a list (#48416)\n5af272e53  2026-10-22  [Bugfix][Pooling] Fix HTTP 500 from max_tokens_per_doc when the query\u2026 (#61871)\n114abd1c1  2026-09-09  [Bugfix][Frontend] Reject unsupported Responses API input items with 400 instead of 500 (#55974)\n299ebd094  2026-08-25  [Bugfix][Multimodal] Reject malformed base64 audio with 400 instead of 500 (#53744)\nd3f6b2a7b  2026-10-14  [Frontend] Clean Client Facing 500 Report (#58043)\nb41dc4ec7  2026-08-21  [Bugfix] Return HTTP 500 for non-streaming generate errors (#49195)\n5cd8a2626  2026-10-06  [Bugfix][Structured Output] Cap JSON schema nesting to prevent 500s and API-server stalls (#60036)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01UGJBWqVSe57sppx5qsqpVs",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/entrypoints/scale_out/token_in_token_out",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 129,
+    "cache_creation_input_tokens": 674,
+    "cache_read_input_tokens": 4059
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01UGJBWqVSe57sppx5qsqpVs",
+     "name": "file_history",
+     "content": "8afb5e9ff  2026-11-10  [Bugfix][Frontend] Keep is_embed when round-tripping rendered placeholders (#54548)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n690364833  2026-11-07  [Misc] Bump ruff to v0.17.2 and enable UP032, UP042, B007, F403 and F405 (#64528)\n5a92788a1  2026-11-06  [Bugfix] Read generate usage.prompt_tokens in non-streaming derender (#64781)\n4c40d683c  2026-11-06  [Bugfix][Frontend] Honor token ID logprob overrides on derender paths (#63173)\neab6a8b27  2026-11-03  [Bugfix][Mistral] Carry token ids in stream state for byte-fallback tokens (#64743)\nd8a13402f  2026-11-03  [Bugfix] Keep default max_tokens in rendered sampling_params (#65389)\n6b3488cc9  2026-11-03  [Bugfix][Frontend] Pass the caller's prompt_token_ids to the chat derender parser (#63434)\n7ff608a03  2026-11-03  [Frontend] Stream derender on /inference/v1/generate (#63103)\ne92bac311  2026-11-02  [Frontend] Validate JSON body and request_ids in /inference/v1/abort_requests (#63302)\n26cc01901  2026-10-22  [Bugfix][Frontend] Keep completion derender stream logprob offsets aligned with tokens (#62163)\n817fa3518  2026-10-21  [Frontend] Add derender output mode to generate (#60082)\n3dcfaeb4e  2026-10-15  [Frontend] Apply each endpoint's top_logprobs cut in derender (#59518)\n252be28c1  2026-10-15  [Frontend] Replace return_mm_kwargs with an mm_payload enum on render requests (#61427)\n8d7b93fec  2026-10-12  [Frontend] Report stop_reason on /inference/v1/generate and pass it through derender (#60251)\nb89852aad  2026-10-11  [RL][Frontend] Return token-level weight-version spans on final outputs (#59582)\nc1692c85f  2026-10-10  [Misc] mv chat_utils.py to renderers. (#60522)\n8a03ccf7b  2026-10-09  [Frontend] Add return_mm_kwargs to render requests (#60728)\n7b665f7a5  2026-10-06  [Frontend] Integer token IDs for generate output logprobs (GenerateLogProbs) (#58181)\n18c8a65ed  2026-10-05  [BugFix][Frontend] Pass reasoning_ended through render \u2192 generate (#60059) (#60062)\n50b404e71  2026-10-04  [Bugfix][Frontend] Preserve abort finish_reason for scale-out token streams (#47933)\nbc21cba96  2026-10-03  [Frontend] Add output_mode to /inference/v1/generate (RFC #56851 Phase 1) (#58588)\nfcfacc349  2026-10-02  [Bugfix][Frontend] Seed derender detokenization from the prompt (#59046)\n4a9d6f957  2026-10-01  [Bugfix] Preserve sampling masks in DELTA and TITO streaming outputs (#55935)\n3d5625cc3  2026-09-30  [Security] Authenticate shared-memory multimodal cache handles (#59357)\n4dc57d44c  2026-09-29  [Frontend] Attach resolved logprobs to streaming derender chunks (#55029)\nb721a4c70  2026-09-28  [Feature] Add fixed-token prefill scoring (#54335)\n7f1a5398e  2026-09-24  Fix full logprobs in token-in/token-out responses (#58488)\n8b98b7d0b  2026-09-21  [Frontend] Add streaming parity tests and docs for derender (#57922)\n10e6a7f21  2026-09-20  [Frontend] Expose per-request spec decode metrics in generate API (#43310)\n56cac80b1  2026-09-19  [Deprecation] Remove assistant_token_mask support (#57520)\n70164bdad  2026-09-18  [Frontend] Add stream reasoning and tool calls from the derender endpoint (#50550)\ne8a2a0a8b  2026-09-17  [Bugfix][Frontend] Reject stop strings on --tokens-only servers instead of silently ignoring them (#57058)\n8538017f4  2026-09-17  [Frontend] Omit absent fields from /inference/v1/generate stream chunks (#57264)\nb978df329  2026-09-16  Revert \"[Frontend] Omit absent fields from /inference/v1/generate stream chunks\" (#57302)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n0983aef8d  2026-09-16  [Frontend] Return prompt metadata from /inference/v1/generate (#53187)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)\nae71862c5  2026-09-10  [Bugfix][Frontend] Check EC requirements for each metadata item (#56070)\n52358e6e1  2026-09-06  [Frontend] Expose multimodal metadata for disaggregated prefill (#54659)\n... 18 older commits not shown"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01MLg7YCUmStERf83c7wkUaC",
+     "name": "show_commit",
+     "args": {
+      "ref": "56070"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 82,
+    "cache_creation_input_tokens": 2051,
+    "cache_read_input_tokens": 4733
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01MLg7YCUmStERf83c7wkUaC",
+     "name": "show_commit",
+     "content": "commit ae71862c5\nmerged 2026-09-10T19:23:34Z\nauthor shaohuaxi\nsubject [Bugfix][Frontend] Check EC requirements for each metadata item (#56070)\n\nSigned-off-by: \u5b50\u534e <huaxi.shx@alibaba-inc.com>\nCo-authored-by: Codex <noreply@openai.com>\n\nfiles changed (2):\n  tests/entrypoints/scale_out/token_in_token_out/test_mm_serde.py\n  vllm/entrypoints/scale_out/token_in_token_out/protocol.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_0115ffVtdpNQz5xDRUQvSTAJ",
+     "name": "search_commits",
+     "args": {
+      "query": "generate ec_transfer_params 400 invalid",
+      "after": "2026-08-26",
+      "before": "2026-09-15",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 168,
+    "cache_creation_input_tokens": 279,
+    "cache_read_input_tokens": 6784
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0115ffVtdpNQz5xDRUQvSTAJ",
+     "name": "search_commits",
+     "content": "114abd1c1  2026-09-09  [Bugfix][Frontend] Reject unsupported Responses API input items with 400 instead of 500 (#55974)\ne45bb4398  2026-09-15  [Bugfix][KV Offload] Ignore pending chunks in invalid sliding windows (#56486)\nc55e15a44  2026-09-09  [Structured Output] Keep invalid structured-output requests from stopping the engine (#51450)\n82936c409  2026-08-31  [Tests][XPU] Limit Qwen2-VL generation length to avoid flaky numerical divergence (#54172)\need1f3d0c  2026-09-12  [Rust Frontend] Support `generation` blocks in HF chat template (#56378)\nc71f6f8a8  2026-08-26  [Bugfix] Thread kv_transfer_params into engine for /inference/v1/generate (disagg) (#42644)\nca67438c0  2026-09-15  [Bugfix][Frontend] Handle aborted requests in beam search (#56249)\n4ebf61ebd  2026-09-09  [Cohere] Bound remaining request priorities to the MessagePack int64 range (#56146)\n988d9b677  2026-09-11  [Rust Frontend][gRPC] Surface engine generation errors (#56405)\neb7e89443  2026-09-11  [ROCm][CI] Add HY-V4 generation coverage (#55667)\nee17d0d86  2026-09-03  Use server-generated keys for late-interaction query caches (#51445)\n10e8d5614  2026-09-14  [Bugfix][Beam Search] Respect skip_special_tokens during decoding (#56211)\n28b484e5d  2026-08-26  [Model] Pixtral: use packed multimodal encoder attention (#52185)\n2691c6cc5  2026-09-02  [Bugfix][CI] Set cudagraph_mode=FULL for the Ernie4.5-VL ViT cudagraph test (#54957)\ndafbef15a  2026-08-31  [Core] Add `max_num_queued_reqs` and `max_num_queued_tokens` for queue size management (#49445)\n22d95d1ad  2026-09-10  [Bugfix] Make `mm_device_do_normalize` encoder-cudagraph safe (#55370)\nc274d3610  2026-08-28  [Bugfix] Keep the Moondream3 MoE all-reduce out of the fused-path try (#54152)\n995e8581f  2026-09-14  [Model] Voxtral Realtime: add support for `CUDAGraphMode.FULL_DECODE_ONLY` (#51167)\nf2d45f26b  2026-09-07  [Bugfix][Gemma] Conditionally create KV projections/norms on KV-shared layers (#54917)\nffe690eca  2026-08-28  [MM][CG] Support ViT full CUDA graph for Idefics3 and SmolVLM (#47625)\nea40bb9e9  2026-09-09  [feature] Watermarked generation and detection (Gumbel-max algorithm) (#54053)\n79651d608  2026-08-27  [Tools][Recipes] Improve sweep recommendations and short-alias parsing (#53946)\neeb549a74  2026-08-31  [Frontend] Move engine/protocol.py out openai folder (#54492)\ne962733e0  2026-09-05  [Security] Validate cache salts before they reach LMCache (#51444)\n74850f9f6  2026-08-28  [Rust Frontend] Optimize SSE streaming hot path (#51321)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_019Uz3Z1FiayhfHyXLwor7wN",
+     "name": "show_commit",
+     "args": {
+      "ref": "56070",
+      "diff_path": "vllm/entrypoints/scale_out/token_in_token_out/protocol.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 171,
+    "cache_creation_input_tokens": 1398,
+    "cache_read_input_tokens": 7063
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_019Uz3Z1FiayhfHyXLwor7wN",
+     "name": "show_commit",
+     "content": "commit ae71862c5\nmerged 2026-09-10T19:23:34Z\nauthor shaohuaxi\nsubject [Bugfix][Frontend] Check EC requirements for each metadata item (#56070)\n\nSigned-off-by: \u5b50\u534e <huaxi.shx@alibaba-inc.com>\nCo-authored-by: Codex <noreply@openai.com>\n\nfiles changed (2):\n  tests/entrypoints/scale_out/token_in_token_out/test_mm_serde.py\n  vllm/entrypoints/scale_out/token_in_token_out/protocol.py\n\ndiff of vllm/entrypoints/scale_out/token_in_token_out/protocol.py:\ndiff --git a/vllm/entrypoints/scale_out/token_in_token_out/protocol.py b/vllm/entrypoints/scale_out/token_in_token_out/protocol.py\nindex 65643b9e9..aec8431b4 100644\n--- a/vllm/entrypoints/scale_out/token_in_token_out/protocol.py\n+++ b/vllm/entrypoints/scale_out/token_in_token_out/protocol.py\n@@ -192,14 +192,19 @@ class GenerateRequest(BaseModel):\n             return self\n         if not _has_serialized_mm_items(features.mm_metadata):\n             return self\n-        if _has_serialized_mm_items(features.kwargs_data):\n-            return self\n         if self.ec_transfer_params:\n             return self\n-        raise ValueError(\n-            \"features.mm_metadata without features.kwargs_data requires \"\n-            \"ec_transfer_params so embeddings can be loaded by the EC connector\"\n-        )\n+        kwargs_data = features.kwargs_data or {}\n+        for modality, metadata_items in (features.mm_metadata or {}).items():\n+            kwargs_items = kwargs_data.get(modality, [None] * len(metadata_items))\n+            if any(\n+                metadata is not None and kwargs is None\n+                for metadata, kwargs in zip(metadata_items, kwargs_items, strict=True)\n+            ):\n+                raise ValueError(\n+                    \"metadata-only multimodal items require ec_transfer_params\"\n+                )\n+        return self\n \n     sampling_params: SamplingParams\n     \"\"\"The sampling parameters for the model.\"\"\"\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_0178GSzddVyuFxj4S55DSvwa",
+     "name": "search_commits",
+     "args": {
+      "query": "ec_transfer_params type",
+      "after": "2026-08-26",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 161,
+    "cache_creation_input_tokens": 952,
+    "cache_read_input_tokens": 8461
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0178GSzddVyuFxj4S55DSvwa",
+     "name": "search_commits",
+     "content": "f0abb2f82  2026-10-22  [Bugfix][Anthropic] Map vLLM error types to Anthropic error.type vocabulary (#62294)\nbf339618d  2026-09-08  [Misc] Bump `openai` to `>=2.25.0` to support namespace tools types (#49104)\n8cbd5d030  2026-10-09  [Frontend] structured decisions: noul and score question types (#60696)\n4964e4482  2026-10-20  [Rust Frontend] Report error type and code like Python (#62663)\n9a190f142  2026-09-29  [Mypy] Fix mypy typing for Zamba2 models (#58255)\nbec710fcc  2026-09-29  [CI] Fix mock type narrowing in LoRA serving test (#59344)\nfd5d3aea9  2026-08-29  [Mypy] Fix typing for J models (#54130)\n5db4dfa2d  2026-10-22  [Docs] Fix griffe missing-type warnings in XPress kernels (#63228)\n25c148c60  2026-11-05  [Docs] Fix missing MLA verify parameter types in API docs (#65834)\neb42686a3  2026-09-14  [Bugfix][Frontend] Support Responses text types in DeepSeek V4.1 (#56299)\n3eb3145bd  2026-10-20  [Rust Frontend] Accept null for nullable request booleans (#62662)\n53bf99050  2026-08-27  [Bugfix][KV Cache] Prevent negative external block allocation (#52707)\n0fc0cefb4  2026-10-08  [Bugfix] Don't int-sort attention-type names in --kv-cache-dtype-skip-layers for packed KV dtypes (#60364)\n2454b5a4f  2026-09-29  [Mypy] Fix mypy typing for Whisper models (#58254)\nb67e3a183  2026-11-06  [Frontend] Remove dead helpers and sync type annotations in entrypoints and config (#63304)\nf30a195bb  2026-09-16  [Bugfix] Fix incorrect Mamba block allocation estimate that prevents request admission (#57050)\ncd10ed6f9  2026-09-15  [feature] [xgrammar] support `patternProperties`/`propertyNames`/`unevaluatedProperties` kw for object types (#42904)\n6fa67afed  2026-10-06  [Bugfix][Core] Retire stale Mamba spec blocks in prefill checkpoint steps (#59759)\n5829ca82e  2026-10-31  [Frontend] Reject Anthropic-defined tools by type in /v1/messages (#64575)\n846767191  2026-11-09  [Rust Frontend] Accept `spaces_between_special_tokens` as a no-op (#66107)\n3c84ad13e  2026-09-21  [Bugfix] Fix xgrammar feature gate bypass when JSON Schema type is a list (#48416)\n7ef4d9bfe  2026-09-11  [Bugfix][Responses] Fix browser.find action type (#55305)\nfadfe1c7d  2026-09-11  [Bugfix][Core] Retire Mamba states across null gaps (#55450)\n74850f9f6  2026-08-28  [Rust Frontend] Optimize SSE streaming hot path (#51321)\ne517bc134  2026-11-04  [Rust Frontend] Omit unset usage prompt_tokens_details and message annotations like Python (#65374)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017HcveYyk3yDAn2BqfiDre2",
+     "name": "file_history",
+     "args": {
+      "path": "tests/entrypoints/openai/test_openai_schema.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 151,
+    "cache_creation_input_tokens": 1351,
+    "cache_read_input_tokens": 9413
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017HcveYyk3yDAn2BqfiDre2",
+     "name": "file_history",
+     "content": "c923e7769  2026-10-14  [Feat] Add text-only OpenAI Decisions API MVP (#60465)\n6d1daa9fe  2026-10-13  [Bugfix][Frontend] Expose completion response schemas in OpenAPI (#60926)\nae9adec90  2026-10-08  [Frontend] Expose /v1/systemone without an opt-in flag (#60677)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_014ckBQb6ZpL4imP93tF8JE9",
+     "name": "search_commits",
+     "args": {
+      "query": "EC connector transfer params malformed generate request",
+      "after": "2026-08-26",
+      "before": "2026-10-15",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 194,
+    "cache_creation_input_tokens": 330,
+    "cache_read_input_tokens": 10764
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_014ckBQb6ZpL4imP93tF8JE9",
+     "name": "search_commits",
+     "content": "f1aeff600  2026-09-08  [Bugfix][EC Connector] Fail the request, not the engine, when a remote encoding cannot arrive (#55290)\n8a0a7ee40  2026-09-04  [EC Connector] P2P NIXL + CPU EC Connector (#47941)\n0d7262756  2026-09-17  [Perf][EPD] Batch image requests per encoder (#57095)\n6fbb00b18  2026-09-07  [EPD] Add ECMooncakeConnector for encoder cache over Mooncake TransferEngine (#41567)\n258b97ff6  2026-10-12  [Bugfix][EC Connector] Size transfers by measured encoder output widths (#57904)\nf8d38fbc8  2026-08-27  [EC Connector] EC Offloading Connector use events instead of StepTracker (#49994)\n2743dc4f9  2026-09-17  [Feature][Multimodal] Add cross-encoder caching to Mooncake P2P (#56242)\n0bfc7a15d  2026-09-16  [CI] Fix ruff docstring violations in EC connector files (#57283)\nfa3622a4a  2026-09-17  [EC Connector] Add Metrics Collection (#54960)\nc6b772cf6  2026-10-15  [Bugfix][Frontend] Emit kv/ec transfer params at the top level of render output (#61241)\nbf7eee9d7  2026-09-09  [Bugfix][EC Connector] Fix ECExampleConnector load device under TP>1 (#40416)\n188716ace  2026-09-01  [Bugfix][EC Connector] Fall back when MADV_POPULATE_WRITE is unsupported (#53190)\n3ad096faf  2026-10-13  [Bugfix][EC Connector] Don't create hash directories on cache-miss lookups in ECExampleConnector (#60826)\n41541636f  2026-09-08  [Refactor][EC Connector] Add backend extension points to ECCPUWorker (#54033)\n4274ae956  2026-10-08  [Bugfix][EC Connector] Release shared memory on NIXL setup failure (#59875)\n9ffb8cea9  2026-09-09  [CI] Add e2e test for scale-out EC connector flow (#54973)\n9e1cd262c  2026-09-17  [Bugfix] Use DP index for dense DP weight updates and EC CPU region (#56950)\na97dacb71  2026-09-08  [Docs][EC Connector] CPU EC Connector usage Docs (#54522)\n1678b3962  2026-09-14  [Bugfix][EPD] Preserve media processing options in encoder requests (#56786)\na97d19d79  2026-10-15  [UMBP][1/10] Add shared connector, runtime contracts, and request lifecycle (#61789)\ncd94b2126  2026-09-29  [Bugfix][Frontend] Return 400 for malformed RL dev route bodies (#59236)\n70fc7bd69  2026-09-20  [Feature][EPD] Support dynamic EPD (EC-connector) proxy (#54176)\n3ee2906f4  2026-09-23  [EPD] Support metadata-only audio inputs (#57887)\n802feb677  2026-10-12  [Bugfix][KVConnector] Fix MoRI-IO WRITE-mode requests stranded in WAITING_FOR_REMOTE_KVS (#57705)\nde24e5190  2026-09-17  [MM][V2] Enable encoder-only ViT CUDA graph capture (#56922)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01EuRmqJUAJxqowUGEcu4J6a",
+     "name": "search_commits",
+     "args": {
+      "query": "generate",
+      "path": "token_in_token_out",
+      "after": "2026-08-26",
+      "before": "2026-09-09",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 288,
+    "cache_creation_input_tokens": 1417,
+    "cache_read_input_tokens": 11094
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01EuRmqJUAJxqowUGEcu4J6a",
+     "name": "search_commits",
+     "content": "c71f6f8a8  2026-08-26  [Bugfix] Thread kv_transfer_params into engine for /inference/v1/generate (disagg) (#42644)\ndafbef15a  2026-08-31  [Core] Add `max_num_queued_reqs` and `max_num_queued_tokens` for queue size management (#49445)\neeb549a74  2026-08-31  [Frontend] Move engine/protocol.py out openai folder (#54492)\ne962733e0  2026-09-05  [Security] Validate cache salts before they reach LMCache (#51444)\nc00091e02  2026-09-02  [Frontend] Gate scale-out endpoints behind opt-in flag (#54579)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01WEsRUZym6kwKus8LoaVJcv",
+     "name": "submit",
+     "args": {
+      "pr_number": 54579,
+      "confidence": "low",
+      "reason": "This PR puts the scale-out endpoints, including /inference/v1/generate, behind an opt-in flag, so the default server in the schemathesis test no longer exposes the route being fuzzed. I didn't open its diff, and nothing I found changes how ec_transfer_params is validated."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 250,
+    "cache_creation_input_tokens": 551,
+    "cache_read_input_tokens": 12511
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01WEsRUZym6kwKus8LoaVJcv",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.12142
+}

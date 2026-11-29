@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:58365",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 58373,
+  "confidence": "high",
+  "reason": "The commit title \"Widen ep_gather output offset to int64\" names exactly the output-offset widening the report proposes for `_fwd_kernel_ep_gather`. It was merged after the report, on 2026-10-07. Matched on the title only; the diff was not opened."
+ },
+ "failed": null,
+ "seconds": 5.32,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_011DQyPtzm8cupwWkEsZqArv",
+     "name": "search_commits",
+     "args": {
+      "query": "ep_gather int64 output offset overflow"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 61,
+    "cache_creation_input_tokens": 3076,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011DQyPtzm8cupwWkEsZqArv",
+     "name": "search_commits",
+     "content": "283d76d56  2026-10-07  [Bugfix] Widen ep_gather output offset to int64 (#58373)\ned7ae705a  2026-10-09  [Bugfix][MRV2] Use int64 index mappings to fix row-offset overflow (#60736)\n58f245c69  2026-10-31  [Kernel] Qwen4Exp: compute HyperConnection and PLE gate row offsets in int64 (#64820)\n16070ed7e  2026-09-24  [Minimax-M3][Perf] Use triton_mrope for vision tower + int64 offset fix for triton_mrope (#58526)\n06cccf873  2026-08-28  [Bugfix] Fix int32 token offset overflow in fused SiLU block quant (#53409)\n2f6f7861b  2026-10-30  [Bugfix] Fix int32 token offset overflows in Qwen3.5 attention and GDN prefill kernels (#63761)\n33a73daf1  2026-10-26  [2/N][Bugfix] Make persistent TopK exact on candidate overflow (#62936)\n4ebf61ebd  2026-09-09  [Cohere] Bound remaining request priorities to the MessagePack int64 range (#56146)\n612e92801  2026-10-20  [Bugfix] Make cooperative TopK exact on candidate overflow (#59645)\n53624fc95  2026-10-30  [Perf][DSv4.1] Bump FlashMLA to pass int64 positions to MegaAttn (#61971)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_011MBP7cWqQv7EeJzt75ZaTi",
+     "name": "submit",
+     "args": {
+      "pr_number": 58373,
+      "confidence": "high",
+      "reason": "The commit title \"Widen ep_gather output offset to int64\" names exactly the output-offset widening the report proposes for `_fwd_kernel_ep_gather`. It was merged after the report, on 2026-10-07. Matched on the title only; the diff was not opened."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 331,
+    "cache_creation_input_tokens": 581,
+    "cache_read_input_tokens": 3076
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011MBP7cWqQv7EeJzt75ZaTi",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02676
+}

@@ -1,0 +1,133 @@
+{
+ "task_id": "issue:59539",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 59565,
+  "confidence": "high",
+  "reason": "PR #59565 adds a Glm5NextProcessingInfo.get_image_size_with_most_features override that factors the max_image_tokens ceiling exactly (8000 tokens, e.g. 2240x2800) instead of the inherited square probe (2492x2492 = 7921 tokens), which is the root cause described in the report. Its commit message explicitly describes the 7921-vs-8000 mismatch."
+ },
+ "failed": null,
+ "seconds": 5.88,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_011bxV5HqmYgsyBgAbQio1hM",
+     "name": "search_commits",
+     "args": {
+      "query": "Glm5Next encoder cache image size with most features"
+     }
+    },
+    {
+     "id": "toolu_018VrQgE7is3gxhMHYuxnEQy",
+     "name": "search_commits",
+     "args": {
+      "query": "GLM-4V encoder cache underestimation num_frames"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 126,
+    "cache_creation_input_tokens": 3749,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011bxV5HqmYgsyBgAbQio1hM",
+     "name": "search_commits",
+     "content": "5688a4dd4  2026-10-02  [Bugfix][GLM-5.3] Size the image encoder cache from the exact token ceiling (#59565)\n36fa72d2d  2026-09-19  [GLM5.3 Perf] Size the GLM-5 sparse indexer decode workspace, 3072 MiB GPU memory saved (#57701)\nb048630a1  2026-10-19  [Bugfix] Size the HiSparse hot buffer from the rounded sparse top-k width (#60805)\n42a3dd5fe  2026-09-30  [ROcm][BugFix][The Rock] Update The Rock dockerfile to most recent Triton 3.8 (#59287)\na17e79abd  2026-10-30  [EPD] Metadata-only image and video inputs for GLM-5.3-Flash (#64071)\n5ca26880a  2026-10-10  Optimize ppc64le vLLM runtime image size (#48074)\n097989299  2026-10-02  [Bugfix][Multimodal] Fix GLM-5.3-Flash vision tower crashes on image input (#59126)\n2743dc4f9  2026-09-17  [Feature][Multimodal] Add cross-encoder caching to Mooncake P2P (#56242)\n08b3e67b6  2026-09-09  [ROCm][Perf] Fix Qwen3-vLLM audio encoder TP when heads are not divisible by TP size (#45900)\n17e9295dd  2026-09-30  [BugFix][Multimodal] Pick worst-case DeepSeek-V4 VL dummy image size (#59271) (#59373)"
+    },
+    {
+     "id": "toolu_018VrQgE7is3gxhMHYuxnEQy",
+     "name": "search_commits",
+     "content": "5688a4dd4  2026-10-02  [Bugfix][GLM-5.3] Size the image encoder cache from the exact token ceiling (#59565)\n49d634bd6  2026-10-24  [Perf][Multimodal] Make encoder cache free linear in items per request (#62850)\n80362712b  2026-11-09  [CI] Fit the GLM-5.2 TP1-PCP4 eval's KV cache on B200 (#66616)\nb4acf7bb2  2026-11-04  [GLM 5.3 Perf] Enable fp8 kv cache for glm 5.3 flash draft model dspark, 960MB GPU memory saved each rank (#65553)\nbbc4ddeca  2026-09-24  [Bugfix][V1] Reject encoder-cache hits with mismatched embedding counts (#57696)\nfba31f31a  2026-10-06  [GLM5.3 Perf] Switch to fp8 kv cache by default for GLM, 2.3%~5.5% E2E Throughput Improvement (#60140)\nc96112151  2026-09-23  [Bugfix] Disable prefix caching for encoder-only before model config hooks (#58287)\n1641765ff  2026-10-19  [Bugfix][Scheduler] Fix encoder cache deadlock with drafter look-ahead (#60553)\nc843f0cab  2026-09-23  [Bugfix][SM120][MLA] Support NoPE sparse MLA (GLM-5.3-Flash) on the FlashInfer SM120 backend (#55277)\n70df48dc3  2026-09-17  [Bugfix][KV Cache][GLM-5.3-Flash] Disable slot mapping kernel for the kpool tail buffer (#57317)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01T4RzjuvwEmoTqSVgvWGMpv",
+     "name": "show_commit",
+     "args": {
+      "ref": "5688a4dd4"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 153,
+    "cache_creation_input_tokens": 1327,
+    "cache_read_input_tokens": 3749
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01T4RzjuvwEmoTqSVgvWGMpv",
+     "name": "show_commit",
+     "content": "commit 5688a4dd4\nmerged 2026-10-02T10:43:29Z\nauthor Yufeng He\nsubject [Bugfix][GLM-5.3] Size the image encoder cache from the exact token ceiling (#59565)\n\nSigned-off-by: Yufeng He <40085740+he-yufeng@users.noreply.github.com>\nCo-authored-by: Kimi Code <kimi-code@moonshot.cn>\nCo-authored-by: Isotr0py <Isotr0py@outlook.com>\n\nfiles changed (2):\n  tests/models/multimodal/processing/test_glm5next.py\n  vllm/models/glm5next/common/multimodal.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017zDe5wPDNYJDoRXPKP5DRM",
+     "name": "show_commit",
+     "args": {
+      "ref": "5688a4dd4",
+      "diff_path": "vllm/models/glm5next/common/multimodal.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 97,
+    "cache_creation_input_tokens": 382,
+    "cache_read_input_tokens": 5076
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017zDe5wPDNYJDoRXPKP5DRM",
+     "name": "show_commit",
+     "content": "commit 5688a4dd4\nmerged 2026-10-02T10:43:29Z\nauthor Yufeng He\nsubject [Bugfix][GLM-5.3] Size the image encoder cache from the exact token ceiling (#59565)\n\nSigned-off-by: Yufeng He <40085740+he-yufeng@users.noreply.github.com>\nCo-authored-by: Kimi Code <kimi-code@moonshot.cn>\nCo-authored-by: Isotr0py <Isotr0py@outlook.com>\n\nfiles changed (2):\n  tests/models/multimodal/processing/test_glm5next.py\n  vllm/models/glm5next/common/multimodal.py\n\ndiff of vllm/models/glm5next/common/multimodal.py:\ndiff --git a/vllm/models/glm5next/common/multimodal.py b/vllm/models/glm5next/common/multimodal.py\nindex 75921b697..7384c8c31 100644\n--- a/vllm/models/glm5next/common/multimodal.py\n+++ b/vllm/models/glm5next/common/multimodal.py\n@@ -2,6 +2,7 @@\n # SPDX-FileCopyrightText: Copyright contributors to the vLLM project\n \"\"\"GLM-5.3-Flash vision tower and multimodal processor.\"\"\"\n \n+import math\n from collections.abc import Mapping\n from functools import partial\n from typing import Any\n@@ -672,6 +673,29 @@ class Glm5NextProcessingInfo(Glm4vProcessingInfo):\n             return int(override)\n         return self._processor_pixel_budget(self.get_hf_processor().video_processor)[1]\n \n+    def get_image_size_with_most_features(self) -> ImageSize:\n+        # The inherited square probe strands budget whenever the token\n+        # ceiling is not a perfect square: with max_image_tokens=8000 the\n+        # square refits to 2492x2492 (89x89 = 7921 tokens) while a\n+        # 2240x2800 canvas reaches 80x100 = 8000, so the encoder cache came\n+        # up short of the processor's own maximum and refused valid images\n+        # (#[this-report]). Factor the ceiling exactly instead of probing a square.\n+        vision_config = self.get_hf_config().vision_config\n+        factor = (\n+            vision_config.patch_size\n+            * vision_config.spatial_merge_size\n+            * self.get_hf_processor().image_processor.patch_expand_factor\n+        )\n+        pixels_per_token = vision_config.temporal_patch_size * factor * factor\n+        max_tokens = max(1, self._get_image_max_pixels() // pixels_per_token)\n+        short_side = math.isqrt(max_tokens)\n+        while max_tokens % short_side:\n+            short_side -= 1\n+        return ImageSize(\n+            width=(max_tokens // short_side) * factor,\n+            height=short_side * factor,\n+        )\n+\n     def _get_video_second_idx_glm46v(\n         self, metadata: dict[str, Any], total_frames: int\n     ) -> list[int]:\n"
+    }
+   ]
+  },
+  {
+   "text": "This commit overrides `get_image_size_with_most_features` in `Glm5NextProcessingInfo`, which is exactly the cause the report identifies (the inherited square probe sizes the cache at 7,921 instead of the 8,000 processor maximum).",
+   "calls": [
+    {
+     "id": "toolu_013WMj3zNerJYq1Zhc9jQvxU",
+     "name": "submit",
+     "args": {
+      "pr_number": 59565,
+      "confidence": "high",
+      "reason": "PR #59565 adds a Glm5NextProcessingInfo.get_image_size_with_most_features override that factors the max_image_tokens ceiling exactly (8000 tokens, e.g. 2240x2800) instead of the inherited square probe (2492x2492 = 7921 tokens), which is the root cause described in the report. Its commit message explicitly describes the 7921-vs-8000 mismatch."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 315,
+    "cache_creation_input_tokens": 1148,
+    "cache_read_input_tokens": 5458
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_013WMj3zNerJYq1Zhc9jQvxU",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00132
+}

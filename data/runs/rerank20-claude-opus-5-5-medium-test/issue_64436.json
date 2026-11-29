@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:64436",
+ "answer": {
+  "pr_number": 64437
+ },
+ "raw": "ix][LoRA] Use 3D MoE LoRA wrapper for Gemma4\") is the fix. It switches Gemma4 to the 3D MoE LoRA wrapper by changing both `gemma4.py` and `gemma4_mm.py`, which covers both `Gemma4ForCausalLM` and `Gemma4ForConditionalGeneration` as the report requires. It also adds a Gemma4 MoE LoRA test.\n\nPR: 64437",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 5199,
+    "output_tokens": 169
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.02418
+}

@@ -1,0 +1,108 @@
+{
+ "task_id": "issue:60162",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 60163,
+  "confidence": "high",
+  "reason": "Commit 5cf5c8fa6 (#60163) is titled \"Fix Humming FP8 linear for per-tensor/per-channel FP8 weights\" and changes vllm/model_executor/layers/quantization/fp8.py and online/fp8.py, the exact FP8 linear methods named in the report, plus the kernel selection in kernels/linear/__init__.py (the Ampere batch-invariant path) and a test in tests/quantization/test_fp8.py."
+ },
+ "failed": null,
+ "seconds": 4.06,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01BSREYp9r5skN8kiiYsCbnN",
+     "name": "search_commits",
+     "args": {
+      "query": "Humming FP8 linear per-tensor per-channel weights",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_012qrg5LH71a2NRPR3TPFzkv",
+     "name": "search_commits",
+     "args": {
+      "query": "humming batch invariant fp8 linear",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 168,
+    "cache_creation_input_tokens": 3557,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01BSREYp9r5skN8kiiYsCbnN",
+     "name": "search_commits",
+     "content": "5cf5c8fa6  2026-10-29  [Bugfix][Quantization] Fix Humming FP8 linear for per-tensor/per-channel FP8 weights (#60163)\n9f07d023d  2026-09-23  [Quantization] Enable humming wNaM asymmetric quant (zero_point) with compressed-tensors (#46528)\nb68408043  2026-09-16  [Bugfix][CPU] Add per-tensor FP8 W8A16 kernel to fix Ministral crash on CPU (#56985)\n984c242ed  2026-10-14  [Quantization] Support compressed-tensors MXFP4 MoE with FP8 activations via Mxfp4MoEMethod (#59815)\ne10ef091b  2026-10-28  [Quantization] Keep deleted and renamed params registered after process_weights_after_loading (#62407)\n38cc054fc  2026-09-25  [Perf][Kernel] Vectorized flat abs-max for dynamic per-tensor FP8 quantization (#58194)\n3f898e55c  2026-11-09  [Rust Frontend][Perf] Reduce per-request output channel memory (#65629)\n7981158d3  2026-11-03  [Bugfix][Quantization] Fix online MoE weight conversion `KeyError: 'weight_scale'` with Humming (#56606)\n23b898419  2026-11-02  [Perf][FlashAttention] FA4: pass no FP8 descale for a unit per-tensor scale (#63232)\n088e6a4d6  2026-10-26  [CI][ROCm] Skip the AITER MoE garbage-rows test for fp8 per-tensor until the AITER fix (#63559)"
+    },
+    {
+     "id": "toolu_012qrg5LH71a2NRPR3TPFzkv",
+     "name": "search_commits",
+     "content": "54beee831  2026-10-31  [Kernel] Batch invariance: pin FlashInfer FP8 bmm and W4A16 NVFP4 kernels (#62192)\ne0317b28c  2026-10-12  [Feature] Support batch invariance on ROCm (#52231)\nf869d6478  2026-10-23  [CI][ROCm] Run the online FP8 MoE batch-invariance test on ROCm (#63283)\n57371c4e2  2026-11-02  [Bugfix] Keep GPTQ linear layers batch invariant (#60479)\nb33cb8123  2026-10-13  [Bugfix] Keep compressed-tensors wNa16 linear layers batch invariant (#60524)\n49fee5b34  2026-11-02  [Kernel] Batch invariance: combine the NVFP4 linear kernel overrides (follow-up to #62192) (#65000)\n5cf5c8fa6  2026-10-29  [Bugfix][Quantization] Fix Humming FP8 linear for per-tensor/per-channel FP8 weights (#60163)\n68fc39555  2026-10-13  [Bugfix] Keep GateLinear batch invariant under VLLM_BATCH_INVARIANT (#59985)\n6d30b7abd  2026-10-23  [Bugfix] Make online FP8 MoE experts batch-invariant under VLLM_BATCH_INVARIANT (#57092)\n829902026  2026-11-06  [Bugfix] Register the aten::mm out_dtype overloads for batch invariance (#60047)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01BK11aPXK2h4nDGsReZGf7D",
+     "name": "show_commit",
+     "args": {
+      "ref": "5cf5c8fa6"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 95,
+    "cache_creation_input_tokens": 1335,
+    "cache_read_input_tokens": 3557
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01BK11aPXK2h4nDGsReZGf7D",
+     "name": "show_commit",
+     "content": "commit 5cf5c8fa6\nmerged 2026-10-29T13:01:00Z\nauthor Wenfei (Charles) Qi\nsubject [Bugfix][Quantization] Fix Humming FP8 linear for per-tensor/per-channel FP8 weights (#60163)\n\nSigned-off-by: wenfei qi <ms1419344875@outlook.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>\n\nfiles changed (4):\n  tests/quantization/test_fp8.py\n  vllm/model_executor/kernels/linear/__init__.py\n  vllm/model_executor/layers/quantization/fp8.py\n  vllm/model_executor/layers/quantization/online/fp8.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01X9Nf4Rat3Ve7paQPYigPYS",
+     "name": "submit",
+     "args": {
+      "pr_number": 60163,
+      "confidence": "high",
+      "reason": "Commit 5cf5c8fa6 (#60163) is titled \"Fix Humming FP8 linear for per-tensor/per-channel FP8 weights\" and changes vllm/model_executor/layers/quantization/fp8.py and online/fp8.py, the exact FP8 linear methods named in the report, plus the kernel selection in kernels/linear/__init__.py (the Ampere batch-invariant path) and a test in tests/quantization/test_fp8.py."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 281,
+    "cache_creation_input_tokens": 388,
+    "cache_read_input_tokens": 4892
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01X9Nf4Rat3Ve7paQPYigPYS",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00102
+}

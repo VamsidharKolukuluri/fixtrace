@@ -1,0 +1,323 @@
+{
+ "task_id": "issue:55502",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 55602,
+  "confidence": "medium",
+  "reason": "Merged 2026-09-15, this commit changes only scoring/api_router.py. It removes the nested @with_cancellation decorators on the rerank v1/v2 routes, which call do_rerank, a handler that already has the decorator. It is the only rerank-specific cancellation fix in the window."
+ },
+ "failed": null,
+ "seconds": 22.13,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_016XiW29iYKUXYqrrmxtFXxT",
+     "name": "search_commits",
+     "args": {
+      "query": "rerank score cancellation abort client disconnect",
+      "after": "2026-08-06"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 88,
+    "cache_creation_input_tokens": 2780,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_016XiW29iYKUXYqrrmxtFXxT",
+     "name": "search_commits",
+     "content": "a72c04646  2026-09-15  [Bugfix] Avoid nested rerank cancellation handlers (#55602)\n8ea646b82  2026-10-10  [Rust Frontend][gRPC] Remove `GenerateStream` producer task so disconnects abort requests (#60922)\n2fcc52478  2026-09-15  [Bugfix] Avoid nested score cancellation handlers for /v1/score alias (#57024)\n50f78084d  2026-09-25  [Bugfix] Fix generative scoring body cancellation (#57729)\n785b0e482  2026-11-02  [Rust Frontend] Run utility calls to completion when the caller is cancelled (#64265)\nbb35e2587  2026-09-25  [Pooling] Preserve reranker tokenization with document limits (#57666)\n912dfb375  2026-09-11  [Bugfix][Scoring] Warn when serving original Qwen3 reranker without chat template (#56017)\na1cd0ec65  2026-10-09  [Model] Add zerank-2 reranker (#60415)\ne0d27040d  2026-08-31  [Bugfix][KV Offload][P2P] Preserve aborted loads until abort completion (#52571)\n146350155  2026-10-15  [Bugfix] Terminate streaming sessions on ABORT/ERROR and prevent zombie sessions (#58942)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01LxFgQ77diu3QzyDMTqkXEk",
+     "name": "show_commit",
+     "args": {
+      "ref": "a72c04646"
+     }
+    },
+    {
+     "id": "toolu_01RQoy3w1Vm1xubMzkC8SSBR",
+     "name": "show_commit",
+     "args": {
+      "ref": "2fcc52478"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 104,
+    "cache_creation_input_tokens": 561,
+    "cache_read_input_tokens": 2780
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01LxFgQ77diu3QzyDMTqkXEk",
+     "name": "show_commit",
+     "content": "commit a72c04646\nmerged 2026-09-15T03:19:08Z\nauthor Miguel\nsubject [Bugfix] Avoid nested rerank cancellation handlers (#55602)\n\nSigned-off-by: Miguel Garcia <miguelgarciaroman8@gmail.com>\n\nfiles changed (1):\n  vllm/entrypoints/pooling/scoring/api_router.py"
+    },
+    {
+     "id": "toolu_01RQoy3w1Vm1xubMzkC8SSBR",
+     "name": "show_commit",
+     "content": "commit 2fcc52478\nmerged 2026-09-15T15:41:54-04:00\nauthor Taneem Ibrahim\nsubject [Bugfix] Avoid nested score cancellation handlers for /v1/score alias (#57024)\n\nSigned-off-by: Taneem Ibrahim <taneem.ibrahim@gmail.com>\n\nfiles changed (1):\n  vllm/entrypoints/pooling/scoring/api_router.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01XmcSJXNSjufic3pm8rBxPw",
+     "name": "show_commit",
+     "args": {
+      "ref": "a72c04646",
+      "diff_path": "vllm/entrypoints/pooling/scoring/api_router.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 131,
+    "cache_creation_input_tokens": 437,
+    "cache_read_input_tokens": 3341
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01XmcSJXNSjufic3pm8rBxPw",
+     "name": "show_commit",
+     "content": "commit a72c04646\nmerged 2026-09-15T03:19:08Z\nauthor Miguel\nsubject [Bugfix] Avoid nested rerank cancellation handlers (#55602)\n\nSigned-off-by: Miguel Garcia <miguelgarciaroman8@gmail.com>\n\nfiles changed (1):\n  vllm/entrypoints/pooling/scoring/api_router.py\n\ndiff of vllm/entrypoints/pooling/scoring/api_router.py:\ndiff --git a/vllm/entrypoints/pooling/scoring/api_router.py b/vllm/entrypoints/pooling/scoring/api_router.py\nindex 90be32ba2..83ed600fd 100644\n--- a/vllm/entrypoints/pooling/scoring/api_router.py\n+++ b/vllm/entrypoints/pooling/scoring/api_router.py\n@@ -91,7 +91,6 @@ async def do_rerank(request: RerankRequest, raw_request: Request):\n         HTTPStatus.INTERNAL_SERVER_ERROR.value: {\"model\": ErrorResponse},\n     },\n )\n-@with_cancellation\n async def do_rerank_v1(request: RerankRequest, raw_request: Request):\n     logger.warning_once(\n         \"To indicate that the rerank API is not part of the standard OpenAI\"\n@@ -110,6 +109,5 @@ async def do_rerank_v1(request: RerankRequest, raw_request: Request):\n         HTTPStatus.INTERNAL_SERVER_ERROR.value: {\"model\": ErrorResponse},\n     },\n )\n-@with_cancellation\n async def do_rerank_v2(request: RerankRequest, raw_request: Request):\n     return await do_rerank(request, raw_request)\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01DCVVi4GAZJ1tFNTYpxcu5M",
+     "name": "search_commits",
+     "args": {
+      "query": "abort pooling requests on cancellation serving scores encode",
+      "after": "2026-08-06"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 294,
+    "cache_creation_input_tokens": 737,
+    "cache_read_input_tokens": 3778
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01DCVVi4GAZJ1tFNTYpxcu5M",
+     "name": "search_commits",
+     "content": "2fcc52478  2026-09-15  [Bugfix] Avoid nested score cancellation handlers for /v1/score alias (#57024)\n413ae4b16  2026-09-28  [CI] Shard (H200 MIG 35GB / MI355 DPX) Entrypoints Integration (Pooling) into named jobs (#58652)\n252279314  2026-09-28  Revert \"[CI] Shard (H200 MIG 35GB / MI355 DPX) Entrypoints Integration (Pooling) into named jobs (#58652)\" (#59011)\na72c04646  2026-09-15  [Bugfix] Avoid nested rerank cancellation handlers (#55602)\n99af1568c  2026-11-10  [Misc] Normalize filename by replacing typing with types. (#66693)\n50f78084d  2026-09-25  [Bugfix] Fix generative scoring body cancellation (#57729)\n20ca5e895  2026-11-03  [Bugfix][Pooling] Fix scoring token limits with MistralTokenizer (#65093)\n5d5c3d7c4  2026-10-15  [Bugfix] Preserve padding token types for cross encoders (#58143)\n2e9f7bb45  2026-09-13  [Pooling] Report actual input token usage for scoring APIs (#56573)\n4ebf61ebd  2026-09-09  [Cohere] Bound remaining request priorities to the MessagePack int64 range (#56146)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01MyGqAmHK68wBSu3Dm6EU3F",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/entrypoints/pooling/scoring",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 85,
+    "cache_creation_input_tokens": 794,
+    "cache_read_input_tokens": 4515
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01MyGqAmHK68wBSu3Dm6EU3F",
+     "name": "file_history",
+     "content": "99af1568c  2026-11-10  [Misc] Normalize filename by replacing typing with types. (#66693)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\nb67e3a183  2026-11-06  [Frontend] Remove dead helpers and sync type annotations in entrypoints and config (#63304)\n20ca5e895  2026-11-03  [Bugfix][Pooling] Fix scoring token limits with MistralTokenizer (#65093)\ne82e6d422  2026-10-28  [Bugfix][Pooling] Reject prompt-wide truncation for Jina ranking (#55200)\n5af272e53  2026-10-22  [Bugfix][Pooling] Fix HTTP 500 from max_tokens_per_doc when the query\u2026 (#61871)\n5fa7b7b01  2026-10-22  [Bugfix][Pooling] Keep the JinaVL score token when truncating score prompts (#62783)\n3c1365373  2026-10-18  [Frontend] Score with the chat template declared by Sentence Transformers CrossEncoders (#60877)\n4ab99ff13  2026-10-16  [Bugfix][Frontend] Honor the constructor chat template in offline scoring (#61990)\n5d5c3d7c4  2026-10-15  [Bugfix] Preserve padding token types for cross encoders (#58143)\n669f85e68  2026-10-13  [Misc] Break chat_utils into more maintainable modules. (#60972)\nc1692c85f  2026-10-10  [Misc] mv chat_utils.py to renderers. (#60522)\n21d975845  2026-10-08  Remove Python 3.10 support now that it is EOL (#60402)\n592c6f3fb  2026-10-02  [Bugfix][Pooling] Handle multimodal cache misses without crashing (#58975)\nbb35e2587  2026-09-25  [Pooling] Preserve reranker tokenization with document limits (#57666)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n2fcc52478  2026-09-15  [Bugfix] Avoid nested score cancellation handlers for /v1/score alias (#57024)\na72c04646  2026-09-15  [Bugfix] Avoid nested rerank cancellation handlers (#55602)\n2e9f7bb45  2026-09-13  [Pooling] Report actual input token usage for scoring APIs (#56573)\n912dfb375  2026-09-11  [Bugfix][Scoring] Warn when serving original Qwen3 reranker without chat template (#56017)\na2bc2ffb2  2026-09-11  [Bugfix][Pooling] Restore token limits for offline Jina scoring (#56415)\naf51d0ef0  2026-09-09  [Pooling] Report LoRA adapter names in responses (#56004)\nee17d0d86  2026-09-03  Use server-generated keys for late-interaction query caches (#51445)\neeb549a74  2026-08-31  [Frontend] Move engine/protocol.py out openai folder (#54492)\n687db5974  2026-08-30  [Bugfix][Frontend] Truncate pooling prompts before padding them (#54364)\n... 1 older commits not shown"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_016PTC8KMFupEnb5ZUqnm8qp",
+     "name": "show_commit",
+     "args": {
+      "ref": "50f78084d"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 92,
+    "cache_creation_input_tokens": 1234,
+    "cache_read_input_tokens": 5309
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_016PTC8KMFupEnb5ZUqnm8qp",
+     "name": "show_commit",
+     "content": "commit 50f78084d\nmerged 2026-09-25T11:01:31-04:00\nauthor Taneem Ibrahim\nsubject [Bugfix] Fix generative scoring body cancellation (#57729)\n\nSigned-off-by: Taneem Ibrahim <taneem.ibrahim@gmail.com>\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>\n\nfiles changed (1):\n  vllm/entrypoints/generate/generative_scoring/api_router.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_014cBvhKKBmeegxQ2SS177qL",
+     "name": "search_commits",
+     "args": {
+      "query": "abort engine requests when pooling handler cancelled",
+      "after": "2026-09-01",
+      "path": "vllm/entrypoints/pooling"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 157,
+    "cache_creation_input_tokens": 274,
+    "cache_read_input_tokens": 6543
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_014cBvhKKBmeegxQ2SS177qL",
+     "name": "search_commits",
+     "content": "a72c04646  2026-09-15  [Bugfix] Avoid nested rerank cancellation handlers (#55602)\n2fcc52478  2026-09-15  [Bugfix] Avoid nested score cancellation handlers for /v1/score alias (#57024)\n592c6f3fb  2026-10-02  [Bugfix][Pooling] Handle multimodal cache misses without crashing (#58975)\n5af272e53  2026-10-22  [Bugfix][Pooling] Fix HTTP 500 from max_tokens_per_doc when the query\u2026 (#61871)\nfdfa0a165  2026-09-07  [Pooling] Honor request_id from request bodies (#55665)\n5fa7b7b01  2026-10-22  [Bugfix][Pooling] Keep the JinaVL score token when truncating score prompts (#62783)\n912dfb375  2026-09-11  [Bugfix][Scoring] Warn when serving original Qwen3 reranker without chat template (#56017)\n99af1568c  2026-11-10  [Misc] Normalize filename by replacing typing with types. (#66693)\n31f2e70cd  2026-09-26  [Security] Gate per-request multimodal processor kwargs (#58830)\n4ebf61ebd  2026-09-09  [Cohere] Bound remaining request priorities to the MessagePack int64 range (#56146)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01KxDqhdgPMjAxMjXeGd5dsB",
+     "name": "search_commits",
+     "args": {
+      "query": "merge_async_iterators cancel abort encode generators",
+      "after": "2026-08-06"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 130,
+    "cache_creation_input_tokens": 627,
+    "cache_read_input_tokens": 6817
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01KxDqhdgPMjAxMjXeGd5dsB",
+     "name": "search_commits",
+     "content": "50f78084d  2026-09-25  [Bugfix] Fix generative scoring body cancellation (#57729)\nca67438c0  2026-09-15  [Bugfix][Frontend] Handle aborted requests in beam search (#56249)\n50b404e71  2026-10-04  [Bugfix][Frontend] Preserve abort finish_reason for scale-out token streams (#47933)\na72c04646  2026-09-15  [Bugfix] Avoid nested rerank cancellation handlers (#55602)\ne0d27040d  2026-08-31  [Bugfix][KV Offload][P2P] Preserve aborted loads until abort completion (#52571)\n2fcc52478  2026-09-15  [Bugfix] Avoid nested score cancellation handlers for /v1/score alias (#57024)\n2142c95e6  2026-11-03  [MM] Mistral vision Encoder CG support  (#56277)\n61968a50d  2026-11-06  [Bugfix][Spec Decode] Avoid catastrophic cancellation in the acceptance estimator (#65229)\n0ee62b99b  2026-10-18  [ROCm][CI] Contain the MI355 DP + EP exit-time abort (#62286)\n3c6b2e9c0  2026-08-10  [CI] Add /ci cancel command (#51732)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01L62wSxdava1rw6VW5Lni6F",
+     "name": "search_commits",
+     "args": {
+      "query": "with_cancellation listen_for_disconnect",
+      "after": "2026-08-06"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 295,
+    "cache_creation_input_tokens": 587,
+    "cache_read_input_tokens": 7444
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01L62wSxdava1rw6VW5Lni6F",
+     "name": "search_commits",
+     "content": "No commits match (searched 5433 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01WGpmPRvmfeR74jccdoxfBp",
+     "name": "search_commits",
+     "args": {
+      "query": "client disconnect cancelled request keeps running pooling score rerank queue",
+      "after": "2026-09-05"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 96,
+    "cache_creation_input_tokens": 317,
+    "cache_read_input_tokens": 8031
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01WGpmPRvmfeR74jccdoxfBp",
+     "name": "search_commits",
+     "content": "a72c04646  2026-09-15  [Bugfix] Avoid nested rerank cancellation handlers (#55602)\n2fcc52478  2026-09-15  [Bugfix] Avoid nested score cancellation handlers for /v1/score alias (#57024)\nbb35e2587  2026-09-25  [Pooling] Preserve reranker tokenization with document limits (#57666)\na1cd0ec65  2026-10-09  [Model] Add zerank-2 reranker (#60415)\n912dfb375  2026-09-11  [Bugfix][Scoring] Warn when serving original Qwen3 reranker without chat template (#56017)\n785b0e482  2026-11-02  [Rust Frontend] Run utility calls to completion when the caller is cancelled (#64265)\n5fa7b7b01  2026-10-22  [Bugfix][Pooling] Keep the JinaVL score token when truncating score prompts (#62783)\n50f78084d  2026-09-25  [Bugfix] Fix generative scoring body cancellation (#57729)\ne82e6d422  2026-10-28  [Bugfix][Pooling] Reject prompt-wide truncation for Jina ranking (#55200)\nc68eb98b6  2026-09-28  [Bugfix][Frontend] Keep in-flight requests on the same DP engine (#59017)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01L2Ti8o4wgvX3RPzyD8JQr5",
+     "name": "submit",
+     "args": {
+      "pr_number": 55602,
+      "confidence": "medium",
+      "reason": "Merged 2026-09-15, this commit changes only scoring/api_router.py. It removes the nested @with_cancellation decorators on the rerank v1/v2 routes, which call do_rerank, a handler that already has the decorator. It is the only rerank-specific cancellation fix in the window."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 240,
+    "cache_creation_input_tokens": 558,
+    "cache_read_input_tokens": 8348
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01L2Ti8o4wgvX3RPzyD8JQr5",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.09025
+}

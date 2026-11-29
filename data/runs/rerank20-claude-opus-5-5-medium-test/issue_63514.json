@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:63514",
+ "answer": {
+  "pr_number": 63614
+ },
+ "raw": " this report and targets the hadacore kernel's partial-chunk warp for odd row counts. That matches the failing (odd-row) case. #61944 covers the same kernel but was merged on 2026-10-17, a week before the report was filed. So it does not appear to have resolved the problem described here.\n\nPR: 63614",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 5621,
+    "output_tokens": 386
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.0302
+}

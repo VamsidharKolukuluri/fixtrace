@@ -1,0 +1,80 @@
+{
+ "task_id": "issue:59078",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 59106,
+  "confidence": "high",
+  "reason": "Commit \"Preserve output dtype in batch-invariant mean\" touches batch_invariant.py right after the report."
+ },
+ "failed": null,
+ "seconds": 4.37,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01SJgwiboDVG9so2KJw3Ek7z",
+     "name": "search_commits",
+     "args": {
+      "query": "mean_batch_invariant dtype"
+     }
+    },
+    {
+     "id": "toolu_01S6oMB7Jdt46vaV5gwgLUpX",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/determinism/batch_invariant.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 123,
+    "cache_creation_input_tokens": 2948,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01SJgwiboDVG9so2KJw3Ek7z",
+     "name": "search_commits",
+     "content": "0fc0cefb4  2026-10-08  [Bugfix] Don't int-sort attention-type names in --kv-cache-dtype-skip-layers for packed KV dtypes (#60364)\nf43d7e1a0  2026-10-13  [CI][AMD] Gate Aiter MHA FA on dtype (#60679)\nae66f9a97  2026-09-30  [Hardware][PowerPC] Prioritize bfloat16 for auto dtype on PowerPC (#58528)\n6ff479e1f  2026-09-10  [ROCm] Add better kv dtype error discoverability (#55236)\nf26d9f432  2026-10-11  [Bugfix][GLM-5.3-Flash] Honor `--mamba-ssm-cache-dtype` for the KDA recurrent state (#59147)\nfc8f10792  2026-09-03  Fix DeepSeek V4 FlashMLA auto KV cache dtype (#45091)\n155488d85  2026-10-04  [Bugfix][Determinism] Preserve output dtype in batch-invariant mean (#59106)\na37c402f3  2026-10-01  [weight loader] add dtype equality validation between parameter and weight (#51792)\nd79b52b18  2026-10-12  [Misc] Consolidate csrc shared headers and prune dead code (#60721)\n310f15d35  2026-09-23  [Bugfix][MRV2] Align dummy idx_mapping dtype to avoid runtime jit (#58462)"
+    },
+    {
+     "id": "toolu_01S6oMB7Jdt46vaV5gwgLUpX",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n829902026  2026-11-06  [Bugfix] Register the aten::mm out_dtype overloads for batch invariance (#60047)\nba2d99fd4  2026-11-04  [Kernel] Accumulate ranks in absolute order in 2-stage custom all-reduce (#57042)\n57371c4e2  2026-11-02  [Bugfix] Keep GPTQ linear layers batch invariant (#60479)\n82a24bb82  2026-10-18  [Bugfix][ROCm] Only set inductor batch_invariant when torch has it (#62274)\n03e8300d2  2026-10-17  [Bugfix] Enable inductor batch-invariant mode under VLLM_BATCH_INVARIANT (#61118)\ne0317b28c  2026-10-12  [Feature] Support batch invariance on ROCm (#52231)\n155488d85  2026-10-04  [Bugfix][Determinism] Preserve output dtype in batch-invariant mean (#59106)\na810316c0  2026-10-02  [Bugfix] Keep batch-invariance NCCL pins out of the weight-transfer group (#59500)\n785b99011  2026-10-02  [Distributed] Enable custom all-reduce under VLLM_BATCH_INVARIANT (#58623)\nf944491db  2026-09-22  [Bugfix] batch_invariant: keep non-AllReduce collectives enabled on NCCL >= 2.31 (#58179)\ne4340e41c  2026-09-22  [Feat][XPU] VLLM_BATCH_INVARIANT support for Dense/MoE models (#55881)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\nffe3bb3c7  2026-09-02  [Hardware][XPU] Register matmul and linear batch-invariant kernels for XPU (#49209)\nd539de1c5  2026-09-02  [Docs] Add missing return annotations flagged by griffe (#54980)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01MqQ1oRTNoQgcCNtK7UXB6P",
+     "name": "submit",
+     "args": {
+      "pr_number": 59106,
+      "confidence": "high",
+      "reason": "Commit \"Preserve output dtype in batch-invariant mean\" touches batch_invariant.py right after the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 131,
+    "cache_creation_input_tokens": 1426,
+    "cache_read_input_tokens": 2948
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01MqQ1oRTNoQgcCNtK7UXB6P",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02756
+}

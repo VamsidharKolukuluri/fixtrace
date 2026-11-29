@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:61658",
+ "answer": {
+  "pr_number": null
+ },
+ "raw": "ts that have already resolved.\n- **#57474** is a performance change that publishes lookup results per request group.\n- **#62373** only changes tests.\n- None of the remaining commits touch async lookup at all.\n\nNone of them gives a new request a fresh probe or adds a TTL on absent verdicts.\n\nPR: none",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 4043,
+    "output_tokens": 432
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.02481
+}

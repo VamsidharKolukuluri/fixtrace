@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:61850",
+ "answer": {
+  "pr_number": 61884
+ },
+ "raw": "ime for models without SupportsLoRA\") is the fix. It moves the LoRA rejection into config validation and directly touches `vllm/model_executor/models/zamba2.py`, which is where the bare `assert not is_lora_enabled` lives. It was merged on 2026-10-18, three days after the report was filed.\n\nPR: 61884",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 4142,
+    "output_tokens": 135
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.01927
+}

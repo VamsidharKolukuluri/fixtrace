@@ -1,0 +1,134 @@
+{
+ "task_id": "issue:63844",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 63853,
+  "confidence": "high",
+  "reason": "PR #63853 moves _limit_max_model_len_to_draft() before try_verify_and_update_config() in VllmConfig.__post_init__, so the Mamba block size hook no longer pins the stale max_model_len that made validate_mamba_block_size fire. It touches vllm/config/vllm.py and adds a draft-limit test, matching the reported regression from #63251."
+ },
+ "failed": null,
+ "seconds": 5.85,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01TQdiVSQ4osrz9qjdJtQvyo",
+     "name": "search_commits",
+     "args": {
+      "query": "mamba block size max_model_len draft model V2 model runner",
+      "after": "2026-10-01"
+     }
+    },
+    {
+     "id": "toolu_016MGf6936QT8rMSjqr4nT6D",
+     "name": "search_commits",
+     "args": {
+      "query": "mamba-block-size can only be set with --enable-prefix-caching"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 227,
+    "cache_creation_input_tokens": 3790,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01TQdiVSQ4osrz9qjdJtQvyo",
+     "name": "search_commits",
+     "content": "2b08392a5  2026-10-27  [Bugfix][Spec Decode] Apply the draft max_model_len limit before model config hooks (#63853)\nb1c66e554  2026-10-23  [ROCm][Model] Muse Spark: share one RoPE cache sized by max_model_len (#62757)\nb9b401b2e  2026-10-13  [Kernel] Fuse DeepEP-v2 decode globalize+align into one launch (#53911)\ncf3161799  2026-11-03  [Mamba][MRV2] Plan Triton ReplaySSM decode on the GPU and support Model Runner V2 (#65033)\n37cf71255  2026-10-23  [Spec Decode] Keep drafters within their rotary cache on the V2 model runner (#63251)\nd8fad9202  2026-10-31  [Bugfix][Spec Decode] Honor draft moe/attention backend overrides for MRV2 standalone draft model (#64751)\nbd42276e1  2026-10-04  [Misc][Platform] Check aligned KV block sizes against every attention backend (#58457)\nd0948f754  2026-10-12  [Bug] Honor spec decode draft model config (#61240)\n893d65b0a  2026-11-03  [Bugfix][Step5] Size the KV block to the CSA tail ring (#65153)\n723b1c1aa  2026-11-05  [CI][Step5] Pin the starting block size in the CSA tail ring test (#65910)"
+    },
+    {
+     "id": "toolu_016MGf6936QT8rMSjqr4nT6D",
+     "name": "search_commits",
+     "content": "6a6c2952f  2026-09-29  [XPU][CI] Make `test_mamba_prefix_cache` block-size agnostic (#58269)\n0bfeb8d0e  2026-10-22  [Bugfix][Spec Decode] DFlash/DSpark no longer drop the last prefix-cache block (mamba align context recompute) (#54163)\n7e583e615  2026-09-30  [Bugfix][Core] Fix mamba prefill checkpoint block reservation and prompt-end eviction in align mode (#59175)\n3a228c1fe  2026-11-03  [Bugfix] FlashInfer: declare only KV layouts it can address (#59999)\nd8fa463e2  2026-10-08  [Bugfix][Prefix caching] Fix inconsistent hybrid Mamba prefix cache boundaries (#60533)\n2fb320d83  2026-10-26  [Core][Spec Decode] Lookahead block hashes for EAGLE prefix caching (#61589)\n82a24bb82  2026-10-18  [Bugfix][ROCm] Only set inductor batch_invariant when torch has it (#62274)\ndcd07967c  2026-10-17  [CPU] Keep the hybrid block size across the engine core's config rerun (#61805)\n3d6853b32  2026-10-07  [Bugfix] Seed hybrid mamba state index with mamba_block_size on prefix-cache hits (#55601)\n187f1a27d  2026-11-02  [Bugfix][Kernel] Only set PDL launch attr for MoE top-k gating on SM90+ (#65059)"
+    }
+   ]
+  },
+  {
+   "text": "The first result (#63853, merged 2026-10-27) looks like the direct fix. Let me verify it.",
+   "calls": [
+    {
+     "id": "toolu_011GpRFjEUscVxc7587Ajhcq",
+     "name": "show_commit",
+     "args": {
+      "ref": "2b08392a5"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 89,
+    "cache_creation_input_tokens": 1330,
+    "cache_read_input_tokens": 3790
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011GpRFjEUscVxc7587Ajhcq",
+     "name": "show_commit",
+     "content": "commit 2b08392a5\nmerged 2026-10-27T01:46:57Z\nauthor Prakash Saini\nsubject [Bugfix][Spec Decode] Apply the draft max_model_len limit before model config hooks (#63853)\n\nSigned-off-by: Prakash-sa <sainiprakash525@gmail.com>\n\nfiles changed (2):\n  tests/config/test_speculative_draft_limits_max_model_len.py\n  vllm/config/vllm.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01R1kk4D783KuPN7oJ5wCgAa",
+     "name": "show_commit",
+     "args": {
+      "ref": "2b08392a5",
+      "diff_path": "vllm/config/vllm.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 88,
+    "cache_creation_input_tokens": 248,
+    "cache_read_input_tokens": 5120
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01R1kk4D783KuPN7oJ5wCgAa",
+     "name": "show_commit",
+     "content": "commit 2b08392a5\nmerged 2026-10-27T01:46:57Z\nauthor Prakash Saini\nsubject [Bugfix][Spec Decode] Apply the draft max_model_len limit before model config hooks (#63853)\n\nSigned-off-by: Prakash-sa <sainiprakash525@gmail.com>\n\nfiles changed (2):\n  tests/config/test_speculative_draft_limits_max_model_len.py\n  vllm/config/vllm.py\n\ndiff of vllm/config/vllm.py:\ndiff --git a/vllm/config/vllm.py b/vllm/config/vllm.py\nindex ff83f7d4c..bbeb12c20 100644\n--- a/vllm/config/vllm.py\n+++ b/vllm/config/vllm.py\n@@ -1536,6 +1536,9 @@ class VllmConfig:\n         if self.performance_mode != \"balanced\":\n             logger.info_once(\"Performance mode set to '%s'.\", self.performance_mode)\n \n+        # Model hooks derive values from max_model_len, so apply the draft's\n+        # limit first.\n+        self._limit_max_model_len_to_draft()\n         self.try_verify_and_update_config()\n         self._reject_mismatched_float_kv_cache()\n         self._resolve_and_verify_engram_config()\n@@ -1551,8 +1554,6 @@ class VllmConfig:\n \n             self.parallel_config.is_moe_model = self.model_config.is_moe\n \n-        self._limit_max_model_len_to_draft()\n-\n         if (\n             self.model_config is not None\n             and self.model_config.multimodal_config is not None\n"
+    }
+   ]
+  },
+  {
+   "text": "The diff moves `_limit_max_model_len_to_draft()` ahead of `try_verify_and_update_config()`, so the Mamba hook sees the lowered `max_model_len` and the validator no longer sees a mismatch. That matches the report's root cause.",
+   "calls": [
+    {
+     "id": "toolu_01J3gTPY1MkPX2yyH53vaj1r",
+     "name": "submit",
+     "args": {
+      "pr_number": 63853,
+      "confidence": "high",
+      "reason": "PR #63853 moves _limit_max_model_len_to_draft() before try_verify_and_update_config() in VllmConfig.__post_init__, so the Mamba block size hook no longer pins the stale max_model_len that made validate_mamba_block_size fire. It touches vllm/config/vllm.py and adds a draft-limit test, matching the reported regression from #63251."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 305,
+    "cache_creation_input_tokens": 641,
+    "cache_read_input_tokens": 5368
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01J3gTPY1MkPX2yyH53vaj1r",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00125
+}

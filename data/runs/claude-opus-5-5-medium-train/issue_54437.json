@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:54437",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 63219,
+  "confidence": "high",
+  "reason": "PR #63219 \"Per-request draft retention for structured output under PP\" modifies DraftTokensHandler in spec_decode/utils.py plus the scheduler, and adds tests for the draft tokens handler and structured output under PP. This is exactly the stale single-slot draft hand-off described in the report."
+ },
+ "failed": null,
+ "seconds": 9.3,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01HYLwNt551ZrhEMd3RsEfrr",
+     "name": "search_commits",
+     "args": {
+      "query": "DraftTokensHandler structured output draft tokens stale pipeline parallel",
+      "after": "2026-07-31"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 99,
+    "cache_creation_input_tokens": 4041,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01HYLwNt551ZrhEMd3RsEfrr",
+     "name": "search_commits",
+     "content": "c55e15a44  2026-09-09  [Structured Output] Keep invalid structured-output requests from stopping the engine (#51450)\nd56bbf399  2026-08-20  [Bugfix] Support MistralCommonBackend tokenizers in structured output (#52720)\n36f94d5fe  2026-09-24  [Bugfix][Outlines] Fix EOS termination and unconstrained masks after rejected drafts (#58612)\n05f0a8001  2026-08-10  [Bugfix][Structured Output] Mask request stop tokens in xgrammar until grammar terminates (#49227)\n983b7e28c  2026-09-10  [Bugfix] Avoid MistralCommonBackend for HF tokenizers (#54192)\n322f90a2a  2026-10-30  [Bugfix][Spec Decode] Per-request draft retention for structured output under PP (#63219)\n12f64b39d  2026-08-18  [Bugfix][Structured Output] Stop XGrammar token batches at termination (#52805)\n4d2a68d64  2026-08-16  [Bugfix][Spec Decode][Structured Output] DSpark: fix the grammar bitmask mapping when the draft budget is zero (#52436)\nc23ca06b6  2026-10-08  [Bugfix][Structured Output] Feed the token that implicitly ends reasoning to the grammar (#59627)\nc4f2bb4ab  2026-10-27  [Bugfix][Spec Decode] Preserve grammar-invalid drafts for rejection sampling (#61557)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_012WLfarYN8stjyfuXunsrhv",
+     "name": "show_commit",
+     "args": {
+      "ref": "63219"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 50,
+    "cache_creation_input_tokens": 634,
+    "cache_read_input_tokens": 4041
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_012WLfarYN8stjyfuXunsrhv",
+     "name": "show_commit",
+     "content": "commit 322f90a2a\nmerged 2026-10-30T02:53:29Z\nauthor yzong-rh\nsubject [Bugfix][Spec Decode] Per-request draft retention for structured output under PP (#63219)\n\nSigned-off-by: Yifan Zong <yzong@redhat.com>\nSigned-off-by: Nick Hill <nickhill123@gmail.com>\nCo-authored-by: Nick Hill <nickhill123@gmail.com>\n\nfiles changed (14):\n  .buildkite/test_areas/engine.yaml\n  tests/v1/e2e/spec_decode/draft_model/test_draft_model.py\n  tests/v1/e2e/spec_decode/draft_model/test_structured_output_pp.py\n  tests/v1/spec_decode/test_rejection_sampler_utils.py\n  tests/v1/streaming_input/test_gpu_model_runner_v2_streaming.py\n  tests/v1/worker/test_draft_tokens_handler.py\n  tests/v1/worker/test_grammar_invalid_drafts.py\n  vllm/v1/core/sched/output.py\n  vllm/v1/core/sched/scheduler.py\n  vllm/v1/worker/gpu/model_runner.py\n  vllm/v1/worker/gpu/sample/batch_shard.py\n  vllm/v1/worker/gpu/spec_decode/rejection_sampler.py\n  vllm/v1/worker/gpu/spec_decode/utils.py\n  vllm/v1/worker/gpu/structured_outputs.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01NsYCxGKbsFzvVXbD2L5uU6",
+     "name": "submit",
+     "args": {
+      "pr_number": 63219,
+      "confidence": "high",
+      "reason": "PR #63219 \"Per-request draft retention for structured output under PP\" modifies DraftTokensHandler in spec_decode/utils.py plus the scheduler, and adds tests for the draft tokens handler and structured output under PP. This is exactly the stale single-slot draft hand-off described in the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 605,
+    "cache_creation_input_tokens": 578,
+    "cache_read_input_tokens": 4675
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01NsYCxGKbsFzvVXbD2L5uU6",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.04312
+}

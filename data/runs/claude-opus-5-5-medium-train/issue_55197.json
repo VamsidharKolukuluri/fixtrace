@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:55197",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 55288,
+  "confidence": "high",
+  "reason": "The commit subject matches the report exactly: \"Fix double BOS in LLM.chat() for multimodal models\". It was merged on 2026-09-04, the day after the report was filed."
+ },
+ "failed": null,
+ "seconds": 4.8,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_014dR9Eqq9wUEQNWCkNpjfrq",
+     "name": "search_commits",
+     "args": {
+      "query": "default_chat_tok_params add_special_tokens multimodal chat BOS"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 72,
+    "cache_creation_input_tokens": 4037,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_014dR9Eqq9wUEQNWCkNpjfrq",
+     "name": "search_commits",
+     "content": "a85d0738d  2026-09-04  [Bugfix] Fix double BOS in LLM.chat() for multimodal models (#55288)\naaa67b754  2026-10-23  [Rust Frontend] Refactor rust frontend for latest `llm-multimodal` v1.14 crate (#59854)\na6c47fbbf  2026-09-22  [Rust Frontend] Separate multimodal instrumentation from request timing (#58084)\ncf78797cb  2026-09-24  [Rust Frontend] Pass vision preprocessing context for Nemotron-H (#57634)\n68776b023  2026-11-10  [ROCm][Bugfix] Remove step-path GPU syncs in EPLB skip-rearrange, AITER GDN prefill metadata, Moondream3 BOS and INT4 RHT signs (#66399)\na36dfc93c  2026-09-10  [Bugfix][Multimodal] Restore cached audio inputs with UUIDs (#56310)\nd7aa93b37  2026-10-26  [Rust Frontend] Update multimodal video frames sampling API (#63661)\n81d7293c2  2026-09-22  [Rust Frontend] Construct model-owned vision processors through specs (#58109)\n31759ccb6  2026-09-12  [Rust Frontend][Multimodal] Accept preprocessed multimodal gRPC features (#55047)\n9957f7461  2026-10-29  [Bugfix] Add chat template fallback for OpenVLA (#64362)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Ka8vGkKiZTRyn3GNz8SE5L",
+     "name": "submit",
+     "args": {
+      "pr_number": 55288,
+      "confidence": "high",
+      "reason": "The commit subject matches the report exactly: \"Fix double BOS in LLM.chat() for multimodal models\". It was merged on 2026-09-04, the day after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 152,
+    "cache_creation_input_tokens": 594,
+    "cache_read_input_tokens": 4037
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Ka8vGkKiZTRyn3GNz8SE5L",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02847
+}

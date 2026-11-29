@@ -1,0 +1,81 @@
+{
+ "task_id": "issue:56973",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 56974,
+  "confidence": "high",
+  "reason": "The PR title says it moves batch x heads out of gridDim.z in the GLM-5.3-Flash fused recurrent KDA kernel. That matches the reported failure and the proposed fix. Matched on the title only; the diff was not checked."
+ },
+ "failed": null,
+ "seconds": 7.43,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Nf5fP3QTd3JR86ZfPEw36m",
+     "name": "search_commits",
+     "args": {
+      "query": "fused_recurrent_kda grid 65535"
+     }
+    },
+    {
+     "id": "toolu_01GX27LGTiPAu15UZpQgvLNv",
+     "name": "search_commits",
+     "args": {
+      "query": "fused recurrent gated delta rule gridDim.z limit batch heads",
+      "after": "2026-09-10"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 156,
+    "cache_creation_input_tokens": 3109,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Nf5fP3QTd3JR86ZfPEw36m",
+     "name": "search_commits",
+     "content": "4da2a82a2  2026-10-28  [Bugfix][Attention] FlashInfer sparse MLA: launch at most 65535 tokens per trtllm-gen call  (#63791)\nca8dbccf2  2026-10-27  [Bugfix] Forward launch grid to Triton kernel overrides (#63999)\n69cf05593  2026-09-03  [Performance][DSv4] Size dequant gather launch grid by rows (#55061)\neab1cff5b  2026-08-18  Harden DeepSeek V3.2 fused kernel grids (#52381)\n9598487bc  2026-09-21  [Bugfix][Model] Mistral3: align placeholder grid with public processor (#53758)\n84f738f18  2026-09-30  [Perf][MiniMax-M3] Triton indexer: decode grid retune + SM12.0 split-K (#56151)\na3561ef8e  2026-08-22  [Bugfix][Model] Mistral3: fix image placeholder grid for processor size overrides (#52874)\n9f3644bbd  2026-11-10  [Bugfix][Model] MiMo-V2 omni: label video grids with the sampled frames' media time (#66201)\n97bd8c74e  2026-10-05  [ROCm][DSv4.1][Perf] One-pass dequantize and a gather-sized grid for the compressed K cache (#56720)\n9bf0d4717  2026-08-25  [Bugfix] Keep grid dims for XD-RoPE models on a prefix-cache hit (#53456)"
+    },
+    {
+     "id": "toolu_01GX27LGTiPAu15UZpQgvLNv",
+     "name": "search_commits",
+     "content": "ae53b0689  2026-10-05  [Bugfix][GLM-5.3-Flash] Keep batch x heads out of gridDim.z in the GLM-5.3-Flash fused recurrent KDA kernel (#56974)\n2f41e0023  2026-09-26  [CI] Split (B200) Miscellaneous Kernels into mHC, FLA Ops and Misc named jobs (#58609)\nc80f43a24  2026-11-03  [CI/Build] Add batch-invariance auto-label rule (#65238)\n68fc39555  2026-10-13  [Bugfix] Keep GateLinear batch invariant under VLLM_BATCH_INVARIANT (#59985)\n163327145  2026-10-31  [Pooling] Speed up ColBERT reranking with batched token heads (#64269)\n656d0d450  2026-10-13  [Perf] Tune Triton GDN decode tiles on SM100-family GPUs (#61355)\nf95913775  2026-10-24  [Bugfix][Frontend] Apply batch tool_choice rules to streamed tool calls (#63345)\ne3ba8d00d  2026-10-27  [Bugfix][Bench] Handle packed hybrid KV and speculative recurrent state (#63873)\n3c9beb82d  2026-10-19  [Perf] Enable PDL for fused MoE top-k gating (#59737)\n083060d04  2026-10-01  [CI/Build] Add agents auto-label rule (#59641)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01DcXcbBAwwmYGFaiWbH97Pn",
+     "name": "submit",
+     "args": {
+      "pr_number": 56974,
+      "confidence": "high",
+      "reason": "The PR title says it moves batch x heads out of gridDim.z in the GLM-5.3-Flash fused recurrent KDA kernel. That matches the reported failure and the proposed fix. Matched on the title only; the diff was not checked."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 429,
+    "cache_creation_input_tokens": 1246,
+    "cache_read_input_tokens": 3109
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01DcXcbBAwwmYGFaiWbH97Pn",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03412
+}

@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:60859",
+ "answer": {
+  "pr_number": 60885
+ },
+ "raw": "bfloat16 KV cache dtype\", fixes this. The report asks for the bf16-model / `kv_cache_dtype=\"float16\"` mismatch to be rejected cleanly at config-validation time. This commit adds exactly that check, in `vllm/config/cache.py` and `vllm/config/vllm.py`, with a test in `tests/test_config.py`.\n\nPR: 60885",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 5181,
+    "output_tokens": 153
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.02378
+}

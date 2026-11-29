@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:64433",
+ "answer": {
+  "pr_number": 64471
+ },
+ "raw": " and route tests.\n- **`tool_choice: \"none\"`:** I found no post-report fix in the list. #62741 adds the `--exclude-tools-when-tool-choice-none` flag but was merged 2026-10-21, before the report. #65377 only drops tool calls from the model's output, not the tool definitions from the prompt.\n\nPR: 64471",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 3647,
+    "output_tokens": 370
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.02199
+}

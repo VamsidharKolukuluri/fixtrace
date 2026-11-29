@@ -1,0 +1,108 @@
+{
+ "task_id": "issue:62339",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 62371,
+  "confidence": "high",
+  "reason": "PR #62371 \"[ROCm][Compile] Fuse AITER static FP8 quant into MLA attention output\" was merged 2026-10-19, one day after the report, and changes mla_attn_quant_fusion.py and the MLA fusion test, which is exactly the missing AITER counterpart described in the issue."
+ },
+ "failed": null,
+ "seconds": 3.85,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01GKPFGTtZgv6ggYmz3NEeDV",
+     "name": "search_commits",
+     "args": {
+      "query": "MLA attention static FP8 output quant AITER fusion",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_017oDXcELuGZRyhMw2yW76eD",
+     "name": "search_commits",
+     "args": {
+      "query": "RocmAttnFp8StaticQuantPattern MLA",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 220,
+    "cache_creation_input_tokens": 2088,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01GKPFGTtZgv6ggYmz3NEeDV",
+     "name": "search_commits",
+     "content": "6a0b146c1  2026-10-19  [ROCm][Compile] Fuse AITER static FP8 quant into MLA attention output (#62371)\n26879f326  2026-09-23  [ROCm][Compile] Fuse AITER static FP8 attention output (#58099)\n12e6a585a  2026-10-13  [Fix][Compile] Declare group_shape in the static FP8 quant fusion \u2026 (#61108)\n29f955cce  2026-10-06  [ROCm] Fuse MLA dual RMSNorm + FP8 group quant for DeepSeek-R1 (#54857)\n7187c01de  2026-11-05  [ROCm][Perf][MLA] Add opt-in FlyDSL FP8 prefill attention for AITER MLA (#59124)\n31cc22640  2026-09-25  [ROCm][CI] Run the MLA attention+quant fusion test on ROCm (#58717)\ne9f167129  2026-09-23  [CI][ROCM] Add the Fusion E2E TP2 Quick group on MI355, and the AITER MLA fix it needs (#58369)\n889d635dd  2026-10-27  [Perf][ROCm][Attention] Fuse Kimi-K3 MLA chunked-context gather on AITER (#53166)\ncc2e4fecf  2026-10-16  [ROCm] [fusion] support ROCm aiter fusion of per tensor quant + rmsnorm (#52831)\nd0c20bb84  2026-10-27  [ROCm][Perf][Attention] Keep the bf16 attention prefill when FP8 padding would double the heads (#61863)"
+    },
+    {
+     "id": "toolu_017oDXcELuGZRyhMw2yW76eD",
+     "name": "search_commits",
+     "content": "805529335  2026-10-12  [ROCm][MLA] Cut ~21x host dispatch from the MLA metadata build (#58381)\ne534024e4  2026-10-14  [ROCm][Bugfix][MLA] Fix FP8 MLA prefill unpad for interleave-padded heads (#60907)\n81e1c3f18  2026-10-15  [XPU][MLA] Integrate XPU MLA support into the existing FLASH_ATTN_MLA backend (#58297)\n7187c01de  2026-11-05  [ROCm][Perf][MLA] Add opt-in FlyDSL FP8 prefill attention for AITER MLA (#59124)\na369a7bec  2026-09-21  [Perf][Attention] Reduce GLM sparse MLA preparation overhead (#57458)\n84bcbc626  2026-10-03  [DCP] Enable TokenSpeed MLA with block-interleaved DCP (#59462)\n39504080e  2026-10-24  [ROCm][MLA][DCP] Drop VLLM_ROCM_AITER_MLA_DCP_VERIFY (#61628)\n70ae0b743  2026-09-29  [ROCm][MLA] Enable sparse MLA Gluon kernel from Aiter (#53492)\n24c9772d1  2026-09-27  [Attention][CPU] Use zentorch SDPA for CPU MLA prefill (#54967)\n4fb767ff0  2026-09-23  [Kernel] Resubmit PR 48666 - Gemma4 FP8 KV FA4 head dim 512 backend selection (#53175)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01VY5wVaVzcmLr3sJ4bj4ZNy",
+     "name": "show_commit",
+     "args": {
+      "ref": "6a0b146c1"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 100,
+    "cache_creation_input_tokens": 1383,
+    "cache_read_input_tokens": 2088
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01VY5wVaVzcmLr3sJ4bj4ZNy",
+     "name": "show_commit",
+     "content": "commit 6a0b146c1\nmerged 2026-10-19T04:23:43Z\nauthor Andreas Karatzas\nsubject [ROCm][Compile] Fuse AITER static FP8 quant into MLA attention output (#62371)\n\nSigned-off-by: Andreas Karatzas <akaratza@amd.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (3):\n  tests/compile/passes/test_mla_attn_quant_fusion.py\n  vllm/compilation/passes/fusion/mla_attn_quant_fusion.py\n  vllm/model_executor/layers/attention/mla_attention.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01XnTuqdQq1wmoQW2tmD1pRw",
+     "name": "submit",
+     "args": {
+      "pr_number": 62371,
+      "confidence": "high",
+      "reason": "PR #62371 \"[ROCm][Compile] Fuse AITER static FP8 quant into MLA attention output\" was merged 2026-10-19, one day after the report, and changes mla_attn_quant_fusion.py and the MLA fusion test, which is exactly the missing AITER counterpart described in the issue."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 198,
+    "cache_creation_input_tokens": 351,
+    "cache_read_input_tokens": 3471
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01XnTuqdQq1wmoQW2tmD1pRw",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00079
+}

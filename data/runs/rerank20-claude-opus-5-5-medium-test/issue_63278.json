@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:63278",
+ "answer": {
+  "pr_number": null
+ },
+ "raw": "It makes vLLM refuse adapters with LoRA on modules it does not wrap. That turns the silent drop into an error, but the pooler LoRA still isn't applied, so the adapters still don't match transformers + PEFT.\n- #61391 covers token classification heads, not the sequence-classification pooler.\n\nPR: none",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 3375,
+    "output_tokens": 478
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.02306
+}

@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:60791",
+ "answer": {
+  "pr_number": 63416
+ },
+ "raw": "he obvious alternative, for item 7's prefill OOM. But it targets the MiniMax-M3.1 Q8KV4 path, while the report's OOM was with fp8 KV on M3.\n- **#59300 (NVFP4 KV on MSA):** it merged on the tested commit's date and the report says it was not tested, so it fixes none of the listed failures.\n\nPR: 63416",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 6517,
+    "output_tokens": 858
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.04323
+}

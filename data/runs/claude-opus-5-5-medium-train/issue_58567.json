@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:58567",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 58569,
+  "confidence": "high",
+  "reason": "Subject matches exactly: removes redundant copy after ragged sparse MLA for GLM-5.3-Flash on ROCm."
+ },
+ "failed": null,
+ "seconds": 3.64,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Gx8oVCpU3GbE81nStTyeUB",
+     "name": "search_commits",
+     "args": {
+      "query": "rocm sparse attn prefill ragged triton copy",
+      "after": "2026-08-25"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 91,
+    "cache_creation_input_tokens": 1847,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Gx8oVCpU3GbE81nStTyeUB",
+     "name": "search_commits",
+     "content": "751fa96a4  2026-10-02  [ROCm][Perf][GLM-5.3-Flash] Remove redundant copy after ragged sparse MLA (#58569)\n75fad5bbe  2026-09-28  [Bugfix][ROCm] Drop -1 sentinels when building the ragged sparse-MLA indices (#58058)\n7e9176065  2026-09-10  [ROCm][Perf] Route large DSV4 sparse prefill to AITER OPUS (#54855)\n887eef12e  2026-11-02  [ROCm][DSv4.1][Perf] Route gfx942 sparse MLA prefill to AITER pa_prefill_sparse (#60102)\n828f4f19b  2026-09-10  [ROCm][Bugfix] Route GLM-5.3-Flash MTP through ragged sparse MLA (#55239)\n133b71e0b  2026-09-19  [Bugfix] Take padded path for ragged decode batches in sparse_attn_indexer (#52500)\n8e26dec5f  2026-10-27  [Kernel][MiniMax-M3] Add Triton query-tiled sparse prefill tuned on Hopper (#57420)\n3e851a780  2026-10-14  [Bugfix][Attention] Make the query contiguous for TRTLLM ragged MLA prefill (#61634)\nc1d8fade8  2026-11-03  [ROCm][Perf] Encoder prefill attention on gfx1151: split-D head dims, alignment hint, launch config (#56450)\nd64a18832  2026-10-07  [ROCm][Triton] Migrating MiniMax-M3 kernels from make_block_ptr to tensor descriptors (#59285)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_019idSqsy59vkPeFWUXMCJvR",
+     "name": "submit",
+     "args": {
+      "pr_number": 58569,
+      "confidence": "high",
+      "reason": "Subject matches exactly: removes redundant copy after ragged sparse MLA for GLM-5.3-Flash on ROCm."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 138,
+    "cache_creation_input_tokens": 679,
+    "cache_read_input_tokens": 1847
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_019idSqsy59vkPeFWUXMCJvR",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.0176
+}

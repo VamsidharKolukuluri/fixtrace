@@ -1,0 +1,110 @@
+{
+ "task_id": "issue:65055",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 65059,
+  "confidence": "high",
+  "reason": "PR #65059 (merged 2026-11-02) changes csrc/moe/topk_softmax_kernels.cu so the cudaLaunchAttributeProgrammaticStreamSerialization attribute is set only on SM90+ (static device-major check, numAttrs = use_pdl ? 1 : 0), exactly the fix proposed in the report for the regression introduced by #59737."
+ },
+ "failed": null,
+ "seconds": 5.13,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_014xQRUmXc728aEkuFwvhaKU",
+     "name": "search_commits",
+     "args": {
+      "query": "topk softmax PDL programmatic stream serialization SM90",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01GUnQQ35i71W388x3vczbg5",
+     "name": "search_commits",
+     "args": {
+      "query": "topkGating programmatic dependent launch pre-Hopper CUDA graph",
+      "path": "csrc/moe",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 286,
+    "cache_creation_input_tokens": 4656,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_014xQRUmXc728aEkuFwvhaKU",
+     "name": "search_commits",
+     "content": "187f1a27d  2026-11-02  [Bugfix][Kernel] Only set PDL launch attr for MoE top-k gating on SM90+ (#65059)\n3c9beb82d  2026-10-19  [Perf] Enable PDL for fused MoE top-k gating (#59737)\n8b60d5994  2026-11-06  [Bugfix][MoE] Respect padded row strides in top-k routing (#57823)\n47fd76e4c  2026-10-15  [ROCm][Perf] Route softmax MoE top-k, including fused shared-expert sigmoid, through AITER topk_gating (#56226)\na94b768d9  2026-10-29  [Kernel][MiniMax-M3] Enable SM90 split-K in the Triton indexer (#64037)\nb4a0830f6  2026-10-27  [Perf] Avoid redundant tensor operations during serialization (#62464)\n8b10bda57  2026-10-30  [Kernel] Add size-gated PDL to silu_and_mul_nvfp4_quant (#64494)\nba77c4c13  2026-10-08  [Bugfix][Attention] Preserve small FP8 softmax weights in Triton attention (#60156)\nb510857d3  2026-10-18  [Bugfix][Build] Build fused GDN MTP decode for SM80-SM90 with CUDA < 13 (#60896)\nfff10d207  2026-10-08  [Attention] Allow an NVFP4 KV cache on SM90 with fa2 (#60620)"
+    },
+    {
+     "id": "toolu_01GUnQQ35i71W388x3vczbg5",
+     "name": "search_commits",
+     "content": "187f1a27d  2026-11-02  [Bugfix][Kernel] Only set PDL launch attr for MoE top-k gating on SM90+ (#65059)\nb9b401b2e  2026-10-13  [Kernel] Fuse DeepEP-v2 decode globalize+align into one launch (#53911)\n36ed4327d  2026-10-29  [Kernel] Add CUDA routing kernel for Muse Spark Open (#64553)\nd79b52b18  2026-10-12  [Misc] Consolidate csrc shared headers and prune dead code (#60721)"
+    }
+   ]
+  },
+  {
+   "text": "The top hit, #65059, matches the report's proposed fix directly. I'll confirm its diff touches the top-k gating kernel.",
+   "calls": [
+    {
+     "id": "toolu_015iYDXuv7pKmQt84LAJpVn8",
+     "name": "show_commit",
+     "args": {
+      "ref": "187f1a27d",
+      "diff_path": "csrc/moe/topk_softmax_kernels.cu"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 141,
+    "cache_creation_input_tokens": 1058,
+    "cache_read_input_tokens": 4656
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_015iYDXuv7pKmQt84LAJpVn8",
+     "name": "show_commit",
+     "content": "commit 187f1a27d\nmerged 2026-11-02T13:52:48Z\nauthor srkim-business\nsubject [Bugfix][Kernel] Only set PDL launch attr for MoE top-k gating on SM90+ (#65059)\n\nSigned-off-by: Seungryong Kim <137975233+srkim-business@users.noreply.github.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (1):\n  csrc/moe/topk_softmax_kernels.cu\n\ndiff of csrc/moe/topk_softmax_kernels.cu:\ndiff --git a/csrc/moe/topk_softmax_kernels.cu b/csrc/moe/topk_softmax_kernels.cu\nindex abacf6502..b687e95f7 100644\n--- a/csrc/moe/topk_softmax_kernels.cu\n+++ b/csrc/moe/topk_softmax_kernels.cu\n@@ -627,6 +627,8 @@ void topkGatingLauncherHelper(const InputType* input, const bool* finished, floa\n \n     dim3 block_dim(WARP_SIZE_PARAM, WARPS_PER_TB);\n #ifndef USE_ROCM\n+    // Pre-SM90 cannot use PDL, but the attribute still adds a programmatic edge to captured CUDA graphs.\n+    static const bool use_pdl = get_device_prop()->major >= 9;\n     cudaLaunchConfig_t config{};\n     config.gridDim = dim3(num_blocks);\n     config.blockDim = block_dim;\n@@ -635,7 +637,7 @@ void topkGatingLauncherHelper(const InputType* input, const bool* finished, floa\n     attr.id = cudaLaunchAttributeProgrammaticStreamSerialization;\n     attr.val.programmaticStreamSerializationAllowed = 1;\n     config.attrs = &attr;\n-    config.numAttrs = 1;\n+    config.numAttrs = use_pdl ? 1 : 0;\n     auto err = cudaLaunchKernelEx(\n         &config,\n         topkGating<VPT, EXPERTS, WARPS_PER_TB, BYTES_PER_LDG, WARP_SIZE_PARAM, IndType, InputType, SF>,\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01V9qszqYCUguNXhqRQ1ieV4",
+     "name": "submit",
+     "args": {
+      "pr_number": 65059,
+      "confidence": "high",
+      "reason": "PR #65059 (merged 2026-11-02) changes csrc/moe/topk_softmax_kernels.cu so the cudaLaunchAttributeProgrammaticStreamSerialization attribute is set only on SM90+ (static device-major check, numAttrs = use_pdl ? 1 : 0), exactly the fix proposed in the report for the regression introduced by #59737."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 222,
+    "cache_creation_input_tokens": 954,
+    "cache_read_input_tokens": 5714
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01V9qszqYCUguNXhqRQ1ieV4",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00126
+}

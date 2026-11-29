@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:55221",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 55222,
+  "confidence": "high",
+  "reason": "The commit subject covers both bugs in the report: the fp8 plan dtype on SM90 sparse MLA and right-sizing the indexer prefill workspace for GLM-5.3-Flash."
+ },
+ "failed": null,
+ "seconds": 4.26,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_012kkEM9XiQhPvZmVtwDtH2r",
+     "name": "search_commits",
+     "args": {
+      "query": "GLM-5.3 sparse MLA SM90 fp8 kv cache indexer prefill workspace compress_ratio",
+      "after": "2026-08-04"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 114,
+    "cache_creation_input_tokens": 2680,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_012kkEM9XiQhPvZmVtwDtH2r",
+     "name": "search_commits",
+     "content": "c37f86e57  2026-09-29  [Bugfix] GLM-5.3-Flash: fp8 plan dtype on SM90 sparse MLA, and right-size the indexer prefill workspace (#55222)\n7fbd44cbe  2026-09-05  [Bugfix][DSv4] Seed the -1 sentinel in the prefill sparse index workspace (#55299)\n9bd5c2a05  2026-10-23  [Bugfix][DSv4.1] Seed the -1 sentinel in the prefill sparse index workspace (#60613)\nd6aca837c  2026-10-12  [Attention] Make the sparse MLA prefill workspace size configurable (#61023)\n2edbb32e5  2026-09-25  [Bugfix][GLM-5.3-Flash] SM90 sparse MLA: index_kpool mismatch leads to corruption via unread query token (#58704)\n36fa72d2d  2026-09-19  [GLM5.3 Perf] Size the GLM-5 sparse indexer decode workspace, 3072 MiB GPU memory saved (#57701)\n98fc6da9d  2026-10-29  [Perf][DSv4.1] Gather the compressed KV once per KV-source group in prefill (#59131)\nff53f3240  2026-10-05  [Attention][MLA] Support fp8_ds_mla KV cache for NoPE-512 models on SM90 (#59246)\n3f729dafc  2026-10-14  [Perf][ROCm][GLM-5.3-Flash] AITER prefill indexer topk (#60753)\n3e8e1364f  2026-10-11  [Perf][GLM-5.3-Flash] Shard long-context indexer prefill rows across TP (#54951)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01NBT17ZfN74rcEFwexJBz6B",
+     "name": "submit",
+     "args": {
+      "pr_number": 55222,
+      "confidence": "high",
+      "reason": "The commit subject covers both bugs in the report: the fp8 plan dtype on SM90 sparse MLA and right-sizing the indexer prefill workspace for GLM-5.3-Flash."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 159,
+    "cache_creation_input_tokens": 712,
+    "cache_read_input_tokens": 2680
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01NBT17ZfN74rcEFwexJBz6B",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02298
+}

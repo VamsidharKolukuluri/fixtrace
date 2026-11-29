@@ -1,0 +1,108 @@
+{
+ "task_id": "issue:62865",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 64279,
+  "confidence": "high",
+  "reason": "The report traces the KV-cache corruption under compile mode 2 to #42129 adding vllm::* ops to Inductor's FALLBACK_ALLOW_LIST, which drops needs_exact_strides. PR #64279 reverts #42129 (\"Fix KV-cache corruption under whole-graph compile\") and modifies vllm/env_override.py, where the allow-list patch lives, plus the related tests."
+ },
+ "failed": null,
+ "seconds": 4.83,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01GwnhFoFKuD5btmJVGKXSzC",
+     "name": "search_commits",
+     "args": {
+      "query": "FALLBACK_ALLOW_LIST needs_exact_strides custom op layout",
+      "after": "2026-09-01"
+     }
+    },
+    {
+     "id": "toolu_01RCsvPhWjKW2cUL2w3uNiDQ",
+     "name": "search_commits",
+     "args": {
+      "query": "inductor fallback allow list vllm ops compile hang revert",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 271,
+    "cache_creation_input_tokens": 4363,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01GwnhFoFKuD5btmJVGKXSzC",
+     "name": "search_commits",
+     "content": "442bd00d9  2026-09-25  [Perf][Distributed] Add low-SM multimem reduce-scatter for SM100/SM103 (#55072)\nde2b869ee  2026-10-15  [Bugfix][Kernel] Register int8 scaled_mm as a custom op (#57331)\n01e15bc94  2026-09-22  [Bugfix] Backport Inductor custom-op pattern matching fix (#58189)\nf3871c3cb  2026-10-24  [Bugfix][CPU] Match GPU conv-state layout in GDN spec decode (#63339)\n6674eedd2  2026-10-26  [XPU] Fix MLA cache op arguments (#63530)\n67ddac3ea  2026-09-24  [CPU][GDN] Support NIXL DS convolution-state layout (#53300)\ncd947f5c6  2026-09-29  [MM] Fix compiled ViT attention output layouts (#58182)\n15a78aa88  2026-10-22  [Bugfix][MoE] Require exact strides for moe_forward custom ops (#61749)\n9da5f2d31  2026-10-20  [ROCm] Enable the rms_norm_gated custom op by default (Qwen3.8-27B) (#60250)\n380c8e438  2026-11-02  [Docs] Fix accidental cross-references in docstrings (#65157)"
+    },
+    {
+     "id": "toolu_01RCsvPhWjKW2cUL2w3uNiDQ",
+     "name": "search_commits",
+     "content": "d1ad431de  2026-10-29  [Bugfix][Compile] Fix KV-cache corruption under whole-graph compile (revert #42129) (#64279)\n01e15bc94  2026-09-22  [Bugfix] Backport Inductor custom-op pattern matching fix (#58189)\nabad32a71  2026-10-12  [ROCm][Perf] Fix Gemma AR+RMS prefill fallback (#58547)\n2fab35893  2026-10-30  [Bugfix] Fix depyf incompatibility with Inductor's set_sys_modules (#60873)\nb9767299d  2026-10-07  [Bugfix] Respect Inductor deterministic mode in combo-kernel defaults (#59074)\n4e3d49dda  2026-10-27  [revert] [Build] Fix QuTLASS compilation with PyTorch 2.13 (#61844)\n04462732a  2026-10-09  [Bugfix] Reject max_num_scheduled_tokens=0 at config time instead of hanging (#60714)\n68363d64e  2026-09-22  [ROCm][Perf] Avoid extra reshape kernel in Qwen GDN output norm (#47842)\n03e8300d2  2026-10-17  [Bugfix] Enable inductor batch-invariant mode under VLLM_BATCH_INVARIANT (#61118)\n82a24bb82  2026-10-18  [Bugfix][ROCm] Only set inductor batch_invariant when torch has it (#62274)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01YcNvqC8y7mmYQqvRrLaT9n",
+     "name": "show_commit",
+     "args": {
+      "ref": "d1ad431de"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 132,
+    "cache_creation_input_tokens": 1304,
+    "cache_read_input_tokens": 4363
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01YcNvqC8y7mmYQqvRrLaT9n",
+     "name": "show_commit",
+     "content": "commit d1ad431de\nmerged 2026-10-29T13:51:14Z\nauthor Eric Schreiber\nsubject [Bugfix][Compile] Fix KV-cache corruption under whole-graph compile (revert #42129) (#64279)\n\nSigned-off-by: Eric Schreiber <eric.schreiber@aleph-alpha-research.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\nfiles changed (4):\n  tests/compile/test_inductor_fallback_allow_list_patch.py\n  tests/compile/test_inductor_operator_str_patch.py\n  tests/models/transformers/test_backend.py\n  vllm/env_override.py"
+    }
+   ]
+  },
+  {
+   "text": "The revert of #42129 (PR #64279) matches the report: it removes the allow-list patch that the report traces the bug to, and it touches `vllm/env_override.py`, the file that applies that patch.",
+   "calls": [
+    {
+     "id": "toolu_01Pwpvrvb3uhQSVMVSgWCTDe",
+     "name": "submit",
+     "args": {
+      "pr_number": 64279,
+      "confidence": "high",
+      "reason": "The report traces the KV-cache corruption under compile mode 2 to #42129 adding vllm::* ops to Inductor's FALLBACK_ALLOW_LIST, which drops needs_exact_strides. PR #64279 reverts #42129 (\"Fix KV-cache corruption under whole-graph compile\") and modifies vllm/env_override.py, where the allow-list patch lives, plus the related tests."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 297,
+    "cache_creation_input_tokens": 373,
+    "cache_read_input_tokens": 5667
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Pwpvrvb3uhQSVMVSgWCTDe",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00121
+}

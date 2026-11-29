@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:60109",
+ "answer": {
+  "pr_number": 60647
+ },
+ "raw": "10-09, four days after the report.\n- **Ruled out:**\n  - #60083 is explicitly said not to fix it.\n  - #62739 also touches `index_group.py`, which is in the stack trace. However, it most plausibly fixes the prefill-read path that #60417 introduced on 2026-10-13, after this report was filed.\n\nPR: 60647",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 5002,
+    "output_tokens": 827
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.03655
+}

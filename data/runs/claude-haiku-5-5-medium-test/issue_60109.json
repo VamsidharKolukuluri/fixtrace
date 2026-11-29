@@ -1,0 +1,362 @@
+{
+ "task_id": "issue:60109",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 60103,
+  "confidence": "low",
+  "reason": "The crash is in HiSparse residency resolution (_resolve_and_stage_group / hisparse_resolve_residency) during piecewise-graph replay with padded CUDA-graph rows. #60103 (merged 2026-10-29, after the report) replaces the request-id masking of padded rows with an explicit num_valid_rows argument passed into the resolve kernel and fuses slot invalidation. I did not find a commit that explicitly references this bug, so the match is inferred from the code path rather than confirmed."
+ },
+ "failed": null,
+ "seconds": 27.91,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_018zDqGHzhbcAHYFouCPLgvL",
+     "name": "search_commits",
+     "args": {
+      "query": "HiSparse illegal memory access swap_in resolve_and_stage_group"
+     }
+    },
+    {
+     "id": "toolu_01QGVgyRTVWg7awVi1EfUXjp",
+     "name": "search_commits",
+     "args": {
+      "query": "hisparse runtime fix",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 147,
+    "cache_creation_input_tokens": 2921,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_018zDqGHzhbcAHYFouCPLgvL",
+     "name": "search_commits",
+     "content": "bfb443a6b  2026-09-08  [Kimi Bug] Fix kda ima `Triton Error [CUDA]: an illegal memory access was encountered` (#55924)\n109669cfb  2026-10-23  [Bugfix][Kernel] Fix cooperative_topk illegal memory access on NaN scores (#63118)\n32636580a  2026-09-18  [Bugfix][MLA] TritonMLA: fix illegal memory access on causal multi-token decode (#51065)\na8e96e18b  2026-11-06  [Bugfix] Fix startup illegal memory access from unaligned extensible KV cache segments (#65554)\n4c43254d5  2026-10-09  [HiSparse] Report host-pool block residency as HiSparse metrics (#59485)\na2ecc8ac4  2026-10-26  [Perf][HiSparse] Reduce residency hash probes (#61263)\n39dbf5183  2026-11-03  [Perf][HiSparse] Prefetch speculative groups with bounded copy workers (#63801)\n2e3154aa1  2026-10-05  [HiSparse] Log steady-state max concurrency and expose host-tier utilization gauges (#58949)\n4910ee107  2026-11-02  [Bugfix][HiSparse] Avoid the MNNVL FlashInfer all-reduce with HiSparse (#65201)\n29332cf93  2026-09-12  [4/N] Expose HiSparse cache metrics via KV connector stats (#56061)"
+    },
+    {
+     "id": "toolu_01QGVgyRTVWg7awVi1EfUXjp",
+     "name": "search_commits",
+     "content": "a2ecc8ac4  2026-10-26  [Perf][HiSparse] Reduce residency hash probes (#61263)\n4056c8ac1  2026-10-01  [Bugfix][HiSparse] Fix MTP acceptance collapse under FULL graphs with a saturated GPU pool (#59309)\n39dbf5183  2026-11-03  [Perf][HiSparse] Prefetch speculative groups with bounded copy workers (#63801)\nebaa81247  2026-10-27  [Bugfix][HiSparse] Pad staged prefill KV to avoid a trtllm-gen out-of-bounds read (#61659)\n1afb02983  2026-10-08  [Bugfix][HiSparse] Route by swap-row capacity, not the index-group workspace (#60682)\nefad40009  2026-10-14  [HiSparse] Prefault the shared host pool in parallel (#60869)\n49f944be3  2026-10-15  [Perf][HiSparse] Reuse pinned host pool after graph profiling (#61668)\n29332cf93  2026-09-12  [4/N] Expose HiSparse cache metrics via KV connector stats (#56061)\n4ed4c4433  2026-10-08  [Bugfix][HiSparse] Drop the unaccounted, write-only prefill mirror staging buffer (#60429)\n28dd46d79  2026-10-29  [Perf][HiSparse] Fuse per-layer slot invalidation and shorten the all-resident resolver path (#60103)\n51918e252  2026-09-15  [Bugfix][SparseMLA] Fix piecewise cudagraph capture crash in index group (#56825)\nb210285e8  2026-11-03  [Bugfix][HiSparse] Release temporary device KV bindings after graph profiling (#64989)\n66f1d0fa1  2026-10-27  [Bugfix][HiSparse] Read resident prefill rows by request state slot (#62739)\nbb197a852  2026-11-02  [Perf][HiSparse] Segment host KV pool backing files (#61680)\n5b0b8f251  2026-10-12  [Bugfix][HiSparse] Fix TP group hang on steps without scheduled tokens (#60941)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01UEKDg6TyF2L1zrAfYDgk6S",
+     "name": "search_commits",
+     "args": {
+      "query": "HiSparse stale residency finished request slot reuse new request",
+      "after": "2026-09-05",
+      "limit": 15
+     }
+    },
+    {
+     "id": "toolu_01SmXcMsDFry2HWgDsY31yVk",
+     "name": "search_commits",
+     "args": {
+      "query": "HiSparse illegal memory access",
+      "after": "2026-09-05",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 418,
+    "cache_creation_input_tokens": 1478,
+    "cache_read_input_tokens": 2921
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01UEKDg6TyF2L1zrAfYDgk6S",
+     "name": "search_commits",
+     "content": "66f1d0fa1  2026-10-27  [Bugfix][HiSparse] Read resident prefill rows by request state slot (#62739)\ne82b80099  2026-10-06  [Perf][HiSparse] Cache per-request residency instead of rescanning every page each step (#60083)\n28dd46d79  2026-10-29  [Perf][HiSparse] Fuse per-layer slot invalidation and shorten the all-resident resolver path (#60103)\na2ecc8ac4  2026-10-26  [Perf][HiSparse] Reduce residency hash probes (#61263)\n73c7cae4d  2026-09-30  [Bugfix][HiSparse] Stop the host pool feeding device KV cache residency metrics (#58725)\nca65eb67d  2026-10-01  [Perf][HiSparse] Avoid repeated prefix scans and residency updates (#57930)\n4c43254d5  2026-10-09  [HiSparse] Report host-pool block residency as HiSparse metrics (#59485)\nd48202060  2026-10-28  [Bugfix][Core] Defer async KV loads on HiSparse decoders until in-flight steps finish (#63827)\n49f944be3  2026-10-15  [Perf][HiSparse] Reuse pinned host pool after graph profiling (#61668)\nd5f356dae  2026-10-09  [HiSparse] Own GPU residency instead of editing core block-table rows (#60647)\n292da21f9  2026-10-13  [HiSparse] Read GPU-resident KV directly for mixed and BF16 prefills (#60417)\n2798f6686  2026-09-30  [Bugfix][HiSparse] Resolve MTP verification rows with a union residency kernel (#59235)\nff1b87cca  2026-09-30  [Bugfix][HiSparse] Preserve host prefix publication after request completion (#59007)\n4d1c44780  2026-11-03  [Bugfix][KV Offload][P2P] Clean up both roles on request finish (#64686)\n3f3fbe286  2026-09-29  [Bugfix][Rust Frontend] Account for new requests in DP routing (#58956)"
+    },
+    {
+     "id": "toolu_01SmXcMsDFry2HWgDsY31yVk",
+     "name": "search_commits",
+     "content": "bfb443a6b  2026-09-08  [Kimi Bug] Fix kda ima `Triton Error [CUDA]: an illegal memory access was encountered` (#55924)\n109669cfb  2026-10-23  [Bugfix][Kernel] Fix cooperative_topk illegal memory access on NaN scores (#63118)\n32636580a  2026-09-18  [Bugfix][MLA] TritonMLA: fix illegal memory access on causal multi-token decode (#51065)\na8e96e18b  2026-11-06  [Bugfix] Fix startup illegal memory access from unaligned extensible KV cache segments (#65554)\n4c43254d5  2026-10-09  [HiSparse] Report host-pool block residency as HiSparse metrics (#59485)\na2ecc8ac4  2026-10-26  [Perf][HiSparse] Reduce residency hash probes (#61263)\n39dbf5183  2026-11-03  [Perf][HiSparse] Prefetch speculative groups with bounded copy workers (#63801)\n2e3154aa1  2026-10-05  [HiSparse] Log steady-state max concurrency and expose host-tier utilization gauges (#58949)\n4910ee107  2026-11-02  [Bugfix][HiSparse] Avoid the MNNVL FlashInfer all-reduce with HiSparse (#65201)\n29332cf93  2026-09-12  [4/N] Expose HiSparse cache metrics via KV connector stats (#56061)\n38ca7a899  2026-09-15  [Bugfix][HiSparse] Preserve per-layer offsets in KV cache bindings (#57027)\n667b26e50  2026-09-17  [Bugfix][ROCm][GLM-5.3-Flash] Apply deferred tilelang.jit already on attribute access (#57192)\n507a3f7f1  2026-11-05  [HiSparse][Core] Move HiSparse hot-page stride alignment into its spec (#64562)\nff1b87cca  2026-09-30  [Bugfix][HiSparse] Preserve host prefix publication after request completion (#59007)\n40fe396b6  2026-10-27  [Bugfix][Multimodal] Return 400 when local media access is disabled (#64032)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01XFKzD9LmKsoNvomxmuWPom",
+     "name": "show_commit",
+     "args": {
+      "ref": "66f1d0fa1"
+     }
+    },
+    {
+     "id": "toolu_01YKjHHmrh49o1LAHC3WypSw",
+     "name": "show_commit",
+     "args": {
+      "ref": "28dd46d79"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 283,
+    "cache_creation_input_tokens": 1984,
+    "cache_read_input_tokens": 4399
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01XFKzD9LmKsoNvomxmuWPom",
+     "name": "show_commit",
+     "content": "commit 66f1d0fa1\nmerged 2026-10-27T20:57:29-04:00\nauthor Matthew Bonanni\nsubject [Bugfix][HiSparse] Read resident prefill rows by request state slot (#62739)\n\nSigned-off-by: Matthew Bonanni <mbonanni@redhat.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\nfiles changed (7):\n  tests/v1/attention/test_indexer_deepseek_v4_slot_mapping.py\n  tests/v1/attention/test_sparse_mla_backends.py\n  tests/v1/kv_connector/unit/test_hisparse_connector.py\n  vllm/v1/attention/backends/mla/index_group.py\n  vllm/v1/attention/backends/mla/sparse_utils.py\n  vllm/v1/hisparse/binding.py\n  vllm/v1/hisparse/runtime.py"
+    },
+    {
+     "id": "toolu_01YKjHHmrh49o1LAHC3WypSw",
+     "name": "show_commit",
+     "content": "commit 28dd46d79\nmerged 2026-10-29T16:17:19Z\nauthor Matthew Bonanni\nsubject [Perf][HiSparse] Fuse per-layer slot invalidation and shorten the all-resident resolver path (#60103)\n\nSigned-off-by: Matthew Bonanni <mbonanni@redhat.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (8):\n  csrc/hisparse_kernels.cu\n  csrc/ops.h\n  csrc/torch_bindings.cpp\n  tests/v1/attention/test_sparse_mla_backends.py\n  tests/v1/kv_connector/unit/test_hisparse_connector.py\n  tests/v1/worker/test_utils.py\n  vllm/distributed/kv_transfer/kv_connector/v1/hisparse/worker.py\n  vllm/v1/hisparse/runtime.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01PkDUqNU61fQrGN8Cwq4hwR",
+     "name": "search_commits",
+     "args": {
+      "query": "HiSparse invalidate residency slots on request admission",
+      "after": "2026-10-05",
+      "limit": 15
+     }
+    },
+    {
+     "id": "toolu_01GbEg9urMDoRzi7Cn3RacKL",
+     "name": "show_commit",
+     "args": {
+      "ref": "66f1d0fa1",
+      "diff_path": "vllm/v1/hisparse/runtime.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 337,
+    "cache_creation_input_tokens": 1005,
+    "cache_read_input_tokens": 6383
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01PkDUqNU61fQrGN8Cwq4hwR",
+     "name": "search_commits",
+     "content": "28dd46d79  2026-10-29  [Perf][HiSparse] Fuse per-layer slot invalidation and shorten the all-resident resolver path (#60103)\n66f1d0fa1  2026-10-27  [Bugfix][HiSparse] Read resident prefill rows by request state slot (#62739)\ne82b80099  2026-10-06  [Perf][HiSparse] Cache per-request residency instead of rescanning every page each step (#60083)\na2ecc8ac4  2026-10-26  [Perf][HiSparse] Reduce residency hash probes (#61263)\n8493b34b7  2026-10-30  [Bugfix][HiSparse] Reserve in-flight imports' host pages at admission (#62979)\n4c43254d5  2026-10-09  [HiSparse] Report host-pool block residency as HiSparse metrics (#59485)\n857ddac4e  2026-10-14  [Perf][MRV2] Skip empty draft-token resets on request admission (#61640)\nd5f356dae  2026-10-09  [HiSparse] Own GPU residency instead of editing core block-table rows (#60647)\n292da21f9  2026-10-13  [HiSparse] Read GPU-resident KV directly for mixed and BF16 prefills (#60417)\n68088ed39  2026-10-06  Fix grammar in `BlockPool.reset_prefix_cache` docstring: \"to invalid\" \u2192 \"to invalidate\" (#59886)\n99b44c7a4  2026-10-12  [Metrics] Add admission rejection metrics (#55812)\n8a26869bc  2026-10-07  [Bugfix] Index Mamba align state copies by request slot in MRV2 (#60210)\n4ac1f8d2a  2026-10-16  [Bugfix][Structured Output] Mask grammar-invalid implicit reasoning ends (#61574)\n14d3ec2b8  2026-11-05  [Perf][Core] Cache parked async KV loads' admission reservations (#65285)\n39dbf5183  2026-11-03  [Perf][HiSparse] Prefetch speculative groups with bounded copy workers (#63801)"
+    },
+    {
+     "id": "toolu_01GbEg9urMDoRzi7Cn3RacKL",
+     "name": "show_commit",
+     "content": "commit 66f1d0fa1\nmerged 2026-10-27T20:57:29-04:00\nauthor Matthew Bonanni\nsubject [Bugfix][HiSparse] Read resident prefill rows by request state slot (#62739)\n\nSigned-off-by: Matthew Bonanni <mbonanni@redhat.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\nfiles changed (7):\n  tests/v1/attention/test_indexer_deepseek_v4_slot_mapping.py\n  tests/v1/attention/test_sparse_mla_backends.py\n  tests/v1/kv_connector/unit/test_hisparse_connector.py\n  vllm/v1/attention/backends/mla/index_group.py\n  vllm/v1/attention/backends/mla/sparse_utils.py\n  vllm/v1/hisparse/binding.py\n  vllm/v1/hisparse/runtime.py\n\ndiff of vllm/v1/hisparse/runtime.py:\ndiff --git a/vllm/v1/hisparse/runtime.py b/vllm/v1/hisparse/runtime.py\nindex e9d0b09f3..50a18f84e 100644\n--- a/vllm/v1/hisparse/runtime.py\n+++ b/vllm/v1/hisparse/runtime.py\n@@ -1145,13 +1145,13 @@ def update_hisparse_residency(\n ) -> None:\n     \"\"\"Apply scheduled requests' residency changes.\n \n-    ``residency`` is ``[state rows, resident groups, pages]``: the GPU block of\n+    ``residency`` is ``[resident groups, state rows, pages]``: the GPU block of\n     each page, or block 0 when the page is read from the host.\n     \"\"\"\n     if not updates:\n         return\n     batch_rows = {request_id: row for row, request_id in enumerate(request_ids)}\n-    num_groups = residency.shape[1]\n+    num_groups = residency.shape[0]\n     rows: list[int] = []\n     pages: list[int] = []\n     block_ids: list[list[int]] = [[] for _ in range(num_groups)]\n@@ -1172,7 +1172,7 @@ def update_hisparse_residency(\n         host_values, device=request_state_indices.device, dtype=torch.int32\n     )\n     state_rows = request_state_indices[values[:, 0]]\n-    residency[state_rows, :, values[:, 1]] = values[:, 2:]\n+    residency[:, state_rows, values[:, 1]] = values[:, 2:].T\n \n \n class HiSparseCacheHandle:\n@@ -1197,7 +1197,6 @@ class HiSparseCacheHandle:\n         # Speculator layers write their rows after the target forward.\n         self.draft_layer = False\n         self.index_group_caches: list[HiSparseCacheHandle] = [self]\n-        self._batch_block_table: torch.Tensor | None = None\n \n     def prepare_group_for_batch(self, attn_metadata: Any | None) -> None:\n         assert self.runtime.is_group_leader\n@@ -1206,7 +1205,6 @@ class HiSparseCacheHandle:\n \n     def _prepare_for_batch(self, attn_metadata: Any | None) -> None:\n         self.dummy_batch = attn_metadata is None\n-        self._batch_block_table = None\n         self.runtime.begin_forward()\n         self.num_actual_tokens = (\n             attn_metadata.num_actual_tokens if attn_metadata is not None else 0\n@@ -1222,17 +1220,6 @@ class HiSparseCacheHandle:\n             not self.decode_batch or self.runtime.eager_host_mirror\n         )\n \n-    def batch_block_table(self) -> torch.Tensor:\n-        \"\"\"Resident rows by this step's batch row, for the prefill paths.\"\"\"\n-        if self._batch_block_table is None:\n-            assert self.block_table is not None\n-            indices = self.runtime.request_state_indices\n-            assert indices is not None\n-            self._batch_block_table = self.block_table.index_select(\n-                0, indices.clamp(min=0)\n-            )\n-        return self._batch_block_table\n-\n     def write_target(\n         self, num_input_rows: int, num_slot_rows: int\n     ) -> tuple[torch.Tensor, torch.Tensor, int]:\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01GgZB8pY5kjEPvW6f7txVg6",
+     "name": "show_commit",
+     "args": {
+      "ref": "8493b34b7"
+     }
+    },
+    {
+     "id": "toolu_01XQag7uPYt1KVsh46JGEQYx",
+     "name": "show_commit",
+     "args": {
+      "ref": "28dd46d79",
+      "diff_path": "vllm/v1/hisparse/runtime.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 340,
+    "cache_creation_input_tokens": 2606,
+    "cache_read_input_tokens": 7388
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01GgZB8pY5kjEPvW6f7txVg6",
+     "name": "show_commit",
+     "content": "commit 8493b34b7\nmerged 2026-10-30T08:56:05-04:00\nauthor Matthew Bonanni\nsubject [Bugfix][HiSparse] Reserve in-flight imports' host pages at admission (#62979)\n\nSigned-off-by: Matthew Bonanni <mbonanni@redhat.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (4):\n  tests/v1/core/test_prefix_caching.py\n  vllm/distributed/kv_transfer/kv_connector/v1/hisparse/connector.py\n  vllm/v1/core/single_type_kv_cache_manager.py\n  vllm/v1/hisparse/coordinator.py"
+    },
+    {
+     "id": "toolu_01XQag7uPYt1KVsh46JGEQYx",
+     "name": "show_commit",
+     "content": "commit 28dd46d79\nmerged 2026-10-29T16:17:19Z\nauthor Matthew Bonanni\nsubject [Perf][HiSparse] Fuse per-layer slot invalidation and shorten the all-resident resolver path (#60103)\n\nSigned-off-by: Matthew Bonanni <mbonanni@redhat.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (8):\n  csrc/hisparse_kernels.cu\n  csrc/ops.h\n  csrc/torch_bindings.cpp\n  tests/v1/attention/test_sparse_mla_backends.py\n  tests/v1/kv_connector/unit/test_hisparse_connector.py\n  tests/v1/worker/test_utils.py\n  vllm/distributed/kv_transfer/kv_connector/v1/hisparse/worker.py\n  vllm/v1/hisparse/runtime.py\n\ndiff of vllm/v1/hisparse/runtime.py:\ndiff --git a/vllm/v1/hisparse/runtime.py b/vllm/v1/hisparse/runtime.py\nindex 966631def..93f843a2e 100644\n--- a/vllm/v1/hisparse/runtime.py\n+++ b/vllm/v1/hisparse/runtime.py\n@@ -699,10 +699,6 @@ class HiSparseIndexGroup:\n         ).to(torch.int16)\n         self.lru_slots = self.lru_init.repeat(max_num_reqs, 1).contiguous()\n         self.shared_topk = _create_shared_topk_state(device, max_swap_rows, top_k)\n-        # Request ids the resolver reads, built on the copy stream: a\n-        # compute-stream write would race with its logical_topk_ready wait.\n-        self.row_indices = torch.arange(max_swap_rows, dtype=torch.int32, device=device)\n-        self.request_ids = torch.empty_like(self.row_indices)\n         self.copy_stream = (\n             copy_stream if copy_stream is not None else _create_copy_stream(device)\n         )\n@@ -904,22 +900,6 @@ class HiSparseRuntime:\n         )\n         device_global_indices.index_copy_(0, state_indices, active_indices)\n \n-    def invalidate_written_slots(\n-        self,\n-        written_slots: torch.Tensor,\n-        req_id_per_token: torch.Tensor,\n-    ) -> None:\n-        num_tokens = min(written_slots.numel(), req_id_per_token.numel())\n-        if num_tokens == 0:\n-            return\n-        assert self.request_state_indices is not None\n-        self.cache_ops.hisparse_invalidate_written_slots(\n-            self.index_group.device_global_indices,\n-            self.request_state_indices,\n-            req_id_per_token[:num_tokens],\n-            written_slots[:num_tokens],\n-        )\n-\n     def begin_forward(self) -> None:\n         self._swap_step = 0\n \n@@ -943,6 +923,7 @@ class HiSparseRuntime:\n         *,\n         resident: HiSparseCacheHandle | None = None,\n         req_id_per_token: torch.Tensor,\n+        num_valid_rows: torch.Tensor,\n         block_table: torch.Tensor,\n         topk_indices: torch.Tensor,\n         block_size: int,\n@@ -978,8 +959,8 @@ class HiSparseRuntime:\n         swap_device_physical_rows = shared.swap_device_physical_rows[shared_rows]\n         swap_counts = shared.swap_counts[shared_rows]\n \n-        # Padded rows are skipped by the kernel (request_state_indices) and must\n-        # come out as -1 so the attention kernel masks them.\n+        # Rows past num_valid_rows and rows without request state come out as\n+        # -1 so the attention kernel masks them.\n         self.cache_ops.hisparse_resolve_residency(\n             host_cache,\n             hot.cache,\n@@ -1008,6 +989,7 @@ class HiSparseRuntime:\n             if resident is not None and resident.view is not None\n             else 0,\n             0,\n+            num_valid_rows,\n         )\n \n     def _swap_rows(self, shared_rows: slice) -> None:\n@@ -1042,17 +1024,10 @@ class HiSparseRuntime:\n         else:\n             group.copy_stream.wait_stream(compute_stream)\n         with group.copy_stream:\n-            # CUDA-graph padding rows past the batch's tokens map to request 0;\n-            # mark them -1 so residency resolution skips them.\n-            num_tokens = logical_topk_indices.shape[0]\n-            request_ids = group.request_ids[:num_tokens]\n-            request_ids.copy_(req_id_per_token)\n-            request_ids.masked_fill_(\n-                group.row_indices[:num_tokens] >= num_valid_rows, -1\n-            )\n             self._resolve_residency(\n                 resident=resident,\n-                req_id_per_token=request_ids,\n+                req_id_per_token=req_id_per_token,\n+                num_valid_rows=num_valid_rows,\n                 block_table=block_table,\n                 topk_indices=logical_topk_indices,\n                 block_size=block_size,\n@@ -1136,6 +1111,43 @@ class HiSparseRuntime:\n         return physical_topk_indices\n \n \n+class HiSparseSlotInvalidator:\n+    \"\"\"Drop hot copies of rewritten host slots for many index groups at once.\"\"\"\n+\n+    def __init__(self, request_state_indices: torch.Tensor) -> None:\n+        self.request_state_indices = request_state_indices\n+        self._group_tables: dict[tuple[int, ...], torch.Tensor] = {}\n+\n+    def __call__(\n+        self,\n+        leaders: list[HiSparseRuntime],\n+        written_slots: torch.Tensor,\n+        req_id_per_token: torch.Tensor,\n+    ) -> None:\n+        num_tokens = min(written_slots.numel(), req_id_per_token.numel())\n+        if num_tokens == 0 or not leaders:\n+            return\n+        tables = [leader.index_group.device_global_indices for leader in leaders]\n+        key = tuple(table.data_ptr() for table in tables)\n+        group_table = self._group_tables.get(key)\n+        if group_table is None:\n+            if any(table.shape != tables[0].shape for table in tables):\n+                raise ValueError(\"HiSparse index groups must share one hot layout.\")\n+            group_table = async_tensor_h2d(\n+                list(key), self.request_state_indices.device, torch.int64\n+            )\n+            self._group_tables[key] = group_table\n+        num_state_rows, region_stride = tables[0].shape\n+        lead\n... (diff truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01HCvxBkCUUBgbYLsSFrfRWp",
+     "name": "search_commits",
+     "args": {
+      "query": "HiSparse CUDA graph padding rows request 0 residency resolve out of bounds",
+      "after": "2026-10-05",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 401,
+    "cache_creation_input_tokens": 3031,
+    "cache_read_input_tokens": 9994
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01HCvxBkCUUBgbYLsSFrfRWp",
+     "name": "search_commits",
+     "content": "ebaa81247  2026-10-27  [Bugfix][HiSparse] Pad staged prefill KV to avoid a trtllm-gen out-of-bounds read (#61659)\n66f1d0fa1  2026-10-27  [Bugfix][HiSparse] Read resident prefill rows by request state slot (#62739)\ne82b80099  2026-10-06  [Perf][HiSparse] Cache per-request residency instead of rescanning every page each step (#60083)\n28dd46d79  2026-10-29  [Perf][HiSparse] Fuse per-layer slot invalidation and shorten the all-resident resolver path (#60103)\nd5f356dae  2026-10-09  [HiSparse] Own GPU residency instead of editing core block-table rows (#60647)\na2ecc8ac4  2026-10-26  [Perf][HiSparse] Reduce residency hash probes (#61263)\n89f0c8c66  2026-10-26  [MoE][Model] Gemma 4: skip CUDA-graph padding rows in the routing kernel (#62525)\n4c43254d5  2026-10-09  [HiSparse] Report host-pool block residency as HiSparse metrics (#59485)\nc6b2d6ecb  2026-11-08  [Bugfix][ROCm] Pad Qwen4Exp PLE n-gram inputs for piecewise CUDA graph replays (#62675)\n39dbf5183  2026-11-03  [Perf][HiSparse] Prefetch speculative groups with bounded copy workers (#63801)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01FXBmzhwREeMX3P1CbYF3cU",
+     "name": "search_commits",
+     "args": {
+      "query": "HiSparse reset per-request residency when request state row is freed",
+      "after": "2026-10-05",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01Gos9zkdYvyGRKRz8hyrJGw",
+     "name": "show_commit",
+     "args": {
+      "ref": "e82b80099"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 380,
+    "cache_creation_input_tokens": 932,
+    "cache_read_input_tokens": 13025
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01FXBmzhwREeMX3P1CbYF3cU",
+     "name": "search_commits",
+     "content": "66f1d0fa1  2026-10-27  [Bugfix][HiSparse] Read resident prefill rows by request state slot (#62739)\ne82b80099  2026-10-06  [Perf][HiSparse] Cache per-request residency instead of rescanning every page each step (#60083)\n28dd46d79  2026-10-29  [Perf][HiSparse] Fuse per-layer slot invalidation and shorten the all-resident resolver path (#60103)\n857ddac4e  2026-10-14  [Perf][MRV2] Skip empty draft-token resets on request admission (#61640)\nd5f356dae  2026-10-09  [HiSparse] Own GPU residency instead of editing core block-table rows (#60647)\na2ecc8ac4  2026-10-26  [Perf][HiSparse] Reduce residency hash probes (#61263)\n6f5143383  2026-10-25  [Bugfix][KV Offload] Reset the store cursor when a request restarts from token 0 (#63010)\n4c43254d5  2026-10-09  [HiSparse] Report host-pool block residency as HiSparse metrics (#59485)\n65ff14056  2026-10-28  [Bugfix][HiSparse] Fix compact KV row regression tests (#64238)\n1afb02983  2026-10-08  [Bugfix][HiSparse] Route by swap-row capacity, not the index-group workspace (#60682)"
+    },
+    {
+     "id": "toolu_01Gos9zkdYvyGRKRz8hyrJGw",
+     "name": "show_commit",
+     "content": "commit e82b80099\nmerged 2026-10-06T13:04:55-04:00\nauthor Matthew Bonanni\nsubject [Perf][HiSparse] Cache per-request residency instead of rescanning every page each step (#60083)\n\nSigned-off-by: Matthew Bonanni <mbonanni@redhat.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\nfiles changed (1):\n  vllm/v1/hisparse/coordinator.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01KjmeH1Btsp6Zqdgu1kyxWG",
+     "name": "show_commit",
+     "args": {
+      "ref": "1afb02983"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 379,
+    "cache_creation_input_tokens": 1084,
+    "cache_read_input_tokens": 13957
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01KjmeH1Btsp6Zqdgu1kyxWG",
+     "name": "show_commit",
+     "content": "commit 1afb02983\nmerged 2026-10-08T19:45:44Z\nauthor Matthew Bonanni\nsubject [Bugfix][HiSparse] Route by swap-row capacity, not the index-group workspace (#60682)\n\nSigned-off-by: Matthew Bonanni <mbonanni@redhat.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\nfiles changed (3):\n  tests/v1/attention/test_sparse_mla_backends.py\n  vllm/v1/attention/backends/mla/index_group.py\n  vllm/v1/hisparse/runtime.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01ELfeuK1Ynqf11QkHZuTN59",
+     "name": "show_commit",
+     "args": {
+      "ref": "1afb02983",
+      "diff_path": "vllm/v1/hisparse/runtime.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 93,
+    "cache_creation_input_tokens": 597,
+    "cache_read_input_tokens": 15041
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01ELfeuK1Ynqf11QkHZuTN59",
+     "name": "show_commit",
+     "content": "commit 1afb02983\nmerged 2026-10-08T19:45:44Z\nauthor Matthew Bonanni\nsubject [Bugfix][HiSparse] Route by swap-row capacity, not the index-group workspace (#60682)\n\nSigned-off-by: Matthew Bonanni <mbonanni@redhat.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\nfiles changed (3):\n  tests/v1/attention/test_sparse_mla_backends.py\n  vllm/v1/attention/backends/mla/index_group.py\n  vllm/v1/hisparse/runtime.py\n\ndiff of vllm/v1/hisparse/runtime.py:\ndiff --git a/vllm/v1/hisparse/runtime.py b/vllm/v1/hisparse/runtime.py\nindex a6378ca91..1f7a5ad5c 100644\n--- a/vllm/v1/hisparse/runtime.py\n+++ b/vllm/v1/hisparse/runtime.py\n@@ -894,14 +894,17 @@ class HiSparseRuntime:\n     def begin_forward(self) -> None:\n         self._swap_step = 0\n \n+    @property\n+    def max_swap_rows(self) -> int:\n+        return self.index_group.shared_topk.physical_topk_indices.shape[0]\n+\n     def _step_rows(self, num_tokens: int) -> slice:\n         start = self._swap_step * num_tokens\n         stop = start + num_tokens\n-        if stop > self.index_group.shared_topk.physical_topk_indices.shape[0]:\n+        if stop > self.max_swap_rows:\n             raise ValueError(\n                 \"HiSparse swap rows exceed the configured speculative decode \"\n-                f\"capacity: stop={stop}, capacity=\"\n-                f\"{self.index_group.shared_topk.physical_topk_indices.shape[0]}.\"\n+                f\"capacity: stop={stop}, capacity={self.max_swap_rows}.\"\n             )\n         self._swap_step += 1\n         return slice(start, stop)\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_011A82WU5L4cdpks8Wdc1oWT",
+     "name": "submit",
+     "args": {
+      "pr_number": 60103,
+      "confidence": "low",
+      "reason": "The crash is in HiSparse residency resolution (_resolve_and_stage_group / hisparse_resolve_residency) during piecewise-graph replay with padded CUDA-graph rows. #60103 (merged 2026-10-29, after the report) replaces the request-id masking of padded rows with an explicit num_valid_rows argument passed into the resolve kernel and fuses slot invalidation. I did not find a commit that explicitly references this bug, so the match is inferred from the code path rather than confirmed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 519,
+    "cache_creation_input_tokens": 801,
+    "cache_read_input_tokens": 15638
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011A82WU5L4cdpks8Wdc1oWT",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00459
+}

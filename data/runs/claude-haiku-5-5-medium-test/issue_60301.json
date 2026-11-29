@@ -1,0 +1,133 @@
+{
+ "task_id": "issue:60301",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 60306,
+  "confidence": "high",
+  "reason": "Commit 3e58641d1 (#60306) \"Count unscheduled running requests toward max_loras\" changes Scheduler.schedule() so scheduled_loras is seeded from all self.running requests instead of only scheduled_running_reqs, which is precisely the root cause described in the report (pipeline-parallel skipped running requests leave their adapter out of the set, letting a second adapter into the batch and tripping the max_loras assertion)."
+ },
+ "failed": null,
+ "seconds": 6.04,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01B14V4ye459Ujr9dqsoxr2P",
+     "name": "search_commits",
+     "args": {
+      "query": "LoRA scheduled_loras max_loras pipeline parallel scheduler"
+     }
+    },
+    {
+     "id": "toolu_01D8SNaA7MyCy8y28wxkVfgS",
+     "name": "search_commits",
+     "args": {
+      "query": "assert len(scheduled_loras) <= max_loras"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 135,
+    "cache_creation_input_tokens": 3243,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01B14V4ye459Ujr9dqsoxr2P",
+     "name": "search_commits",
+     "content": "3e58641d1  2026-10-22  [Bugfix][Core] Count unscheduled running requests toward max_loras (#60306)\n0f09cebe0  2026-11-05  [Rust Frontend] Add the max_lora label to vllm:lora_requests_info (#65850)\n9b0c92495  2026-11-03  [CI][Test] Skip multi-node-only pipeline-parallel cases at collection (#65443)\n213e64562  2026-11-04  [MiniMax-M3] Support sequence parallelism with pipeline parallelism (#65537)\n15166efab  2026-11-09  [DeepSeek-V4] Support sequence parallelism with pipeline parallelism for MegaMoE (#65766)\n6fd08c45e  2026-09-10  [XPU][Bugfix] Fix FalconH1 pipeline-parallel execution (#55913)\n3b7181e97  2026-11-04  [Step5] Allow MegaMoE with pipeline parallelism (#65504)\n0cbac6cd1  2026-10-02  [Model][Spec Decode] Enable EAGLE3/DSpark pipeline parallelism for Sarvam MLA (#55902)\na5b714eee  2026-09-11  [Bugfix] Fix Qwen3-VL and Cosmos3-Edge text architectures for CPU and pipeline parallelism (#53699)\n4e4eab73e  2026-10-12  [CI] Shard Model Executor and L4 Pipeline + Context Parallelism automatically (#61202)"
+    },
+    {
+     "id": "toolu_01D8SNaA7MyCy8y28wxkVfgS",
+     "name": "search_commits",
+     "content": "869f78732  2026-09-07  [Kimi Bug] Fix kimi k3 AssertionError assert 0 <= checkpoint_idx < len(blocks) (#55747)\n3e58641d1  2026-10-22  [Bugfix][Core] Count unscheduled running requests toward max_loras (#60306)\n0f09cebe0  2026-11-05  [Rust Frontend] Add the max_lora label to vllm:lora_requests_info (#65850)\ndeb1a97eb  2026-10-28  [Bugfix][Benchmark] Restore --input-len/--output-len/--prefix-len in vllm bench throughput (#64227)\n741edeebe  2026-09-29  [Bugfix][CI] Assert the logger call the Anthropic merge warning makes (#59202)\n885592732  2026-10-21  [CI] Assert CPU scheduler metadata is present in group-head test (#62831)\n2d858ac60  2026-11-04  [Rust][Benchmark] Map --output-len to the sharegpt and hf datasets (#64946)\nd90f5573a  2026-11-07  [Doc][Recipe] MiMo-V2.5-Pro: split fused --max-model-len base arg (#64588)\nedad8b03c  2026-10-28  [Bugfix] Merge supported KV cache layouts across pipeline stages instead of asserting they match (#61294)\ncd7517fb1  2026-10-13  [Bugfix] Fix ReplaySSM ring shape assertion when TP does not divide Mamba2 n_groups (#60704)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01GexWNi4qyckvjfyMzRhkmr",
+     "name": "show_commit",
+     "args": {
+      "ref": "3e58641d1"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 103,
+    "cache_creation_input_tokens": 1247,
+    "cache_read_input_tokens": 3243
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01GexWNi4qyckvjfyMzRhkmr",
+     "name": "show_commit",
+     "content": "commit 3e58641d1\nmerged 2026-10-22T10:58:40+08:00\nauthor Sriraj\nsubject [Bugfix][Core] Count unscheduled running requests toward max_loras (#60306)\n\nSigned-off-by: sricursion <sricursion@gmail.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: linitra24 <renshuang.zhou@daocloud.io>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (3):\n  tests/v1/core/test_scheduler.py\n  tests/v1/core/utils.py\n  vllm/v1/core/sched/scheduler.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01WRTzQhm7Ldkbro24ezMrEX",
+     "name": "show_commit",
+     "args": {
+      "ref": "3e58641d1",
+      "diff_path": "vllm/v1/core/sched/scheduler.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 172,
+    "cache_creation_input_tokens": 343,
+    "cache_read_input_tokens": 4490
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01WRTzQhm7Ldkbro24ezMrEX",
+     "name": "show_commit",
+     "content": "commit 3e58641d1\nmerged 2026-10-22T10:58:40+08:00\nauthor Sriraj\nsubject [Bugfix][Core] Count unscheduled running requests toward max_loras (#60306)\n\nSigned-off-by: sricursion <sricursion@gmail.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: linitra24 <renshuang.zhou@daocloud.io>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (3):\n  tests/v1/core/test_scheduler.py\n  tests/v1/core/utils.py\n  vllm/v1/core/sched/scheduler.py\n\ndiff of vllm/v1/core/sched/scheduler.py:\ndiff --git a/vllm/v1/core/sched/scheduler.py b/vllm/v1/core/sched/scheduler.py\nindex 3e475a85a..2dc738587 100644\n--- a/vllm/v1/core/sched/scheduler.py\n+++ b/vllm/v1/core/sched/scheduler.py\n@@ -941,12 +941,13 @@ class Scheduler(SchedulerInterface):\n                     duplicate_encoder_inputs,\n                 )\n \n-        # Record the LoRAs in scheduled_running_reqs\n+        # Record the LoRAs of all running requests, including those not\n+        # scheduled in this step, which can join a later batch.\n         scheduled_loras: set[int] = set()\n         if self.lora_config:\n             scheduled_loras = set(\n                 req.lora_request.lora_int_id\n-                for req in scheduled_running_reqs\n+                for req in self.running\n                 if req.lora_request and req.lora_request.lora_int_id > 0\n             )\n             assert len(scheduled_loras) <= self.lora_config.max_loras\n"
+    }
+   ]
+  },
+  {
+   "text": "The diff matches the reported cause exactly: the seeding of `scheduled_loras` from `scheduled_running_reqs` is replaced with all of `self.running`.",
+   "calls": [
+    {
+     "id": "toolu_012MtJi3YjgnAjMebd1rsaL5",
+     "name": "submit",
+     "args": {
+      "pr_number": 60306,
+      "confidence": "high",
+      "reason": "Commit 3e58641d1 (#60306) \"Count unscheduled running requests toward max_loras\" changes Scheduler.schedule() so scheduled_loras is seeded from all self.running requests instead of only scheduled_running_reqs, which is precisely the root cause described in the report (pipeline-parallel skipped running requests leave their adapter out of the set, letting a second adapter into the batch and tripping the max_loras assertion)."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 292,
+    "cache_creation_input_tokens": 802,
+    "cache_read_input_tokens": 4833
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_012MtJi3YjgnAjMebd1rsaL5",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00118
+}

@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:57721",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 59975,
+  "confidence": "high",
+  "reason": "Subject matches exactly: fixes the Mamba page size AssertionError under spec decoding for GraniteMoeHybrid (granite-4.0-h) and similar models."
+ },
+ "failed": null,
+ "seconds": 4.95,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01AdYtRaG3mX1YpCapzkLspn",
+     "name": "search_commits",
+     "args": {
+      "query": "mamba page size padded num_spec speculative get_mamba_state_shape_from_config",
+      "after": "2026-08-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 101,
+    "cache_creation_input_tokens": 3342,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01AdYtRaG3mX1YpCapzkLspn",
+     "name": "search_commits",
+     "content": "d0d6e5f3a  2026-10-05  [Bugfix] Fix Mamba page size AssertionError with spec decoding on GraniteMoeHybrid, FalconH1 and Zamba2 (#59975)\n755541443  2026-09-08  [Bugfix][ROCm] Mask paged attention V cache padding (#53856)\nb5f7fcc79  2026-08-21  [ROCm][CI] Add float16 dtype and unsupported head size tests for paged attention (#53177)\n58dace61f  2026-09-01  [Kernel] Make prefix-prefill tiling independent of the KV page size (#54194)\nff5f6d41b  2026-09-14  [Bugfix] Scale KV page size for hidden states extraction with TP (#50894)\neb6b619ab  2026-09-07  [Bugfix][KV Offload] Register mixed page sizes in one cache group (#54756)\n874df9373  2026-09-04  [Bugfix] Preserve Mamba state for padded prompt tails (#55178)\n273e09969  2026-10-08  [Bugfix][ROCm] Select page-aligned kernel blocks for pooled indexers so the block table addresses storage pages (GLM-5.3-Flash) (#59412)\na26b71d86  2026-09-04  [Bugfix][PD] Pad resumed speculative decode requests (#55126)\n7dbd0a8d2  2026-09-24  [Bugfix][MRV2] Treat padded prompt tails as spec-decode rows for hybrid models (#58434)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Pt8krKDQ4QjWK4fnPXKh63",
+     "name": "submit",
+     "args": {
+      "pr_number": 59975,
+      "confidence": "high",
+      "reason": "Subject matches exactly: fixes the Mamba page size AssertionError under spec decoding for GraniteMoeHybrid (granite-4.0-h) and similar models."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 151,
+    "cache_creation_input_tokens": 635,
+    "cache_read_input_tokens": 3342
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Pt8krKDQ4QjWK4fnPXKh63",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02562
+}

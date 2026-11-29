@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:64327",
+ "answer": {
+  "pr_number": null
+ },
+ "raw": "ts after that date touches the HiSparse host pool or that all-reduce path:\n- **#65888** handles P/D imports, but this setup uses no NIXL.\n- **#62560** is about sampler memory growth.\n- The rest are MoE/GEMM tuning configs, block-size defaults, `--max-model-len` refitting, or NIXL topology.\n\nPR: none",
+ "gold_in_candidates": false,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 5255,
+    "output_tokens": 411
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.02924
+}

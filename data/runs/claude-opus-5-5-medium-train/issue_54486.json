@@ -1,0 +1,176 @@
+{
+ "task_id": "issue:54486",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 54622,
+  "confidence": "medium",
+  "reason": "Merged one day after the report. In vllm/renderers/hf.py it brings back the check that compares the given `--chat-template-content-format` with the format detected from the template, and warns when they differ, as with forcing 'openai' on a string-content template like Qwen3's. It only warns; it does not reject or normalize the request."
+ },
+ "failed": null,
+ "seconds": 14.21,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_0147U7WXT1JMmZzBCYYPdzVQ",
+     "name": "search_commits",
+     "args": {
+      "query": "chat template content format openai string template normalize",
+      "after": "2026-08-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 85,
+    "cache_creation_input_tokens": 2578,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0147U7WXT1JMmZzBCYYPdzVQ",
+     "name": "search_commits",
+     "content": "0ad5652a5  2026-09-01  [Bugfix][Frontend] Restore the chat template content format mismatch warning (#54622)\n56d001faf  2026-09-09  [Bugfix] Detect OpenAI content format when message.content is passed through macro parameters (#53824)\n76f5e4701  2026-11-05  [Rust Frontend] Choose chat content format by probing the template (#65293)\n76a0ccc20  2026-11-05  [Rust Frontend] Pass assistant and tool content parts to HF templates like Python (#65623)\n52bc0c150  2026-11-05  [Rust Frontend] Keep developer messages in place for templates without the role (#65294)\n340b7e490  2026-08-19  fix: reject string schemas that mix pattern/format with length bounds (#49996)\n5c5f1263f  2026-11-09  [Bugfix][Frontend] Normalize Chat Completions tools and tool_choice validation (#65744)\n9bd993564  2026-10-02  [Frontend] Parse tool calls and reasoning from checkpoint response templates (#58604)\n29e0386eb  2026-11-05  [Rust Frontend] Accept refusal content parts in assistant messages (#65621)\n73a583112  2026-10-01  [Frontend] Port chat_parsing core from Transformers (#58602)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01YBpkfsuwqTkV56fxgPT8u1",
+     "name": "show_commit",
+     "args": {
+      "ref": "54622"
+     }
+    },
+    {
+     "id": "toolu_01XMHVqUnTAX6NfnSAMbcJYs",
+     "name": "search_commits",
+     "args": {
+      "query": "chat-template-content-format openai string template reject concatenate list",
+      "after": "2026-08-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 198,
+    "cache_creation_input_tokens": 545,
+    "cache_read_input_tokens": 2578
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01YBpkfsuwqTkV56fxgPT8u1",
+     "name": "show_commit",
+     "content": "commit 0ad5652a5\nmerged 2026-09-01T18:17:54Z\nauthor Pratham Shirbhate\nsubject [Bugfix][Frontend] Restore the chat template content format mismatch warning (#54622)\n\nSigned-off-by: Pratham Shirbhate <prathamshirbhate1909@gmail.com>\nCo-authored-by: Cyrus Leung <tlleungac@connect.ust.hk>\n\nfiles changed (2):\n  tests/entrypoints/openai/chat_completion/test_serving_chat.py\n  vllm/renderers/hf.py"
+    },
+    {
+     "id": "toolu_01XMHVqUnTAX6NfnSAMbcJYs",
+     "name": "search_commits",
+     "content": "0ad5652a5  2026-09-01  [Bugfix][Frontend] Restore the chat template content format mismatch warning (#54622)\n340b7e490  2026-08-19  fix: reject string schemas that mix pattern/format with length bounds (#49996)\n56d001faf  2026-09-09  [Bugfix] Detect OpenAI content format when message.content is passed through macro parameters (#53824)\n76f5e4701  2026-11-05  [Rust Frontend] Choose chat content format by probing the template (#65293)\n65de04f8b  2026-10-28  [Rust Frontend] Accept list-form chat templates like Transformers (#63963)\n76a0ccc20  2026-11-05  [Rust Frontend] Pass assistant and tool content parts to HF templates like Python (#65623)\na70e48deb  2026-10-30  [Rust Frontend] Reject chat templates for native renderers (#64274)\n52bc0c150  2026-11-05  [Rust Frontend] Keep developer messages in place for templates without the role (#65294)\n6c73b08de  2026-09-08  [Bugfix] reject string file on translation like transcription (#55618)\n9bd993564  2026-10-02  [Frontend] Parse tool calls and reasoning from checkpoint response templates (#58604)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01AUDrcFn2GMiR4BmFCVvMMm",
+     "name": "show_commit",
+     "args": {
+      "ref": "54622",
+      "diff_path": "vllm/renderers/hf.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 99,
+    "cache_creation_input_tokens": 892,
+    "cache_read_input_tokens": 3123
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01AUDrcFn2GMiR4BmFCVvMMm",
+     "name": "show_commit",
+     "content": "commit 0ad5652a5\nmerged 2026-09-01T18:17:54Z\nauthor Pratham Shirbhate\nsubject [Bugfix][Frontend] Restore the chat template content format mismatch warning (#54622)\n\nSigned-off-by: Pratham Shirbhate <prathamshirbhate1909@gmail.com>\nCo-authored-by: Cyrus Leung <tlleungac@connect.ust.hk>\n\nfiles changed (2):\n  tests/entrypoints/openai/chat_completion/test_serving_chat.py\n  vllm/renderers/hf.py\n\ndiff of vllm/renderers/hf.py:\ndiff --git a/vllm/renderers/hf.py b/vllm/renderers/hf.py\nindex 54625af82..16906bb1d 100644\n--- a/vllm/renderers/hf.py\n+++ b/vllm/renderers/hf.py\n@@ -509,6 +509,22 @@ def _consolidate_system_messages(\n     return [merged, *non_system]\n \n \n+_CONTENT_FORMATS_MAXSIZE = 32\n+_CONTENT_FORMATS = dict[\n+    tuple[str | None, bool, str, str | None, str | None, bool],\n+    \"ChatTemplateContentFormat\",\n+]()\n+\"\"\"\n+Used in `_resolve_chat_template_content_format` to avoid resolving and parsing\n+the chat template on every request.\n+\n+`lru_cache` cannot be used because `tools` is a list and `ModelConfig` defines\n+`__eq__` without `__hash__`, so the key holds the fields `resolve_chat_template`\n+selects the template by. Only the presence of `tools` is part of it: it decides\n+whether the processor template is tried, and its contents never reach the AST.\n+\"\"\"\n+\n+\n def _resolve_chat_template_content_format(\n     chat_template: str | None,\n     tools: list[dict[str, Any]] | None,\n@@ -516,6 +532,17 @@ def _resolve_chat_template_content_format(\n     *,\n     model_config: ModelConfig,\n ) -> ChatTemplateContentFormat:\n+    cache_key = (\n+        chat_template,\n+        tools is None,\n+        tokenizer.name_or_path,\n+        model_config.revision,\n+        model_config.code_revision,\n+        model_config.trust_remote_code,\n+    )\n+    if (cached_format := _CONTENT_FORMATS.get(cache_key)) is not None:\n+        return cached_format\n+\n     resolved_chat_template = resolve_chat_template(\n         tokenizer,\n         chat_template=chat_template,\n@@ -535,31 +562,12 @@ def _resolve_chat_template_content_format(\n         else _detect_content_format(jinja_text, default=\"string\")\n     )\n \n-    return detected_format\n-\n-\n-@lru_cache\n-def _log_chat_template_content_format(\n-    chat_template: str | None,  # For caching purposes\n-    given_format: ChatTemplateContentFormatOption,\n-    detected_format: ChatTemplateContentFormatOption,\n-):\n-    logger.info(\n-        \"Detected the chat template content format to be '%s'. \"\n-        \"You can set `--chat-template-content-format` to override this.\",\n-        detected_format,\n-    )\n+    # Requests may carry their own chat template, so bound the cache.\n+    if len(_CONTENT_FORMATS) >= _CONTENT_FORMATS_MAXSIZE:\n+        _CONTENT_FORMATS.clear()\n+    _CONTENT_FORMATS[cache_key] = detected_format\n \n-    if given_format != \"auto\" and given_format != detected_format:\n-        logger.warning(\n-            \"You specified `--chat-template-content-format %s` \"\n-            \"which is different from the detected format '%s'. \"\n-            \"If our automatic detection is incorrect, please consider \"\n-            \"opening a GitHub issue so that we can improve it: \"\n-            \"https://github.com/vllm-project/vllm/issues/new/choose\",\n-            given_format,\n-            detected_format,\n-        )\n+    return detected_format\n \n \n def resolve_chat_template_content_format(\n@@ -570,9 +578,6 @@ def resolve_chat_template_content_format(\n     *,\n     model_config: ModelConfig,\n ) -> ChatTemplateContentFormat:\n-    if given_format != \"auto\":\n-        return given_format\n-\n     detected_format = _resolve_chat_template_content_format(\n         chat_template,\n         tools,\n@@ -580,13 +585,24 @@ def resolve_chat_template_content_format(\n         model_config=model_config,\n     )\n \n-    _log_chat_template_content_format(\n-        chat_template,\n-        given_format=given_format,\n-        detected_format=detected_format,\n-    )\n+    if given_format == \"auto\":\n+        logger.info_once(\n+            \"Detected the chat template content format to be '%s'. \"\n+            \"You can set `--chat-template-content-format` to override this.\",\n+            detected_format,\n+        )\n+    elif given_format != detected_format:\n+        logger.warning_once(\n+            \"You specified `--chat-template-content-format %s` \"\n+            \"which is different from the detected format '%s'. \"\n+            \"If our automatic detection is incorrect, please consider \"\n+            \"opening a GitHub issue so that we can improve it: \"\n+            \"https://github.com/vllm-project/vllm/issues/new/choose\",\n+            given_format,\n+            detected_format,\n+        )\n \n-    return detected_format\n+    return detected_format if given_format == \"auto\" else given_format\n \n \n # adapted from https://github.com/huggingface/transformers/blob/v4.56.2/src/transformers/utils/chat_template_utils.py#L398-L412\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01XbMTXbKGS6KZSRXDWrxdJb",
+     "name": "search_commits",
+     "args": {
+      "query": "content format mismatch string template list content",
+      "after": "2026-08-01",
+      "path": "vllm/renderers"
+     }
+    },
+    {
+     "id": "toolu_01UeUDTZtuyXkMXhSq7z3mnX",
+     "name": "search_commits",
+     "args": {
+      "query": "Qwen3 chat template content format openai TypeError concatenate",
+      "after": "2026-08-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 239,
+    "cache_creation_input_tokens": 2056,
+    "cache_read_input_tokens": 4015
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01XbMTXbKGS6KZSRXDWrxdJb",
+     "name": "search_commits",
+     "content": "0ad5652a5  2026-09-01  [Bugfix][Frontend] Restore the chat template content format mismatch warning (#54622)\n56d001faf  2026-09-09  [Bugfix] Detect OpenAI content format when message.content is passed through macro parameters (#53824)\n5a2633f63  2026-11-05  [Bugfix][Frontend] Use the default template of multi-template processors (#63606)\n153a17166  2026-10-16  [Frontend] Add the Beam reasoning and tool parsers (#62052)\n9cc7793e3  2026-09-06  [Bugfix] Gracefully handle unsupported reasoning_effort in chat templates (#54022)\n8420dd20f  2026-10-22  [Bugfix][Frontend] Cut stop strings and stop tokens on derender (#62719)\n3c8245b73  2026-10-19  [Bugfix][Frontend] Align DeepSeek V4.1 images with rendered content (#60792)\n9bd993564  2026-10-02  [Frontend] Parse tool calls and reasoning from checkpoint response templates (#58604)\ncff08b461  2026-09-30  [Security] Fix chat template resource-exhaustion DoS (GHSA-4hhp-h66f-\u2026 (#50300)\n5d35ce393  2026-10-27  [Frontend][Mistral] Forward response_format to mistral-common chat templating (#63812)"
+    },
+    {
+     "id": "toolu_01UeUDTZtuyXkMXhSq7z3mnX",
+     "name": "search_commits",
+     "content": "0ad5652a5  2026-09-01  [Bugfix][Frontend] Restore the chat template content format mismatch warning (#54622)\n56d001faf  2026-09-09  [Bugfix] Detect OpenAI content format when message.content is passed through macro parameters (#53824)\n76f5e4701  2026-11-05  [Rust Frontend] Choose chat content format by probing the template (#65293)\n76a0ccc20  2026-11-05  [Rust Frontend] Pass assistant and tool content parts to HF templates like Python (#65623)\n52bc0c150  2026-11-05  [Rust Frontend] Keep developer messages in place for templates without the role (#65294)\n912dfb375  2026-09-11  [Bugfix][Scoring] Warn when serving original Qwen3 reranker without chat template (#56017)\n9bd993564  2026-10-02  [Frontend] Parse tool calls and reasoning from checkpoint response templates (#58604)\n29e0386eb  2026-11-05  [Rust Frontend] Accept refusal content parts in assistant messages (#65621)\n73a583112  2026-10-01  [Frontend] Port chat_parsing core from Transformers (#58602)\ne11a5ada5  2026-11-03  [Bugfix][Rust Frontend] Don't count content-free chunks as streamed outputs in vllm-bench chat (#64626)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01FbJp3gyRCxZ1Hx4qaGqRrE",
+     "name": "submit",
+     "args": {
+      "pr_number": 54622,
+      "confidence": "medium",
+      "reason": "Merged one day after the report. In vllm/renderers/hf.py it brings back the check that compares the given `--chat-template-content-format` with the format detected from the template, and warns when they differ, as with forcing 'openai' on a string-content template like Qwen3's. It only warns; it does not reject or normalize the request."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 252,
+    "cache_creation_input_tokens": 1248,
+    "cache_read_input_tokens": 6071
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01FbJp3gyRCxZ1Hx4qaGqRrE",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.05726
+}

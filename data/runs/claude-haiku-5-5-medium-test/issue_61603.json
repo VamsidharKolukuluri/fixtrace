@@ -1,0 +1,133 @@
+{
+ "task_id": "issue:61603",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 61718,
+  "confidence": "high",
+  "reason": "PR #61718 \"Fix NaN output of the Mamba2 chunk scan kernel on sm90\" changes vllm/model_executor/layers/mamba/ops/ssd_chunk_scan.py to drop autotune configs on sm90 with num_warps%4==0, BLOCK_SIZE_M%64==0 and num_stages>1, which Triton miscompiles into NaN rows. This matches the reported symptom and config set."
+ },
+ "failed": null,
+ "seconds": 5.22,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01CXHQu14eYidKwXHsZMdW9m",
+     "name": "search_commits",
+     "args": {
+      "query": "_chunk_scan_fwd_kernel NaN autotune Mamba2"
+     }
+    },
+    {
+     "id": "toolu_01AA389puVA8RT4h2FrTYj94",
+     "name": "search_commits",
+     "args": {
+      "query": "mamba ssd chunk scan NaN sm90 autotune config"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 139,
+    "cache_creation_input_tokens": 4521,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01CXHQu14eYidKwXHsZMdW9m",
+     "name": "search_commits",
+     "content": "783380af3  2026-10-16  [Bugfix] Fix NaN output of the Mamba2 chunk scan kernel on sm90 (#61718)\n3dc6def36  2026-10-16  [Attention][Spec Decode] Enable varlen Mamba2 decode for adaptive verification (#53036)\ne11962fc1  2026-10-06  [Feat][Mamba2] Enable internal prefill checkpoints (#57329)\nc7a305ec1  2026-10-13  [Bugfix][Mamba] Store conv_kernel - 1 inputs in Mamba2 prefill checkpoints (#60797)\n3b6eeb060  2026-11-02  [Bugfix][Kimi-K3] Pin FlashKDA and FlashMLA with NaN fixes (#64759)\n523d74e2a  2026-10-16  [Bugfix][LoRA] Fix garbage/NaN lora_expand output on SM90 with fp32 i\u2026 (#61906)\n71c20f73f  2026-10-17  [FlashInfer] Migrate autotune warmup to flashinfer.autotune_v2 managed cache (#55671)\n18751bc6a  2026-10-08  [ROCm][CI] Add coverage for AiterExperts token padding: inf/nan garbage rows (#59334)\n34ee85d5c  2026-09-25  [Perf] Batch Mamba2 prefill SSM state saves, removing GPU<->CPU syncs (#49371)\n3403e0f17  2026-10-06  [Bugfix] Persist FlashInfer autotune cache per rank to fix the rank-0-only cache-hit deadlock (#57635)"
+    },
+    {
+     "id": "toolu_01AA389puVA8RT4h2FrTYj94",
+     "name": "search_commits",
+     "content": "783380af3  2026-10-16  [Bugfix] Fix NaN output of the Mamba2 chunk scan kernel on sm90 (#61718)\ne4a676cdc  2026-10-20  [Perf][Mamba] Reduce host overhead in the Mamba2 Triton SSD prefill path (#61497)\n523d74e2a  2026-10-16  [Bugfix][LoRA] Fix garbage/NaN lora_expand output on SM90 with fp32 i\u2026 (#61906)\nc7a305ec1  2026-10-13  [Bugfix][Mamba] Store conv_kernel - 1 inputs in Mamba2 prefill checkpoints (#60797)\nfc3931739  2026-10-09  [Bugfix][Kernel] Remove invalid NC from Kimi-K3 KDA autotune keys (#60446)\n6dc6d2c0f  2026-11-03  [Perf][Mamba] Use the shared checkpoint exporter for Mamba2 and drop ssd_checkpoint (#63742)\ne11962fc1  2026-10-06  [Feat][Mamba2] Enable internal prefill checkpoints (#57329)\n4fe358738  2026-11-03  [Kernel] Enable CuteDSL GDN prefill on SM110 (#65050)\na12e12220  2026-11-03  [ROCm][Kernel] New \"hip\" GDN backend for gfx1151 (#56307)\n836bb3839  2026-09-15  [Bugfix] Prevent out-of-bounds access in FlashInfer SM90 sparse MLA mixed batches (#56969)"
+    }
+   ]
+  },
+  {
+   "text": "The first result looks like a direct match. Let me verify it.",
+   "calls": [
+    {
+     "id": "toolu_01SsFBtDQYnm2umiXdTtk3Zj",
+     "name": "show_commit",
+     "args": {
+      "ref": "783380af3"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 71,
+    "cache_creation_input_tokens": 1311,
+    "cache_read_input_tokens": 4521
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01SsFBtDQYnm2umiXdTtk3Zj",
+     "name": "show_commit",
+     "content": "commit 783380af3\nmerged 2026-10-16T17:24:51-07:00\nauthor Vadim Gimpelson\nsubject [Bugfix] Fix NaN output of the Mamba2 chunk scan kernel on sm90 (#61718)\n\nSigned-off-by: Vadim Gimpelson <vadim.gimpelson@gmail.com>\nCo-authored-by: Claude <noreply@anthropic.com>\n\nfiles changed (2):\n  tests/kernels/mamba/test_mamba_ssm_ssd.py\n  vllm/model_executor/layers/mamba/ops/ssd_chunk_scan.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_015iWFpZCcxgUeAyHpG47qzR",
+     "name": "show_commit",
+     "args": {
+      "ref": "783380af3",
+      "diff_path": "vllm/model_executor/layers/mamba/ops/ssd_chunk_scan.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 106,
+    "cache_creation_input_tokens": 286,
+    "cache_read_input_tokens": 5832
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_015iWFpZCcxgUeAyHpG47qzR",
+     "name": "show_commit",
+     "content": "commit 783380af3\nmerged 2026-10-16T17:24:51-07:00\nauthor Vadim Gimpelson\nsubject [Bugfix] Fix NaN output of the Mamba2 chunk scan kernel on sm90 (#61718)\n\nSigned-off-by: Vadim Gimpelson <vadim.gimpelson@gmail.com>\nCo-authored-by: Claude <noreply@anthropic.com>\n\nfiles changed (2):\n  tests/kernels/mamba/test_mamba_ssm_ssd.py\n  vllm/model_executor/layers/mamba/ops/ssd_chunk_scan.py\n\ndiff of vllm/model_executor/layers/mamba/ops/ssd_chunk_scan.py:\ndiff --git a/vllm/model_executor/layers/mamba/ops/ssd_chunk_scan.py b/vllm/model_executor/layers/mamba/ops/ssd_chunk_scan.py\nindex bd554ede5..237dd33b5 100644\n--- a/vllm/model_executor/layers/mamba/ops/ssd_chunk_scan.py\n+++ b/vllm/model_executor/layers/mamba/ops/ssd_chunk_scan.py\n@@ -9,139 +9,162 @@\n from packaging import version\n \n from vllm.model_executor.layers.mamba.ops.triton_helpers import fast_exp\n+from vllm.platforms import current_platform\n from vllm.triton_utils import tl, triton\n \n TRITON_22 = version.parse(triton.__version__) >= version.parse(\"2.2.0\")\n \n \n+def _drop_racy_wgmma_configs(configs: list[triton.Config]) -> list[triton.Config]:\n+    \"\"\"Drop the configs that Triton miscompiles on sm90.\n+\n+    With whole warpgroups (num_warps % 4 == 0) and BLOCK_SIZE_M % 64 == 0,\n+    `tl.dot(cb, x)` lowers to wgmma with `cb` in registers. With\n+    num_stages > 1, Triton leaves that wgmma running across the loop\n+    back-edge while the next iteration overwrites the registers of `cb`,\n+    which writes NaN/Inf into whole output rows.\n+    \"\"\"\n+    if not (current_platform.is_cuda() and current_platform.is_device_capability(90)):\n+        return configs\n+    return [\n+        c\n+        for c in configs\n+        if c.num_stages == 1\n+        or c.num_warps % 4 != 0\n+        or c.kwargs[\"BLOCK_SIZE_M\"] % 64 != 0\n+    ]\n+\n+\n @triton.autotune(\n-    configs=[\n-        # =================================================================\n-        # Higher warp count configs for better latency hiding\n-        # More warps = more instructions in flight = better memory latency hiding\n-        # =================================================================\n-        triton.Config(\n-            {\"BLOCK_SIZE_M\": 32, \"BLOCK_SIZE_N\": 32, \"BLOCK_SIZE_K\": 32},\n-            num_stages=2,\n-            num_warps=8,\n-        ),\n-        triton.Config(\n-            {\"BLOCK_SIZE_M\": 32, \"BLOCK_SIZE_N\": 64, \"BLOCK_SIZE_K\": 32},\n-            num_stages=2,\n-            num_warps=8,\n-        ),\n-        triton.Config(\n-            {\"BLOCK_SIZE_M\": 64, \"BLOCK_SIZE_N\": 32, \"BLOCK_SIZE_K\": 32},\n-            num_stages=2,\n-            num_warps=8,\n-        ),\n-        # Smaller tiles with more stages for software pipelining\n-        triton.Config(\n-            {\"BLOCK_SIZE_M\": 32, \"BLOCK_SIZE_N\": 32, \"BLOCK_SIZE_K\": 32},\n-            num_stages=3,\n-            num_warps=4,\n-        ),\n-        triton.Config(\n-            {\"BLOCK_SIZE_M\": 32, \"BLOCK_SIZE_N\": 32, \"BLOCK_SIZE_K\": 64},\n-            num_stages=2,\n-            num_warps=4,\n-        ),\n-        # =================================================================\n-        # Low register pressure configs (num_stages=1) for large dstate\n-        # =================================================================\n-        triton.Config(\n-            {\"BLOCK_SIZE_M\": 64, \"BLOCK_SIZE_N\": 64, \"BLOCK_SIZE_K\": 64},\n-            num_stages=1,\n-            num_warps=4,\n-        ),\n-        triton.Config(\n-            {\"BLOCK_SIZE_M\": 64, \"BLOCK_SIZE_N\": 64, \"BLOCK_SIZE_K\": 32},\n-            num_stages=1,\n-            num_warps=4,\n-        ),\n-        triton.Config(\n-            {\"BLOCK_SIZE_M\": 128, \"BLOCK_SIZE_N\": 64, \"BLOCK_SIZE_K\": 32},\n-            num_stages=1,\n-            num_warps=4,\n-        ),\n-        triton.Config(\n-            {\"BLOCK_SIZE_M\": 32, \"BLOCK_SIZE_N\": 64, \"BLOCK_SIZE_K\": 32},\n-            num_stages=1,\n-            num_warps=4,\n-        ),\n-        # num_stages=2 configs - moderate register pressure\n-        triton.Config(\n-            {\"BLOCK_SIZE_M\": 64, \"BLOCK_SIZE_N\": 64, \"BLOCK_SIZE_K\": 64},\n-            num_stages=2,\n-            num_warps=4,\n-        ),\n-        triton.Config(\n-            {\"BLOCK_SIZE_M\": 64, \"BLOCK_SIZE_N\": 64, \"BLOCK_SIZE_K\": 32},\n-            num_stages=2,\n-            num_warps=4,\n-        ),\n-        triton.Config(\n-            {\"BLOCK_SIZE_M\": 32, \"BLOCK_SIZE_N\": 64, \"BLOCK_SIZE_K\": 32},\n-            num_stages=2,\n-            num_warps=4,\n-        ),\n-        # Original configs for larger dstate values\n-        triton.Config(\n-            {\"BLOCK_SIZE_M\": 128, \"BLOCK_SIZE_N\": 256, \"BLOCK_SIZE_K\": 64},\n-            num_stages=3,\n-            num_warps=8,\n-        ),\n-        triton.Config(\n-            {\"BLOCK_SIZE_M\": 64, \"BLOCK_SIZE_N\": 256, \"BLOCK_SIZE_K\": 32},\n-            num_stages=4,\n-            num_warps=4,\n-        ),\n-        triton.Config(\n-            {\"BLOCK_SIZE_M\": 128, \"BLOCK_SIZE_N\": 128, \"BLOCK_SIZE_K\": 32},\n-            num_stages=4,\n-            num_warps=4,\n-        ),\n-        triton.Config(\n-            {\"BLOCK_SIZE_M\": 128, \"BLOCK_SIZE_N\": 64, \"BLOCK_SIZE_K\": 32},\n-            num_stages=4,\n-            num_warps=4,\n-        ),\n-        triton.Config(\n-            {\"BLOCK_SIZE_M\": 64, \"BLOCK_SIZE_N\": 128, \"BLOCK_SIZE_K\": 32},\n-            num_stages=4,\n-            num_warps=4,\n-        ),\n-        triton.Config(\n-            {\"BLOCK_SIZE_M\": 128, \"BLOCK_SIZE_N\": 64, \"BLOCK_SIZE_K\": 64},\n-            num\n... (diff truncated)"
+    }
+   ]
+  },
+  {
+   "text": "The fix commit matches the report: it drops autotune configs that Triton miscompiles on sm90 (num_warps=4 with num_stages>1 and BLOCK_SIZE_M % 64 == 0), which is exactly the failing set described.",
+   "calls": [
+    {
+     "id": "toolu_01LGDP7fDjDQvNNPaGFt5hg1",
+     "name": "submit",
+     "args": {
+      "pr_number": 61718,
+      "confidence": "high",
+      "reason": "PR #61718 \"Fix NaN output of the Mamba2 chunk scan kernel on sm90\" changes vllm/model_executor/layers/mamba/ops/ssd_chunk_scan.py to drop autotune configs on sm90 with num_warps%4==0, BLOCK_SIZE_M%64==0 and num_stages>1, which Triton miscompiles into NaN rows. This matches the reported symptom and config set."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 320,
+    "cache_creation_input_tokens": 2771,
+    "cache_read_input_tokens": 6118
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01LGDP7fDjDQvNNPaGFt5hg1",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00159
+}

@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:59991",
+ "answer": {
+  "pr_number": 59992
+ },
+ "raw": "PR #59992 is the fix: it changes `csrc/cpu/cpu_attn.cpp` and `cpu_attn_impl.hpp` to read DiffusionGemma's causal mask as `int32`, and updates the CPU attention test. That is exactly the `bool` vs `int32` mismatch the report traces to #51994, and it landed the day after the report.\n\nPR: 59992",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 4304,
+    "output_tokens": 130
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.01982
+}

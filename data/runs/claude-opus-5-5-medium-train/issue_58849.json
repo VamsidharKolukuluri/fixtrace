@@ -1,0 +1,391 @@
+{
+ "task_id": "issue:58849",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 60215,
+  "confidence": "low",
+  "reason": "Without pinned memory (the WSL2 default), the V2 runner falls back to NonUvaBuffer, which does pageable host-to-device copies. This PR removes the stream syncs in those copies, which matches the GPU idle gaps reported per decode step."
+ },
+ "failed": null,
+ "seconds": 23.43,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01SVk1gnBzoXiHJCjyJ1tf4x",
+     "name": "search_commits",
+     "args": {
+      "query": "WSL2 pin memory default",
+      "after": "2026-08-27"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 83,
+    "cache_creation_input_tokens": 2849,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01SVk1gnBzoXiHJCjyJ1tf4x",
+     "name": "search_commits",
+     "content": "f84b0c4bc  2026-09-14  [Model Runner V2] Tolerate lack of pinned memory support (#56908)\nb2dc864bb  2026-08-30  [Bugfix][Spec Decode] Keep default CUDA graph sizes memory-safe (#54418)\ndeacc3670  2026-10-30  [Bugfix][SleepMode] Exact-size, reusable pinned CPU backup for level-1 sleep (#64630)\n1c47ebfc5  2026-10-09  [Docs] Fix VLLM_CPU_KVCACHE_SPACE default and units (#60053)\nb027ac831  2026-10-09  [XPU] Support register KV offload mmap region as pinned host memory on XPU (#51956)\n90b773993  2026-11-05  [Build] Update DeepGEMM pin to latest main (#65494)\n1dc60dd36  2026-10-09  [CI] Pin pydantic in the mypy pre-commit hook (#60894)\n533d81b4b  2026-10-06  [ZenCPU][Test] Add zentorch/torch version pin consistency test (#52888)\n929aa2a7e  2026-09-16  [Build] Bump DeepGEMM pin to a6bbb80 (#57218)\na89de950a  2026-09-10  [CI/Build] Pin HyperCLOVAX V2 test model revision (#56335)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01VNSR8J1GToHWv3adrz5Zpw",
+     "name": "search_commits",
+     "args": {
+      "query": "WSL pinned memory enable",
+      "after": "2026-09-20"
+     }
+    },
+    {
+     "id": "toolu_01Msy2sqRMvfSQygU49ynPWT",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/envs.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 156,
+    "cache_creation_input_tokens": 561,
+    "cache_read_input_tokens": 2849
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01VNSR8J1GToHWv3adrz5Zpw",
+     "name": "search_commits",
+     "content": "d7aa780f1  2026-11-04  [Bugfix][CUDA] Use CUDA memory accounting for integrated GPUs on WSL (#64782)\ndeacc3670  2026-10-30  [Bugfix][SleepMode] Exact-size, reusable pinned CPU backup for level-1 sleep (#64630)\nc6f6e6a98  2026-10-27  [GLM5.3 Perf] Enable dspark fp8 kv cache for draft model, 5.38 GB GPU Memory saved per rank (#63841)\nb4acf7bb2  2026-11-04  [GLM 5.3 Perf] Enable fp8 kv cache for glm 5.3 flash draft model dspark, 960MB GPU memory saved each rank (#65553)\nb027ac831  2026-10-09  [XPU] Support register KV offload mmap region as pinned host memory on XPU (#51956)\na6f43e57d  2026-10-09  [ROCm] Enable the cuMem CUDA-graph pool offload on ROCm (#59523)\n90b773993  2026-11-05  [Build] Update DeepGEMM pin to latest main (#65494)\n1dc60dd36  2026-10-09  [CI] Pin pydantic in the mypy pre-commit hook (#60894)\n533d81b4b  2026-10-06  [ZenCPU][Test] Add zentorch/torch version pin consistency test (#52888)\n7a160c6fe  2026-09-28  [ROCm][CI] Pin OpenTelemetry to LMCache's cap in the ROCm images (#59051)"
+    },
+    {
+     "id": "toolu_01Msy2sqRMvfSQygU49ynPWT",
+     "name": "file_history",
+     "content": "3996083d3  2026-11-10  [CI/Build] Move the default CUDA build from 13.0 to 13.2 (#55387)\nce896d69c  2026-11-09  [Perf][PP] Copy-engine PP transport, on by default where supported (NVLink only) (#65896)\na14b387d7  2026-11-09  [Perf][MoE] Skip DP padding rows in TRT-LLM monolithic MoE with vLLM's top-k (#65972)\ncb628eee9  2026-11-09  [Perf] V2 runner decode optimizations for NVIDIA Confidential Computing (#59981)\nded03c9db  2026-11-09  [Frontend] Default --enable-scale-out to VLLM_SERVER_DEV_MODE (#66478)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nb67e3a183  2026-11-06  [Frontend] Remove dead helpers and sync type annotations in entrypoints and config (#63304)\n1e89fd112  2026-11-06  [Perf][ROCm][MiniMax-M3.1] Add opt-in parallel decode top-k (#65267)\n33d64b68f  2026-11-05  [Bugfix] Require fastokens >= 0.3.5 for VLLM_USE_FASTOKENS (#65679)\n305a8396f  2026-11-05  [CPU][Zen] Enable Laguna MoE on Zen CPU via grouped W8A16 (DA8W8) (#63711)\nff9b7d3ae  2026-11-04  [Kernel] Marlin: remove 8-bit (INT8/FP8) activation support, rely on Humming (#65542)\nab4e04d2d  2026-11-03  [Kernel][DSA] Restore FP32 indexer MQA logits for non-DeepSeek models and add `indexer_logits_dtype` (#64580)\nf1fd044b7  2026-11-02  [Mooncake] Support selective leases for prefix lookups (#63420)\n628c455e9  2026-11-02  [Bugfix][Attention] Bound SM100 decode indexer logits with query-row chunks (#64806)\na9cf9df75  2026-11-02  [Bugfix][EC Connector] Allocate producer control ports at startup (#61764)\n2a4792ddc  2026-11-01  [Perf][MoE] Fuse padding skipping in grouped and Muse prepared routing (#64955)\nd5301a4f5  2026-10-31  [MORI] Add MORI EP V2 support (#61361)\n25fc60723  2026-10-31  [Perf][Kernel] Single-launch fused scoring+top-k kernel for sparse-indexer prefill, without materializing logits (#60618)\nb5755c3ba  2026-10-31  [RL][Model Loader] Direct weight reload: write checkpoint tensors into the live model (#64336)\na20280f30  2026-10-30  [Compile] Make the compile cache device-neutral with compile_on_one_rank (#63247)\n491067f44  2026-10-29  [Bugfix][KV Offload][P2P] Fault a peer whose source WRITE stalls (#64251)\nabaec97b4  2026-10-29  [ROCm] Fuse tiny-M MXFP8 quant into the block32 GEMM; guard lm_head skinny-GEMM by weight size (#63179)\nf4bf6a93b  2026-10-28  [CI] Bump pre-commit hooks (except ruff) (#64349)\n9da5ba7e4  2026-10-27  [Rust Frontend] Make HTTP request body limit configurable via VLLM_HTTP_MAX_REQUEST_BODY_SIZE (#47840)\n9e3db4887  2026-10-26  [MoE] Add locality-domain allocation for FlashInfer CuTeDSL NVFP4 (#61685)\n0f6b26191  2026-10-26  [Model] Add Muse Spark Open support (#61879)\ncd9aa5b5e  2026-10-26  [Bugfix][Platform] Keep PIN_MEMORY eager; avoid resolving platform during import vllm (#63601)\n39504080e  2026-10-24  [ROCm][MLA][DCP] Drop VLLM_ROCM_AITER_MLA_DCP_VERIFY (#61628)\n6ab6bff1b  2026-10-22  [Model][ROCm] Add Muse Spark Open support on ROCm (#62622)\n1f5514ec4  2026-10-21  [Bugfix][Rust Frontend] Fix HTTP 500 on long conversations: fuel-limit only request templates (#62374)\n0d34366b1  2026-10-21  [Perf][Model] Cohere2MoE: attention/MoE dual stream, single TP all-reduce per layer, fused add + RMSNorm (#62101)\nffa18e55a  2026-10-19  [ROCm][DSv4] Require explicit MXFP4 opt-in for MegaMoE shared-expert fusion (#61345)\ndde9aca41  2026-10-19  Add Step-5 Preview support (#61727)\n52e88e25e  2026-10-19  [Core] Remove the obsolete VLLM_USE_RAY_V2_EXECUTOR_BACKEND env var (#62228)\n2067297b2  2026-10-17  [ROCm][Perf] Use AITER tuned configs to select a4w4 gemm kernel instead of env var (#61278)\n9731f30a0  2026-10-16  [Bugfix] Keep VLLM_RAY_BUNDLE_INDICES out of the compile cache key (#61211)\n153a17166  2026-10-16  [Frontend] Add the Beam reasoning and tool parsers (#62052)\n81e42c998  2026-10-15  [Feature][Frontend] Control the log level of request JSON body using env var (#60630)\ne57bb4ace  2026-10-14  [Core] Remove the legacy Ray compiled-graph executor (#61712)\n81503550f  2026-10-14  [ROCm] Disable AITER FP8/FP4 BMM for MLA by default (#53123)\n... 44 older commits not shown"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01W3vaDHCryMKEdnhKjfMuho",
+     "name": "search_commits",
+     "args": {
+      "query": "is_pin_memory_available WSL default enable pin memory",
+      "after": "2026-09-20",
+      "path": "platforms"
+     }
+    },
+    {
+     "id": "toolu_01HAC72sStLPMdQ9uafTijxb",
+     "name": "show_commit",
+     "args": {
+      "ref": "cd9aa5b5e"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 200,
+    "cache_creation_input_tokens": 2883,
+    "cache_read_input_tokens": 3410
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01W3vaDHCryMKEdnhKjfMuho",
+     "name": "search_commits",
+     "content": "1c47ebfc5  2026-10-09  [Docs] Fix VLLM_CPU_KVCACHE_SPACE default and units (#60053)\n9da5f2d31  2026-10-20  [ROCm] Enable the rms_norm_gated custom op by default (Qwen3.8-27B) (#60250)\ndcfc17e0b  2026-09-24  [XPU] enable XPU GRAPH by default (#51600)\nd0d681e40  2026-10-26  [ROCm][Perf] Make MXFP4 the default indexer K cache dtype for DeepSeek-V4 (#63669)\nfd0c471b3  2026-11-08  [Bugfix][ROCm] Size the extensible KV cache from exact VRAM use, not 2 MB-rounded free memory (#63401)\n2631afd3f  2026-10-14  [Bugfix][Platform] Fall back to torch when device-level NVML memory is unsupported (GB10) (#57378)\n260b0c6d7  2026-11-03  [Bugfix] Size the extensible KV cache from UMA-corrected free memory (#65413)\n06265beb2  2026-10-14  [ROCm] Enable fp8 query for Triton attention (#60296)\n91ed2859c  2026-10-15  [CPU][Zen] Update zentorch to 2.14.0.1 & enable float16 on Venice and later (#61411)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)"
+    },
+    {
+     "id": "toolu_01HAC72sStLPMdQ9uafTijxb",
+     "name": "show_commit",
+     "content": "commit cd9aa5b5e\nmerged 2026-10-26T03:09:30Z\nauthor Nick Hill\nsubject [Bugfix][Platform] Keep PIN_MEMORY eager; avoid resolving platform during import vllm (#63601)\n\nSigned-off-by: Nick Hill <nickhill123@gmail.com>\nCo-authored-by: Claude Opus 5.5 (1M context) <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (8):\n  .buildkite/test_areas/plugins.yaml\n  tests/test_force_first_config.py\n  vllm/env_override.py\n  vllm/envs.py\n  vllm/platforms/__init__.py\n  vllm/triton_utils/__init__.py\n  vllm/utils/torch_utils.py\n  vllm/utils/torch_version.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01QasEvDmABnAA3p5M7eMTyT",
+     "name": "search_commits",
+     "args": {
+      "query": "WSL2 pinned memory on by default",
+      "after": "2026-09-20",
+      "path": "envs"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 126,
+    "cache_creation_input_tokens": 1069,
+    "cache_read_input_tokens": 6293
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01QasEvDmABnAA3p5M7eMTyT",
+     "name": "search_commits",
+     "content": "50239dfc4  2026-09-29  [WideEP] Change DeepEPv2 to auto select hybrid mode by default (#57991)\n81503550f  2026-10-14  [ROCm] Disable AITER FP8/FP4 BMM for MLA by default (#53123)\n234234374  2026-10-07  [ROCm][DCP] Default MLA DCP verify to the round-robin asm decode where it applies (#59965)\ndcfc17e0b  2026-09-24  [XPU] enable XPU GRAPH by default (#51600)\nded03c9db  2026-11-09  [Frontend] Default --enable-scale-out to VLLM_SERVER_DEV_MODE (#66478)\nce896d69c  2026-11-09  [Perf][PP] Copy-engine PP transport, on by default where supported (NVLink only) (#65896)\n628c455e9  2026-11-02  [Bugfix][Attention] Bound SM100 decode indexer logits with query-row chunks (#64806)\n3996083d3  2026-11-10  [CI/Build] Move the default CUDA build from 13.0 to 13.2 (#55387)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nab4e04d2d  2026-11-03  [Kernel][DSA] Restore FP32 indexer MQA logits for non-DeepSeek models and add `indexer_logits_dtype` (#64580)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Mvvk6iMoDhD4gFACzuy1fR",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/platforms/cuda.py",
+      "limit": 30
+     }
+    },
+    {
+     "id": "toolu_01SDfb8PVK4LCpXbLuw5kwpk",
+     "name": "search_commits",
+     "args": {
+      "query": "WSL",
+      "after": "2026-09-20",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 176,
+    "cache_creation_input_tokens": 627,
+    "cache_read_input_tokens": 7362
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Mvvk6iMoDhD4gFACzuy1fR",
+     "name": "file_history",
+     "content": "cb628eee9  2026-11-09  [Perf] V2 runner decode optimizations for NVIDIA Confidential Computing (#59981)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n260b0c6d7  2026-11-03  [Bugfix] Size the extensible KV cache from UMA-corrected free memory (#65413)\n37753d9dd  2026-11-03  [Quantization] Remove QuTLASS and fp_quant, run QuIP NVFP4 on Humming (#65230)\n70cb50dab  2026-10-27  [Feature][HiSparse] Add a platform backend for device operations (#62592)\n9499c949b  2026-10-20  [Quantizaiton][Feature] Pluggable KV Cache Data Types (#52670)\ne4a676cdc  2026-10-20  [Perf][Mamba] Reduce host overhead in the Mamba2 Triton SSD prefill path (#61497)\n2631afd3f  2026-10-14  [Bugfix][Platform] Fall back to torch when device-level NVML memory is unsupported (GB10) (#57378)\n31e90ac37  2026-10-13  [Attention] Enable FA4 sparse MQA decode on Blackwell (#55866)\n02e55d2af  2026-10-09  [KV Cache] GLM-5.3-Flash: use the generic packed KV layout; CircularBufferSpec tail with speculative ring slots (#57169)\n45d56c0ba  2026-09-25  [Core] Model console logging as CLI configuration (#57205)\ne6dc16ceb  2026-09-23  [PCP] Support prefill context parallelism with data parallelism (#57075)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)\nb6ce71435  2026-09-15  [Bugfix] Format kernel-import errors eagerly so warning_once does not retain them (#54098)\n78e84261a  2026-09-14  [Performance] Add Triton kernel for Gemma3n sparse GELU (#48498)\n82a85dc1d  2026-09-13  [Attention] Add Triton/FlashInfer composite for multimodal prefix attention (#56305)\n7c2f1ff49  2026-09-08  [Core] Scope PCP-DP validation to GPU manager (#54523)\n98ed0856f  2026-09-03  [Model] add GLM-5.3-Flash support (#53906)"
+    },
+    {
+     "id": "toolu_01SDfb8PVK4LCpXbLuw5kwpk",
+     "name": "search_commits",
+     "content": "d7aa780f1  2026-11-04  [Bugfix][CUDA] Use CUDA memory accounting for integrated GPUs on WSL (#64782)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01RxQNzcx6FgYxwcTDnYt7w4",
+     "name": "search_commits",
+     "args": {
+      "query": "pin memory",
+      "after": "2026-09-20",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 150,
+    "cache_creation_input_tokens": 1214,
+    "cache_read_input_tokens": 7989
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01RxQNzcx6FgYxwcTDnYt7w4",
+     "name": "search_commits",
+     "content": "deacc3670  2026-10-30  [Bugfix][SleepMode] Exact-size, reusable pinned CPU backup for level-1 sleep (#64630)\nb027ac831  2026-10-09  [XPU] Support register KV offload mmap region as pinned host memory on XPU (#51956)\n90b773993  2026-11-05  [Build] Update DeepGEMM pin to latest main (#65494)\n1dc60dd36  2026-10-09  [CI] Pin pydantic in the mypy pre-commit hook (#60894)\n533d81b4b  2026-10-06  [ZenCPU][Test] Add zentorch/torch version pin consistency test (#52888)\n7a160c6fe  2026-09-28  [ROCm][CI] Pin OpenTelemetry to LMCache's cap in the ROCm images (#59051)\n3becade3b  2026-11-06  [CI][KV Offload] Pin GPU block size in test_p2p_cache_reset_with_absent_decoder (#66019)\n3b6eeb060  2026-11-02  [Bugfix][Kimi-K3] Pin FlashKDA and FlashMLA with NaN fixes (#64759)\nd3155eea6  2026-11-06  [CI][Frontend] Pin the derender n2 parity cases to top-1 sampling (#66005)\n7e3e3f6ab  2026-10-28  [CI][Bugfix] Pin the ColUltraVBERT test checkpoint to the revision vLLM supports (#64189)\n723b1c1aa  2026-11-05  [CI][Step5] Pin the starting block size in the CSA tail ring test (#65910)\n56dc7b70c  2026-11-05  [Recipe] Kimi-K3.1-Pro: pin Docker images, drop pip, add Rubin VR200 (#65688)\n91dab0eb7  2026-09-30  [ROCm][Perf] Allocate the pinned PLE prefetch buffer lazily (#58797)\n8e5cae09f  2026-10-18  [ROCm][CI] Pin Inductor pointwise configs in the MoRIIO dummy-weight P/D test (#62280)\n602811546  2026-10-31  [Perf][GLM-5.3-Flash] Update FlashKDA pin, consume row-strided QKV directly (#61614)\n32feecd91  2026-10-15  [CI] Pin DeepSeek-V4.1-Flash-NVFP4 eval to its FP8-Engram revision (#61763)\n7105440c4  2026-10-23  [Doc] MiniMax-M3: use the autotune flag the pinned GB200 nightly accepts, fix golden-AL links (#63394)\n18f8f9602  2026-10-04  [Bugfix][KV Offload] Release pending CPU lookup pins on cache reset (#59862)\n14d593115  2026-10-26  [Bugfix][LoRA] Fix double pinning of 3D MoE LoRA and EP dummy LoRA sizing (#61636)\n5dd4a628d  2026-10-08  [ROCm][Bugfix] Map sleep-mode cuMem memory for the host (#60367)\n48d8880d0  2026-09-25  [Bugfix][Qwen4Exp] Keep pinned PLE prefetch ids out of the CUDA graph pool (#58489)\nb0b23a48d  2026-10-06  [Bugfix] Fix Qwen4Exp FP8 PLE pinned lookup kernel failing to compile below SM89 (#60142)\n9b9eeb283  2026-10-28  [Doc] Fix long-text embedding example pooler config and GPU pinning (#64170)\nec8a37256  2026-10-14  [ROCm][Bugfix] Pin AITER back to v0.1.24.post1 for DSv4.1 mono decode numerics (#61559)\n32a4dbfda  2026-11-03  [CI] Pin existing dependency hashes and enforce immutable references (#64241)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_0199DnNtju8kNuQsLXLsGwYL",
+     "name": "find_files",
+     "args": {
+      "pattern": "platform_utils"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 139,
+    "cache_creation_input_tokens": 1516,
+    "cache_read_input_tokens": 9203
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0199DnNtju8kNuQsLXLsGwYL",
+     "name": "find_files",
+     "content": "vllm/utils/platform_utils.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01HZm2DvHJXk1dWmAZptsTMy",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/utils/platform_utils.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 60,
+    "cache_creation_input_tokens": 158,
+    "cache_read_input_tokens": 10719
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01HZm2DvHJXk1dWmAZptsTMy",
+     "name": "file_history",
+     "content": "cb628eee9  2026-11-09  [Perf] V2 runner decode optimizations for NVIDIA Confidential Computing (#59981)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017Mc5SBjmoibyAHoNVQsC51",
+     "name": "show_commit",
+     "args": {
+      "ref": "cb628eee9",
+      "diff_path": "vllm/utils/platform_utils.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 91,
+    "cache_creation_input_tokens": 211,
+    "cache_read_input_tokens": 10877
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017Mc5SBjmoibyAHoNVQsC51",
+     "name": "show_commit",
+     "content": "commit cb628eee9\nmerged 2026-11-09T12:04:07-08:00\nauthor Yubo Gao\nsubject [Perf] V2 runner decode optimizations for NVIDIA Confidential Computing (#59981)\n\nSigned-off-by: Yubo Gao <yubog@nvidia.com>\nSigned-off-by: Nick Hill <nickhill123@gmail.com>\nCo-authored-by: Nick Hill <nickhill123@gmail.com>\nCo-authored-by: Claude Opus 5.5 (1M context) <noreply@anthropic.com>\n\nfiles changed (16):\n  tests/v1/worker/test_async_output_fault_flag.py\n  tests/v1/worker/test_conf_compute_streams.py\n  tools/pre_commit/check_torch_cuda.py\n  vllm/distributed/device_communicators/cuda_wrapper.py\n  vllm/envs.py\n  vllm/platforms/cuda.py\n  vllm/platforms/interface.py\n  vllm/utils/platform_utils.py\n  vllm/v1/conf_compute_utils.py\n  vllm/v1/worker/gpu/async_utils.py\n  vllm/v1/worker/gpu/buffer_utils.py\n  vllm/v1/worker/gpu/model_runner.py\n  vllm/v1/worker/gpu/model_states/encoder_decoder.py\n  vllm/v1/worker/gpu/model_states/encoder_only.py\n  vllm/v1/worker/gpu/spec_decode/adaptive_verification.py\n  vllm/v1/worker/gpu/spec_decode/utils.py\n\ndiff of vllm/utils/platform_utils.py:\ndiff --git a/vllm/utils/platform_utils.py b/vllm/utils/platform_utils.py\nindex 5d7fed3c9..2130d93b9 100644\n--- a/vllm/utils/platform_utils.py\n+++ b/vllm/utils/platform_utils.py\n@@ -50,11 +50,15 @@ def is_pin_memory_available() -> bool:\n @cache\n def is_uva_available() -> bool:\n     \"\"\"Check if Unified Virtual Addressing (UVA) is available.\"\"\"\n-    # UVA requires pinned memory.\n     from vllm.platforms import current_platform\n \n-    # TODO: Add more requirements for UVA if needed.\n-    return is_pin_memory_available() or current_platform.is_cpu()\n+    if current_platform.is_cpu():\n+        return True\n+    # UVA requires pinned memory. Under NVIDIA Confidential Computing the\n+    # device-side view of pinned host memory is not coherent (the GPU reads a\n+    # stale snapshot), so treat UVA as unavailable and fall back to explicit\n+    # copies (see vllm.v1.conf_compute_utils).\n+    return is_pin_memory_available() and not current_platform.is_confidential_compute()\n \n \n @cache\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017P19SSb3wwJDygnWBVbJkv",
+     "name": "search_commits",
+     "args": {
+      "query": "VLLM_WSL2_ENABLE_PIN_MEMORY"
+     }
+    },
+    {
+     "id": "toolu_011bNznxzRgbFLcuSrWaqFRc",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/platforms/interface.py",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 222,
+    "cache_creation_input_tokens": 1096,
+    "cache_read_input_tokens": 11088
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017P19SSb3wwJDygnWBVbJkv",
+     "name": "search_commits",
+     "content": "No commits match (searched 4593 commits in the window)."
+    },
+    {
+     "id": "toolu_011bNznxzRgbFLcuSrWaqFRc",
+     "name": "file_history",
+     "content": "4088c2838  2026-11-09  [Core][Kimi K3.1] KV cache and attention changes to serve Kimi K3.1 at TP8 (Kimi K3.1 split 3/5) (#66037)\ncb628eee9  2026-11-09  [Perf] V2 runner decode optimizations for NVIDIA Confidential Computing (#59981)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\nfd0c471b3  2026-11-08  [Bugfix][ROCm] Size the extensible KV cache from exact VRAM use, not 2 MB-rounded free memory (#63401)\n690364833  2026-11-07  [Misc] Bump ruff to v0.17.2 and enable UP032, UP042, B007, F403 and F405 (#64528)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nff9b7d3ae  2026-11-04  [Kernel] Marlin: remove 8-bit (INT8/FP8) activation support, rely on Humming (#65542)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\n260b0c6d7  2026-11-03  [Bugfix] Size the extensible KV cache from UMA-corrected free memory (#65413)\n040abb262  2026-10-30  [CPU][MRv2] Enable MRv2 for non-triton CPU backends (#61995)\n70cb50dab  2026-10-27  [Feature][HiSparse] Add a platform backend for device operations (#62592)\n00b6c4c56  2026-10-26  [ROCm] Octave KV (`ROCM_OCTAVE`): native 3-bit KV cache backend for AMD GPUs (#59774)\n12c01a22e  2026-10-22  [MoE] Revert platform hook for routed-expert capture rows (#62624) (#63013)\n2a1a3c56c  2026-10-21  [Feature][MoE] Add platform hook for routed-expert capture rows (#62624)\nb54458740  2026-10-16  [Core][Feat] Pluggable KVCacheConfigBuilder for platform/model-specific KV cache planning (#53558)\nbadfcdbf9  2026-10-14  [Perf][GDN] Internal prefill checkpoints for the FlashInfer GDN prefill backend (#60050)\n02e55d2af  2026-10-09  [KV Cache] GLM-5.3-Flash: use the generic packed KV layout; CircularBufferSpec tail with speculative ring slots (#57169)\n072d49bb6  2026-10-08  [Platform] Support platform-specific MLA prefill backend selection (#56959)\n385d86a6c  2026-10-06  [Attention] Add UltraQuant 4-bit KV cache backend (FlyDSL D=256) (#57057)\ne3af5bf3c  2026-10-05  [LoRA] Code cleanup (#60017)\nbd42276e1  2026-10-04  [Misc][Platform] Check aligned KV block sizes against every attention backend (#58457)\ncb6458c5c  2026-10-01  [Core] Remove deprecated mamba_cache_mode \"all\" (#58997)\n7ba3df63c  2026-09-28  [ROCm][Refactor] Move DeepSeek-V4/V4.1 multi-stream overlap gate to ROCm platform (#58983)\n45d56c0ba  2026-09-25  [Core] Model console logging as CLI configuration (#57205)\n44257c2e3  2026-09-25  [Feature] Triton kernel dispatcher (#43048)\n... 7 older commits not shown"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_014MUtQHvEAtDerk44hna6ux",
+     "name": "search_commits",
+     "args": {
+      "query": "Model Runner V2 pageable host copies without pinned memory",
+      "after": "2026-09-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 203,
+    "cache_creation_input_tokens": 1598,
+    "cache_read_input_tokens": 12184
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_014MUtQHvEAtDerk44hna6ux",
+     "name": "search_commits",
+     "content": "7128f568a  2026-10-26  [Bugfix][MRV2] Reserve encoder graph memory without decoder graphs (#58243)\nb027ac831  2026-10-09  [XPU] Support register KV offload mmap region as pinned host memory on XPU (#51956)\n47de9d4d0  2026-10-01  [KV Connector][NIXL] Coalesce host-buffer KV copies across cache groups (#54483)\n956960f85  2026-10-07  [Perf][MRV2] Avoid stream syncs in NonUvaBuffer host-to-device copies (#60215)\nfea3c5ecc  2026-11-09  [ROCm][Bugfix] Stash DiffusionGemma logprobs on device without host syncs (#66398)\nfbe133ff3  2026-10-23  [Bugfix][MRV2] Don't count adaptive verification profiling cache as CUDA graph memory (#61509)\n5dd4a628d  2026-10-08  [ROCm][Bugfix] Map sleep-mode cuMem memory for the host (#60367)\n7488b5780  2026-09-21  [ROCm][Tests] Reduce host memory when downcasting FP32 HF references (#57869)\n4135590ff  2026-10-26  [Bugfix][MRV2] Skip adaptive verification cost profiling in the CUDA graph memory-profiling pass (#63431)\n6dfd87f59  2026-09-21  [ROCm][DSv4.1] Keep the Engram tables in host memory on ROCm (#57491)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01JWiLixpSrXztMfPKFbS5Tu",
+     "name": "submit",
+     "args": {
+      "pr_number": 60215,
+      "confidence": "low",
+      "reason": "Without pinned memory (the WSL2 default), the V2 runner falls back to NonUvaBuffer, which does pageable host-to-device copies. This PR removes the stream syncs in those copies, which matches the GPU idle gaps reported per decode step."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 240,
+    "cache_creation_input_tokens": 754,
+    "cache_read_input_tokens": 13782
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01JWiLixpSrXztMfPKFbS5Tu",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.12886
+}

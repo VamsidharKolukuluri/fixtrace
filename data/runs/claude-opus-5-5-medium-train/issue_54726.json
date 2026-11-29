@@ -1,0 +1,162 @@
+{
+ "task_id": "issue:54726",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 55027,
+  "confidence": "high",
+  "reason": "This PR rewrites the MooncakeStoreConnector validation that raised the exact \"MambaSpec with block_size=... != cache_config.block_size ... (mamba_cache_mode != 'align')\" error. It now checks mamba_cache_mode directly and skips non-prefix-cacheable groups, which should cover the odd block_size=8 group behind the hash_block_size assertion."
+ },
+ "failed": null,
+ "seconds": 14.11,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_019x5uR1k8bD2vEsZsuE4RJi",
+     "name": "search_commits",
+     "args": {
+      "query": "MooncakeStoreConnector mamba hybrid block_size hash_block_size",
+      "after": "2026-08-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 100,
+    "cache_creation_input_tokens": 4349,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_019x5uR1k8bD2vEsZsuE4RJi",
+     "name": "search_commits",
+     "content": "3d6853b32  2026-10-07  [Bugfix] Seed hybrid mamba state index with mamba_block_size on prefix-cache hits (#55601)\ne578de311  2026-08-03  [ModelRunnerV2] Fix scalar Mamba state update with int32 mappings (#50327)\n7dbd0a8d2  2026-09-24  [Bugfix][MRV2] Treat padded prompt tails as spec-decode rows for hybrid models (#58434)\nfac808b36  2026-08-10  [Perf][Hybrid] 3D-grid tiling of the state-copy Triton kernels (#49436)\n755513d9a  2026-08-03  [Hybrid] Stage the postprocess inputs with a single loop over the request list (#48120)\n10cc2f6ae  2026-10-10  [Bugfix] Bound GDN speculative decode query widths (#55504)\n23c0f337b  2026-08-05  [CI bug] Fix `Each KV cache group's real block_size must be divisible by has h_block_size` (#51180)\nd36f24b66  2026-08-05  [KV Connector][Mooncake] Add tenant ID support to MooncakeStoreConnector (#48069)\nc2881ce60  2026-08-03  [Bugfix][Hybrid] Fix cross-block race on num_accepted in MRv2 align prefix cache (#50432)\nf14369c7f  2026-08-26  [Bugfix][Mooncake] Fix Mamba prefill truncation ordering (#53663)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_019TiUi5vBarF1xebX1rwmkK",
+     "name": "search_commits",
+     "args": {
+      "query": "Mooncake store connector hybrid mamba prefix-match-unit align mode",
+      "after": "2026-09-01"
+     }
+    },
+    {
+     "id": "toolu_018K6R48wKA5QFqPRpN4CYhY",
+     "name": "search_commits",
+     "args": {
+      "query": "block_size must be divisible by hash_block_size",
+      "after": "2026-08-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 184,
+    "cache_creation_input_tokens": 625,
+    "cache_read_input_tokens": 4349
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_019TiUi5vBarF1xebX1rwmkK",
+     "name": "search_commits",
+     "content": "58d45fd76  2026-09-13  [Bugfix][KV Connector] MooncakeStore: exclude non-prefix-cacheable (QSA ring) groups; fix align-mode check (#55027)\n8082b62f3  2026-10-13  [Mooncake] Allow Mamba cache mode `none` for capacity-only workers (#60712)\nf8e6e365a  2026-10-10  [Bugfix][Mooncake] Save the EAGLE attention proof with hybrid Mamba partial tails (#60695)\n62c9b6263  2026-11-02  [Bugfix][Mooncake] Let decodes reuse divergent local hybrid prefix hits (#63971)\n71eb0c24f  2026-11-08  [Bugfix][Mooncake] Bound store prefix lookups with a circuit breaker (#65939)\nf1fd044b7  2026-11-02  [Mooncake] Support selective leases for prefix lookups (#63420)\n4d1376a49  2026-10-30  [KV Connector] Support heterogeneous TP sharing for hybrid KV cache in Mooncake Store (#54307)\nbfa4d6d2a  2026-10-29  [KV Connector] Support sleep mode with MooncakeStoreConnector (#59934)\n3199780ac  2026-11-05  [Feature][MooncakeStore] Add automatic deployment cache prefixes (#65160)\nfaacc1356  2026-09-29  [Perf][KV Connector][Mooncake] Pack hybrid/MLA KV into coalesced transfer regions (#57952)"
+    },
+    {
+     "id": "toolu_018K6R48wKA5QFqPRpN4CYhY",
+     "name": "search_commits",
+     "content": "23c0f337b  2026-08-05  [CI bug] Fix `Each KV cache group's real block_size must be divisible by has h_block_size` (#51180)\n08b3e67b6  2026-09-09  [ROCm][Perf] Fix Qwen3-vLLM audio encoder TP when heads are not divisible by TP size (#45900)\n0e30bd62f  2026-08-25  [CI Bug] Fix kimi test `AssertionError: Aligned Mamba state indices must be precomputed` (#53766)\n14617c2b6  2026-08-20  [Bugfix] DeepEP-V2: expert_tokens_meta must be None on the decode/cudagraph path (empty recv_expert_num_tokens) (#52632)\n8f17dbf70  2026-10-19  [Bugfix][KV Connector] Pair non-divisible hybrid MLA block sizes in NixlConnector (#61002)\nfba462e00  2026-10-07  [Bugfix]Fix FlashInfer warmup crash: autotune(tuning_buckets=...) must round M up, not down (Invalid MXFP8 split-K tactic with spec-decode) (#58165)\n34c1cd20a  2026-08-07  [Bugfix][ROCm] Fix ROCM_AITER_FA & ROCM_AITER_UNIFIED_ATTN QK-Norm+RoPE+KVCache fusion for the packed KV-cache [BLOCKS, HEADS, BLOCK_SIZE, 2*HEAD_DIM] layout (#49373)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01WUgPtmbrNbT2JQGcfvkEJj",
+     "name": "show_commit",
+     "args": {
+      "ref": "58d45fd76"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 138,
+    "cache_creation_input_tokens": 1309,
+    "cache_read_input_tokens": 4974
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01WUgPtmbrNbT2JQGcfvkEJj",
+     "name": "show_commit",
+     "content": "commit 58d45fd76\nmerged 2026-09-13T19:18:16-07:00\nauthor Zhewen Li\nsubject [Bugfix][KV Connector] MooncakeStore: exclude non-prefix-cacheable (QSA ring) groups; fix align-mode check (#55027)\n\nSigned-off-by: Zhewen Li <zhewenli@inferact.ai>\nCo-authored-by: Zhewen Li <zhewenli@inferact.ai>\nCo-authored-by: OpenAI Codex <codex@openai.com>\nCo-authored-by: Claude Fable 5.1 <noreply@anthropic.com>\n\nfiles changed (11):\n  tests/v1/core/test_kv_cache_utils.py\n  tests/v1/kv_connector/unit/test_mooncake_store_connector.py\n  tests/v1/kv_connector/unit/test_mooncake_store_hma_e2e.py\n  tests/v1/kv_connector/unit/test_mooncake_store_scheduler.py\n  tests/v1/kv_connector/unit/test_mooncake_store_worker.py\n  vllm/distributed/kv_transfer/kv_connector/v1/mooncake/store/connector.py\n  vllm/distributed/kv_transfer/kv_connector/v1/mooncake/store/coordinator.py\n  vllm/distributed/kv_transfer/kv_connector/v1/mooncake/store/scheduler.py\n  vllm/distributed/kv_transfer/kv_connector/v1/mooncake/store/worker.py\n  vllm/v1/core/kv_cache_manager.py\n  vllm/v1/kv_cache_interface.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_0153ub5CEZp4BuWEeg5RFHL4",
+     "name": "show_commit",
+     "args": {
+      "ref": "58d45fd76",
+      "diff_path": "vllm/distributed/kv_transfer/kv_connector/v1/mooncake/store/connector.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 131,
+    "cache_creation_input_tokens": 705,
+    "cache_read_input_tokens": 6283
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0153ub5CEZp4BuWEeg5RFHL4",
+     "name": "show_commit",
+     "content": "commit 58d45fd76\nmerged 2026-09-13T19:18:16-07:00\nauthor Zhewen Li\nsubject [Bugfix][KV Connector] MooncakeStore: exclude non-prefix-cacheable (QSA ring) groups; fix align-mode check (#55027)\n\nSigned-off-by: Zhewen Li <zhewenli@inferact.ai>\nCo-authored-by: Zhewen Li <zhewenli@inferact.ai>\nCo-authored-by: OpenAI Codex <codex@openai.com>\nCo-authored-by: Claude Fable 5.1 <noreply@anthropic.com>\n\nfiles changed (11):\n  tests/v1/core/test_kv_cache_utils.py\n  tests/v1/kv_connector/unit/test_mooncake_store_connector.py\n  tests/v1/kv_connector/unit/test_mooncake_store_hma_e2e.py\n  tests/v1/kv_connector/unit/test_mooncake_store_scheduler.py\n  tests/v1/kv_connector/unit/test_mooncake_store_worker.py\n  vllm/distributed/kv_transfer/kv_connector/v1/mooncake/store/connector.py\n  vllm/distributed/kv_transfer/kv_connector/v1/mooncake/store/coordinator.py\n  vllm/distributed/kv_transfer/kv_connector/v1/mooncake/store/scheduler.py\n  vllm/distributed/kv_transfer/kv_connector/v1/mooncake/store/worker.py\n  vllm/v1/core/kv_cache_manager.py\n  vllm/v1/kv_cache_interface.py\n\ndiff of vllm/distributed/kv_transfer/kv_connector/v1/mooncake/store/connector.py:\ndiff --git a/vllm/distributed/kv_transfer/kv_connector/v1/mooncake/store/connector.py b/vllm/distributed/kv_transfer/kv_connector/v1/mooncake/store/connector.py\nindex 2c8d118cd..134d5055b 100644\n--- a/vllm/distributed/kv_transfer/kv_connector/v1/mooncake/store/connector.py\n+++ b/vllm/distributed/kv_transfer/kv_connector/v1/mooncake/store/connector.py\n@@ -132,20 +132,22 @@ class MooncakeStoreConnector(KVConnectorBase_V1, SupportsHMA):\n         from vllm.v1.kv_cache_interface import CrossAttentionSpec, MambaSpec\n \n         unsupported: list[str] = []\n-        cache_block_size = vllm_config.cache_config.block_size\n-        for g_idx, g in enumerate(kv_cache_config.transfer_groups):\n-            spec = g.kv_cache_spec\n+        store_group_ids = kv_cache_config.prefix_cacheable_group_ids\n+        if not store_group_ids:\n+            raise ValueError(\n+                \"MooncakeStore requires at least one prefix-cacheable KV cache group\"\n+            )\n+        for group_id in store_group_ids:\n+            spec = kv_cache_config.kv_cache_groups[group_id].kv_cache_spec\n             if isinstance(spec, CrossAttentionSpec):\n-                unsupported.append(f\"group {g_idx}: CrossAttentionSpec\")\n-            # Enforce Mamba align mode\n-            if isinstance(spec, MambaSpec) and spec.block_size != cache_block_size:\n+                unsupported.append(f\"group {group_id}: CrossAttentionSpec\")\n+            if isinstance(spec, MambaSpec) and spec.mamba_cache_mode != \"align\":\n                 unsupported.append(\n-                    f\"group {g_idx}: MambaSpec with block_size=\"\n-                    f\"{spec.block_size} != cache_config.block_size=\"\n-                    f\"{cache_block_size} (mamba_cache_mode != 'align')\"\n+                    f\"group {group_id}: mamba_cache_mode=\"\n+                    f\"{spec.mamba_cache_mode!r} != 'align'\"\n                 )\n         pcp = vllm_config.parallel_config.prefill_context_parallel_size\n-        if len(kv_cache_config.transfer_groups) > 1 and pcp > 1:\n+        if len(store_group_ids) > 1 and pcp > 1:\n             unsupported.append(f\"PCP > 1 (pcp={pcp}) with hybrid attention\")\n         if unsupported:\n             raise ValueError(\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_015mkdgWmEgzTfxR5j3XaixV",
+     "name": "submit",
+     "args": {
+      "pr_number": 55027,
+      "confidence": "high",
+      "reason": "This PR rewrites the MooncakeStoreConnector validation that raised the exact \"MambaSpec with block_size=... != cache_config.block_size ... (mamba_cache_mode != 'align')\" error. It now checks mamba_cache_mode directly and skips non-prefix-cacheable groups, which should cover the odd block_size=8 group behind the hash_block_size assertion."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 251,
+    "cache_creation_input_tokens": 1679,
+    "cache_read_input_tokens": 6988
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_015mkdgWmEgzTfxR5j3XaixV",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.06398
+}

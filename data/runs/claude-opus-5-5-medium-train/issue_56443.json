@@ -1,0 +1,409 @@
+{
+ "task_id": "issue:56443",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 56387,
+  "confidence": "low",
+  "reason": "This is a DeepSeek V4.1 DSpark drafter fix merged 2026-09-15, shortly after the report. It changes the drafter's parallel config so it doesn't use uninitialized EPLB state in the MoE. Uninitialized state could produce garbage draft logits and crash at draft warmup. Its PR number is also right next to related issue #56389 (DSV4.1-Flash on H20)."
+ },
+ "failed": null,
+ "seconds": 27.04,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01EaPT71EgLDYCqXy7oTDTtW",
+     "name": "search_commits",
+     "args": {
+      "query": "dspark map_draft_to_target"
+     }
+    },
+    {
+     "id": "toolu_01TjNtGhKMgz68tHVHu9BA9s",
+     "name": "search_commits",
+     "args": {
+      "query": "dspark draft vocab mapping fix",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 141,
+    "cache_creation_input_tokens": 3877,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01EaPT71EgLDYCqXy7oTDTtW",
+     "name": "search_commits",
+     "content": "b3079e6e4  2026-09-17  [Perf][DSpark] Stack DeepSeek V4 context WKV projections (#54674)\n08b989da9  2026-10-27  [Perf][DSpark] Stack DeepSeek V41 context WKV projections (#63063)\ne5377e672  2026-08-27  [Bugfix][Model] Fix K3 DSpark config for 96-head drafts (#54005)\n3897f95cf  2026-10-20  [Docs] Use probabilistic DSpark sampling in Kimi-K3 GB300 recipes / [Docs] Kimi-K3 GB300 \u914d\u65b9\u4f7f\u7528\u6982\u7387\u5f0f DSpark \u91c7\u6837 (#62610)\n0136df94b  2026-09-15  [Bugfix][Spec Decode][MoE] Avoid uninitialized EPLB state in DeepSeek V4.1 DSpark drafter (#56387)\nc26819871  2026-09-08  [Bugfix][Spec Decode] Preserve target parallel config (DCP) for DSpark (#55472)\n91a893de6  2026-08-20  [Bugfix][Spec Decode] Scope DSpark backend inheritance to DeepSeek V4 (#52809)\nbf7a14d30  2026-09-02  [CI][ROCm] Add DSpark evals (#54852)\n83fe99399  2026-09-09  [Spec Decode] Add NVFP4 DSpark gathered top-k projection (#55713)\n1fbbfa165  2026-10-08  [Bugfix][Kimi-K3] Declare max_tp_shards on the DSpark MLA KV cache spec (#59733)"
+    },
+    {
+     "id": "toolu_01TjNtGhKMgz68tHVHu9BA9s",
+     "name": "search_commits",
+     "content": "c676e4930  2026-09-14  [Spec Decode] Fix Qwen3 DSpark d2t requirement for padded-vocab drafts (#55133)\nd421a2e8f  2026-09-22  [Perf] Remove CPU-GPU sync in heterogeneous vocabulary speculative decoding (#57396)\nad0f67a7e  2026-10-06  [Bugfix][Spec Decode] Keep heterogeneous-vocab draft models on Model Runner V1 (#59541)\n9446ea168  2026-09-15  [Bugfix][Spec Decode] Only create draft_id_to_target_id when draft vocab differs (#53458)\n073f883b5  2026-09-15  [Perf][DSpark] Collapse DeepSeek-V4.1 draft states before SP all-gather (#56903)\nbf45b38f0  2026-11-03  [Bugfix][Spec Decode] Muse Spark DSpark: initialize _context_kv_proj so the draft loads (#65125)\nc6f6e6a98  2026-10-27  [GLM5.3 Perf] Enable dspark fp8 kv cache for draft model, 5.38 GB GPU Memory saved per rank (#63841)\nc8dbb1cb2  2026-10-30  [Perf][Spec Decode] Split-vocabulary Triton argmax for the DSpark greedy draft (#57770)\n7cd7982df  2026-10-16  [Spec Decode] Don't reserve DFlash/DSpark draft slots in the scheduler token budget (#59468)\nb4acf7bb2  2026-11-04  [GLM 5.3 Perf] Enable fp8 kv cache for glm 5.3 flash draft model dspark, 960MB GPU memory saved each rank (#65553)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01ECUvQHoAY6WAzwcL562FGS",
+     "name": "show_commit",
+     "args": {
+      "ref": "56387"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 130,
+    "cache_creation_input_tokens": 1364,
+    "cache_read_input_tokens": 3877
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01ECUvQHoAY6WAzwcL562FGS",
+     "name": "show_commit",
+     "content": "commit 0136df94b\nmerged 2026-09-15T14:35:47Z\nauthor zack\nsubject [Bugfix][Spec Decode][MoE] Avoid uninitialized EPLB state in DeepSeek V4.1 DSpark drafter (#56387)\n\nSigned-off-by: zack <51604064+luoyuctl@users.noreply.github.com>\n\nfiles changed (2):\n  tests/v1/worker/test_dspark_utils.py\n  vllm/v1/worker/gpu/spec_decode/dspark/utils.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01J9u6LRBYVi2393TRodNaq5",
+     "name": "show_commit",
+     "args": {
+      "ref": "56387",
+      "diff_path": "vllm/v1/worker/gpu/spec_decode/dspark/utils.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 155,
+    "cache_creation_input_tokens": 315,
+    "cache_read_input_tokens": 5241
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01J9u6LRBYVi2393TRodNaq5",
+     "name": "show_commit",
+     "content": "commit 0136df94b\nmerged 2026-09-15T14:35:47Z\nauthor zack\nsubject [Bugfix][Spec Decode][MoE] Avoid uninitialized EPLB state in DeepSeek V4.1 DSpark drafter (#56387)\n\nSigned-off-by: zack <51604064+luoyuctl@users.noreply.github.com>\n\nfiles changed (2):\n  tests/v1/worker/test_dspark_utils.py\n  vllm/v1/worker/gpu/spec_decode/dspark/utils.py\n\ndiff of vllm/v1/worker/gpu/spec_decode/dspark/utils.py:\ndiff --git a/vllm/v1/worker/gpu/spec_decode/dspark/utils.py b/vllm/v1/worker/gpu/spec_decode/dspark/utils.py\nindex db1e17a9f..bf1a5761b 100644\n--- a/vllm/v1/worker/gpu/spec_decode/dspark/utils.py\n+++ b/vllm/v1/worker/gpu/spec_decode/dspark/utils.py\n@@ -3,7 +3,7 @@\n \n import torch.nn as nn\n \n-from vllm.config import ModelConfig, VllmConfig, replace\n+from vllm.config import ModelConfig, ParallelConfig, VllmConfig, replace\n from vllm.logger import init_logger\n from vllm.v1.attention.backends.registry import AttentionBackendEnum\n from vllm.v1.worker.gpu.spec_decode.utils import get_pp_safe_draft_load_config\n@@ -31,6 +31,29 @@ def _resolve_dspark_attention_backend(\n     return None\n \n \n+def _get_dspark_parallel_config(\n+    parallel_config: ParallelConfig,\n+    tensor_parallel_size: int,\n+) -> ParallelConfig:\n+    if parallel_config.enable_eplb:\n+        logger.warning_once(\n+            \"EPLB is disabled for the DSpark draft model. EPLB remains enabled \"\n+            \"for the target model.\"\n+        )\n+\n+    return replace(\n+        parallel_config,\n+        pipeline_parallel_size=1,\n+        tensor_parallel_size=tensor_parallel_size,\n+        enable_eplb=False,\n+        eplb_config=replace(\n+            parallel_config.eplb_config,\n+            num_redundant_experts=0,\n+        ),\n+        enable_elastic_ep=False,\n+    )\n+\n+\n def load_dspark_model(target_model: nn.Module, vllm_config: VllmConfig) -> nn.Module:\n     speculative_config = vllm_config.speculative_config\n     assert speculative_config is not None\n@@ -54,12 +77,9 @@ def load_dspark_model(target_model: nn.Module, vllm_config: VllmConfig) -> nn.Mo\n \n     draft_vllm_config = replace(\n         vllm_config,\n-        parallel_config=replace(\n+        parallel_config=_get_dspark_parallel_config(\n             vllm_config.parallel_config,\n-            pipeline_parallel_size=1,\n-            tensor_parallel_size=(\n-                speculative_config.draft_parallel_config.tensor_parallel_size\n-            ),\n+            speculative_config.draft_parallel_config.tensor_parallel_size,\n         ),\n         attention_config=replace(\n             vllm_config.attention_config,\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01NzsQ8AFGEtMzdMnCW6MwPP",
+     "name": "search_commits",
+     "args": {
+      "query": "DSpark SM90 Marlin mxfp4 draft",
+      "after": "2026-09-05"
+     }
+    },
+    {
+     "id": "toolu_013tRMRZTt5bQw9a4as9MYKs",
+     "name": "search_commits",
+     "args": {
+      "query": "engram token map draft"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 189,
+    "cache_creation_input_tokens": 1330,
+    "cache_read_input_tokens": 5556
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01NzsQ8AFGEtMzdMnCW6MwPP",
+     "name": "search_commits",
+     "content": "c676e4930  2026-09-14  [Spec Decode] Fix Qwen3 DSpark d2t requirement for padded-vocab drafts (#55133)\n073f883b5  2026-09-15  [Perf][DSpark] Collapse DeepSeek-V4.1 draft states before SP all-gather (#56903)\nd1f3d8b87  2026-10-06  [Quantization] Prefer Humming before Marlin backends on SM90 (#56997)\nbf45b38f0  2026-11-03  [Bugfix][Spec Decode] Muse Spark DSpark: initialize _context_kv_proj so the draft loads (#65125)\nc6f6e6a98  2026-10-27  [GLM5.3 Perf] Enable dspark fp8 kv cache for draft model, 5.38 GB GPU Memory saved per rank (#63841)\nc8dbb1cb2  2026-10-30  [Perf][Spec Decode] Split-vocabulary Triton argmax for the DSpark greedy draft (#57770)\nb4acf7bb2  2026-11-04  [GLM 5.3 Perf] Enable fp8 kv cache for glm 5.3 flash draft model dspark, 960MB GPU memory saved each rank (#65553)\n7cd7982df  2026-10-16  [Spec Decode] Don't reserve DFlash/DSpark draft slots in the scheduler token budget (#59468)\ne5fce7b56  2026-09-20  [Core][Kernel] Share persistent workspaces for Marlin and Humming (#57421)\na281ad32f  2026-10-12  [EPLB] Add EPLB support to dspark draft models (DeepSeekV4) (#57549)"
+    },
+    {
+     "id": "toolu_013tRMRZTt5bQw9a4as9MYKs",
+     "name": "search_commits",
+     "content": "bf13ecc2f  2026-09-18  [Perf][MRV2] Share token-to-request mappings across KV cache groups (#57102)\n4d2a68d64  2026-08-16  [Bugfix][Spec Decode][Structured Output] DSpark: fix the grammar bitmask mapping when the draft budget is zero (#52436)\n493d4b3c0  2026-09-17  [bugfix] Mark draft tokens to rebuilt their embeddings. (#57356)\n857ddac4e  2026-10-14  [Perf][MRV2] Skip empty draft-token resets on request admission (#61640)\n5acd95906  2026-09-09  [Bugfix] Exclude DP token padding from draft attention metadata (#55458)\n7b544ecb5  2026-08-14  [Spec Decode][Perf] Fuse the MTP trailing all-reduce; local-argmax draft tokens (#49793)\nad2688ab3  2026-10-17  [Bugfix] Validate draft-token capacity in forward benchmark (#61809)\n8a2364605  2026-09-26  [Core] Bound draft-token RPC waits by the execute-model timeout (#58779)\nfba33e39c  2026-09-21  [Docs] Add an Engram feature page explaining Engram usage in vLLM (#57910)\nd2d649e67  2026-09-13  [DS V4.1][Engram] Support async prefetch for offloaded engram lookups and engram DP sharding (#56512)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01BTcpQppCoc25fwxTTqFn6N",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/worker/gpu/spec_decode/dspark/speculator.py"
+     }
+    },
+    {
+     "id": "toolu_01PWxy7XwvKEjDB9jqw7WPns",
+     "name": "search_commits",
+     "args": {
+      "query": "map_draft_to_target padded vocab argmax out of range"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 234,
+    "cache_creation_input_tokens": 1333,
+    "cache_read_input_tokens": 6886
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01BTcpQppCoc25fwxTTqFn6N",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n339017c3e  2026-11-07  [Spec Decode][DSpark] Fuse the Markov bias and block combine into Gumbel sampling (#64476)\n09109f962  2026-11-06  [Spec Decode] DSpark: sliding-window MLA draft layers (#63795)\nc8dbb1cb2  2026-10-30  [Perf][Spec Decode] Split-vocabulary Triton argmax for the DSpark greedy draft (#57770)\n5423fb8b9  2026-10-30  [Spec Decode][DSpark] Batch-sharded sequential block (#63886)\n66875d312  2026-10-29  [Spec Decode] Batch-sharded draft logits refactor (#64356)\n26cbb47d4  2026-10-26  [Spec Decode][Sampling] Batch-sharded draft logits (#63554)\n6ab6bff1b  2026-10-22  [Model][ROCm] Add Muse Spark Open support on ROCm (#62622)\n1a74cc7bb  2026-10-20  [ROCm][Perf][DSv4.1] Mono decode on MI300X and MI325X (gfx942) (#60731)\n0f8b39815  2026-09-30  [watermarking] add context deduplication support to speculative decoding (#56807)\nafec265bc  2026-09-23  [MRV2] Miscellaneous code cleanup (#57980)\n3bb0a03f3  2026-09-14  [Model Runner V2] Acceptance estimation for adaptive verification (#52228)\n7ee8a6dd0  2026-09-12  [watermarking] Dual-key gumbel-max watermarking for speculative decoding support (#56122)\nfe755c889  2026-08-29  [Bugfix][Model Runner V2][Spec Decode] Decouple the draft's gumbel noise stream from the target's (#54282)\n7f7a32cfe  2026-08-12  [Spec Decode] DSpark confidence-scheduled verification (#47808)"
+    },
+    {
+     "id": "toolu_01PWxy7XwvKEjDB9jqw7WPns",
+     "name": "search_commits",
+     "content": "c676e4930  2026-09-14  [Spec Decode] Fix Qwen3 DSpark d2t requirement for padded-vocab drafts (#55133)\nebaa81247  2026-10-27  [Bugfix][HiSparse] Pad staged prefill KV to avoid a trtllm-gen out-of-bounds read (#61659)\nc8dbb1cb2  2026-10-30  [Perf][Spec Decode] Split-vocabulary Triton argmax for the DSpark greedy draft (#57770)\n4c12fce79  2026-10-23  [Perf] Watermarking: skip greedy-fallback argmax when no request is greedy (#62654)\n7b544ecb5  2026-08-14  [Spec Decode][Perf] Fuse the MTP trailing all-reduce; local-argmax draft tokens (#49793)\n560ef78bf  2026-09-03  [Perf][Model Runner V2] Compact sampling masks on GPU instead of unpacking the full-vocab bitmask on CPU (#54901)\n82a48b7c1  2026-11-03  [Bugfix] Validate global model seed range (#65127)\n9646f5306  2026-09-22  [Bugfix][ROCm] Use the platform FP8 range in the concat MLA q test (#58153)\n4ebf61ebd  2026-09-09  [Cohere] Bound remaining request priorities to the MessagePack int64 range (#56146)\nad42b456f  2026-10-26  [CI][ROCm] Take MoRIIO P/D test port blocks from below the ephemeral range (#63453)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01PemoE9B9dFkVmNyKRZEeMA",
+     "name": "find_files",
+     "args": {
+      "pattern": "*deepseek_v41*dspark*"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 83,
+    "cache_creation_input_tokens": 1560,
+    "cache_read_input_tokens": 8219
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01PemoE9B9dFkVmNyKRZEeMA",
+     "name": "find_files",
+     "content": "vllm/models/deepseek_v41/amd/dspark.py\nvllm/models/deepseek_v41/nvidia/dspark.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01YQnm715ygJFvY11vvtuE9J",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/models/deepseek_v41/nvidia/dspark.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 70,
+    "cache_creation_input_tokens": 135,
+    "cache_read_input_tokens": 9779
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01YQnm715ygJFvY11vvtuE9J",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\na34565bc7  2026-11-07  [Model Loader] Remove per-load completeness checks (#49459)\n3d18166d4  2026-11-02  [Perf][DSpark][DSv4.1] Fuse the Markov sampling loop on NVIDIA by inverse CDF (#64442)\n14a5bb4ad  2026-10-30  [Model Loader] Run the model-level post-load hook once at the end of every load and reload (#64357)\n5423fb8b9  2026-10-30  [Spec Decode][DSpark] Batch-sharded sequential block (#63886)\n08b989da9  2026-10-27  [Perf][DSpark] Stack DeepSeek V41 context WKV projections (#63063)\n19aba3e4d  2026-10-14  [Bugfix][RL] Load attention sinks through weight_loader for layerwise reload (#57797)\nc5bda658d  2026-10-13  [Model][MoE] Load MegaMoE experts directly into the DeepGEMM layout (#60096)\n9a1f6fd4c  2026-10-06  [Model][DeepSeek-V4.1] Permute mega-attention wq_b / wo_a while loading (#60064)\n111f71a6d  2026-10-02  [feat] FlashInfer CuteDSL MegaMoE integration  (#54049)\nf92b78f6e  2026-09-22  [Kernel][DSV4.1] Fuse MXFP8 wo_b GEMM with sequence-parallel reduce-scatter (#57428)\n41f9104fa  2026-09-17  [DSv4.1] Integrate Mega-Gate from DeepGEMM (#56266)\nd6a1677d5  2026-09-16  [Model][DSv4.1] FlashMLA mega attention and the NVFP4 compressed KV cache (#56935)\n6ecd97f1b  2026-09-15  [Perf][DSpark] Add KV-only context insertion across V4.1 cache formats (#56441)\n073f883b5  2026-09-15  [Perf][DSpark] Collapse DeepSeek-V4.1 draft states before SP all-gather (#56903)\n... 3 older commits not shown"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01VMZtZeoC4RHXh8hEc9rrd7",
+     "name": "search_commits",
+     "args": {
+      "query": "Marlin MXFP4 MoE expert parallel bugfix DeepSeek V4.1",
+      "after": "2026-09-05"
+     }
+    },
+    {
+     "id": "toolu_012Ni8pKqcra5v9UrjdUcYsN",
+     "name": "search_commits",
+     "args": {
+      "query": "DSpark device-side assert draft warmup",
+      "after": "2026-09-05"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 304,
+    "cache_creation_input_tokens": 865,
+    "cache_read_input_tokens": 9914
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01VMZtZeoC4RHXh8hEc9rrd7",
+     "name": "search_commits",
+     "content": "de69e821b  2026-09-06  [ROCm][Perf][DeepSeek V4] Fuse native FP8 shared expert with MXFP4 routed experts (#53161)\n3e267bae7  2026-09-16  [ROCm] triton+triton_kernels 3.8 mxfp4 MoE support (gpt-oss + DeepSeek-V4) (#55934)\n105605b8e  2026-10-15  [ROCm] Support DeepSeek-V4 hash routing in AITER Triton W4A16 MoE (#60282)\nffa18e55a  2026-10-19  [ROCm][DSv4] Require explicit MXFP4 opt-in for MegaMoE shared-expert fusion (#61345)\n8faac3dd2  2026-10-08  [Bugfix] [Spec Decode]   DeepSeek V4/V4.1 NVFP4: keep ignored MTP/DSpark experts on MXFP4 (#59655)\n15166efab  2026-11-09  [DeepSeek-V4] Support sequence parallelism with pipeline parallelism for MegaMoE (#65766)\n111f71a6d  2026-10-02  [feat] FlashInfer CuteDSL MegaMoE integration  (#54049)\n017dced6a  2026-09-18  [DeepSeek V4] Fix fused MoE expert distribution (#57465)\n77e8b02c8  2026-09-30  [ROCm][Perf] Add opt-in a4w4 (FP4 activation) MoE for DeepSeek V4.1 on AITER (#58819)\n9f03b510c  2026-09-13  [DSv4 Bug] fix dsv4 start up error `NotImplementedError: DeepSeek V4 MegaMoE currently requires expert parallel` (#55914)"
+    },
+    {
+     "id": "toolu_012Ni8pKqcra5v9UrjdUcYsN",
+     "name": "search_commits",
+     "content": "c676e4930  2026-09-14  [Spec Decode] Fix Qwen3 DSpark d2t requirement for padded-vocab drafts (#55133)\n84593955f  2026-10-02  [Perf][MoE] Support fp8 combine in FlashInfer one-sided MoE all2all (#57995)\n073f883b5  2026-09-15  [Perf][DSpark] Collapse DeepSeek-V4.1 draft states before SP all-gather (#56903)\nbf45b38f0  2026-11-03  [Bugfix][Spec Decode] Muse Spark DSpark: initialize _context_kv_proj so the draft loads (#65125)\n58c903ac9  2026-10-22  [Refactor] Migrate FlashInfer NVLink one-sided to MoEEpCommunication (#61655)\nc9fce07da  2026-11-06  [MRV2][Spec Decode] Fix mixed draft-model warmup token budget (#65270)\n0a30bc3f9  2026-09-30  [Model] Extend device-side mm normalization to GLM4V/GLM5Next (#55389)\nc6f6e6a98  2026-10-27  [GLM5.3 Perf] Enable dspark fp8 kv cache for draft model, 5.38 GB GPU Memory saved per rank (#63841)\nc8dbb1cb2  2026-10-30  [Perf][Spec Decode] Split-vocabulary Triton argmax for the DSpark greedy draft (#57770)\n7cd7982df  2026-10-16  [Spec Decode] Don't reserve DFlash/DSpark draft slots in the scheduler token budget (#59468)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01JsGLnjsxqgGBt12LjSbaYH",
+     "name": "show_commit",
+     "args": {
+      "ref": "55133"
+     }
+    },
+    {
+     "id": "toolu_01SvrHUoHDB9hJjzfzLXDx23",
+     "name": "show_commit",
+     "args": {
+      "ref": "57465"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 178,
+    "cache_creation_input_tokens": 1537,
+    "cache_read_input_tokens": 10779
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01JsGLnjsxqgGBt12LjSbaYH",
+     "name": "show_commit",
+     "content": "commit c676e4930\nmerged 2026-09-14T10:07:07-04:00\nauthor Orestis Zambounis\nsubject [Spec Decode] Fix Qwen3 DSpark d2t requirement for padded-vocab drafts (#55133)\n\nSigned-off-by: Orestis Zambounis <23146389+orestis-z@users.noreply.github.com>\nSigned-off-by: Orestis Zambounis <orestis.zambounis@gmail.com>\nCo-authored-by: Benjamin Chislett <chislett.ben@gmail.com>\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>\nCo-authored-by: Claude Opus 5 <noreply@anthropic.com>\n\nfiles changed (2):\n  tests/model_executor/test_qwen3_omni.py\n  vllm/model_executor/models/qwen3_dspark.py"
+    },
+    {
+     "id": "toolu_01SvrHUoHDB9hJjzfzLXDx23",
+     "name": "show_commit",
+     "content": "commit 017dced6a\nmerged 2026-09-18T15:17:07Z\nauthor Itay Alroy\nsubject [DeepSeek V4] Fix fused MoE expert distribution (#57465)\n\nSigned-off-by: Itay Alroy <ialroy@nvidia.com>\nCo-authored-by: Tyler Michael Smith <tlrmchlsmth@gmail.com>\n\nfiles changed (1):\n  vllm/models/deepseek_v4/nvidia/model.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01BaENwKyhWo4y39HjccxPsm",
+     "name": "search_commits",
+     "args": {
+      "query": "marlin moe expert_map EP fix",
+      "after": "2026-09-05"
+     }
+    },
+    {
+     "id": "toolu_017KLQxoPG3KTCV8zqhG1oh2",
+     "name": "search_commits",
+     "args": {
+      "query": "DSpark draft logits vocab TP gather map_draft_to_target",
+      "after": "2026-09-05",
+      "path": "deepseek_v41"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 252,
+    "cache_creation_input_tokens": 706,
+    "cache_read_input_tokens": 12316
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01BaENwKyhWo4y39HjccxPsm",
+     "name": "search_commits",
+     "content": "e4db46c79  2026-10-23  [Bugfix][MoE] Remap invalid topk_ids in moe_permute without expert_map (#59717)\nb3ee560ae  2026-10-12  [Bugfix][MoE] Apply expert_map remapping for CUTLASS FP4 MOE expert parallel (#59042)\nff9b7d3ae  2026-11-04  [Kernel] Marlin: remove 8-bit (INT8/FP8) activation support, rely on Humming (#65542)\n0cc046087  2026-10-09  [XPU]Fix the accuracy issue when meet topk_ids=-1 on DP+EP scenarios (#57787)\ne5fce7b56  2026-09-20  [Core][Kernel] Share persistent workspaces for Marlin and Humming (#57421)\n14d593115  2026-10-26  [Bugfix][LoRA] Fix double pinning of 3D MoE LoRA and EP dummy LoRA sizing (#61636)\n2c9d68f80  2026-09-08  [Quant][Kernel] Remove GPTQ Group/Dynamic Activation Ordering (#54809)\n183625d4f  2026-10-13  [Bugfix] Fall back to auto for unquantized MoE layers when --moe-backend is marlin (#60219)\n05caae03c  2026-11-09  [CI] Fix B200 nightly gsm8k evals: ReplaySSM and DeepEP LL (#66207)\n1c787a25c  2026-10-28  [Bugfix][LoRA] Reject non-linear expert placement with EP (#62797)"
+    },
+    {
+     "id": "toolu_017KLQxoPG3KTCV8zqhG1oh2",
+     "name": "search_commits",
+     "content": "073f883b5  2026-09-15  [Perf][DSpark] Collapse DeepSeek-V4.1 draft states before SP all-gather (#56903)\n586d2f732  2026-11-04  [ROCm][DSv4.1] Shard the Engram gate so TP ranks gather only the value slice (#63367)\n66875d312  2026-10-29  [Spec Decode] Batch-sharded draft logits refactor (#64356)\ne719b41e2  2026-10-19  [ROCm][Perf][DSv4.1] Mono decode for the DSpark draft layers (#62131)\n6abdff593  2026-10-28  [Perf][DSv4.1] Tile the NVFP4 compressed-KV dequant-gather (#63018)\n6d1909a1f  2026-10-22  [Bugfix][ROCm][DSv4.1] Gather Engram hashes across DP replicas in the AMD model (#63007)\n08b989da9  2026-10-27  [Perf][DSpark] Stack DeepSeek V41 context WKV projections (#63063)\n97bd8c74e  2026-10-05  [ROCm][DSv4.1][Perf] One-pass dequantize and a gather-sized grid for the compressed K cache (#56720)\n98fc6da9d  2026-10-29  [Perf][DSv4.1] Gather the compressed KV once per KV-source group in prefill (#59131)\n50d812b66  2026-09-18  [Perf][DSV4.1] Optimize MegaMoE staging and NVFP4 cache gathers (#57604)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Lf1QEwiyYT71nu9PXEJGUy",
+     "name": "search_commits",
+     "args": {
+      "query": "Hopper DSpark DeepSeek V4.1 fix",
+      "after": "2026-09-08"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 248,
+    "cache_creation_input_tokens": 1389,
+    "cache_read_input_tokens": 13022
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Lf1QEwiyYT71nu9PXEJGUy",
+     "name": "search_commits",
+     "content": "b3079e6e4  2026-09-17  [Perf][DSpark] Stack DeepSeek V4 context WKV projections (#54674)\nfcb787055  2026-10-26  [Perf][DeepSeek V4] Declare MXFP8 MoE activations and run them as block FP8 on Hopper (#61875)\ne34685dfc  2026-09-21  [ROCm][DSv4] Enable DSpark adaptive verification (#52362)\n073f883b5  2026-09-15  [Perf][DSpark] Collapse DeepSeek-V4.1 draft states before SP all-gather (#56903)\n19aba3e4d  2026-10-14  [Bugfix][RL] Load attention sinks through weight_loader for layerwise reload (#57797)\n0136df94b  2026-09-15  [Bugfix][Spec Decode][MoE] Avoid uninitialized EPLB state in DeepSeek V4.1 DSpark drafter (#56387)\n8faac3dd2  2026-10-08  [Bugfix] [Spec Decode]   DeepSeek V4/V4.1 NVFP4: keep ignored MTP/DSpark experts on MXFP4 (#59655)\n947dd62c0  2026-10-07  [CI] Fix failing test_deepseek_v4_rocm_dspark* tests (#60462)\na281ad32f  2026-10-12  [EPLB] Add EPLB support to dspark draft models (DeepSeekV4) (#57549)\n41f9104fa  2026-09-17  [DSv4.1] Integrate Mega-Gate from DeepGEMM (#56266)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01RQnguEs6B6tzyLnByKAbAR",
+     "name": "submit",
+     "args": {
+      "pr_number": 56387,
+      "confidence": "low",
+      "reason": "This is a DeepSeek V4.1 DSpark drafter fix merged 2026-09-15, shortly after the report. It changes the drafter's parallel config so it doesn't use uninitialized EPLB state in the MoE. Uninitialized state could produce garbage draft logits and crash at draft warmup. Its PR number is also right next to related issue #56389 (DSV4.1-Flash on H20)."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 316,
+    "cache_creation_input_tokens": 829,
+    "cache_read_input_tokens": 14411
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01RQnguEs6B6tzyLnByKAbAR",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.14231
+}

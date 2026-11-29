@@ -1,0 +1,110 @@
+{
+ "task_id": "issue:61078",
+ "backend": "claude-haiku-5-5@medium",
+ "answer": {
+  "pr_number": 61081,
+  "confidence": "high",
+  "reason": "Commit 2534a96fc \"[Docs] List additional unauthenticated endpoints (#61081)\" merged 2026-10-12, shortly after the report, and changes only docs/usage/security.md, the file whose API Key Limitations list the report says is missing these endpoints."
+ },
+ "failed": null,
+ "seconds": 4.17,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_016UruzQ72Pj3FzwdxsTeKjF",
+     "name": "search_commits",
+     "args": {
+      "query": "security.md API key limitations endpoints unauthenticated",
+      "after": "2026-09-10",
+      "limit": 10
+     }
+    },
+    {
+     "id": "toolu_01GvXm7bCe7hSCZJXmtXqnBp",
+     "name": "search_commits",
+     "args": {
+      "query": "api-key authentication guarded prefix metrics kv_event_sources fault_tolerance",
+      "after": "2026-09-10",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 277,
+    "cache_creation_input_tokens": 2547,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_016UruzQ72Pj3FzwdxsTeKjF",
+     "name": "search_commits",
+     "content": "2534a96fc  2026-10-12  [Docs] List additional unauthenticated endpoints (#61081)\n9a35c081e  2026-09-11  [Docs] Correct API key authentication scope (/inference does NOT bypass the API key) (#56269)\ncaf56ce9d  2026-09-15  [CI] Pass the scale-out endpoint flag in EC E2E (#56819)\n1789f0958  2026-10-11  [Frontend] Explain disabled scale-out endpoints with opt-in hints (#61042)\nd33872dfe  2026-10-08  [Feat] Structured decisions endpoint (`/v1/systemone`) (#59299)\naf7f9488c  2026-09-28  [Benchmark] Add Responses API backend to vllm bench serve (#54628)\na5db4c9ff  2026-11-03  [KV Offload] Adapt to the new KVCR key adapter API (#65455)\nd4e92ccc3  2026-10-12  [Bugfix][Frontend] Honor endpoint plugin route overrides (#58839)\ndd5e75449  2026-10-24  [Profiling] Add support for profile_prefix payload in HTTP /start_profile endpoint (#51974)\nc91ab83dc  2026-10-28  [Model] Remove Keye-VL and Keye-VL-1.5 (#64287)"
+    },
+    {
+     "id": "toolu_01GvXm7bCe7hSCZJXmtXqnBp",
+     "name": "search_commits",
+     "content": "9a35c081e  2026-09-11  [Docs] Correct API key authentication scope (/inference does NOT bypass the API key) (#56269)\nbdd31c31d  2026-10-04  [CI] Stop requiring both API servers to record weight sync metrics (#59521)\n6a344d8c8  2026-09-17  [Bugfix][Metrics] Do not log a 0.0% prefix cache hit rate before any query (#54990)\nfbf2c5e8b  2026-09-16  [Frontend] Add per-request metrics to Responses API (#55084)\na5db4c9ff  2026-11-03  [KV Offload] Adapt to the new KVCR key adapter API (#65455)\n8bc31bd21  2026-09-30  [CI] Deflake the multi-API-server metrics test and Mooncake PD ports (#59507)\ne5f3d08d7  2026-09-29  [Frontend][RL] Align sleep-mode API responses and operation metrics (#52864)\n4187ade7b  2026-10-07  [Frontend] Consolidate rl entrypoints. (#57849)\n765872e7e  2026-09-29  [Core][BugFix] Tag prefix-cache extra keys by source (#51899)\n055f150df  2026-09-25  [Perf][Rust Frontend] Make histogram observations lock-free (#58574)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01CBhhZLz61wGedgL4XBXqsW",
+     "name": "show_commit",
+     "args": {
+      "ref": "2534a96fc"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 106,
+    "cache_creation_input_tokens": 1252,
+    "cache_read_input_tokens": 2547
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01CBhhZLz61wGedgL4XBXqsW",
+     "name": "show_commit",
+     "content": "commit 2534a96fc\nmerged 2026-10-12T11:47:52+02:00\nauthor Jimmy Wang\nsubject [Docs] List additional unauthenticated endpoints (#61081)\n\nSigned-off-by: Jimmy Wang <53066820+JimmyWang0417@users.noreply.github.com>\nCo-authored-by: Juan P\u00e9rez de Algaba <124347725+jperezdealgaba@users.noreply.github.com>\n\nfiles changed (1):\n  docs/usage/security.md"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01KxsfboZtLhdQgZHpNKswX6",
+     "name": "submit",
+     "args": {
+      "pr_number": 61081,
+      "confidence": "high",
+      "reason": "Commit 2534a96fc \"[Docs] List additional unauthenticated endpoints (#61081)\" merged 2026-10-12, shortly after the report, and changes only docs/usage/security.md, the file whose API Key Limitations list the report says is missing these endpoints."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 184,
+    "cache_creation_input_tokens": 280,
+    "cache_read_input_tokens": 3799
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01KxsfboZtLhdQgZHpNKswX6",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00086
+}

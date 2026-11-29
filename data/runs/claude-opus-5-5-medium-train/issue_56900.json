@@ -1,0 +1,375 @@
+{
+ "task_id": "issue:56900",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 60318,
+  "confidence": "low",
+  "reason": "Only VLLM_COMPILE produces the bad output (CUDA graphs and cache make no difference), which points to a graph-pass bug. #60318 stops the clone-elimination pass from removing clones whose result would share memory with a graph input or output that is later changed in place, which can silently corrupt values in compiled models. I found no commit specific to Qwen2MoE, so this match is circumstantial."
+ },
+ "failed": null,
+ "seconds": 32.69,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01WcritMunb63iwVsb5b6cmX",
+     "name": "search_commits",
+     "args": {
+      "query": "qwen2_moe torch.compile incorrect output",
+      "after": "2026-08-15"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 122,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4610
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01WcritMunb63iwVsb5b6cmX",
+     "name": "search_commits",
+     "content": "d5ee30931  2026-09-30  [UX] Tag torch.compile log lines with the component being compiled (#48133)\ncb4f016c5  2026-09-29  [Bugfix] Fix standalone torch.compile cache loading after relocation (#52142)\na7a5d0919  2026-11-06  [torch.compile] Replace config `compute_hash` with `compile_factors` (#65652)\nb39f760cc  2026-09-28  [torch.compile] Canonicalize functionalized split slices for fusion pa\u2026 (#57299)\n0ff370b51  2026-08-17  docs: fix incorrect --custom-skip-chat-template flag reference (#52588)\n0ca531ba6  2026-10-20  [Perf][Model] Support torch.compile for the PaddleOCR-VL vision encoder (#61838)\n0d3ede3e3  2026-09-03  [Bugfix][Model] Enable torch.compile for StableLM (#54969)\n613ab20f7  2026-09-08  [Model] Enable torch.compile for Sarvam MLA (#55817)\nda55494a1  2026-09-03  docs: note that enforce_eager also disables torch.compile (#55271)\n314ab8cff  2026-10-12  [Bugfix][Structured Output] Drain compilation tasks before releasing the backend (#61047)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01474SWV5nqCKzZPsNsDkPK5",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/models/qwen2_moe.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 66,
+    "cache_creation_input_tokens": 581,
+    "cache_read_input_tokens": 4610
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01474SWV5nqCKzZPsNsDkPK5",
+     "name": "file_history",
+     "content": "18450e5ef  2026-10-29  [Fusion] Fuse Qwen MoE shared MLP activation quantization (#61107)\n5113cf9d1  2026-09-26  [Mypy] Fix mypy typing for Qwen and Qianfan models (#58046)\nde6674b00  2026-09-23  [MoE] Use GateLinear for all MoE models (#58234)\ne126687a9  2026-08-31  [Model] Support Qwen3.8-Flash-Next (#53896)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01FinCaiRzd5zfpNJNhH2drf",
+     "name": "search_commits",
+     "args": {
+      "query": "fix compile pass shared expert gate MoE wrong output",
+      "after": "2026-09-01"
+     }
+    },
+    {
+     "id": "toolu_01AESWCe2CD19M1LEmuq1qpL",
+     "name": "show_commit",
+     "args": {
+      "ref": "b39f760cc"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 226,
+    "cache_creation_input_tokens": 240,
+    "cache_read_input_tokens": 5191
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01FinCaiRzd5zfpNJNhH2drf",
+     "name": "search_commits",
+     "content": "27aadb309  2026-10-20  [ROCm][Bugfix] Fix wrong output of the QK-norm + RoPE + KV-cache fusion on ROCM_ATTN (#62403)\n17322375a  2026-09-21  [ROCm][Perf] Route the fused shared-expert gate GEMM through the platform dispatcher (#54185)\n34b495a4d  2026-11-10  [Bugfix][MoE] Only divide shared expert output in FP16 for models that compensate (#65842)\n364bc81a9  2026-10-10  [Bugfix][LoRA] Fix GPT-OSS gate/up interleaving with mixed MoE LoRA formats (#60812)\n26879f326  2026-09-23  [ROCm][Compile] Fuse AITER static FP8 attention output (#58099)\n68363d64e  2026-09-22  [ROCm][Perf] Avoid extra reshape kernel in Qwen GDN output norm (#47842)\n6a0b146c1  2026-10-19  [ROCm][Compile] Fuse AITER static FP8 quant into MLA attention output (#62371)\n4f49b55c1  2026-10-15  [MoE] Shape-based padding for FlashInfer TRT-LLM MXFP8 experts (gated and non-gated) (#61293)\n9163190dd  2026-09-10  [ROCm][Bugfix][Perf] Tune multi-stream shared experts use; wvSplitKrc fixes (#56098)\n9e137d8d2  2026-09-08  [Kernel] Enable optimized FlashInfer add-RMSNorm NVFP4 fusion (#51925)"
+    },
+    {
+     "id": "toolu_01AESWCe2CD19M1LEmuq1qpL",
+     "name": "show_commit",
+     "content": "commit b39f760cc\nmerged 2026-09-28T20:21:59-04:00\nauthor Laith Sakka\nsubject [torch.compile] Canonicalize functionalized split slices for fusion pa\u2026 (#57299)\n\nSigned-off-by: Laith Sakka <lsakka@meta.com>\n\nfiles changed (2):\n  tests/compile/passes/test_split_coalescing.py\n  vllm/compilation/passes/utility/split_coalescing.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01DECuHR77epYkMjFVbAFYGq",
+     "name": "search_commits",
+     "args": {
+      "query": "[Bugfix] Qwen2MoE gibberish compile",
+      "after": "2026-09-01"
+     }
+    },
+    {
+     "id": "toolu_012kXfT7a6R7X2LTZJzxBQD9",
+     "name": "search_commits",
+     "args": {
+      "query": "fused_moe custom op fake impl inplace compile correctness",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 216,
+    "cache_creation_input_tokens": 997,
+    "cache_read_input_tokens": 5431
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01DECuHR77epYkMjFVbAFYGq",
+     "name": "search_commits",
+     "content": "cb4f016c5  2026-09-29  [Bugfix] Fix standalone torch.compile cache loading after relocation (#52142)\nc068db0e1  2026-10-13  [Bugfix][Compile] Replace Transformers AOT caching with graph caching (#58918)\n2fab35893  2026-10-30  [Bugfix] Fix depyf incompatibility with Inductor's set_sys_modules (#60873)\nd1ad431de  2026-10-29  [Bugfix][Compile] Fix KV-cache corruption under whole-graph compile (revert #42129) (#64279)\n0d3ede3e3  2026-09-03  [Bugfix][Model] Enable torch.compile for StableLM (#54969)\nb9767299d  2026-10-07  [Bugfix] Respect Inductor deterministic mode in combo-kernel defaults (#59074)\n4d9a8d6a4  2026-10-15  [Bugfix] Make Humming DeviceInfo lookups traceable under torch.compile (#61858)\n8121025f7  2026-10-22  [Bugfix] Include multimodal limits in the model compile-cache hash (#54642)\nd29702fd7  2026-10-21  [Bugfix] Don't Eliminate Clones for graph I/O Aliases (#60318)\n9731f30a0  2026-10-16  [Bugfix] Keep VLLM_RAY_BUNDLE_INDICES out of the compile cache key (#61211)"
+    },
+    {
+     "id": "toolu_012kXfT7a6R7X2LTZJzxBQD9",
+     "name": "search_commits",
+     "content": "01e15bc94  2026-09-22  [Bugfix] Backport Inductor custom-op pattern matching fix (#58189)\n9da5f2d31  2026-10-20  [ROCm] Enable the rms_norm_gated custom op by default (Qwen3.8-27B) (#60250)\n21a117ad8  2026-09-08  [CI][IR] Speed up vLLM IR test group (#55965)\nff305934f  2026-10-13  [Tests][Mamba] Wait for accepted counts in fake MTP proposer (#61342)\n52a8cc531  2026-10-14  [ROCm][CI] Add dtype to the KDA metadata test's fake model config (#61650)\n25ba0af77  2026-10-26  [CI][Frontend] Let the SSL refresher test's fake server accept peer_loads (#63840)\n54d9b1cb4  2026-10-15  [GLM5.3 Perf] Inplace update draft decode metadata, 1.7% E2E Throughput Improvement (#61873)\n5e56e9af2  2026-10-04  [Feature] Release the CUDA graph pool on sleep (#59160)\n442bd00d9  2026-09-25  [Perf][Distributed] Add low-SM multimem reduce-scatter for SM100/SM103 (#55072)\n331382598  2026-10-06  [Bugfix][DiffusionGemma] Read the causal mask as int32 and compile the sample step (#59992)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017KCWAeET8H5H9wJ1GdtwGB",
+     "name": "show_commit",
+     "args": {
+      "ref": "01e15bc94"
+     }
+    },
+    {
+     "id": "toolu_01MNpt7WBAaCbTHFFXwFbUUk",
+     "name": "show_commit",
+     "args": {
+      "ref": "d29702fd7"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 183,
+    "cache_creation_input_tokens": 1267,
+    "cache_read_input_tokens": 6428
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017KCWAeET8H5H9wJ1GdtwGB",
+     "name": "show_commit",
+     "content": "commit 01e15bc94\nmerged 2026-09-22T14:26:49-07:00\nauthor Misha Goin\nsubject [Bugfix] Backport Inductor custom-op pattern matching fix (#58189)\n\nSigned-off-by: mgoin <mgoin64@gmail.com>\n\nfiles changed (2):\n  tests/compile/test_config.py\n  vllm/env_override.py"
+    },
+    {
+     "id": "toolu_01MNpt7WBAaCbTHFFXwFbUUk",
+     "name": "show_commit",
+     "content": "commit d29702fd7\nmerged 2026-10-21T22:15:10Z\nauthor Alex Brooks\nsubject [Bugfix] Don't Eliminate Clones for graph I/O Aliases (#60318)\n\n\n\nfiles changed (3):\n  tests/compile/fullgraph/test_clone_elimination.py\n  tests/compile/passes/ir/test_clone_cleanup.py\n  vllm/compilation/passes/ir/clone_elimination.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01HUuH36UYheurbBKap9FtDw",
+     "name": "show_commit",
+     "args": {
+      "ref": "01e15bc94",
+      "diff_path": "vllm/env_override.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 109,
+    "cache_creation_input_tokens": 519,
+    "cache_read_input_tokens": 7695
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01HUuH36UYheurbBKap9FtDw",
+     "name": "show_commit",
+     "content": "commit 01e15bc94\nmerged 2026-09-22T14:26:49-07:00\nauthor Misha Goin\nsubject [Bugfix] Backport Inductor custom-op pattern matching fix (#58189)\n\nSigned-off-by: mgoin <mgoin64@gmail.com>\n\nfiles changed (2):\n  tests/compile/test_config.py\n  vllm/env_override.py\n\ndiff of vllm/env_override.py:\ndiff --git a/vllm/env_override.py b/vllm/env_override.py\nindex 87501eb46..bfcdfa7af 100644\n--- a/vllm/env_override.py\n+++ b/vllm/env_override.py\n@@ -916,6 +916,58 @@ def _patch_inductor_fallback_allow_list() -> None:\n \n _patch_inductor_fallback_allow_list()\n \n+\n+def _apply_inductor_pattern_matcher_patch() -> None:\n+    \"\"\"Allow custom ops and functionalization wrappers with unsupported dtypes.\"\"\"\n+    from torch._inductor import pattern_matcher\n+    from torch._inductor.lowering import fallback_node_due_to_unsupported_type\n+\n+    def fallback_for_builtin(node, allow_cpu_inputs=True):\n+        return (\n+            isinstance(node.target, torch._ops.OpOverload)\n+            and torch._library.utils.is_builtin(node.target)\n+            and fallback_node_due_to_unsupported_type(node, allow_cpu_inputs)\n+        )\n+\n+    pattern_matcher.fallback_node_due_to_unsupported_type = fallback_for_builtin\n+\n+\n+def _patch_inductor_pattern_matcher() -> None:\n+    \"\"\"Apply the backport when Inductor imports its pattern matcher.\"\"\"\n+    import sys\n+\n+    target_name = \"torch._inductor.pattern_matcher\"\n+    if target_name in sys.modules:\n+        _apply_inductor_pattern_matcher_patch()\n+        return\n+\n+    import importlib.abc\n+\n+    class _PatternMatcherPatchFinder(importlib.abc.MetaPathFinder):\n+        def find_spec(self, fullname, path, target=None):\n+            if fullname != target_name:\n+                return None\n+            sys.meta_path.remove(self)\n+            spec = importlib.util.find_spec(fullname)\n+            if spec is None or spec.loader is None:\n+                return None\n+            original_exec = spec.loader.exec_module\n+\n+            def _exec_then_patch(module):\n+                original_exec(module)\n+                _apply_inductor_pattern_matcher_patch()\n+\n+            spec.loader.exec_module = _exec_then_patch  # type: ignore[method-assign]\n+            return spec\n+\n+    sys.meta_path.insert(0, _PatternMatcherPatchFinder())\n+\n+\n+# Remove once the minimum supported torch includes\n+# https://github.com/pytorch/pytorch/pull/196013.\n+if not is_torch_equal_or_newer(\"2.16.0.dev\"):\n+    _patch_inductor_pattern_matcher()\n+\n # ============================================================\n # Triton Autotuner determinism\n # ============================================================\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_016DmRxgM8mrpBkM1jwizrSp",
+     "name": "show_commit",
+     "args": {
+      "ref": "d29702fd7",
+      "diff_path": "vllm/compilation/passes/ir/clone_elimination.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 159,
+    "cache_creation_input_tokens": 1198,
+    "cache_read_input_tokens": 8214
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_016DmRxgM8mrpBkM1jwizrSp",
+     "name": "show_commit",
+     "content": "commit d29702fd7\nmerged 2026-10-21T22:15:10Z\nauthor Alex Brooks\nsubject [Bugfix] Don't Eliminate Clones for graph I/O Aliases (#60318)\n\n\n\nfiles changed (3):\n  tests/compile/fullgraph/test_clone_elimination.py\n  tests/compile/passes/ir/test_clone_cleanup.py\n  vllm/compilation/passes/ir/clone_elimination.py\n\ndiff of vllm/compilation/passes/ir/clone_elimination.py:\ndiff --git a/vllm/compilation/passes/ir/clone_elimination.py b/vllm/compilation/passes/ir/clone_elimination.py\nindex d35ebec97..9bb904a05 100644\n--- a/vllm/compilation/passes/ir/clone_elimination.py\n+++ b/vllm/compilation/passes/ir/clone_elimination.py\n@@ -4,6 +4,7 @@ import torch\n from torch import fx\n from torch._higher_order_ops.auto_functionalize import auto_functionalized\n from torch._higher_order_ops.triton_kernel_wrap import TritonKernelWrapperFunctional\n+from torch._inductor.fx_utils import get_node_storage\n from torch._ops import HigherOrderOperator, OpOverload\n \n from vllm.config import VllmConfig\n@@ -69,12 +70,27 @@ def user_writes_to_node(user: fx.Node, node: fx.Node) -> bool:\n     return False\n \n \n+def would_alias_graph_io(clone: fx.Node, original: fx.Node) -> bool:\n+    \"\"\"Whether replacing clone with original makes a graph output share storage\n+    with a graph input or another output, which callers may mutate in place.\n+    Unknown storage is treated as aliasing.\"\"\"\n+    clone_storage = get_node_storage(clone)\n+    original_storage = get_node_storage(original)\n+    if clone_storage is None or original_storage is None:\n+        return True\n+\n+    graph = clone.graph\n+    outputs = {get_node_storage(n) for n in graph.output_node().all_input_nodes}\n+    inputs = {get_node_storage(n) for n in graph.find_nodes(op=\"placeholder\")}\n+    return clone_storage in outputs and original_storage in inputs | outputs\n+\n+\n class UnsafeCloneEliminationPass(VllmInductorPass):\n     \"\"\"This pass removes clone nodes that are no longer needed after vLLM IR lowering.\n     It uses donated_input_ids to eliminate clones of donated graph inputs, preserving\n     contents of non-donated graph inputs.\n \n-    It is \"unsafe\" because it does not (yet) take aliasing into account. Solving\n+    It is \"unsafe\" because it only handles aliasing of graph outputs. Solving\n     aliasing is an open problem, so this pass intends to support known vLLM cases\n     and not guarantee soundness on general graphs. In the future, this pass will likely\n     support basic forms of aliasing to handle simple views (e.g. qkv -> q,k,v).\n@@ -141,6 +157,14 @@ class UnsafeCloneEliminationPass(VllmInductorPass):\n                         original_node,\n                     )\n                     continue\n+            elif would_alias_graph_io(node, original_node):\n+                logger.debug(\n+                    \"Clone removal not possible, returned clone %s would alias \"\n+                    \"graph input or output %s\",\n+                    node,\n+                    original_node,\n+                )\n+                continue\n \n             logger.debug(\n                 \"Node %s is a redundant clone node of %s, removing it\",\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01WkBvD9UV1cd5cszVLj5JRi",
+     "name": "search_commits",
+     "args": {
+      "query": "wrong output VLLM_COMPILE Qwen MoE fix pass",
+      "after": "2026-09-10",
+      "path": "vllm/compilation"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 242,
+    "cache_creation_input_tokens": 1394,
+    "cache_read_input_tokens": 9412
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01WkBvD9UV1cd5cszVLj5JRi",
+     "name": "search_commits",
+     "content": "27aadb309  2026-10-20  [ROCm][Bugfix] Fix wrong output of the QK-norm + RoPE + KV-cache fusion on ROCM_ATTN (#62403)\n68363d64e  2026-09-22  [ROCm][Perf] Avoid extra reshape kernel in Qwen GDN output norm (#47842)\n6a0b146c1  2026-10-19  [ROCm][Compile] Fuse AITER static FP8 quant into MLA attention output (#62371)\n26879f326  2026-09-23  [ROCm][Compile] Fuse AITER static FP8 attention output (#58099)\n12e6a585a  2026-10-13  [Fix][Compile] Declare group_shape in the static FP8 quant fusion \u2026 (#61108)\nabad32a71  2026-10-12  [ROCm][Perf] Fix Gemma AR+RMS prefill fallback (#58547)\n266e163d1  2026-11-06  [ROCm][Model] Add fusions for Muse Glimmer for AMD backend (#61448)\ncc2e4fecf  2026-10-16  [ROCm] [fusion] support ROCm aiter fusion of per tensor quant + rmsnorm (#52831)\n0eb42dbbf  2026-09-22  [ROCm][Compile] Support BF16 AsyncTP fusion (#58098)\neaf1627c0  2026-10-27  [ROCm][aiter] officially supporting aiter Triton kernels+dsv4 on RDNA3 (#52970)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Rdwyr65HWC5qaP6WmFP1Jj",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/compilation/passes",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 151,
+    "cache_creation_input_tokens": 770,
+    "cache_read_input_tokens": 10806
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Rdwyr65HWC5qaP6WmFP1Jj",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n266e163d1  2026-11-06  [ROCm][Model] Add fusions for Muse Glimmer for AMD backend (#61448)\na7a5d0919  2026-11-06  [torch.compile] Replace config `compute_hash` with `compile_factors` (#65652)\neaf1627c0  2026-10-27  [ROCm][aiter] officially supporting aiter Triton kernels+dsv4 on RDNA3 (#52970)\nd29702fd7  2026-10-21  [Bugfix] Don't Eliminate Clones for graph I/O Aliases (#60318)\n27aadb309  2026-10-20  [ROCm][Bugfix] Fix wrong output of the QK-norm + RoPE + KV-cache fusion on ROCM_ATTN (#62403)\n9da5f2d31  2026-10-20  [ROCm] Enable the rms_norm_gated custom op by default (Qwen3.8-27B) (#60250)\n6a0b146c1  2026-10-19  [ROCm][Compile] Fuse AITER static FP8 quant into MLA attention output (#62371)\ncc2e4fecf  2026-10-16  [ROCm] [fusion] support ROCm aiter fusion of per tensor quant + rmsnorm (#52831)\nef38e8d00  2026-10-15  [Model][Hardware][AMD][Kernel] Part 2/2 -> Enable e2e QK Norm + RoPE + KV Cache runtime fusion for Qwen3-30B-A3B on ROCM_ATTN (#42755)\n12e6a585a  2026-10-13  [Fix][Compile] Declare group_shape in the static FP8 quant fusion \u2026 (#61108)\nabad32a71  2026-10-12  [ROCm][Perf] Fix Gemma AR+RMS prefill fallback (#58547)\n194bd72be  2026-10-08  [Compile] Remove torch.compile-based sequence parallelism and AsyncTP (#60517)\n29f955cce  2026-10-06  [ROCm] Fuse MLA dual RMSNorm + FP8 group quant for DeepSeek-R1 (#54857)\nb39f760cc  2026-09-28  [torch.compile] Canonicalize functionalized split slices for fusion pa\u2026 (#57299)\nb715699df  2026-09-23  [ROCm][Perf] Extend QK-norm/RoPE/KV-cache fusion to MRoPE (#50212)\n26879f326  2026-09-23  [ROCm][Compile] Fuse AITER static FP8 attention output (#58099)\n0eb42dbbf  2026-09-22  [ROCm][Compile] Support BF16 AsyncTP fusion (#58098)\n68363d64e  2026-09-22  [ROCm][Perf] Avoid extra reshape kernel in Qwen GDN output norm (#47842)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)\nd43bb2f37  2026-09-12  [3/N] HiSparse: host-resident sparse-MLA decode hot-buffering (#53781)\n9e137d8d2  2026-09-08  [Kernel] Enable optimized FlashInfer add-RMSNorm NVFP4 fusion (#51925)\n6b15bea08  2026-09-08  [Refactor] Remove utils dead code (#53941)\n199cb9b96  2026-09-06  [Kernel] Remove unused fake implementation (#55535)\n88e1b1131  2026-08-26  [Perf] Tune FlashInfer all-reduce thresholds for single-node TP8 on SM103 (#53606)\n23ab0cfdb  2026-08-24  speculative decoding under tensor parallelism (TP>1) , workspace creation select max hidden dim of target and draft model (#52193)\n8bdc70ec7  2026-08-21  [6/N][KV-Cache Layout Refactor] Standardize KV cache layout (#51718)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01MDxtT5b9FWpBpcN8TC48At",
+     "name": "show_commit",
+     "args": {
+      "ref": "d29702fd7",
+      "diff_path": "tests/compile/fullgraph/test_clone_elimination.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 162,
+    "cache_creation_input_tokens": 1633,
+    "cache_read_input_tokens": 11576
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01MDxtT5b9FWpBpcN8TC48At",
+     "name": "show_commit",
+     "content": "commit d29702fd7\nmerged 2026-10-21T22:15:10Z\nauthor Alex Brooks\nsubject [Bugfix] Don't Eliminate Clones for graph I/O Aliases (#60318)\n\n\n\nfiles changed (3):\n  tests/compile/fullgraph/test_clone_elimination.py\n  tests/compile/passes/ir/test_clone_cleanup.py\n  vllm/compilation/passes/ir/clone_elimination.py\n\ndiff of tests/compile/fullgraph/test_clone_elimination.py:\ndiff --git a/tests/compile/fullgraph/test_clone_elimination.py b/tests/compile/fullgraph/test_clone_elimination.py\nnew file mode 100644\nindex 000000000..f26dc5283\n--- /dev/null\n+++ b/tests/compile/fullgraph/test_clone_elimination.py\n@@ -0,0 +1,56 @@\n+# SPDX-License-Identifier: Apache-2.0\n+# SPDX-FileCopyrightText: Copyright contributors to the vLLM project\n+\n+import pytest\n+import torch\n+from torch import nn\n+\n+from vllm.compilation.decorators import support_torch_compile\n+from vllm.config import (\n+    CompilationConfig,\n+    CompilationMode,\n+    CUDAGraphMode,\n+    VllmConfig,\n+    set_current_vllm_config,\n+)\n+\n+# This import automatically registers `torch.ops.silly.attention`\n+from .. import silly_attention  # noqa: F401\n+\n+\n+@support_torch_compile\n+class SnapshotModel(nn.Module):\n+    \"\"\"Returns a snapshot of its input, then mutates the input in place, like a\n+    model that forwards its input embeddings past the compile boundary.\"\"\"\n+\n+    def forward(self, x: torch.Tensor) -> torch.Tensor:\n+        snapshot = x.clone()\n+        out = torch.empty_like(x)\n+        torch.ops.silly.attention(x, x, x, out)\n+        x.add_(out)\n+        return snapshot\n+\n+\n+@pytest.mark.parametrize(\n+    \"splitting_ops\", [[\"silly::attention\"], []], ids=[\"piecewise\", \"full_graph\"]\n+)\n+@torch.inference_mode()\n+def test_snapshot_clone_survives_input_mutation(\n+    splitting_ops, disable_vllm_compile_cache\n+):\n+    \"\"\"Ensure a clone of the input keeps its value when the input is later mutated.\"\"\"\n+    vllm_config = VllmConfig(\n+        compilation_config=CompilationConfig(\n+            mode=CompilationMode.VLLM_COMPILE,\n+            cudagraph_mode=CUDAGraphMode.NONE,\n+            splitting_ops=splitting_ops,\n+        )\n+    )\n+    with set_current_vllm_config(vllm_config):\n+        model = SnapshotModel()\n+\n+    x = torch.randn(16, 8, device=\"cuda\")\n+    expected = x.clone()\n+    snapshot = model(x)\n+\n+    torch.testing.assert_close(snapshot, expected, rtol=0, atol=0)\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_018odGcM1jY1KyehEZeCptpx",
+     "name": "search_commits",
+     "args": {
+      "query": "inplace fused experts mutate hidden_states shared expert",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 292,
+    "cache_creation_input_tokens": 1236,
+    "cache_read_input_tokens": 13209
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_018odGcM1jY1KyehEZeCptpx",
+     "name": "search_commits",
+     "content": "f85e39ea0  2026-10-20  [ROCm][Quantization][MOE] Enable fused shared experts for MXFP8 checkpoints (#57916)\nde69e821b  2026-09-06  [ROCm][Perf][DeepSeek V4] Fuse native FP8 shared expert with MXFP4 routed experts (#53161)\n2a54f6b62  2026-10-07  [ROCm][Perf][GLM-5.3-Flash] Enable AITER fused shared experts on gfx950 (#59221)\n7bac28707  2026-10-22  [Bugfix][LoRA] Disable shared-expert aux stream with fully-sharded LoRA (#61284)\n17322375a  2026-09-21  [ROCm][Perf] Route the fused shared-expert gate GEMM through the platform dispatcher (#54185)\nc3941c032  2026-10-26  [Bugfix][ROCm] Match the DeepSeek-V4.1 FP8 config in the shared-expert FSE compatibility check (#63099)\n47fd76e4c  2026-10-15  [ROCm][Perf] Route softmax MoE top-k, including fused shared-expert sigmoid, through AITER topk_gating (#56226)\n9163190dd  2026-09-10  [ROCm][Bugfix][Perf] Tune multi-stream shared experts use; wvSplitKrc fixes (#56098)\n34b495a4d  2026-11-10  [Bugfix][MoE] Only divide shared expert output in FP16 for models that compensate (#65842)\na85dd5517  2026-09-17  Fix Laguna patch mutating flat RoPE parameters (#57189)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01CC1FzTn4BCsg5hTbfsCg5Q",
+     "name": "submit",
+     "args": {
+      "pr_number": 60318,
+      "confidence": "low",
+      "reason": "Only VLLM_COMPILE produces the bad output (CUDA graphs and cache make no difference), which points to a graph-pass bug. #60318 stops the clone-elimination pass from removing clones whose result would share memory with a graph input or output that is later changed in place, which can silently corrupt values in compiled models. I found no commit specific to Qwen2MoE, so this match is circumstantial."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 224,
+    "cache_creation_input_tokens": 889,
+    "cache_read_input_tokens": 14445
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01CC1FzTn4BCsg5hTbfsCg5Q",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.1171
+}

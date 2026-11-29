@@ -1,0 +1,20 @@
+{
+ "task_id": "issue:60223",
+ "answer": {
+  "pr_number": 60225
+ },
+ "raw": "s adapters that use unsupported PEFT features (`lora_bias`, PiSSA-style `init_lora_weights`, `layer_replication`) and then serves wrong outputs. That PR changes exactly `peft_helper.py` and `utils.py`, which are the files where those fields are dropped and the bias tensors are mis-mapped.\n\nPR: 60225",
+ "gold_in_candidates": true,
+ "turns": [
+  {
+   "usage": {
+    "input_tokens": 5577,
+    "output_tokens": 166
+   },
+   "calls": []
+  }
+ ],
+ "seconds": null,
+ "failed": null,
+ "cost_usd": 0.02563
+}
