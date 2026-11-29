@@ -1,0 +1,41 @@
+[project]
+name = "fixtrace"
+version = "0.1.0"
+description = "An agent that traces a bug report to the commit that fixed it and the first release that ships the fix, evaluated on real vLLM issues."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = [
+    "bm25s>=0.3.16",
+    "pystemmer>=3.1.0",
+    "langgraph>=1.0",
+    "typer>=0.12",
+    "numpy>=1.26",
+]
+
+[project.scripts]
+fixtrace = "fixtrace.cli:app"
+
+[project.optional-dependencies]
+claude = ["anthropic>=2.8.0"]
+local = ["mlx-lm>=0.32.2"]
+
+[dependency-groups]
+dev = ["pytest>=8.2", "ruff>=0.5"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fixtrace"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]  # typer declares options as argument defaults
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

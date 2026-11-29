@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/vllm.git/
+data/index/
+data/clone.log
+data/adapters/
+.pytest_cache/
+.ruff_cache/
+build/
