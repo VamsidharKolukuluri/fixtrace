@@ -1,0 +1,81 @@
+{
+ "task_id": "issue:60344",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 60359,
+  "confidence": "high",
+  "reason": "\"Reject unsupported regex inside groups\" touches backend_outlines.py right after the report date."
+ },
+ "failed": null,
+ "seconds": 5.3,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01JzCAEDUmvusAnz2S4bEVjo",
+     "name": "search_commits",
+     "args": {
+      "query": "outlines validate_regex_is_buildable SUBPATTERN"
+     }
+    },
+    {
+     "id": "toolu_01K8FLbwDgzZwqoAtHi5B2P5",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/structured_output/backend_outlines.py",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 154,
+    "cache_creation_input_tokens": 2244,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01JzCAEDUmvusAnz2S4bEVjo",
+     "name": "search_commits",
+     "content": "a811738a6  2026-09-24  [Bugfix] Accept EOS after grammar finish in outlines backend; reject json_object at validation (#57743)\n36f94d5fe  2026-09-24  [Bugfix][Outlines] Fix EOS termination and unconstrained masks after rejected drafts (#58612)\ne0cb3efce  2026-10-09  [Bugfix][Structured Output] Decode choice specs as JSON in outlines and LMFE (#60748)\n28d76f3ba  2026-10-09  [Bugfix][Structured Output] Reject unsupported regex inside groups (#60359)\n54db759ee  2026-10-13  [Bugfix][Structured Output] Reject structural_tag and unhandled specs in backend validation (#58862)\nac9126e58  2026-10-01  [Rust Frontend] Snapshot structural-tag grammars as readable outlines (#59393)"
+    },
+    {
+     "id": "toolu_01K8FLbwDgzZwqoAtHi5B2P5",
+     "name": "file_history",
+     "content": "54db759ee  2026-10-13  [Bugfix][Structured Output] Reject structural_tag and unhandled specs in backend validation (#58862)\ne0cb3efce  2026-10-09  [Bugfix][Structured Output] Decode choice specs as JSON in outlines and LMFE (#60748)\n28d76f3ba  2026-10-09  [Bugfix][Structured Output] Reject unsupported regex inside groups (#60359)\n21d975845  2026-10-08  Remove Python 3.10 support now that it is EOL (#60402)\n36f94d5fe  2026-09-24  [Bugfix][Outlines] Fix EOS termination and unconstrained masks after rejected drafts (#58612)\na811738a6  2026-09-24  [Bugfix] Accept EOS after grammar finish in outlines backend; reject json_object at validation (#57743)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01677qrK671f3By7BwhgkEAS",
+     "name": "submit",
+     "args": {
+      "pr_number": 60359,
+      "confidence": "high",
+      "reason": "\"Reject unsupported regex inside groups\" touches backend_outlines.py right after the report date."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 125,
+    "cache_creation_input_tokens": 858,
+    "cache_read_input_tokens": 2244
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01677qrK671f3By7BwhgkEAS",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02156
+}

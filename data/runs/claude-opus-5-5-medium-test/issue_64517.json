@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:64517",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 64518,
+  "confidence": "high",
+  "reason": "The subject matches the report exactly: it keeps the raw text of string parameters that use union, enum or $ref schemas in the Muse, MiniCPM5 and Poolside parsers."
+ },
+ "failed": null,
+ "seconds": 4.71,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01A6BVSeuzQ2fjoNTbsAJcrp",
+     "name": "search_commits",
+     "args": {
+      "query": "muse minicpm5 poolside tool parser string schema anyOf",
+      "after": "2026-10-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 95,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4464
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01A6BVSeuzQ2fjoNTbsAJcrp",
+     "name": "search_commits",
+     "content": "1fc9d008e  2026-11-03  [Bugfix][Tool Parser] Keep raw text for string parameters with union/enum/$ref schemas (Muse, MiniCPM5, Poolside) (#64518)\n83773ecdf  2026-10-12  [Frontend] Support CustomToolCall in the non-Harmony Responses API (#57322)\n3497d72a7  2026-10-19  [Frontend] Add Muse Spark Open reasoning and tool parsers (#62207)\nd3fb7166e  2026-11-04  [Bugfix] Step3 tool parser: coerce nullable and object/array parameters by schema (#65274)\n974927f80  2026-10-29  [Bugfix][Parser] Stream DeepSeek V4/V3.2 string tool arguments incrementally (#58780)\n4c5ea86f5  2026-10-14  [Bugfix][Parser] Stream Gemma4 string tool arguments incrementally (#61494)\n9bf4e5103  2026-10-06  [Bugfix][Frontend] Malformed `$defs` in a tool schema should be a 400, not a 500 (#54850)\ne5d33a36e  2026-10-02  [Bugfix][Rust Frontend] Preserve whitespace in GLM string arguments (#59654)\nbc8dd4ad2  2026-10-07  [Rust Frontend] Share `SchemaRoot` between argument coercion and grammars (#59408)\n5219c4336  2026-11-10  [Rust Frontend] Write tool-call arguments in the template's JSON style (#66528)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_011Jx1cUt81oFFA91s4Ukv6p",
+     "name": "submit",
+     "args": {
+      "pr_number": 64518,
+      "confidence": "high",
+      "reason": "The subject matches the report exactly: it keeps the raw text of string parameters that use union, enum or $ref schemas in the Muse, MiniCPM5 and Poolside parsers."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 154,
+    "cache_creation_input_tokens": 640,
+    "cache_read_input_tokens": 4464
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011Jx1cUt81oFFA91s4Ukv6p",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00999
+}

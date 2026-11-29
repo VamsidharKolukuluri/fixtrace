@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:59920",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 59931,
+  "confidence": "high",
+  "reason": "Commit \"[Bugfix] Preserve fp16 in legacy fused MoE LoRA\" directly matches the report."
+ },
+ "failed": null,
+ "seconds": 2.92,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Y5V6p3Ex82U6dxF565SRn1",
+     "name": "search_commits",
+     "args": {
+      "query": "fused_moe_lora bfloat16 cast dtype fp16",
+      "after": "2026-09-04"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 95,
+    "cache_creation_input_tokens": 2602,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Y5V6p3Ex82U6dxF565SRn1",
+     "name": "search_commits",
+     "content": "ae66f9a97  2026-09-30  [Hardware][PowerPC] Prioritize bfloat16 for auto dtype on PowerPC (#58528)\n0c90804c0  2026-09-20  [Bugfix] DiffusionGemma: cast the self-conditioning soft embed to the buffer dtype (#57462)\n48f17b77b  2026-10-15  [Bugfix] Reject mismatched float16/bfloat16 KV cache dtype (#60885)\n78161c28d  2026-10-31  [Bugfix][Model] Fix CohereASR FP16 attention bias dtype (#54399)\n0ad6ec839  2026-10-22  [CPU][GDN] Route FP16 attention through Triton/FLA (#60405)\n2f1cb151f  2026-10-26  [Bugfix] Preserve fp16 in legacy fused MoE LoRA (#59931)\nd79b52b18  2026-10-12  [Misc] Consolidate csrc shared headers and prune dead code (#60721)\n011fa68ca  2026-10-15  [ROCm][Perf] Pad fp16/bf16 GEMM weight row stride for L2 cache (#55090)\n96bbaa300  2026-10-23  [ROCm][RDNA][Perf] W4A16: packed fp16 prefill dequant and tiles for gfx1151 (#60644)\n34b495a4d  2026-11-10  [Bugfix][MoE] Only divide shared expert output in FP16 for models that compensate (#65842)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01C8fkwERg3Skw9Ckoq8MBFx",
+     "name": "submit",
+     "args": {
+      "pr_number": 59931,
+      "confidence": "high",
+      "reason": "Commit \"[Bugfix] Preserve fp16 in legacy fused MoE LoRA\" directly matches the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 134,
+    "cache_creation_input_tokens": 620,
+    "cache_read_input_tokens": 2602
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01C8fkwERg3Skw9Ckoq8MBFx",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02123
+}

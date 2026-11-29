@@ -1,0 +1,389 @@
+{
+ "task_id": "issue:53227",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 58780,
+  "confidence": "low",
+  "reason": "#58780 reworks how vllm/parser/deepseek_v4.py streams the open trailing DSML parameter. It holds back unfinished DSML tags with `_match_open_param`, and its new `_dsml_arg_value_extender` keeps a tail long enough to catch a split `PARAM_CLOSE`/`PARAM_START`. That is the area the report describes. But the diff I read does not visibly strip a partial `</\uff5cDSML\uff5cparameter` closing tag from the value, and I did not check the tests to confirm this exact case."
+ },
+ "failed": null,
+ "seconds": 26.89,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017njwNcTnfRMgsKC3MapXws",
+     "name": "search_commits",
+     "args": {
+      "query": "deepseek v4 DSML streaming tool call arguments partial",
+      "after": "2026-07-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 94,
+    "cache_creation_input_tokens": 3732,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017njwNcTnfRMgsKC3MapXws",
+     "name": "search_commits",
+     "content": "96710245e  2026-11-10  [Rust Frontend] Stream DeepSeek DSML tool-call arguments (#66529)\nd98c8c030  2026-09-08  [Bugfix] Parse DSML tool calls when the model omits the tool_calls wrapper (#55954)\n79c137c6a  2026-09-11  [Bugfix][Rust Frontend][Renderer] Align DeepSeek tool-call arguments with deepseek-recipe (#56260)\n974927f80  2026-10-29  [Bugfix][Parser] Stream DeepSeek V4/V3.2 string tool arguments incrementally (#58780)\n39e33db7f  2026-09-18  [Frontend] Fix the parsing of missing `string=` in DeepSeek V4 (#56271)\n5c1c90350  2026-10-17  [Perf][Parser] Stream Qwen3 tool argument values incrementally (12 KB call: 2.1 s to 11 ms) (#62027)\nb088eba94  2026-10-16  [Perf][Parser] Stream MiniMax M2 tool argument values incrementally (16 KB call: 5.9 s to 26 ms) (#62035)\nab9e54847  2026-10-22  [Rust Frontend] Match DeepSeek DSML markers by token identity (#62875)\n5219c4336  2026-11-10  [Rust Frontend] Write tool-call arguments in the template's JSON style (#66528)\ne3bf8105a  2026-11-05  [Rust Frontend] Keep whitespace in HY tool-call argument names (#65851)"
+    }
+   ]
+  },
+  {
+   "text": "Look for earlier fixes closer to Aug 21.",
+   "calls": [
+    {
+     "id": "toolu_01R8mdBK8BZF4CPDzk331SaS",
+     "name": "search_commits",
+     "args": {
+      "query": "deepseek_v4 tool parser streaming leak partial closing tag",
+      "after": "2026-08-15",
+      "before": "2026-10-01"
+     }
+    },
+    {
+     "id": "toolu_01Jo4EJTk5epPji7FoftVT2d",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/tool_parsers/deepseekv4_tool_parser.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 209,
+    "cache_creation_input_tokens": 641,
+    "cache_read_input_tokens": 3732
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01R8mdBK8BZF4CPDzk331SaS",
+     "name": "search_commits",
+     "content": "c58532c86  2026-09-18  [Frontend] Upgrade XGrammar to 0.2.7 and Rust structural tags to 0.3.0 (#57272)\nfdcce47e9  2026-09-26  [Bugfix][Frontend] Fix Inkling tool name leaking into content after reasoning (#58792)\n4e7af3b0d  2026-09-29  [Bugfix][Frontend] Enforce parallel_tool_calls=false in the required-tool grammar (#50502)\n19a4d66a0  2026-09-29  [Bugfix] Avoid JSON constraints for native tool parsers (#47512)\n5e887a078  2026-09-29  [Bugfix] Route Step3p5 forced tool choices through XML parser (#51810)\n08b73d07c  2026-08-21  [Frontend] Prevent Kimi K3 reserved markers in response text (#52889)\n2c2cbd84f  2026-09-15  [Frontend] Use XGrammar schema constraints for DeepSeek V4.1 (#56408)\n15ed1262e  2026-09-23  [Bugfix][Tool Parser] Migrate Granite to the streaming Parser Engine (#49648)\ne7cf4730d  2026-09-01  [Bugfix] Drop incomplete tool-call markup in non-streaming to match streaming (#47562)\ndfc8e0f3e  2026-09-29  [Frontend] Support strict MiMo-V2.6 tool calling (#58019)"
+    },
+    {
+     "id": "toolu_01Jo4EJTk5epPji7FoftVT2d",
+     "name": "file_history",
+     "content": "No commits in the window changed 'vllm/tool_parsers/deepseekv4_tool_parser.py'. Check the path with find_files."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01DqYvjwXAV8dAwRkZaYQc2g",
+     "name": "find_files",
+     "args": {
+      "pattern": "*deepseek*v4*"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 57,
+    "cache_creation_input_tokens": 819,
+    "cache_read_input_tokens": 4373
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01DqYvjwXAV8dAwRkZaYQc2g",
+     "name": "find_files",
+     "content": "csrc/fused_deepseek_v4_qnorm_rope_kv_insert_kernel.cu\nrust/src/chat/src/renderer/deepseek_v4/fixtures/test_input_1.json\nrust/src/chat/src/renderer/deepseek_v4/fixtures/test_input_2.json\nrust/src/chat/src/renderer/deepseek_v4/fixtures/test_input_developer_tools.json\nrust/src/chat/src/renderer/deepseek_v4/fixtures/test_output_1.txt\nrust/src/chat/src/renderer/deepseek_v4/fixtures/test_output_2.txt\nrust/src/chat/src/renderer/deepseek_v4/fixtures/test_output_developer_tools.txt\nrust/src/chat/src/renderer/deepseek_v4/fixtures/tool_search_references.txt\nrust/src/chat/src/renderer/deepseek_v4/mod.rs\nrust/src/chat/src/renderer/deepseek_v4/tests.rs\nrust/src/chat/src/renderer/deepseek_v41/fixtures/test_output_1.txt\nrust/src/chat/src/renderer/deepseek_v41/fixtures/test_output_2.txt\nrust/src/chat/src/renderer/deepseek_v41/fixtures/test_output_developer_tools.txt\nrust/src/chat/src/renderer/deepseek_v41/fixtures/tool_search_references.txt\nrust/src/chat/src/renderer/deepseek_v41/mod.rs\nrust/src/chat/src/renderer/deepseek_v41/tests.rs\nrust/src/parser/src/tool/deepseek_dsml/deepseek_v4.rs\nrust/src/parser/src/tool/deepseek_dsml/deepseek_v41.rs\nrust/src/parser/src/tool/deepseek_dsml/deepseek_v41/tests.rs\ntests/kernels/attention/test_deepseek_v41_combine_topk_swa_warmup.py\ntests/kernels/test_deepseek_v4_cpu_kernels.py\ntests/kernels/test_fused_deepseek_v4_qnorm_rope_kv_insert.py\ntests/models/deepseek_v41/__init__.py\ntests/models/deepseek_v41/nvidia/__init__.py\ntests/models/deepseek_v41/nvidia/specialized_decode/__init__.py\ntests/models/deepseek_v41/nvidia/specialized_decode/test_all_gather.py\ntests/models/deepseek_v41/nvidia/specialized_decode/test_decode_topk.py\ntests/models/deepseek_v41/nvidia/specialized_decode/test_kernels.py\ntests/models/deepseek_v41/nvidia/specialized_decode/test_layers.py\ntests/models/deepseek_v41/nvidia/specialized_decode/test_numerics.py\ntests/models/deepseek_v41/nvidia/specialized_decode/test_sparse_mla_cute.py\ntests/models/deepseek_v41/nvidia/test_fused_markov.py\ntests/models/deepseek_v41/nvidia/test_swapab_decode.py\ntests/models/multimodal/processing/test_deepseek_v4_vl.py\ntests/models/test_deepseek_v41_amd_replay_forward.py\ntests/models/test_deepseek_v41_decoder_replay_layers.py\ntests/models/test_deepseek_v41_pcp.py\ntests/models/test_deepseek_v41_pipeline.py\ntests/models/test_deepseek_v41_replay_batch.py\ntests/models/test_deepseek_v41_replay_start.py\n... 250 more"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_016zsD5fm5qFQ7RFg7hm2uP8",
+     "name": "search_commits",
+     "args": {
+      "query": "_PARTIAL_PARAM_RE DSML parameter",
+      "after": "2026-07-20"
+     }
+    },
+    {
+     "id": "toolu_01TSzrtbBhmzcsgR2PVvNjK7",
+     "name": "find_files",
+     "args": {
+      "pattern": "vllm/tool_parsers/deepseek*"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 155,
+    "cache_creation_input_tokens": 1328,
+    "cache_read_input_tokens": 5192
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_016zsD5fm5qFQ7RFg7hm2uP8",
+     "name": "search_commits",
+     "content": "300f68832  2026-09-02  [Bugfix] Implicitly close DeepSeek DSML parameters (#54838)\n96710245e  2026-11-10  [Rust Frontend] Stream DeepSeek DSML tool-call arguments (#66529)\nab9e54847  2026-10-22  [Rust Frontend] Match DeepSeek DSML markers by token identity (#62875)\n39e33db7f  2026-09-18  [Frontend] Fix the parsing of missing `string=` in DeepSeek V4 (#56271)\n0f0172d90  2026-11-05  [Bugfix][Parser] DeepSeek V4.1: don't leak a `<\uff5cDSML\uff5c tool_calls>` opener into content (#62517)\n13c8589b8  2026-09-29  fix: return loaded parameters in Aria load_weights (#57476)\na85dd5517  2026-09-17  Fix Laguna patch mutating flat RoPE parameters (#57189)\na37c402f3  2026-10-01  [weight loader] add dtype equality validation between parameter and weight (#51792)\n25c148c60  2026-11-05  [Docs] Fix missing MLA verify parameter types in API docs (#65834)\n56e3b081a  2026-10-12  [Bugfix][weight loader] Stop warning when a parameter only widens the weight (#60020)"
+    },
+    {
+     "id": "toolu_01TSzrtbBhmzcsgR2PVvNjK7",
+     "name": "find_files",
+     "content": "vllm/tool_parsers/deepseekv31_tool_parser.py\nvllm/tool_parsers/deepseekv32_engine_tool_parser.py\nvllm/tool_parsers/deepseekv3_tool_parser.py\nvllm/tool_parsers/deepseekv41_engine_tool_parser.py\nvllm/tool_parsers/deepseekv4_engine_tool_parser.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017ZpKc64EQeWcoKgxTBd6TV",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/tool_parsers/deepseekv32_engine_tool_parser.py"
+     }
+    },
+    {
+     "id": "toolu_015uJadgvmydbetMmyaDMdNT",
+     "name": "show_commit",
+     "args": {
+      "ref": "54838"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 121,
+    "cache_creation_input_tokens": 812,
+    "cache_read_input_tokens": 6520
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017ZpKc64EQeWcoKgxTBd6TV",
+     "name": "file_history",
+     "content": "No commits in the window changed 'vllm/tool_parsers/deepseekv32_engine_tool_parser.py'. Check the path with find_files."
+    },
+    {
+     "id": "toolu_015uJadgvmydbetMmyaDMdNT",
+     "name": "show_commit",
+     "content": "commit 300f68832\nmerged 2026-09-02T14:13:36+08:00\nauthor Flora Feng\nsubject [Bugfix] Implicitly close DeepSeek DSML parameters (#54838)\n\nSigned-off-by: sfeng33 <4florafeng@gmail.com>\n\nfiles changed (4):\n  tests/parser/engine/test_deepseek_v32.py\n  tests/parser/engine/test_deepseek_v4.py\n  vllm/parser/deepseek_v32.py\n  vllm/parser/deepseek_v4.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01LgJ4ywuo6izTEVT1JZ4nPv",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/parser/deepseek_v"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 101,
+    "cache_creation_input_tokens": 410,
+    "cache_read_input_tokens": 7332
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01LgJ4ywuo6izTEVT1JZ4nPv",
+     "name": "file_history",
+     "content": "No commits in the window changed 'vllm/parser/deepseek_v'. Check the path with find_files."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_012eHjZn54oRK4QLF3VDayhf",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/parser/deepseek_v4.py"
+     }
+    },
+    {
+     "id": "toolu_01VFj4P5eYWfC4i7YRndi488",
+     "name": "show_commit",
+     "args": {
+      "ref": "54838",
+      "diff_path": "vllm/parser/deepseek_v4.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 148,
+    "cache_creation_input_tokens": 140,
+    "cache_read_input_tokens": 7742
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_012eHjZn54oRK4QLF3VDayhf",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n974927f80  2026-10-29  [Bugfix][Parser] Stream DeepSeek V4/V3.2 string tool arguments incrementally (#58780)\n39e33db7f  2026-09-18  [Frontend] Fix the parsing of missing `string=` in DeepSeek V4 (#56271)\n24bfbd5d4  2026-09-15  [Refactor] Derive is_reasoning_end from the engine grammar (#56200)\n9e2570656  2026-09-10  [Bugfix] Tolerate misspelled DSML tool_calls wrapper (#56141)\nb47b01cf3  2026-09-10  [Model][Frontend] Support DeepSeek-V4.1-Flash in Rust and Python frontends (#56208)\nd98c8c030  2026-09-08  [Bugfix] Parse DSML tool calls when the model omits the tool_calls wrapper (#55954)\n300f68832  2026-09-02  [Bugfix] Implicitly close DeepSeek DSML parameters (#54838)\n3f142bd85  2026-08-10  [Bugfix] Align deepseek v4 parser thinking default with tokenizer (#51296)"
+    },
+    {
+     "id": "toolu_01VFj4P5eYWfC4i7YRndi488",
+     "name": "show_commit",
+     "content": "commit 300f68832\nmerged 2026-09-02T14:13:36+08:00\nauthor Flora Feng\nsubject [Bugfix] Implicitly close DeepSeek DSML parameters (#54838)\n\nSigned-off-by: sfeng33 <4florafeng@gmail.com>\n\nfiles changed (4):\n  tests/parser/engine/test_deepseek_v32.py\n  tests/parser/engine/test_deepseek_v4.py\n  vllm/parser/deepseek_v32.py\n  vllm/parser/deepseek_v4.py\n\ndiff of vllm/parser/deepseek_v4.py:\ndiff --git a/vllm/parser/deepseek_v4.py b/vllm/parser/deepseek_v4.py\nindex 9955d9385..7f383d695 100644\n--- a/vllm/parser/deepseek_v4.py\n+++ b/vllm/parser/deepseek_v4.py\n@@ -47,12 +47,14 @@ DSML_TOOL_END = f\"</{_DSML}tool_calls>\"\n DSML_INVOKE_PREFIX = f'<{_DSML}invoke name=\"'\n DSML_INVOKE_NAME_END = '\">'\n DSML_INVOKE_END = f\"</{_DSML}invoke>\"\n+DSML_PARAM_START = f\"<{_DSML}parameter\"\n DSML_PARAM_CLOSE = f\"</{_DSML}parameter>\"\n \n _ESCAPED_DSML = re.escape(_DSML)\n _PARAM_RE = re.compile(\n     rf'<{_ESCAPED_DSML}parameter\\s+name=\"([^\"]+)\"\\s+string=\"(true|false)\">'\n-    rf\"(.*?)</{_ESCAPED_DSML}parameter>\",\n+    rf\"(.*?)\"\n+    rf\"(?:</{_ESCAPED_DSML}parameter>|(?=<{_ESCAPED_DSML}parameter\\s+name=))\",\n     re.DOTALL,\n )\n _PARTIAL_PARAM_RE = re.compile(\n@@ -134,6 +136,7 @@ def deepseek_v4_config(thinking: bool = False) -> ParserEngineConfig:\n             \"INVOKE_PREFIX\": DSML_INVOKE_PREFIX,\n             \"INVOKE_NAME_END\": DSML_INVOKE_NAME_END,\n             \"INVOKE_END\": DSML_INVOKE_END,\n+            \"PARAM_START\": DSML_PARAM_START,\n             \"PARAM_CLOSE\": DSML_PARAM_CLOSE,\n         },\n         token_id_terminals={\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Rkwt3ed3DM6henFnFh6ciK",
+     "name": "show_commit",
+     "args": {
+      "ref": "58780",
+      "diff_path": "vllm/parser/deepseek_v4.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 156,
+    "cache_creation_input_tokens": 1563,
+    "cache_read_input_tokens": 7882
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Rkwt3ed3DM6henFnFh6ciK",
+     "name": "show_commit",
+     "content": "commit 974927f80\nmerged 2026-10-29T14:17:48Z\nauthor Eugenio \"Jay\" Zuccarelli\nsubject [Bugfix][Parser] Stream DeepSeek V4/V3.2 string tool arguments incrementally (#58780)\n\nSigned-off-by: Eugenio \"Jay\" Zuccarelli <11176606+jayzuccarelli@users.noreply.github.com>\nSigned-off-by: Ben Browning <56071+bbrowning@users.noreply.github.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: Ben Browning <56071+bbrowning@users.noreply.github.com>\n\nfiles changed (7):\n  tests/parser/engine/test_deepseek_v4.py\n  tests/parser/engine/test_deepseek_v41.py\n  tests/tool_parsers/test_deepseekv32_tool_parser.py\n  tests/tool_parsers/test_deepseekv4_tool_parser.py\n  vllm/parser/deepseek_v32.py\n  vllm/parser/deepseek_v4.py\n  vllm/parser/deepseek_v41.py\n\ndiff of vllm/parser/deepseek_v4.py:\ndiff --git a/vllm/parser/deepseek_v4.py b/vllm/parser/deepseek_v4.py\nindex 49ef63736..f18b4ad46 100644\n--- a/vllm/parser/deepseek_v4.py\n+++ b/vllm/parser/deepseek_v4.py\n@@ -28,6 +28,7 @@ import regex as re\n from vllm.parser.engine.events import EventType\n from vllm.parser.engine.parser_engine import ParserEngine\n from vllm.parser.engine.parser_engine_config import (\n+    ArgValueExtender,\n     ParserEngineConfig,\n     ParserState,\n     Transition,\n@@ -64,24 +65,46 @@ def _param_patterns(\n \n     The ``string`` attribute is optional: the model sometimes omits it, and\n     dropping such a parameter hands the client a tool call with no arguments.\n+    The trailing-partial regex captures the open value up to the end of the\n+    text; ``_match_open_param`` holds back an unfinished next parameter tag\n+    so a streamed string value never includes it.\n     \"\"\"\n     start, close = re.escape(param_start), re.escape(param_close)\n     head = rf'{start}\\s+name=\"([^\"]+)\"(?:\\s+string=\"([^\"]*)\")?\\s*>'\n     return (\n         re.compile(rf\"{head}(.*?)(?:{close}|(?={start}\\s+name=))\", re.DOTALL),\n-        re.compile(rf\"{head}(.*)$\", re.DOTALL),\n+        re.compile(rf\"{head}(.*)\\Z\", re.DOTALL),\n     )\n \n \n _PARAM_RE, _PARTIAL_PARAM_RE = _param_patterns(DSML_PARAM_START, DSML_PARAM_CLOSE)\n \n \n+def _match_open_param(\n+    raw_args: str, pos: int, partial_param_re: re.Pattern, param_start: str\n+) -> tuple[str, str | None, str, bool] | None:\n+    \"\"\"Return (name, is_str, value, held_back) for the trailing open param.\n+\n+    An unfinished next parameter tag (``param_start`` with no ``>`` after it)\n+    is cut from the value; ``held_back`` reports whether that happened.\n+    \"\"\"\n+    pm = partial_param_re.search(raw_args, pos)\n+    if pm is None:\n+        return None\n+    value = pm.group(3)\n+    cut = value.find(param_start, value.rfind(\">\") + 1)\n+    if cut >= 0:\n+        return pm.group(1), pm.group(2), value[:cut], True\n+    return pm.group(1), pm.group(2), value, False\n+\n+\n def _dsml_arg_converter(\n     raw_args: str,\n     partial: bool,\n     *,\n     param_re: re.Pattern = _PARAM_RE,\n     partial_param_re: re.Pattern = _PARTIAL_PARAM_RE,\n+    param_start: str = DSML_PARAM_START,\n ) -> str:\n     params: dict[str, object] = {}\n \n@@ -100,9 +123,11 @@ def _dsml_arg_converter(\n         last_end = m.end()\n \n     if partial:\n-        pm = partial_param_re.search(raw_args, last_end)\n-        if pm:\n-            name, is_str, value = pm.group(1), pm.group(2), pm.group(3)\n+        open_param = _match_open_param(\n+            raw_args, last_end, partial_param_re, param_start\n+        )\n+        if open_param:\n+            name, is_str, value, _ = open_param\n             if is_str == \"true\":\n                 params[name] = value\n             else:\n@@ -112,6 +137,44 @@ def _dsml_arg_converter(\n     return json.dumps(params, ensure_ascii=False)\n \n \n+def _dsml_arg_value_extender(\n+    raw_args: str,\n+    *,\n+    param_re: re.Pattern = _PARAM_RE,\n+    partial_param_re: re.Pattern = _PARTIAL_PARAM_RE,\n+    param_start: str = DSML_PARAM_START,\n+    param_close: str = DSML_PARAM_CLOSE,\n+) -> ArgValueExtender | None:\n+    # ``arg_structural_chars`` skips every delta without ``>``, so a long\n+    # string value would wait for its closing tag. Extend the open trailing\n+    # ``string=\"true\"`` value instead. The lexer can flush a held partial\n+    # tag as text, so keep a tail to catch a tag split across deltas.\n+    names = set()\n+    last_end = 0\n+    for m in param_re.finditer(raw_args):\n+        names.add(m.group(1))\n+        last_end = m.end()\n+    open_param = _match_open_param(raw_args, last_end, partial_param_re, param_start)\n+    if open_param is None:\n+        return None\n+    name, is_str, _, held_back = open_param\n+    if is_str != \"true\" or name in names or held_back:\n+        return None\n+\n+    keep = max(len(param_start), len(param_close)) - 1\n+    tail = raw_args[-keep:]\n+\n+    def extend(delta: str) -> str | None:\n+        nonlocal tail\n+        text = tail + delta\n+        if param_start in text or param_close in text:\n+            return None\n+        tail = text[-keep:]\n+        return json.dumps(delta, ensure_ascii=False)[1:-1]\n+\n+    return extend\n+\n+\n def _unwrap_wrapper_args(\n     args_json: str,\n     tools: list[Tool] | None,\n@@ -238,6 +301,7 @@ def deepseek_v4_config(thinking: bool = False) -> ParserEngineConfig:\n         },\n         arg_converter=_dsml_arg_converter,\n         arg_structural_chars=frozenset(\">\"),\n+        arg_value_extender=_dsml_arg_value_extender,\n         strip_content_whitespace_with_tools=False,\n         tool_args_json=False,\n     )\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01DUkqGSu8E3zxD1hxRyTm51",
+     "name": "search_commits",
+     "args": {
+      "query": "DeepSeek V4 streaming tool call arguments markup leak",
+      "after": "2026-07-25",
+      "before": "2026-09-10",
+      "limit": 20
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 285,
+    "cache_creation_input_tokens": 2630,
+    "cache_read_input_tokens": 9445
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01DUkqGSu8E3zxD1hxRyTm51",
+     "name": "search_commits",
+     "content": "e7cf4730d  2026-09-01  [Bugfix] Drop incomplete tool-call markup in non-streaming to match streaming (#47562)\nd98c8c030  2026-09-08  [Bugfix] Parse DSML tool calls when the model omits the tool_calls wrapper (#55954)\n161ffd37d  2026-08-26  [Bugfix] Guard tool call argument JSON parsing in chat message postprocessing (#48922)\n1423569ff  2026-07-25  [Bugfix][Tool Parser] Fix dropped streaming arguments in Jamba and InternLM2 parsers (#48852)\nf18e29834  2026-08-27  [Bugfix] Preserve parallel HY-V3 calls delivered in one streaming delta (#53965)\n0820125ae  2026-08-09  [Bugfix][Parser] Emit REASONING_END for Inkling tool calls that follow no thinking block (#50528)\n9c8e90eb2  2026-08-25  [Bugfix] Handle parenthesized Gemma4 tool calls (#53657)\n45aed9b0c  2026-09-01  [CI] Broaden tool-calling issue auto-labeling (#54650)\n7303c66f6  2026-08-10  [Bugfix] Fix lfm2 tool parser dropping calls with brackets or newline\u2026 (#48171)\nb47b01cf3  2026-09-10  [Model][Frontend] Support DeepSeek-V4.1-Flash in Rust and Python frontends (#56208)\n1a20d23da  2026-07-30  [PARSER][Mistral] unified engine-based parser for reasoning and tool calls (#48947)\n51d1b4518  2026-08-26  [Bugfix][GPT-OSS] Fix strict tool-call grammar to accept Harmony renders (#52222)\n774348619  2026-08-04  [Frontend] DeepSeek V4 0731 reasoning effort prompts & mappings (#50580)\n3439bad37  2026-09-01  [Rust Frontend] Bound recursive argument parsers (#54303)\na9f4afb66  2026-08-18  [Bugfix] Fix DeepSeek V4 mHC broadcast buffer for dummy load (#51368)\n79c865b83  2026-08-10  [Perf] Narrow DeepSeek V4 eager CUDA graph region (#51430)\n59d7fc92e  2026-08-25  [Bugfix][DeepSeek V4] Handle trailing system messages in prompt rendering (#51262)\nab98034d4  2026-07-31  [Frontend][Bugfix] Use default tool call IDs for Kimi K3 for conversation-level uniqueness (#50420)\n19406fae2  2026-08-25  [Bugfix][Tokenizer] Replace bare asserts in the DeepSeek V4 encoder (#53747)\n9b959b865  2026-09-10  [Model] DeepSeek-V4.1-Flash Model Definitions (#56228)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_014r51X6AXkDSQpE4Qed9g3B",
+     "name": "search_commits",
+     "args": {
+      "query": "parser engine streaming arguments partial tag hold back",
+      "path": "vllm/parser/engine",
+      "after": "2026-08-01",
+      "before": "2026-11-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 199,
+    "cache_creation_input_tokens": 1313,
+    "cache_read_input_tokens": 12075
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_014r51X6AXkDSQpE4Qed9g3B",
+     "name": "search_commits",
+     "content": "4c5ea86f5  2026-10-14  [Bugfix][Parser] Stream Gemma4 string tool arguments incrementally (#61494)\n0aa72a450  2026-10-31  [Perf][Parser] Skip tool-argument conversions after a replaced value (#64673)\n44f0ddfd7  2026-10-12  [Bugfix][Parser] Stop re-parsing the whole GLM tool argument per chunk (#61253)\ne7cf4730d  2026-09-01  [Bugfix] Drop incomplete tool-call markup in non-streaming to match streaming (#47562)\n938be2d83  2026-10-26  [Tool Calling] Migrate llama3_json parser to parser engine (#63569)\n15ed1262e  2026-09-23  [Bugfix][Tool Parser] Migrate Granite to the streaming Parser Engine (#49648)\n17cc3cd80  2026-09-29  [Model] Engine based plamo3 parser (#56575)\nac2ae8798  2026-08-15  [Frontend]  Support count_reasoning_tokens in the Streaming Parser Engine (#45802)\nae8f41238  2026-10-16  [Bugfix][Parser] Honor a prompt-closed reasoning block in non-streaming parse and reasoning token counts (#61857)\n75231eff2  2026-08-08  [Bugfix][Parser] Prevent Inkling block-end leakage with tools (#51391)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01EDSTLXMvNvk2q1kYSfVixv",
+     "name": "show_commit",
+     "args": {
+      "ref": "54838",
+      "diff_path": "tests/parser/engine/test_deepseek_v4.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 175,
+    "cache_creation_input_tokens": 700,
+    "cache_read_input_tokens": 13388
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01EDSTLXMvNvk2q1kYSfVixv",
+     "name": "show_commit",
+     "content": "commit 300f68832\nmerged 2026-09-02T14:13:36+08:00\nauthor Flora Feng\nsubject [Bugfix] Implicitly close DeepSeek DSML parameters (#54838)\n\nSigned-off-by: sfeng33 <4florafeng@gmail.com>\n\nfiles changed (4):\n  tests/parser/engine/test_deepseek_v32.py\n  tests/parser/engine/test_deepseek_v4.py\n  vllm/parser/deepseek_v32.py\n  vllm/parser/deepseek_v4.py\n\ndiff of tests/parser/engine/test_deepseek_v4.py:\ndiff --git a/tests/parser/engine/test_deepseek_v4.py b/tests/parser/engine/test_deepseek_v4.py\nindex ba5ebf76e..873a1e6bd 100644\n--- a/tests/parser/engine/test_deepseek_v4.py\n+++ b/tests/parser/engine/test_deepseek_v4.py\n@@ -154,6 +154,26 @@ class TestArgConverter:\n         assert result[\"city\"] == \"Tokyo\"\n         assert result[\"expr\"] == \"x<5\"\n \n+    def test_next_parameter_prefix_implicitly_closes_previous(self):\n+        raw = (\n+            f\"<{_PARAM_OPEN.format(name='city', is_str='true')}Tokyo\\n\"\n+            \"<\uff5cDSML\uff5cparameter name=\"\n+        )\n+        result = json.loads(_dsml_arg_converter(raw, partial=False))\n+        assert result == {\"city\": \"Tokyo\\n\"}\n+\n+    def test_implicit_close_preserves_malformed_text(self):\n+        raw = (\n+            f\"<{_PARAM_OPEN.format(name='city', is_str='true')}\"\n+            \"Tokyo</\uff5cDSML\uff5cparameter\\n\"\n+            f\"<{_PARAM_OPEN.format(name='unit', is_str='true')}celsius{_PARAM_CLOSE}\"\n+        )\n+        result = json.loads(_dsml_arg_converter(raw, partial=False))\n+        assert result == {\n+            \"city\": \"Tokyo</\uff5cDSML\uff5cparameter\\n\",\n+            \"unit\": \"celsius\",\n+        }\n+\n     def test_null_string_false(self):\n         raw = self._raw((\"val\", \"false\", \"null\"))\n         result = json.loads(_dsml_arg_converter(raw, partial=False))\n@@ -166,6 +186,51 @@ class TestArgConverter:\n         assert isinstance(result[\"n\"], str)\n \n \n+class TestImplicitParameterClose:\n+    def test_non_streaming_recovers_next_parameter(self, mock_tokenizer, mock_request):\n+        text = (\n+            f\"{DSML_TOOL_START}\"\n+            f\"{DSML_INVOKE_PREFIX}get_weather{DSML_INVOKE_NAME_END}\\n\"\n+            f\"<{_PARAM_OPEN.format(name='location', is_str='true')}Paris \"\n+            f\"<{_PARAM_OPEN.format(name='date', is_str='true')}\"\n+            f\"tomorrow{_PARAM_CLOSE}\"\n+            f\"{DSML_INVOKE_END}{DSML_TOOL_END}\"\n+        )\n+\n+        result = DeepSeekV4Parser(mock_tokenizer).extract_tool_calls(text, mock_request)\n+\n+        assert result.tools_called is True\n+        assert json.loads(result.tool_calls[0].function.arguments) == {\n+            \"location\": \"Paris \",\n+            \"date\": \"tomorrow\",\n+        }\n+\n+    def test_streaming_split_next_parameter_tag_is_buffered(\n+        self, mock_tokenizer, mock_request\n+    ):\n+        chunks = [\n+            DSML_TOOL_START,\n+            f\"{DSML_INVOKE_PREFIX}get_weather{DSML_INVOKE_NAME_END}\\n\",\n+            f\"<{_PARAM_OPEN.format(name='location', is_str='true')}\"\n+            \"Paris a<b><\uff5cDSML\uff5cparameter\",\n+            ' name=\"date\" string=\"true\">tomorrow',\n+            _PARAM_CLOSE,\n+            DSML_INVOKE_END,\n+            DSML_TOOL_END,\n+        ]\n+\n+        results = simulate_tool_streaming(\n+            DeepSeekV4Parser(mock_tokenizer), mock_request, chunks\n+        )\n+\n+        arguments = collect_tool_arguments(results)\n+        assert \"<\uff5cDSML\uff5cparam\" not in arguments\n+        assert json.loads(arguments) == {\n+            \"location\": \"Paris a<b>\",\n+            \"date\": \"tomorrow\",\n+        }\n+\n+\n # \u2500\u2500 Bare </think> absorption and duplicate <think> absorption \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n \n \n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01PhDGjac9EUXCAH6CLfw5mW",
+     "name": "submit",
+     "args": {
+      "pr_number": 58780,
+      "confidence": "low",
+      "reason": "#58780 reworks how vllm/parser/deepseek_v4.py streams the open trailing DSML parameter. It holds back unfinished DSML tags with `_match_open_param`, and its new `_dsml_arg_value_extender` keeps a tail long enough to catch a split `PARAM_CLOSE`/`PARAM_START`. That is the area the report describes. But the diff I read does not visibly strip a partial `</\uff5cDSML\uff5cparameter` closing tag from the value, and I did not check the tests to confirm this exact case."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 375,
+    "cache_creation_input_tokens": 1856,
+    "cache_read_input_tokens": 14088
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01PhDGjac9EUXCAH6CLfw5mW",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.13969
+}

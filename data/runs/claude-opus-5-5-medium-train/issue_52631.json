@@ -1,0 +1,123 @@
+{
+ "task_id": "issue:52631",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 53283,
+  "confidence": "high",
+  "reason": "Changes the rocm_unquantized_gemm_impl guard from `m > 8` to `(m == 1 or m > 8)`, routing [1, K] weights such as shared_expert_gate to wvSplitK instead of the rocBLAS fallback."
+ },
+ "failed": null,
+ "seconds": 9.01,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01VsoD8UGzzSyhDbL5mUb8Yd",
+     "name": "search_commits",
+     "args": {
+      "query": "ROCm skinny gemm m == 1 shared_expert_gate rocm_unquantized_gemm",
+      "after": "2026-07-18"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 108,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4575
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01VsoD8UGzzSyhDbL5mUb8Yd",
+     "name": "search_commits",
+     "content": "5f2edcec9  2026-11-05  [ROCm][Build][4/5] Speed up ROCm build: instantiate the int4 skinny GEMM per output width (#63364)\n035acf120  2026-11-06  [ROCm][Build][3/5] Speed up ROCm build: split the skinny GEMMs per kernel family and trim torch headers (#62718)\n83909ad84  2026-10-27  [ROCm][Perf] W4A16: widen skinny GEMM LDS activation loads to b128 (#57015)\n045a986f3  2026-08-12  [ROCm][CI] Speed Up ROCm Skinny GEMM Tests (reduced parameterizations,  (#51877)\n2773ec31b  2026-07-30  [ROCm][CI] Use explicit wvSplitKrc skinny-GEMM test tolerance for bf16 (gfx950) (#49309)\nac16e0caa  2026-11-03  [ROCm][Perf] W4A16: retune int4 skinny GEMM decode tuples for gfx115x (#65322)\n8730884ab  2026-10-30  [CI][ROCm] Check skinny-GEMM guard dispatch without torch.profiler (#64655)\ndc2e8f115  2026-09-14  [ROCm][Perf] W4A16: keep skinny GEMM zero-points packed 4-bit (#54965)\ne83222396  2026-10-13  [ROCm][Perf] W4A16: speed up skinny GEMM decode, including speculative batches (#57199)\nabaec97b4  2026-10-29  [ROCm] Fuse tiny-M MXFP8 quant into the block32 GEMM; guard lm_head skinny-GEMM by weight size (#63179)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01DvT4xZ4x5JbpNyGqM8nsjD",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/layers/utils.py",
+      "limit": 30
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 84,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 5282
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01DvT4xZ4x5JbpNyGqM8nsjD",
+     "name": "file_history",
+     "content": "ca3c154d2  2026-11-10  [Kernel] Register the cudnn backend for FlashInfer BF16 mm (#59025)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n57d8e025e  2026-11-07  [CPU][Refactor] Move CPU ops wrappers to vllm/_cpu_ops.py (#66100)\n035acf120  2026-11-06  [ROCm][Build][3/5] Speed up ROCm build: split the skinny GEMMs per kernel family and trim torch headers (#62718)\n3c01fae69  2026-11-02  [Perf] Skip custom-op dispatch for FlashInfer dense GEMMs in eager (#64417)\ne5196e295  2026-10-31  [Perf][glm5next] Add SM121 TP=2 skinny-GEMM plans for GLM-5.3-Flash (#62956)\n6d0189348  2026-10-30  [ROCm][Bugfix] Skip AITER tuned GEMM when M*N >= 2^31 on gfx950 (#64567)\nabaec97b4  2026-10-29  [ROCm] Fuse tiny-M MXFP8 quant into the block32 GEMM; guard lm_head skinny-GEMM by weight size (#63179)\ne71172335  2026-10-15  [ROCm] gfx1250 optimizations and model enablement (#58800)\n011fa68ca  2026-10-15  [ROCm][Perf] Pad fp16/bf16 GEMM weight row stride for L2 cache (#55090)\ne0317b28c  2026-10-12  [Feature] Support batch invariance on ROCm (#52231)\n816173ca9  2026-10-08  [Kernel] Remove WAR for LL CuTeDSL BF16 GEMM (#60434)\n93dd80f63  2026-09-30  [CPU] Conv1d optimised kernel for aarch64 (#54093)\n187c81b32  2026-09-27  [ROCm][Bugfix] Fall back to default GEMM for CPU tensors on ROCm builds (#58923)\n4d79d5c63  2026-09-24  [ROCm] Cut 69 wasted contiguous copies per decode step from the skinny GEMM path (#58566)\n8b06a343e  2026-09-24  [Bugfix][CPU][MoE] Fix out-of-bounds write and segfault when router weights are fp32 (#56168)\neb2e91d3b  2026-09-23  [ROCm][Perf] Use wvSplitK for single-output GEMMs (#53283)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n9163190dd  2026-09-10  [ROCm][Bugfix][Perf] Tune multi-stream shared experts use; wvSplitKrc fixes (#56098)\n6b15bea08  2026-09-08  [Refactor] Remove utils dead code (#53941)\nfdbf2ddbd  2026-08-31  [Bugfix][CPU] Fix several bugs (#54042)\n70732942c  2026-08-28  [Bugfix][ROCm] Pre-allocate `wvSplitKrc` static workspaces before KV init (#54247)\n7c877062a  2026-08-27  [kernel] Integrate FlashInfer BF16 CuTeDSL Low Latency GEMM (#50572)\n525b7bbb3  2026-08-19  [Bugfix][CPU] Enable C++ causal_conv1d GDN path and float32 SSM cache on non-AMX AVX-512BF16 CPUs (#49688)\n1ab2801dd  2026-08-11  [ROCm] Remove stale SDPA and skinny GEMM workarounds (#50907)\n7ce84b99c  2026-08-10  [CPU] Restore linear dispatch for small unquantized GEMMs (#51379)\nc8602c790  2026-08-03  [CPU] Refine CPU kernel dispatch (#50801)\n0cf49a5d1  2026-08-03  [Refactor] Remove multiple dead codes (#50285)\n4f1da84eb  2026-07-31  Enable gfx1250 ROCm architecture (#46516)\n5c9f6557d  2026-07-20  [Hardware][CPU] Enable granite-4 model on cpu (#47641)"
+    }
+   ]
+  },
+  {
+   "text": "eb2e91d3b \"Use wvSplitK for single-output GEMMs\" looks right.",
+   "calls": [
+    {
+     "id": "toolu_01S3VywsK3Rmp4H814WLeuWw",
+     "name": "show_commit",
+     "args": {
+      "ref": "eb2e91d3b",
+      "diff_path": "vllm/model_executor/layers/utils.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 127,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 6889
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01S3VywsK3Rmp4H814WLeuWw",
+     "name": "show_commit",
+     "content": "commit eb2e91d3b\nmerged 2026-09-23T06:38:17Z\nauthor 00CC\nsubject [ROCm][Perf] Use wvSplitK for single-output GEMMs (#53283)\n\nSigned-off-by: tangzzycc <3081129260@qq.com>\n\nfiles changed (2):\n  tests/model_executor/layers/test_rocm_unquantized_gemm.py\n  vllm/model_executor/layers/utils.py\n\ndiff of vllm/model_executor/layers/utils.py:\ndiff --git a/vllm/model_executor/layers/utils.py b/vllm/model_executor/layers/utils.py\nindex a1b79a59a..b07de36db 100644\n--- a/vllm/model_executor/layers/utils.py\n+++ b/vllm/model_executor/layers/utils.py\n@@ -347,7 +347,7 @@ def rocm_unquantized_gemm_impl(\n         # The skinny kernels assume contiguous K elements. A shape-preserving\n         # reshape can retain a transposed activation's non-contiguous strides.\n         x_view = x.reshape(-1, x.size(-1)).contiguous()\n-        if m > 8 and 0 < n <= 5:\n+        if (m == 1 or m > 8) and 0 < n <= 5:\n             cu_count = num_compute_units()\n             out = ops.wvSplitK(weight, x_view, cu_count, bias)\n             return out.reshape(*x.shape[:-1], weight.shape[0])\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Ro4Qi9RztLAk8oMnJKPG3Y",
+     "name": "submit",
+     "args": {
+      "pr_number": 53283,
+      "confidence": "high",
+      "reason": "Changes the rocm_unquantized_gemm_impl guard from `m > 8` to `(m == 1 or m > 8)`, routing [1, K] weights such as shared_expert_gate to wvSplitK instead of the rocBLAS fallback."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 224,
+    "cache_creation_input_tokens": 636,
+    "cache_read_input_tokens": 6889
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Ro4Qi9RztLAk8oMnJKPG3Y",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.01881
+}

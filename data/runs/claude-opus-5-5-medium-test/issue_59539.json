@@ -1,0 +1,80 @@
+{
+ "task_id": "issue:59539",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 59565,
+  "confidence": "high",
+  "reason": "GLM-5.3 commit merged 2026-10-02 sizes the image encoder cache from the exact token ceiling, which is the fix this report asks for."
+ },
+ "failed": null,
+ "seconds": 3.67,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_019V6yWcPZGucwxH5hbb38iU",
+     "name": "search_commits",
+     "args": {
+      "query": "Glm5Next encoder cache size max image tokens"
+     }
+    },
+    {
+     "id": "toolu_01Q1kgTV6XfgPmbAtjg1wnjV",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/models/glm5next/common/multimodal.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 126,
+    "cache_creation_input_tokens": 3749,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_019V6yWcPZGucwxH5hbb38iU",
+     "name": "search_commits",
+     "content": "5688a4dd4  2026-10-02  [Bugfix][GLM-5.3] Size the image encoder cache from the exact token ceiling (#59565)\n8340fe1bb  2026-09-04  [CI/Build] Fix flaky failures in CPU CI image building (#55317)\n3c8245b73  2026-10-19  [Bugfix][Frontend] Align DeepSeek V4.1 images with rendered content (#60792)\ncc09352e5  2026-09-18  [Bugfix][Multimodal] Preserve DeepSeek V4 image block spacing (#56882)\n36fa72d2d  2026-09-19  [GLM5.3 Perf] Size the GLM-5 sparse indexer decode workspace, 3072 MiB GPU memory saved (#57701)\nb048630a1  2026-10-19  [Bugfix] Size the HiSparse hot buffer from the rounded sparse top-k width (#60805)\na17e79abd  2026-10-30  [EPD] Metadata-only image and video inputs for GLM-5.3-Flash (#64071)\n5ca26880a  2026-10-10  Optimize ppc64le vLLM runtime image size (#48074)\nd28795f1a  2026-09-28  [Bugfix][Scheduler] Refresh max tokens for streaming continuations (#57676)\n097989299  2026-10-02  [Bugfix][Multimodal] Fix GLM-5.3-Flash vision tower crashes on image input (#59126)"
+    },
+    {
+     "id": "toolu_01Q1kgTV6XfgPmbAtjg1wnjV",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n4bfcd5d65  2026-11-06  [Bugfix][Multimodal] Fix FlashInfer ViT attention for GLM-4.1V, GLM-OCR and GLM-5.3-Flash (#65778)\na17e79abd  2026-10-30  [EPD] Metadata-only image and video inputs for GLM-5.3-Flash (#64071)\n097989299  2026-10-02  [Bugfix][Multimodal] Fix GLM-5.3-Flash vision tower crashes on image input (#59126)\n5688a4dd4  2026-10-02  [Bugfix][GLM-5.3] Size the image encoder cache from the exact token ceiling (#59565)\ne3cae8d2a  2026-10-02  [Model] Use upstream GLM-5.3 and Qwen4-Exp configs and processor (#57387)\n0a30bc3f9  2026-09-30  [Model] Extend device-side mm normalization to GLM4V/GLM5Next (#55389)\n65ed0a264  2026-09-29  [Bugfix][GLM-5.3-Flash] Take video placeholder timestamps from the pixel path's frame sampler (#55647)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)\nc8d1cf077  2026-09-16  [ROCm] [Bugfix] Enable Load and Inference of GLM-5.3-Flash Quark MXFP4 Checkpoint (#56176)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01FrxQ5adMWDYMbZS31DKAxY",
+     "name": "submit",
+     "args": {
+      "pr_number": 59565,
+      "confidence": "high",
+      "reason": "GLM-5.3 commit merged 2026-10-02 sizes the image encoder cache from the exact token ceiling, which is the fix this report asks for."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 145,
+    "cache_creation_input_tokens": 1311,
+    "cache_read_input_tokens": 3749
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01FrxQ5adMWDYMbZS31DKAxY",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03149
+}

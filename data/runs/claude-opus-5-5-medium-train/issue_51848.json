@@ -1,0 +1,81 @@
+{
+ "task_id": "issue:51848",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 51065,
+  "confidence": "high",
+  "reason": "Its title matches the report exactly: \"TritonMLA: fix illegal memory access on causal multi-token decode.\" It changes triton_mla.py."
+ },
+ "failed": null,
+ "seconds": 4.52,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Kmt66fEQQrFTBXvzqAvSne",
+     "name": "search_commits",
+     "args": {
+      "query": "TRITON_MLA causal multi-token decode block_table",
+      "after": "2026-07-12"
+     }
+    },
+    {
+     "id": "toolu_01Vbaq6GkxkefhQKU1fB8UMS",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/attention/backends/mla/triton_mla.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 158,
+    "cache_creation_input_tokens": 3201,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Kmt66fEQQrFTBXvzqAvSne",
+     "name": "search_commits",
+     "content": "32636580a  2026-09-18  [Bugfix][MLA] TritonMLA: fix illegal memory access on causal multi-token decode (#51065)\ndbb7fffdd  2026-08-31  [ROCm][MLA][DCP] Support causal multi-token verification (#51705)\na1f51a022  2026-10-14  [ROCm][MLA] Route gfx942 DCP causal multi-token verify to Triton split-KV decode (#58555)\nb745d08de  2026-08-12  [ROCm][K3] Dequantize the fp8 decode query for MLA backends without quant-query support - TRITON_MLA (#51860)\nf09d5e30c  2026-10-27  [Rust][Benchmark] Fix multi-turn input token accounting (#51109)\n8ae8337ff  2026-08-04  [Spec Decode] Enable fused non-causal TokenSpeed MLA for DSpark (#50911)\n25624f65c  2026-09-28  [ROCm][MLA] Add an AITER ASM round-robin decode route for DCP multi-token verify (#56861)\n9dcf6bf34  2026-09-11  [BugFix] Fix DP token padding in dflash attention metadata (#56181)\n35dc27307  2026-09-15  [ROCm][Spec Decode] Add Aiter MLA decode support non-causal draft block (#55966)\necf4aa5ce  2026-07-15  [Bugfix] Fix FlashInfer non-causal draft attention (DFlash/DSpark) on Blackwell (#48167)"
+    },
+    {
+     "id": "toolu_01Vbaq6GkxkefhQKU1fB8UMS",
+     "name": "file_history",
+     "content": "85f6a2645  2026-11-09  [Perf] Warm up JIT kernels that only long prefills, eager drafters and constrained decoding reach (#65349)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n09109f962  2026-11-06  [Spec Decode] DSpark: sliding-window MLA draft layers (#63795)\n9499c949b  2026-10-20  [Quantizaiton][Feature] Pluggable KV Cache Data Types (#52670)\n3e96f9cf6  2026-10-19  [ROCm][CI] Bump the ROCm 10 image to torch 2.13 (#62276)\n689effee6  2026-10-18  [Bugfix][Attention] Fix Triton MLA decode int32 overflow and logits workspace accounting (#61938)\n4fb767ff0  2026-09-23  [Kernel] Resubmit PR 48666 - Gemma4 FP8 KV FA4 head dim 512 backend selection (#53175)\n32636580a  2026-09-18  [Bugfix][MLA] TritonMLA: fix illegal memory access on causal multi-token decode (#51065)\ndb3814a4f  2026-09-08  [Attention] Require explicit DCP support from attention implementations (#55780)\ndbf662c9e  2026-08-29  [ROCm][MLA] Reach FULL cudagraphs for AITER MLA speculative decoding (#51171)\n8bdc70ec7  2026-08-21  [6/N][KV-Cache Layout Refactor] Standardize KV cache layout (#51718)\na311916a2  2026-08-11  [MRV2][Spec] Fuse AR speculator multi-step decodes back into one CUDA graph (#46849)\naeeb36b1f  2026-07-30  [New model] Kimi K3 (#50000)\n915dffaa5  2026-07-16  [Attention] Mirror Triton KV dtype checks in MLA (#47060)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01FrWMMaKpgrbLSGnD8BaYmd",
+     "name": "submit",
+     "args": {
+      "pr_number": 51065,
+      "confidence": "high",
+      "reason": "Its title matches the report exactly: \"TritonMLA: fix illegal memory access on causal multi-token decode.\" It changes triton_mla.py."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 142,
+    "cache_creation_input_tokens": 1445,
+    "cache_read_input_tokens": 3201
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01FrWMMaKpgrbLSGnD8BaYmd",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02989
+}

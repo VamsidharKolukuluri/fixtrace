@@ -1,0 +1,109 @@
+{
+ "task_id": "issue:63565",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 63566,
+  "confidence": "high",
+  "reason": "The PR title matches the proposed fix word for word: it pins a shared-prefix junction when a sparse group cuts the offload hit. It touches offloading/scheduler.py and was merged after the report."
+ },
+ "failed": null,
+ "seconds": 6.33,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01YLnLExBEPzBr9T6okfjSLs",
+     "name": "search_commits",
+     "args": {
+      "query": "offload hybrid shared_prefix_boundary mamba revisit",
+      "after": "2026-09-25"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 95,
+    "cache_creation_input_tokens": 2694,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01YLnLExBEPzBr9T6okfjSLs",
+     "name": "search_commits",
+     "content": "3d6853b32  2026-10-07  [Bugfix] Seed hybrid mamba state index with mamba_block_size on prefix-cache hits (#55601)\n10cc2f6ae  2026-10-10  [Bugfix] Bound GDN speculative decode query widths (#55504)\n62c9b6263  2026-11-02  [Bugfix][Mooncake] Let decodes reuse divergent local hybrid prefix hits (#63971)\nd6b696d60  2026-11-10  [CI] Prebuild mamba-ssm and causal-conv1d from pinned commits in a torch-keyed test-image stage (#58795)\n8a26869bc  2026-10-07  [Bugfix] Index Mamba align state copies by request slot in MRV2 (#60210)\n2cc2e68d1  2026-10-13  [Core][Mamba] Remove leftovers of mamba_cache_mode=\"all\" (#60043)\nfaacc1356  2026-09-29  [Perf][KV Connector][Mooncake] Pack hybrid/MLA KV into coalesced transfer regions (#57952)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\n0eac15270  2026-10-06  [Bugfix] Route every speculation-capable row through the speculative path so recurrent state stays consistent (#56531)\nd8fa463e2  2026-10-08  [Bugfix][Prefix caching] Fix inconsistent hybrid Mamba prefix cache boundaries (#60533)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01XzgsQQVhCrp1HvifZV7FH2",
+     "name": "search_commits",
+     "args": {
+      "query": "offloading scheduler shared prefix junction hybrid",
+      "after": "2026-10-20",
+      "path": "offloading"
+     }
+    },
+    {
+     "id": "toolu_01K1yefWWU3ADDq4TaxoVYzV",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 191,
+    "cache_creation_input_tokens": 643,
+    "cache_read_input_tokens": 2694
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01XzgsQQVhCrp1HvifZV7FH2",
+     "name": "search_commits",
+     "content": "482e47325  2026-10-29  [Bugfix][KV Offload] Pin a shared-prefix junction when a sparse group cuts the offload hit (#63566)\n9b38c833e  2026-11-10  [Bugfix][KV Offload] Preserve confirmed junction after lookup retry (#66544)\ndfe4d99e4  2026-10-30  [Bugfix][KV Offload] Preserve stored event prefix order (#63249)\nd0ab3ba9b  2026-10-29  [Perf][KV Offload] Avoid repeated hash-prefix scans (#59322)\nc13d4a5a4  2026-10-26  [KV Offload] Expose the processed prefix at request finalization (#57646)\n01b6a05b7  2026-11-02  [Bugfix][KV Offload] Anchor the partial-tail lookup on the full-attention prefix (#58618)\ne1e77a279  2026-10-27  [Bugfix] Bound prefix cache reuse by the first requested prompt score (#60960)\nddbe9beb7  2026-11-03  [Test][KV Offload] Update stale partial-tail scheduler expectations (#64993)\ne113018f5  2026-10-26  [Bugfix][KV Offload] Preserve running request prefixes across LRU store batches (#61050)\n429eb2278  2026-10-29  [Bugfix][KV Offload] Do not offload the partially computed block of a request that finished with an error (#63937)"
+    },
+    {
+     "id": "toolu_01K1yefWWU3ADDq4TaxoVYzV",
+     "name": "file_history",
+     "content": "9b38c833e  2026-11-10  [Bugfix][KV Offload] Preserve confirmed junction after lookup retry (#66544)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\nb022bb7a4  2026-11-08  [Bugfix][KV Offload] Refresh streaming request keys after preemption (#65640)\n5b62a2853  2026-11-05  [Bugfix][KV Offload] Keep whole-chunk max_load_tokens caps with sliding window groups (#65631)\n226104db5  2026-11-04  [KV Offload] Describe complete stores from request context (#63696)\n43067f6df  2026-11-03  [Bugfix][KV Offload] Preserve SWA null-page offsets after store retry (#65279)\n75be13842  2026-11-02  [KV Connector][Spec Decode] Support lookahead block hashes in KV connectors (#64096)\n01b6a05b7  2026-11-02  [Bugfix][KV Offload] Anchor the partial-tail lookup on the full-attention prefix (#58618)\ndfe4d99e4  2026-10-30  [Bugfix][KV Offload] Preserve stored event prefix order (#63249)\n55b677b2d  2026-10-29  [Bugfix][KV Offload] Deduplicate in-flight partial-tail loads (#64400)\n4440f0e26  2026-10-29  [Bugfix][KV Offload] Make reset_cache re-entrant (#59099)\n482e47325  2026-10-29  [Bugfix][KV Offload] Pin a shared-prefix junction when a sparse group cuts the offload hit (#63566)\nd0ab3ba9b  2026-10-29  [Perf][KV Offload] Avoid repeated hash-prefix scans (#59322)\n429eb2278  2026-10-29  [Bugfix][KV Offload] Do not offload the partially computed block of a request that finished with an error (#63937)\nfa3b9d137  2026-10-29  [Bugfix][AMD] A GPU-CPU KV transfer fault in OffloadingConnector takes the engine down instead of degrading the cache. (#52838)\n... 18 older commits not shown"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01XwSUFH9v8GXkTRf3sE7kMT",
+     "name": "submit",
+     "args": {
+      "pr_number": 63566,
+      "confidence": "high",
+      "reason": "The PR title matches the proposed fix word for word: it pins a shared-prefix junction when a sparse group cuts the offload hit. It touches offloading/scheduler.py and was merged after the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 158,
+    "cache_creation_input_tokens": 1519,
+    "cache_read_input_tokens": 3337
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01XwSUFH9v8GXkTRf3sE7kMT",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.0344
+}

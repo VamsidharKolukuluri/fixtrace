@@ -1,0 +1,80 @@
+{
+ "task_id": "issue:60691",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 60759,
+  "confidence": "high",
+  "reason": "The commit title is an exact match for the feature request, and the commit changes runai_streamer_loader.py."
+ },
+ "failed": null,
+ "seconds": 3.69,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01NAvH29bKkjRNy6G9vhXtDZ",
+     "name": "search_commits",
+     "args": {
+      "query": "runai streamer MTP shard filter is_unused_checkpoint_weight"
+     }
+    },
+    {
+     "id": "toolu_01EBML5G1uJeDxPBo6QwD2oV",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/model_loader/runai_streamer_loader.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 140,
+    "cache_creation_input_tokens": 2905,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01NAvH29bKkjRNy6G9vhXtDZ",
+     "name": "search_commits",
+     "content": "ff5a91a45  2026-10-15  [Feature][Model Loader] Apply model-owned MTP shard selection to RunAI ModelStreamer (#60759)\nc83935b30  2026-10-07  [Bugfix][Model Loader] Support reload_weights with runai_streamer load format (#58124)\ne572e02d2  2026-10-07  [UX] Skip checkpoint shards an MTP head does not load  (#60152)\n344fcc252  2026-09-24  [Bugfix] Resolve the Hub revision once per repo (#56092)\nc8168f5ab  2026-11-05  [ROCm][CI] Shard Spec Decode AL MTP with pytest-shard after the Gemma4 dataset split (#65916)\na400804ce  2026-10-14  [CI] Relax MTP sharded sampling cross-boot noise bound (#57026)\n211e252d0  2026-09-19  [Bugfix][Model] Fix MiMo-V2.5 fused fp8 qkv_proj sharding (pre-shard count is num_key_value_heads; MTP path too) (#57508)\n4a0b90a7b  2026-11-04  [CI] Shard Spec Decode AL MTP automatically and split its Gemma4 test by dataset (#64561)\nd6fbd9478  2026-10-29  [Models] Deprecate `torch.compile` for Qwen3.5 models (#51012)\n3e44c0db2  2026-10-22  [Bugfix][Benchmark] Support boolean sweep plot filters (#60774)"
+    },
+    {
+     "id": "toolu_01EBML5G1uJeDxPBo6QwD2oV",
+     "name": "file_history",
+     "content": "ff5a91a45  2026-10-15  [Feature][Model Loader] Apply model-owned MTP shard selection to RunAI ModelStreamer (#60759)\nc83935b30  2026-10-07  [Bugfix][Model Loader] Support reload_weights with runai_streamer load format (#58124)\n344fcc252  2026-09-24  [Bugfix] Resolve the Hub revision once per repo (#56092)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01NFZYAnBgv55vV3YJbDDojA",
+     "name": "submit",
+     "args": {
+      "pr_number": 60759,
+      "confidence": "high",
+      "reason": "The commit title is an exact match for the feature request, and the commit changes runai_streamer_loader.py."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 127,
+    "cache_creation_input_tokens": 966,
+    "cache_read_input_tokens": 2905
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01NFZYAnBgv55vV3YJbDDojA",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.0253
+}

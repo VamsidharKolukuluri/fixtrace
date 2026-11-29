@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:51138",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 51139,
+  "confidence": "high",
+  "reason": "Its subject, \"Invalidate retained PyNvVideoCodec decoder after failure\", describes exactly the fix the report asks for. It was merged on 2026-08-12, a week after the report was filed."
+ },
+ "failed": null,
+ "seconds": 3.91,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_019WtCBySYCdwoVjCFsXRQFK",
+     "name": "search_commits",
+     "args": {
+      "query": "PyNvVideoCodec decoder slot invalidate failure",
+      "after": "2026-07-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 94,
+    "cache_creation_input_tokens": 3001,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_019WtCBySYCdwoVjCFsXRQFK",
+     "name": "search_commits",
+     "content": "4c51ceb11  2026-08-12  [Bugfix][Multimodal] Invalidate retained PyNvVideoCodec decoder after failure (#51139)\na9fe30e9f  2026-10-15  [Bugfix][Multimodal] Recover PyNvVideoCodec decoder slots after failures (#59597)\nceb340e2e  2026-08-17  fix: prevent PyNvVideoCodec decoder slot limit bypass via ClassVar shadowing (#52126)\n86e2ab50a  2026-08-12  [Bugfix][Frontend] Return 400 for invalid PyNvVideoCodec video input (#51120)\n6a95c89c3  2026-10-30  [Multimodal] Cache PyNvVideoCodec decoder caps (#64618)\n5c7a7f946  2026-07-29  [docs] Add documentation for pynvvideocodec video decoding backend (#49066)\n28dd46d79  2026-10-29  [Perf][HiSparse] Fuse per-layer slot invalidation and shorten the all-resident resolver path (#60103)\n94682b79f  2026-07-24  [multimodal] Make PyNvVideoCodec decoder concurrency configurable (#49753)\n753c5039f  2026-07-09  Pin PyNvVideoCodec to tested 2.0.4 wheel (#48056)\nfedbc3b56  2026-09-28  [Bugfix][MRV2][Spec Decode] Reject draft slots that were never proposed (#58784)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01WdvuQQZxjEAoZ69mDVA1WD",
+     "name": "submit",
+     "args": {
+      "pr_number": 51139,
+      "confidence": "high",
+      "reason": "Its subject, \"Invalidate retained PyNvVideoCodec decoder after failure\", describes exactly the fix the report asks for. It was merged on 2026-08-12, a week after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 210,
+    "cache_creation_input_tokens": 618,
+    "cache_read_input_tokens": 3001
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01WdvuQQZxjEAoZ69mDVA1WD",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.0248
+}

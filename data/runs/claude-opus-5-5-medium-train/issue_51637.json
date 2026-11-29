@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:51637",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 52372,
+  "confidence": "medium",
+  "reason": "Merged 2026-08-16, right after the report. It moves the Mooncake store ledger from the reusable req_id to store_job_id and references GPU blocks for in-flight store jobs. That directly addresses the req_id ABA counter corruption and the KV block leak in store/worker.py. Judged from the title and file list only; the diff was not read."
+ },
+ "failed": null,
+ "seconds": 9.83,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01RaRt3gDNkKXBFdg5jV7CaA",
+     "name": "search_commits",
+     "args": {
+      "query": "mooncake store preemption stale store job generation req_id",
+      "after": "2026-07-10"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 90,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3986
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01RaRt3gDNkKXBFdg5jV7CaA",
+     "name": "search_commits",
+     "content": "0b1a8bb1f  2026-07-25  [Bugfix][CI] Fix stale Mooncake lookup expectation broken by a merge race (#49802)\ndc9ae4b8a  2026-08-16  [Bugfix][Mooncake] Reference GPU blocks for in-flight store jobs and key the store ledger by store_job_id (#52372)\nf79a3a7d4  2026-10-29  [KV Connector] Mooncake store: skip padding in stored KV blocks (#63513)\nbf2866f8b  2026-08-19  [KV Connector] Add decode offloading to Mooncake Store consumers (#52466)\nc866ba9d1  2026-09-01  [KV Connector] Support heterogeneous TP sharing in Mooncake Store Connector (#53129)\nd74e22b08  2026-11-10  [Misc] Separate Mooncake PD and Store connectors into sibling packages (#65877)\n4d1376a49  2026-10-30  [KV Connector] Support heterogeneous TP sharing for hybrid KV cache in Mooncake Store (#54307)\na76df87db  2026-07-23  [MooncakeStore] Re-derive full external hits on stored boundaries (#49481)\n0db3734d5  2026-11-04  [KVConnector][Mooncake] Add per-GPU device names for MooncakeStoreConnector (#65076)\n71eb0c24f  2026-11-08  [Bugfix][Mooncake] Bound store prefix lookups with a circuit breaker (#65939)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_015bmP9JnBM1dhVAcZmdecoq",
+     "name": "show_commit",
+     "args": {
+      "ref": "52372"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 50,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4605
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_015bmP9JnBM1dhVAcZmdecoq",
+     "name": "show_commit",
+     "content": "commit dc9ae4b8a\nmerged 2026-08-16T16:09:46-07:00\nauthor Guanyi Chen\nsubject [Bugfix][Mooncake] Reference GPU blocks for in-flight store jobs and key the store ledger by store_job_id (#52372)\n\nSigned-off-by: Guanyi Chen <939416532@qq.com>\n\nfiles changed (7):\n  tests/v1/kv_connector/unit/test_mooncake_store_hma_e2e.py\n  tests/v1/kv_connector/unit/test_mooncake_store_scheduler.py\n  tests/v1/kv_connector/unit/test_mooncake_store_worker.py\n  vllm/distributed/kv_transfer/kv_connector/v1/mooncake/store/connector.py\n  vllm/distributed/kv_transfer/kv_connector/v1/mooncake/store/data.py\n  vllm/distributed/kv_transfer/kv_connector/v1/mooncake/store/scheduler.py\n  vllm/distributed/kv_transfer/kv_connector/v1/mooncake/store/worker.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_012CfM38qvRhUkihGhLPSHE5",
+     "name": "submit",
+     "args": {
+      "pr_number": 52372,
+      "confidence": "medium",
+      "reason": "Merged 2026-08-16, right after the report. It moves the Mooncake store ledger from the reusable req_id to store_job_id and references GPU blocks for in-flight store jobs. That directly addresses the req_id ABA counter corruption and the KV block leak in store/worker.py. Judged from the title and file list only; the diff was not read."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 604,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 5032
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_012CfM38qvRhUkihGhLPSHE5",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.01764
+}

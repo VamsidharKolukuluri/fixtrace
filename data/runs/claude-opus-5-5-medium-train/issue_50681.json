@@ -1,0 +1,123 @@
+{
+ "task_id": "issue:50681",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 50685,
+  "confidence": "medium",
+  "reason": "Bugfix touching qwen3_next.py, merged two weeks after the report: it keeps Qwen3Next layer boundaries explicitly sequence-parallel instead of inferring SP state from the tensor's first dimension, which fails for single-token decode. Matched on title and file list; diff not opened."
+ },
+ "failed": null,
+ "seconds": 10.65,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_013vKJddeyXPwqs8h7eTU5vx",
+     "name": "search_commits",
+     "args": {
+      "query": "Qwen3Next sequence parallel MoE decode single token",
+      "after": "2026-07-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 93,
+    "cache_creation_input_tokens": 3022,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_013vKJddeyXPwqs8h7eTU5vx",
+     "name": "search_commits",
+     "content": "c05d75aaa  2026-08-14  [Bugfix][Refactor] Keep Qwen3Next layer boundaries sequence parallel (#50685)\n15166efab  2026-11-09  [DeepSeek-V4] Support sequence parallelism with pipeline parallelism for MegaMoE (#65766)\n2feedbe8d  2026-10-26  [Perf][MoE] Size the DeepGEMM MegaMoE symmetric buffer for one sequence-parallel shard (#63541)\n213e64562  2026-11-04  [MiniMax-M3] Support sequence parallelism with pipeline parallelism (#65537)\nc9b34fdb2  2026-09-22  [Bugfix][GLM-5.3-Flash] Run the dense MLP layers on the sequence-parallel shard (#58061)\ne644c8cd8  2026-08-07  [Perf] Optimize DeepSeek V3.2 sequence parallelism (#51434)\nb6cc46ec3  2026-07-05  [Feature] Support sequence parallel without the need for DP, 1.9%~5.0% E2E Throughput Improvement (#47070)\n38a466e7b  2026-08-01  [DSV4] Implement Sequence Parallelism (#46789)\n170592a93  2026-08-13  [Bugfix] Disable sequence parallelism for Dots3 NOTE (#52172)\n1ff942965  2026-07-14  [CI Bug] Fully solve accuracy issue for DSv3.2 + MTP + Sequence Parallel (#48036)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_012go5fXhTLYSdQdKjwGG1Zh",
+     "name": "show_commit",
+     "args": {
+      "ref": "50685"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 50,
+    "cache_creation_input_tokens": 632,
+    "cache_read_input_tokens": 3022
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_012go5fXhTLYSdQdKjwGG1Zh",
+     "name": "show_commit",
+     "content": "commit c05d75aaa\nmerged 2026-08-14T11:58:32+08:00\nauthor kzwrime\nsubject [Bugfix][Refactor] Keep Qwen3Next layer boundaries sequence parallel (#50685)\n\nSigned-off-by: kunzh <RimeK20@outlook.com>\nSigned-off-by: zjy0516 <riverclouds.zhu@qq.com>\nCo-authored-by: OpenAI Codex <codex@openai.com>\nCo-authored-by: zjy0516 <riverclouds.zhu@qq.com>\n\nfiles changed (4):\n  vllm/model_executor/models/interns2_mobius.py\n  vllm/model_executor/models/qwen3_5_mtp.py\n  vllm/model_executor/models/qwen3_next.py\n  vllm/model_executor/models/qwen3_next_mtp.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_015H9r96aVyeJZ5Kop8GkoPM",
+     "name": "search_commits",
+     "args": {
+      "query": "qwen3_next sequence parallel shape padding corrupted",
+      "after": "2026-07-25",
+      "path": "qwen3_next"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 180,
+    "cache_creation_input_tokens": 347,
+    "cache_read_input_tokens": 3654
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_015H9r96aVyeJZ5Kop8GkoPM",
+     "name": "search_commits",
+     "content": "c05d75aaa  2026-08-14  [Bugfix][Refactor] Keep Qwen3Next layer boundaries sequence parallel (#50685)\nc75cb63cd  2026-10-12  [Qwen4Exp] support Sequence Parallelism for Qwen3.8-Flash-Next (#56322)\nd88181250  2026-09-24  [Chore] Use Transformers v5 names and drop redundant processor `use_fast` (#58550)\ne126687a9  2026-08-31  [Model] Support Qwen3.8-Flash-Next (#53896)\n6e311c6e2  2026-07-31  [MoE Refactor] Rename FusedMoE to FusedMoEFactory (#44941)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01To4LARn3d8zQpLtRFZcp6e",
+     "name": "submit",
+     "args": {
+      "pr_number": 50685,
+      "confidence": "medium",
+      "reason": "Bugfix touching qwen3_next.py, merged two weeks after the report: it keeps Qwen3Next layer boundaries explicitly sequence-parallel instead of inferring SP state from the tensor's first dimension, which fails for single-token decode. Matched on title and file list; diff not opened."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 613,
+    "cache_creation_input_tokens": 469,
+    "cache_read_input_tokens": 4001
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01To4LARn3d8zQpLtRFZcp6e",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.04325
+}

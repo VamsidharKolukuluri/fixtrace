@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:51258",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 51259,
+  "confidence": "high",
+  "reason": "The commit subject, \"Import each packed IPC export once on the consumer side\", matches the fix proposed in the report, and it was merged on 2026-08-11, five days after the report."
+ },
+ "failed": null,
+ "seconds": 3.04,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_018AeFh1hYv9HkxiCaXsRB4o",
+     "name": "search_commits",
+     "args": {
+      "query": "packed IPC weight transfer leak staging buffer",
+      "path": "weight_transfer"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 90,
+    "cache_creation_input_tokens": 3596,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_018AeFh1hYv9HkxiCaXsRB4o",
+     "name": "search_commits",
+     "content": "f37dff22f  2026-08-11  [Bugfix] Import each packed IPC export once on the consumer side (#51259)\n30b4e7f47  2026-07-30  [rl] Stateful Trainer Send: IPC [2/N] (#48981)\nc723f6d3e  2026-10-22  [Bugfix][RL] Fix cross-stream reuse of packed NCCL receive buffers (#62555)\n57ab2f35a  2026-10-25  [Hardware] Use accelerator APIs in weight transfer (#63457)\nee5ae2ae7  2026-08-26  [RL] Add rank-local IPC weight updates (#52497)\n3c062d391  2026-10-11  [Bugfix] Support 0-dim tensors in packed weight transfer (#52235)\n793ca6998  2026-08-11  [Docs][RL] Rewrite weight-transfer docs; standardize examples (#51729)\n21ea5b4fa  2026-08-07  [rl] Stateful Trainer Send: NCCL + Sparse NCCL [3/N] (#50902)\n26858770e  2026-08-23  [Bugfix] Reuse CUDA streams in packed weight transfer to cap reserved-memory waste (#52951)\n2365177dd  2026-10-18  [Doc][RL] Document the weight-transfer HTTP protocol for trainers without vLLM (#62267)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Uc8VZJ7FkiEvotAiHb7A9R",
+     "name": "submit",
+     "args": {
+      "pr_number": 51259,
+      "confidence": "high",
+      "reason": "The commit subject, \"Import each packed IPC export once on the consumer side\", matches the fix proposed in the report, and it was merged on 2026-08-11, five days after the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 150,
+    "cache_creation_input_tokens": 570,
+    "cache_read_input_tokens": 3596
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Uc8VZJ7FkiEvotAiHb7A9R",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02637
+}

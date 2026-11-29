@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:61997",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 62046,
+  "confidence": "high",
+  "reason": "The commit subject describes this exact fix: carrying the boundary tie count across blocks in the split top-p mask kernel."
+ },
+ "failed": null,
+ "seconds": 3.68,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01W1x9oDMCCv9iTFJCUCTq3y",
+     "name": "search_commits",
+     "args": {
+      "query": "topp split mask kernel num_preceding ties",
+      "path": "topk_topp_triton"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 90,
+    "cache_creation_input_tokens": 4466,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01W1x9oDMCCv9iTFJCUCTq3y",
+     "name": "search_commits",
+     "content": "ce49c47cb  2026-10-17  [Bugfix][Sampler] Carry the boundary tie count across blocks in the split top-p mask kernel (#62046)\n852989f58  2026-10-19  [Bugfix][Sampler] Fix split top-p masking every token for huge logits (thinking_token_budget + spec decode emits token 0) (#58231)\n148426693  2026-10-12  [Perf] Improve `_topk_topp_kernel()` for masked logits (#61213)\n7b6310c10  2026-10-16  [Perf][Sampler] Speed up the small-batch split top-p pipeline (#61996)\n1ee7f78e8  2026-09-29  [Perf] Reduce redundant Triton sampler warmup specializations (#58605)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_013yqP9t5RF6bD1pFkCtS8Nq",
+     "name": "submit",
+     "args": {
+      "pr_number": 62046,
+      "confidence": "high",
+      "reason": "The commit subject describes this exact fix: carrying the boundary tie count across blocks in the split top-p mask kernel."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 133,
+    "cache_creation_input_tokens": 395,
+    "cache_read_input_tokens": 4466
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_013yqP9t5RF6bD1pFkCtS8Nq",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02968
+}

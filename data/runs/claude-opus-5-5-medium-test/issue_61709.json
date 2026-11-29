@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:61709",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 61736,
+  "confidence": "high",
+  "reason": "\"Honor OPT token embedding width for prompt embeddings\", merged 2 days after the report, directly matches."
+ },
+ "failed": null,
+ "seconds": 5.24,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Dw2kXsQ8FmqWMd5VJDA9Jr",
+     "name": "search_commits",
+     "args": {
+      "query": "prompt embeds OPT word_embed_proj_dim inputs_embeds size"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 74,
+    "cache_creation_input_tokens": 3414,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Dw2kXsQ8FmqWMd5VJDA9Jr",
+     "name": "search_commits",
+     "content": "92dc3dd39  2026-10-16  [Bugfix] Honor OPT token embedding width for prompt embeddings (#61736)\n7edb27f68  2026-09-25  [XPU][CI] enable prompt embeds tests on XPU (#58283)\n60a7d568f  2026-10-23  [Feature] [Frontend] [Reasoning] Support Prompt Embeds inputs for reasoning traces (#62765)\nd8e6fbe46  2026-10-29  [Bugfix] Consume prompt embedding sentinel IDs before model execution (#64367)\n047f6bfbb  2026-11-06  [Bugfix] Preserve embedding size overrides (#66123)\n5957bbf12  2026-10-22  [Bugfix][Pooling] Bound late chunk sizes in the Python API (#63051)\n323a29d8f  2026-09-16  [Bugfix] Unreadable `prompt_embeds` payload should be a 400, not a 500 (#55451)\ne82e6d422  2026-10-28  [Bugfix][Pooling] Reject prompt-wide truncation for Jina ranking (#55200)\n14f98cbe5  2026-09-24  [Bugfix][XPU] store the pointer raw bit pattern instead of its numeric value (#54514)\n80e0cd68f  2026-11-06  [Recipe][ROCm] MiniMax-M3.1-Flash MI355X AgentX: nightly image and the opt-in optimizations (#66188)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01QtymaKvUHWRbi6Ytszvjh3",
+     "name": "submit",
+     "args": {
+      "pr_number": 61736,
+      "confidence": "high",
+      "reason": "\"Honor OPT token embedding width for prompt embeddings\", merged 2 days after the report, directly matches."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 130,
+    "cache_creation_input_tokens": 588,
+    "cache_read_input_tokens": 3414
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01QtymaKvUHWRbi6Ytszvjh3",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.0248
+}

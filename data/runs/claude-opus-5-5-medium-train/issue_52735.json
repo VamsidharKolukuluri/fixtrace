@@ -1,0 +1,134 @@
+{
+ "task_id": "issue:52735",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 52771,
+  "confidence": "high",
+  "reason": "This PR removes the fallback that treated every KV-cache group as an EAGLE group when no group was annotated, which is what happens with shared-group MTP models like Qwen3.5. It also lifts the trailing-chunk exclusion once a request has finished, and widens the lookup query for every EAGLE group. Those three changes match the zeroed offload hits and stores that are never served in the report."
+ },
+ "failed": null,
+ "seconds": 9.68,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01TNz8WRT2U9jc4nMGLi3qEX",
+     "name": "search_commits",
+     "args": {
+      "query": "offloading eagle MTP speculative decoding hybrid store",
+      "after": "2026-07-19"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 93,
+    "cache_creation_input_tokens": 4309,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01TNz8WRT2U9jc4nMGLi3qEX",
+     "name": "search_commits",
+     "content": "fc0cfcdc0  2026-10-25  [Bugfix][KV Connector] Serve and store OffloadingConnector partial tails with EAGLE/MTP groups (#61019)\n4a806d08e  2026-09-07  [Bugfix] OffloadingConnector: stop zeroing offload hits under MTP/EAGLE spec decode (#52771)\n5acc1c4e4  2026-08-26  [Model Runner V2][Spec Decode] Skip DP sync before EAGLE/MTP draft prefill (#53694)\n1a1727330  2026-08-10  [CI] Solidify speculative decoding E2E coverage (#50713)\nfd10e8946  2026-07-27  [Test] Regression test for hybrid-Mamba eagle cache-peek in Mooncake connector (#43559) (#48361)\n4a3447d20  2026-08-03  [Bugfix][Model Runner V2] Restore multimodal draft capability detection (#50417)\nc4fc3c7d3  2026-10-01  [Bugfix][Spec Decode] Per-module LM heads for multi-layer MTP on Model Runner V2 (#58921)\n9dcf6bf34  2026-09-11  [BugFix] Fix DP token padding in dflash attention metadata (#56181)\n980c16c8e  2026-09-10  [PCP][Spec Decode] Adds PCP support for single-module MTP and replicated DSpark. (#56107)\n6ee9be6b3  2026-10-07  [Spec Decode] Rename AR speculators to StandaloneAR / TargetDependentAR (#60335)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Cbq5WRmKHoUccDnXMEDvUY",
+     "name": "show_commit",
+     "args": {
+      "ref": "52771"
+     }
+    },
+    {
+     "id": "toolu_016uRMWom8gMMzgiQbxdrVhA",
+     "name": "show_commit",
+     "args": {
+      "ref": "61019"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 97,
+    "cache_creation_input_tokens": 648,
+    "cache_read_input_tokens": 4309
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Cbq5WRmKHoUccDnXMEDvUY",
+     "name": "show_commit",
+     "content": "commit 4a806d08e\nmerged 2026-09-07T15:16:05+03:00\nauthor Kam Basra\nsubject [Bugfix] OffloadingConnector: stop zeroing offload hits under MTP/EAGLE spec decode (#52771)\n\nSigned-off-by: Kam Basra <kameldipbasra@gmail.com>\nCo-authored-by: Claude <noreply@anthropic.com>\n\nfiles changed (3):\n  tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py\n  tests/v1/kv_connector/unit/offloading_connector/utils.py\n  vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py"
+    },
+    {
+     "id": "toolu_016uRMWom8gMMzgiQbxdrVhA",
+     "name": "show_commit",
+     "content": "commit fc0cfcdc0\nmerged 2026-10-25T08:03:52+02:00\nauthor trienebutdiene\nsubject [Bugfix][KV Connector] Serve and store OffloadingConnector partial tails with EAGLE/MTP groups (#61019)\n\nSigned-off-by: kimseunghyun <incongnito12@gmail.com>\nSigned-off-by: kimseunghyun <hellonypcteam@gmail.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: kimseunghyun <hellonypcteam@gmail.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (2):\n  tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py\n  vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_019Ws88CdmXwRwfFvefkuZTx",
+     "name": "show_commit",
+     "args": {
+      "ref": "52771",
+      "diff_path": "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 119,
+    "cache_creation_input_tokens": 711,
+    "cache_read_input_tokens": 4957
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_019Ws88CdmXwRwfFvefkuZTx",
+     "name": "show_commit",
+     "content": "commit 4a806d08e\nmerged 2026-09-07T15:16:05+03:00\nauthor Kam Basra\nsubject [Bugfix] OffloadingConnector: stop zeroing offload hits under MTP/EAGLE spec decode (#52771)\n\nSigned-off-by: Kam Basra <kameldipbasra@gmail.com>\nCo-authored-by: Claude <noreply@anthropic.com>\n\nfiles changed (3):\n  tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py\n  tests/v1/kv_connector/unit/offloading_connector/utils.py\n  vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py\n\ndiff of vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py:\ndiff --git a/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py b/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py\nindex 03a16edc9..050aebe8f 100644\n--- a/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py\n+++ b/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py\n@@ -208,7 +208,21 @@ class SchedulerOffloadConfig(NamedTuple):\n             and vllm_config.speculative_config.use_eagle_block_drop()\n         )\n         if use_eagle_block_drop and not eagle_groups:\n-            eagle_groups = set(range(len(kv_cache_config.kv_cache_groups)))\n+            # No group is annotated as holding drafter layers. This happens\n+            # for shared-group MTP models (e.g. Qwen3.5-style), whose drafter\n+            # is a regular decoder layer merged into the target's\n+            # full-attention group, and for separate-draft models that miss\n+            # annotation. Treating every group as a drafter group here makes\n+            # the volatile-tail pop apply to ALL groups, which can zero the\n+            # whole request's offload hit whenever any group's servable\n+            # window is a single chunk (issue #[this-report]). Drafter KV served one\n+            # chunk stale can only lower speculative acceptance rates \u2014 the\n+            # target model verifies every draft \u2014 so fail toward serving.\n+            logger.info_once(\n+                \"KV offloading: speculative decoding is enabled but no \"\n+                \"KV-cache group is annotated as a drafter group; treating \"\n+                \"all groups as non-draft for offloading.\"\n+            )\n \n         if eagle_groups:\n             logger.info(\n@@ -395,15 +409,19 @@ class RequestOffloadState:\n         accepted position may be rewritten after spec-token rejection. During\n         prefill the trailing chunk is stable (the draft input for a chunk's\n         last position is the next prompt token), so it is stored immediately.\n-        The exclusion must be applied consistently everywhere\n-        ``next_stored_chunk_idx`` is derived: otherwise the trailing chunk of\n-        each step is skipped on collection but jumped over by\n-        ``next_stored_chunk_idx``, so it is never re-considered and a\n-        permanent hole breaks prefix-reuse lookup.\n+        Once the request has finished, no further spec-token rejection can\n+        rewrite the tail, so the exclusion is lifted and the final chunk\n+        becomes storable (issue #[this-report]). The exclusion must be applied\n+        consistently everywhere ``next_stored_chunk_idx`` is derived:\n+        otherwise the trailing chunk of each step is skipped on collection but\n+        jumped over by ``next_stored_chunk_idx``, so it is never re-considered\n+        and a permanent hole breaks prefix-reuse lookup. ``is_finished`` is\n+        monotonic, so the finish-time calls all see the lifted exclusion.\n         \"\"\"\n         num_chunks = num_offloadable_tokens // group_config.tokens_per_chunk\n         is_decoding = num_offloadable_tokens > self.req.num_prompt_tokens\n-        if group_config.is_eagle_group and is_decoding:\n+        # Finished requests have no pending speculation.\n+        if group_config.is_eagle_group and is_decoding and not self.req.is_finished():\n             num_chunks = max(0, num_chunks - 1)\n         num_allocated_chunks = (\n             len(group_state.block_ids) // self.config.blocks_per_chunk\n@@ -761,9 +779,13 @@ class OffloadingConnectorScheduler:\n                 )\n \n                 # For eagle groups, query one extra chunk that will be popped.\n-                # We only need to increase the query size for sliding window groups.\n+                # Widening applies to every group type: without it, the pop\n+                # below shrinks max_hit_size_tokens past what was queried,\n+                # which can push the confirmed boundary under a coarser\n+                # sibling group's chunk granularity and zero the whole\n+                # request's hit (issue #[this-report]).\n                 query_max = max_hit_size_tokens\n-                if is_eagle_unverified and sliding_window_size_in_chunks is not None:\n+                if is_eagle_unverified:\n                     query_max = min(\n                         max_hit_size_tokens + tokens_per_chunk,\n                         len(offload_keys) * tokens_per_chunk,\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01FQ2GtkPGftzL96qMmG3Epj",
+     "name": "submit",
+     "args": {
+      "pr_number": 52771,
+      "confidence": "high",
+      "reason": "This PR removes the fallback that treated every KV-cache group as an EAGLE group when no group was annotated, which is what happens with shared-group MTP models like Qwen3.5. It also lifts the trailing-chunk exclusion once a request has finished, and widens the lookup query for every EAGLE group. Those three changes match the zeroed offload hits and stores that are never served in the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 246,
+    "cache_creation_input_tokens": 1979,
+    "cache_read_input_tokens": 5668
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01FQ2GtkPGftzL96qMmG3Epj",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.05236
+}

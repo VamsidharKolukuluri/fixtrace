@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:51658",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 51703,
+  "confidence": "high",
+  "reason": "This commit touches vllm/platforms/cuda.py. Its title, \"Record non-ImportError attention backend probe failures instead of crashing engine init\", matches the report exactly. Matched on title and file only; the diff was not checked."
+ },
+ "failed": null,
+ "seconds": 5.14,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01QJfQX7RcHy1v7z2SomK9WX",
+     "name": "search_commits",
+     "args": {
+      "query": "attention backend probe catch Exception ImportError get_valid_backends",
+      "path": "vllm/platforms/cuda.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 102,
+    "cache_creation_input_tokens": 2800,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01QJfQX7RcHy1v7z2SomK9WX",
+     "name": "search_commits",
+     "content": "30e2394c8  2026-08-20  [Bugfix] Record non-ImportError attention backend probe failures instead of crashing engine init (#51703)\n82a85dc1d  2026-09-13  [Attention] Add Triton/FlashInfer composite for multimodal prefix attention (#56305)\n9499c949b  2026-10-20  [Quantizaiton][Feature] Pluggable KV Cache Data Types (#52670)\n31e90ac37  2026-10-13  [Attention] Enable FA4 sparse MQA decode on Blackwell (#55866)\n98ed0856f  2026-09-03  [Model] add GLM-5.3-Flash support (#53906)\n70cb50dab  2026-10-27  [Feature][HiSparse] Add a platform backend for device operations (#62592)\necf4aa5ce  2026-07-15  [Bugfix] Fix FlashInfer non-causal draft attention (DFlash/DSpark) on Blackwell (#48167)\n02e55d2af  2026-10-09  [KV Cache] GLM-5.3-Flash: use the generic packed KV layout; CircularBufferSpec tail with speculative ring slots (#57169)\ne6dc16ceb  2026-09-23  [PCP] Support prefill context parallelism with data parallelism (#57075)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Qy8N4QcPx5gBNRN6e4tsvN",
+     "name": "submit",
+     "args": {
+      "pr_number": 51703,
+      "confidence": "high",
+      "reason": "This commit touches vllm/platforms/cuda.py. Its title, \"Record non-ImportError attention backend probe failures instead of crashing engine init\", matches the report exactly. Matched on title and file only; the diff was not checked."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 391,
+    "cache_creation_input_tokens": 596,
+    "cache_read_input_tokens": 2800
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Qy8N4QcPx5gBNRN6e4tsvN",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02742
+}

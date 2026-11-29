@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:52744",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 52781,
+  "confidence": "high",
+  "reason": "This commit is titled \"DeepEP v2: async finalize to overlap shared experts with combine\" and was merged after the report. It touches deepep_v2.py, which is the file the report points to."
+ },
+ "failed": null,
+ "seconds": 3.31,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01PeGz3H3f2t3WQeeq9cqEHv",
+     "name": "search_commits",
+     "args": {
+      "query": "deepep_v2 async combine shared expert overlap",
+      "path": "deepep_v2"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 90,
+    "cache_creation_input_tokens": 2961,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01PeGz3H3f2t3WQeeq9cqEHv",
+     "name": "search_commits",
+     "content": "9d14fd309  2026-09-15  [Kernel][MoE] DeepEP v2: async finalize to overlap shared experts with combine (#52781)\n75dde08d3  2026-08-17  [Perf][MoE] Optimize deepep_v2 receiver CPU Overhead (#51114)\n24a49203e  2026-11-05  [MoE][DeepEPV2] Add PaddedStandard activation format (#54109)\n5bf0dbd6f  2026-08-19  [Bugfix] vLLM crashes at startup when DeepEP v2 is used with `--enforce-eager` wiht TRTLLM Bf16 (#51824)\n6e311c6e2  2026-07-31  [MoE Refactor] Rename FusedMoE to FusedMoEFactory (#44941)\nca29cd48b  2026-08-25  [Quantization][Humming] Support MXFP4 weight + block-FP8 activation for MoE (#51332)\n5d8e90a96  2026-07-24  [WideEP] Update NCCL to 2.30.7 to enable DeepEPv2 in the vllm/vllm-openai image (#45321)\nb9b401b2e  2026-10-13  [Kernel] Fuse DeepEP-v2 decode globalize+align into one launch (#53911)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Sb7xn6zjecwB4mZL3Rrc1q",
+     "name": "submit",
+     "args": {
+      "pr_number": 52781,
+      "confidence": "high",
+      "reason": "This commit is titled \"DeepEP v2: async finalize to overlap shared experts with combine\" and was merged after the report. It touches deepep_v2.py, which is the file the report points to."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 154,
+    "cache_creation_input_tokens": 589,
+    "cache_read_input_tokens": 2961
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Sb7xn6zjecwB4mZL3Rrc1q",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02325
+}

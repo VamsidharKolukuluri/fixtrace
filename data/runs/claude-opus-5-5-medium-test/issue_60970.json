@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:60970",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 60979,
+  "confidence": "high",
+  "reason": "The commit title says it fixes ragged (unequal-length) Qwen audio batches coming from the Rust frontend in Qwen3_ASR, which matches the input_features rank-3 crash in the report. It was merged on 2026-10-13, three days after the report."
+ },
+ "failed": null,
+ "seconds": 4.2,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_012witzGUpdqLSSoeWrpfVrm",
+     "name": "search_commits",
+     "args": {
+      "query": "Qwen3-ASR input_features rank batched unequal audio"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 68,
+    "cache_creation_input_tokens": 2860,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_012witzGUpdqLSSoeWrpfVrm",
+     "name": "search_commits",
+     "content": "f7a3a7265  2026-10-12  [Bugfix][Multimodal] Fix Qwen3-ASR audio preprocessing parity (#57146)\n426f3bd36  2026-10-13  [Bugfix][Model][Rust Frontend] Qwen3_ASR: Handle ragged Qwen audio batches from Rust frontend (#60979)\nfae0ac86a  2026-11-06  [Model] Use the upstream config for Qwen3-ASR (#66097)\na9b727a61  2026-10-27  [UX] Remove `--hf-overrides` necessity for Qwen3-ASR-ForceAligner (#63274)\n5113cf9d1  2026-09-26  [Mypy] Fix mypy typing for Qwen and Qianfan models (#58046)\n21db9ecf2  2026-10-29  [Model] Support Ming3-ASR (inclusionAI/Ming-3.0-asr-tiny) (#63585)\n4e0a414c4  2026-09-29  [Kernel][Perf] Add TP=2/4/8 per-rank shapes to the sm_120 batch-invariant matmul table (#58495)\ne7aad419d  2026-10-30  [Bugfix] Preserve batch audio handler error status codes (#61973)\nb1f229fb7  2026-10-05  [Model] Declare SupportsEagle3 on Qwen3ASRForConditionalGeneration (#52824)\n68a62a294  2026-11-09  [Model] Add transcription to the Transformers modeling backend (#65735)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01AdCbgAdCc2XAvyqoQMLgYk",
+     "name": "submit",
+     "args": {
+      "pr_number": 60979,
+      "confidence": "high",
+      "reason": "The commit title says it fixes ragged (unequal-length) Qwen audio batches coming from the Rust frontend in Qwen3_ASR, which matches the input_features rank-3 crash in the report. It was merged on 2026-10-13, three days after the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 271,
+    "cache_creation_input_tokens": 602,
+    "cache_read_input_tokens": 2860
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01AdCbgAdCc2XAvyqoQMLgYk",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02469
+}

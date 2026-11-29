@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:50767",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 50769,
+  "confidence": "high",
+  "reason": "The commit title matches the report exactly: it applies presence_penalty and frequency_penalty from --override-generation-config."
+ },
+ "failed": null,
+ "seconds": 3.17,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01NUbqAV5fjTRigsJWLyCtxz",
+     "name": "search_commits",
+     "args": {
+      "query": "presence_penalty frequency_penalty override-generation-config get_diff_sampling_param",
+      "after": "2026-07-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 102,
+    "cache_creation_input_tokens": 2747,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01NUbqAV5fjTRigsJWLyCtxz",
+     "name": "search_commits",
+     "content": "a7d203efe  2026-09-24  fix(config): apply presence_penalty/frequency_penalty from override-generation-config (#50769)\n6f74337c4  2026-08-21  [Bugfix][Spec Decode]Preserve user --speculative-config overrides for speculators-format models (#42376)\n4ea0c28bc  2026-10-06  [Bugfix] Warn only on per-request do_normalize/do_rescale overrides (#60240)\n047f6bfbb  2026-11-06  [Bugfix] Preserve embedding size overrides (#66123)\n7b40fb964  2026-07-24  [UX] Reject incompatible nested runtime overrides (#49247)\n97b6a67d9  2026-10-23  [Quantization] Honor MoE activation override for Humming MXFP4 (#62751)\nf120f1dbf  2026-10-23  [Bugfix][ROCm][MiniMax-M3] Reject IndexCache overrides that miss text_config (#63082)\nbfd713bf8  2026-09-16  [Rust Frontend] Support HF config overrides `--hf-overrides` (#56931)\ncbe9c40f9  2026-07-06  [Bugfix] Forward callable hf_overrides to the draft model config (#45352)\n37d617409  2026-10-01  [Metrics] Add --custom-histogram-buckets to override histogram bucket families (#48867)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Eqtr37VKkrnViBxZiRqkjS",
+     "name": "submit",
+     "args": {
+      "pr_number": 50769,
+      "confidence": "high",
+      "reason": "The commit title matches the report exactly: it applies presence_penalty and frequency_penalty from --override-generation-config."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 132,
+    "cache_creation_input_tokens": 584,
+    "cache_read_input_tokens": 2747
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Eqtr37VKkrnViBxZiRqkjS",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02191
+}

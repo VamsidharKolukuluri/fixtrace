@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:63759",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 63761,
+  "confidence": "high",
+  "reason": "Subject matches exactly: fixes int32 token offset overflows in Qwen3.5 attention and GDN prefill kernels, merged after report."
+ },
+ "failed": null,
+ "seconds": 4.06,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_012XFpYuww2bRgWpjnMox6yM",
+     "name": "search_commits",
+     "args": {
+      "query": "int64 offsets overflow fused_qk_norm_rope checkpoint post_conv",
+      "after": "2026-09-26"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 102,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4600
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_012XFpYuww2bRgWpjnMox6yM",
+     "name": "search_commits",
+     "content": "ed7ae705a  2026-10-09  [Bugfix][MRV2] Use int64 index mappings to fix row-offset overflow (#60736)\n2f6f7861b  2026-10-30  [Bugfix] Fix int32 token offset overflows in Qwen3.5 attention and GDN prefill kernels (#63761)\n283d76d56  2026-10-07  [Bugfix] Widen ep_gather output offset to int64 (#58373)\n58f245c69  2026-10-31  [Kernel] Qwen4Exp: compute HyperConnection and PLE gate row offsets in int64 (#64820)\n33a73daf1  2026-10-26  [2/N][Bugfix] Make persistent TopK exact on candidate overflow (#62936)\n612e92801  2026-10-20  [Bugfix] Make cooperative TopK exact on candidate overflow (#59645)\n53624fc95  2026-10-30  [Perf][DSv4.1] Bump FlashMLA to pass int64 positions to MegaAttn (#61971)\n88d3995ea  2026-10-28  [Feature][Core] Add opt-in multi-worker CUDA checkpoint sleep (#64186)\n6dc6d2c0f  2026-11-03  [Perf][Mamba] Use the shared checkpoint exporter for Mamba2 and drop ssd_checkpoint (#63742)\n96a6a37e8  2026-11-05  [ROCm][Build][2/5] Speed up ROCm build: split the topk softplus-sqrt instantiations per dtype (#62717)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01EGWcwb1cPZx8ggxEZ3Nt92",
+     "name": "submit",
+     "args": {
+      "pr_number": 63761,
+      "confidence": "high",
+      "reason": "Subject matches exactly: fixes int32 token offset overflows in Qwen3.5 attention and GDN prefill kernels, merged after report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 142,
+    "cache_creation_input_tokens": 644,
+    "cache_read_input_tokens": 4600
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01EGWcwb1cPZx8ggxEZ3Nt92",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00996
+}

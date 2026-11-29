@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:51873",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 52242,
+  "confidence": "high",
+  "reason": "The commit title \"[Feature][DSpark]: Logprobs adaptive verification\" matches the feature request, and it was merged after the report."
+ },
+ "failed": null,
+ "seconds": 3.74,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_019fcWxFVubDPuD1p86K5GYd",
+     "name": "search_commits",
+     "args": {
+      "query": "logprobs adaptive verification DSpark"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 61,
+    "cache_creation_input_tokens": 1784,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_019fcWxFVubDPuD1p86K5GYd",
+     "name": "search_commits",
+     "content": "d5cadcee8  2026-08-25  [Feature][DSpark]: Logprobs adaptive verification (#52242)\ne34685dfc  2026-09-21  [ROCm][DSv4] Enable DSpark adaptive verification (#52362)\n10d2c6083  2026-10-15  [ROCm][DSv4.1] Enable DSpark adaptive verification (#58151)\n7de96050c  2026-08-25  [Spec Decode] Enable adaptive DSpark on SM100 sparse MLA (#52783)\n5bf3d9f66  2026-10-16  [ROCm][Kimi-K3] Support DSpark adaptive verification on MI355X (#59824)\nb7f0dda50  2026-10-29  [ROCm][Kimi-K3] Allow DSpark adaptive verification with DCP on ROCM_AITER_MLA (#62990)\nffdde24f5  2026-10-09  [Docs] Document adaptive verification without a confidence head (#60913)\n8cfba696e  2026-08-27  [Misc] Separate adaptive verification config validation (#54108)\n25efcfa78  2026-09-01  [Attention] Enable adaptive verification for FLASHINFER_MLA_SPARSE_DSV4 (#52724)\n5df31ea52  2026-08-20  [Spec Decode] Enable adaptive verification on DSv4 + sm90 (#52795)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_012sPau7rgeB9g2wyDfoKLFV",
+     "name": "submit",
+     "args": {
+      "pr_number": 52242,
+      "confidence": "high",
+      "reason": "The commit title \"[Feature][DSpark]: Logprobs adaptive verification\" matches the feature request, and it was merged after the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 138,
+    "cache_creation_input_tokens": 550,
+    "cache_read_input_tokens": 1784
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_012sPau7rgeB9g2wyDfoKLFV",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.01603
+}

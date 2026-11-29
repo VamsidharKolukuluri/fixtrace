@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:51717",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 51734,
+  "confidence": "high",
+  "reason": "Merged 2026-08-11, the day after the report. Its subject says it replaces batch_norm with a numerically identical version that doesn't use cuDNN, which matches the F.batch_norm cuDNN error in vision.py."
+ },
+ "failed": null,
+ "seconds": 3.18,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_015CB48DaQJizmxJS2XvDjrW",
+     "name": "search_commits",
+     "args": {
+      "query": "device normalize batch_norm cuDNN image preprocessing",
+      "after": "2026-07-11"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 93,
+    "cache_creation_input_tokens": 2494,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_015CB48DaQJizmxJS2XvDjrW",
+     "name": "search_commits",
+     "content": "dc5101fb1  2026-08-11  replace batch_norm to numerically identical without cudnn (#51734)\nd1d8e6c09  2026-10-14  [Perf][Nemotron-Parse] Do image rescale/normalize on the device (#60500)\n5a4f307d9  2026-10-29  [MM] Move Nemotron VL image normalization to device (#57924)\n606d124b3  2026-09-21  [Bugfix][Multimodal] Tolerate malformed EXIF in Molmo 2 image preprocessing (#57234)\n90c4a1a73  2026-10-21  [Bugfix] Preserve image normalization constants during dummy loading (#62767)\na98777775  2026-09-13  [Bugfix][Gemma4] Keep image kwargs out of video preprocessing (#56652)\na3cee21d0  2026-10-19  [Bugfix] Require cudnn-frontend >=1.31.0: cuDNN could replay an unloaded kernel from a CUDA graph (#61465)\n5a4351ab0  2026-09-30  [MM] Keep device input normalization fused when encoder compilation is enabled (#59195)\n0e468adb4  2026-10-05  [Model] Extend device-side mm normalization to Kimi K2.5 / K3 (#59278)\n70dc122f8  2026-09-29  [MM] Enable device normalization for Llama Nemotron VL Embed/Rerank (#57928)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01BZo8BgDLRZVh2Jbw1EFbvN",
+     "name": "submit",
+     "args": {
+      "pr_number": 51734,
+      "confidence": "high",
+      "reason": "Merged 2026-08-11, the day after the report. Its subject says it replaces batch_norm with a numerically identical version that doesn't use cuDNN, which matches the F.batch_norm cuDNN error in vision.py."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 168,
+    "cache_creation_input_tokens": 592,
+    "cache_read_input_tokens": 2494
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01BZo8BgDLRZVh2Jbw1EFbvN",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02117
+}

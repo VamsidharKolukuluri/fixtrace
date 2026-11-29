@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:60518",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 61759,
+  "confidence": "high",
+  "reason": "PR #61759 is titled 'Fix Opencv video backend frames count missing for WebM video inputs'. It changes vllm/multimodal/video_decoders/opencv.py, where the report traces the negative frame count, and adds video tests. Merged 2026-10-18, after the report. The diff wasn't checked."
+ },
+ "failed": null,
+ "seconds": 8.33,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_0116KnBqrbXzk6sJfZwczccw",
+     "name": "search_commits",
+     "args": {
+      "query": "opencv video negative frame count",
+      "after": "2026-09-08"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 82,
+    "cache_creation_input_tokens": 3310,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0116KnBqrbXzk6sJfZwczccw",
+     "name": "search_commits",
+     "content": "3f1b04e04  2026-10-18  [Bugfix] Fix Opencv video backend frames count missing for WebM video inputs (#61759)\n295ac4e52  2026-09-11  [Bugfix][Multimodal] Parse decoded video frame lists as a single video (#55326)\nd7aa93b37  2026-10-26  [Rust Frontend] Update multimodal video frames sampling API (#63661)\n65ed0a264  2026-09-29  [Bugfix][GLM-5.3-Flash] Take video placeholder timestamps from the pixel path's frame sampler (#55647)\n9f3644bbd  2026-11-10  [Bugfix][Model] MiMo-V2 omni: label video grids with the sampled frames' media time (#66201)\n194da61de  2026-10-08  [Bugfix] Reject negative --device-ids indices instead of selecting the wrong device (#49053)\na8d1aa9c9  2026-09-18  [Bugfix][Multimodal] Frame the multi-modal hash digest input (#54283)\nef8870b09  2026-11-05  [Bugfix][Multimodal] Encoder CUDA graph: cap each graph's frame slots at its token budget (#65761)\ndfe4a3025  2026-11-02  [Model] Nemotron-3.5-Transcribe: pack the audio tower's valid frames for MMEncoderAttention (#64944)\n22258a26b  2026-09-11  [Multimodal] Use GPU NVDEC for EPD encoder-only instance video media IO (#53675)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017HkdaG9RjHTAAcRgNBVUPd",
+     "name": "show_commit",
+     "args": {
+      "ref": "3f1b04e04"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 55,
+    "cache_creation_input_tokens": 619,
+    "cache_read_input_tokens": 3310
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017HkdaG9RjHTAAcRgNBVUPd",
+     "name": "show_commit",
+     "content": "commit 3f1b04e04\nmerged 2026-10-18T10:37:39Z\nauthor Isotr0py\nsubject [Bugfix] Fix Opencv video backend frames count missing for WebM video inputs (#61759)\n\nSigned-off-by: Isotr0py <Isotr0py@outlook.com>\n\nfiles changed (3):\n  tests/multimodal/test_video.py\n  tests/multimodal/utils.py\n  vllm/multimodal/video_decoders/opencv.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01HadvUuRhyj7aMpe48HwdYX",
+     "name": "submit",
+     "args": {
+      "pr_number": 61759,
+      "confidence": "high",
+      "reason": "PR #61759 is titled 'Fix Opencv video backend frames count missing for WebM video inputs'. It changes vllm/multimodal/video_decoders/opencv.py, where the report traces the negative frame count, and adds video tests. Merged 2026-10-18, after the report. The diff wasn't checked."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 434,
+    "cache_creation_input_tokens": 221,
+    "cache_read_input_tokens": 3929
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01HadvUuRhyj7aMpe48HwdYX",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03365
+}

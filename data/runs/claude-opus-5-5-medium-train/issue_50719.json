@@ -1,0 +1,365 @@
+{
+ "task_id": "issue:50719",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 64193,
+  "confidence": "low",
+  "reason": "This PR changes how long the prefiller holds KV blocks and how long a decode-side pull waits in MooncakeConnector. It adds decoder-renewed KV leases so requests queued on a busy decoder keep their prefilled KV, and its docs say VLLM_MOONCAKE_ABORT_REQUEST_TIMEOUT still bounds the wait for an unfinished prefill. The match is weak: I only read the docs diff, not the connector code, so I never found where \"Timeout waiting for P side ready\" is raised. And by those docs, the lease mainly covers already-finished prefills, while this error appears to mean the prefill never finished."
+ },
+ "failed": null,
+ "seconds": 31.74,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01FRRzjhuhMbAeRitZiaqcUf",
+     "name": "search_commits",
+     "args": {
+      "query": "mooncake connector P side ready timeout",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 82,
+    "cache_creation_input_tokens": 4057,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01FRRzjhuhMbAeRitZiaqcUf",
+     "name": "search_commits",
+     "content": "386ac2573  2026-09-27  [Bugfix][KV Connector] Retry Mooncake bootstrap registration on timeout (reopens #55763) (#58919)\n7b7e117c2  2026-09-14  [CI] Extend DSv4 engine readiness timeout on main (#56735)\n99ea5f525  2026-09-17  [CI] Raise DSv4-Flash disaggregated engine readiness timeout to 1800s (#57334)\nbc713cf8c  2026-10-09  [Bugfix]MooncakeConnect add query timeout and retry (#55923)\na7f9be961  2026-09-05  [CI][ROCm] Raise AMD job and server readiness timeouts (#55308)\n6a86bf626  2026-09-24  [PD][PushConnector] Record last activity of remotes on the D side (#52245)\n289740137  2026-10-27  [Perf][KV Connector][Mooncake] Vectorize transfer descriptor build (#62478)\naa738c38c  2026-10-29  [KV Connector][Mooncake] Renew prefill KV leases from the decoder (#64193)\n2841f08b4  2026-10-26  [KVConnector][Mooncake] Coalesce descending block ids to reduce descriptor number for Mooncake TE (#63142)\n01ab87600  2026-10-22  [KV Connector][Mooncake] Expose transfer stats via Prometheus (#56939)\n5cc32fbdf  2026-09-01  [Bugfix][KV Connector] Fix Mooncake physical-block transfer length (#54272)\n5f30fc703  2026-10-03  [Bugfix][KV Connector][Mooncake] Suppress completion for empty pulls (#59347)\nc866ba9d1  2026-09-01  [KV Connector] Support heterogeneous TP sharing in Mooncake Store Connector (#53129)\n660580290  2026-10-15  [Perf][KV Connector][Mooncake] Send the KV layout once per peer (#59825)\n8ba87e018  2026-08-03  [CI] Mooncake PD integration tests (#46844)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01NDAZpnpAF9BwFHeo8Atqz8",
+     "name": "search_commits",
+     "args": {
+      "query": "Mooncake decode stuck waiting remote kvs abort prefill",
+      "path": "mooncake",
+      "limit": 20
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 165,
+    "cache_creation_input_tokens": 810,
+    "cache_read_input_tokens": 4057
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01NDAZpnpAF9BwFHeo8Atqz8",
+     "name": "search_commits",
+     "content": "2c7ee8722  2026-09-14  [Bugfix][Mooncake] Report failed remote KV loads to the scheduler (#50984)\naa738c38c  2026-10-29  [KV Connector][Mooncake] Renew prefill KV leases from the decoder (#64193)\n34ac4f96a  2026-10-20  [Bugfix][KV Connector][Mooncake] Wait for all peers before completing failed receives to avoid potential KV block write-after-free (#62282)\n8033bd08c  2026-09-23  [ROCm][CI] Validate Mooncake and NIXL prefill/decode accuracy (#58095)\nf14369c7f  2026-08-26  [Bugfix][Mooncake] Fix Mamba prefill truncation ordering (#53663)\n62c9b6263  2026-11-02  [Bugfix][Mooncake] Let decodes reuse divergent local hybrid prefix hits (#63971)\nbf2866f8b  2026-08-19  [KV Connector] Add decode offloading to Mooncake Store consumers (#52466)\n3986b967b  2026-08-01  (feat): optionally disable lookup on PD decode (#50498)\n75be13842  2026-11-02  [KV Connector][Spec Decode] Support lookahead block hashes in KV connectors (#64096)\n1a9eaa3a6  2026-10-02  [Doc] Document ECMooncakeConnector for EPD disaggregation (#59196)\n3a1bd8347  2026-10-20  [MyPy] Fix mypy errors in easy tests/v1/kv_connector files (kv-A) (#55542)\nef70c6a23  2026-11-05  [Bugfix][Distributed] Fix PP rank derivation when prefill context parallelism is enabled (#65539)\n2841f08b4  2026-10-26  [KVConnector][Mooncake] Coalesce descending block ids to reduce descriptor number for Mooncake TE (#63142)\n8ba87e018  2026-08-03  [CI] Mooncake PD integration tests (#46844)\n386ac2573  2026-09-27  [Bugfix][KV Connector] Retry Mooncake bootstrap registration on timeout (reopens #55763) (#58919)\n01ab87600  2026-10-22  [KV Connector][Mooncake] Expose transfer stats via Prometheus (#56939)\n5b1e7a812  2026-08-20  [BugFix][Mooncake] Fix Mooncake saves from sparse Mamba block tables (#51362)\n3acddf01e  2026-09-29  [Bugfix][ROCm] Keep Mooncake bootstrap ports bound during startup (#58967)\nce08bb5b3  2026-09-11  [Bugfix][Mooncake] Fix heterogeneous PP transfer completion (#56033)\n289740137  2026-10-27  [Perf][KV Connector][Mooncake] Vectorize transfer descriptor build (#62478)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_014x94VC35BpbBY51iCMc8h7",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/distributed/kv_transfer/kv_connector/v1/mooncake/mooncake_connector.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 164,
+    "cache_creation_input_tokens": 1185,
+    "cache_read_input_tokens": 4867
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_014x94VC35BpbBY51iCMc8h7",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n75be13842  2026-11-02  [KV Connector][Spec Decode] Support lookahead block hashes in KV connectors (#64096)\n62c9b6263  2026-11-02  [Bugfix][Mooncake] Let decodes reuse divergent local hybrid prefix hits (#63971)\n860da3daf  2026-11-01  [Core] Extensible KV cache (#56492)\n17550580e  2026-10-30  [ROCm][Model] Step-5-Preview support on ROCm (#61837)\naa738c38c  2026-10-29  [KV Connector][Mooncake] Renew prefill KV leases from the decoder (#64193)\ne1e77a279  2026-10-27  [Bugfix] Bound prefix cache reuse by the first requested prompt score (#60960)\n289740137  2026-10-27  [Perf][KV Connector][Mooncake] Vectorize transfer descriptor build (#62478)\n2841f08b4  2026-10-26  [KVConnector][Mooncake] Coalesce descending block ids to reduce descriptor number for Mooncake TE (#63142)\n01ab87600  2026-10-22  [KV Connector][Mooncake] Expose transfer stats via Prometheus (#56939)\n34ac4f96a  2026-10-20  [Bugfix][KV Connector][Mooncake] Wait for all peers before completing failed receives to avoid potential KV block write-after-free (#62282)\n660580290  2026-10-15  [Perf][KV Connector][Mooncake] Send the KV layout once per peer (#59825)\n3ccc0a90b  2026-10-14  [KV Connector] Support sleep mode with MooncakeConnector over RDMA (#59625)\n02e55d2af  2026-10-09  [KV Cache] GLM-5.3-Flash: use the generic packed KV layout; CircularBufferSpec tail with speculative ring slots (#57169)\nbc713cf8c  2026-10-09  [Bugfix]MooncakeConnect add query timeout and retry (#55923)\nef63c23d3  2026-10-07  [Bugfix][DSv4.1] Skip SWA bounded replay for KV loads that carry the window (#59197)\ne37e51dd2  2026-10-06  [Metrics] Expose cached prompt tokens by cache tier (#56318)\n5f30fc703  2026-10-03  [Bugfix][KV Connector][Mooncake] Suppress completion for empty pulls (#59347)\nca0df1f12  2026-10-03  [Bugfix][Core] Exempt exactly the blocks an async KV load writes from zeroing (#59504)\nfaacc1356  2026-09-29  [Perf][KV Connector][Mooncake] Pack hybrid/MLA KV into coalesced transfer regions (#57952)\n3acddf01e  2026-09-29  [Bugfix][ROCm] Keep Mooncake bootstrap ports bound during startup (#58967)\n386ac2573  2026-09-27  [Bugfix][KV Connector] Retry Mooncake bootstrap registration on timeout (reopens #55763) (#58919)\n9488318c6  2026-09-23  [Mooncake] Address review nits from #56855 (#57174)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n8b1d18804  2026-09-16  [Bugfix][Mooncake] Report request-level KV load failures under HMA (#56855)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)\n2c7ee8722  2026-09-14  [Bugfix][Mooncake] Report failed remote KV loads to the scheduler (#50984)\nd43bb2f37  2026-09-12  [3/N] HiSparse: host-resident sparse-MLA decode hot-buffering (#53781)\nb87339888  2026-09-11  [httpx migration] Import httpx from huggingface_hub (#56460)\nce08bb5b3  2026-09-11  [Bugfix][Mooncake] Fix heterogeneous PP transfer completion (#56033)\nd2906091b  2026-09-09  [Bugfix] Fix Mooncake heterogeneous TP with replicated GQA heads (#52516)\n98ed0856f  2026-09-03  [Model] add GLM-5.3-Flash support (#53906)\n5cc32fbdf  2026-09-01  [Bugfix][KV Connector] Fix Mooncake physical-block transfer length (#54272)\nf14369c7f  2026-08-26  [Bugfix][Mooncake] Fix Mamba prefill truncation ordering (#53663)\n8bdc70ec7  2026-08-21  [6/N][KV-Cache Layout Refactor] Standardize KV cache layout (#51718)\n6700813f8  2026-07-21  [3/N][KV-Cache Layout Refactor] Standardize Mamba cache; drop `get_transfer_cache_regions` (#44456)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01NJeSyAArABtJZMzYkrCx6t",
+     "name": "show_commit",
+     "args": {
+      "ref": "2c7ee8722"
+     }
+    },
+    {
+     "id": "toolu_01EFFTcg5W8HX2KwgfMmvwty",
+     "name": "show_commit",
+     "args": {
+      "ref": "bc713cf8c"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 184,
+    "cache_creation_input_tokens": 1965,
+    "cache_read_input_tokens": 6052
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01NJeSyAArABtJZMzYkrCx6t",
+     "name": "show_commit",
+     "content": "commit 2c7ee8722\nmerged 2026-09-14T09:55:39Z\nauthor BruceLoveDecimal\nsubject [Bugfix][Mooncake] Report failed remote KV loads to the scheduler (#50984)\n\nSigned-off-by: liuqihao <liuqihao@myhexin.com>\nCo-authored-by: liuqihao <liuqihao@myhexin.com>\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>\n\nfiles changed (1):\n  vllm/distributed/kv_transfer/kv_connector/v1/mooncake/mooncake_connector.py"
+    },
+    {
+     "id": "toolu_01EFFTcg5W8HX2KwgfMmvwty",
+     "name": "show_commit",
+     "content": "commit bc713cf8c\nmerged 2026-10-09T09:19:33Z\nauthor Chao Lei\nsubject [Bugfix]MooncakeConnect add query timeout and retry (#55923)\n\n\n\nfiles changed (3):\n  docs/features/mooncake_connector_usage.md\n  vllm/distributed/kv_transfer/kv_connector/v1/mooncake/mooncake_connector.py\n  vllm/models/deepseek_v41/common/engram.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01WKMGjiviUPbSC49XtwKSj2",
+     "name": "show_commit",
+     "args": {
+      "ref": "bc713cf8c",
+      "diff_path": "vllm/distributed/kv_transfer/kv_connector/v1/mooncake/mooncake_connector.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 155,
+    "cache_creation_input_tokens": 615,
+    "cache_read_input_tokens": 8017
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01WKMGjiviUPbSC49XtwKSj2",
+     "name": "show_commit",
+     "content": "commit bc713cf8c\nmerged 2026-10-09T09:19:33Z\nauthor Chao Lei\nsubject [Bugfix]MooncakeConnect add query timeout and retry (#55923)\n\n\n\nfiles changed (3):\n  docs/features/mooncake_connector_usage.md\n  vllm/distributed/kv_transfer/kv_connector/v1/mooncake/mooncake_connector.py\n  vllm/models/deepseek_v41/common/engram.py\n\ndiff of vllm/distributed/kv_transfer/kv_connector/v1/mooncake/mooncake_connector.py:\ndiff --git a/vllm/distributed/kv_transfer/kv_connector/v1/mooncake/mooncake_connector.py b/vllm/distributed/kv_transfer/kv_connector/v1/mooncake/mooncake_connector.py\nindex 8300cd950..9d5194f33 100644\n--- a/vllm/distributed/kv_transfer/kv_connector/v1/mooncake/mooncake_connector.py\n+++ b/vllm/distributed/kv_transfer/kv_connector/v1/mooncake/mooncake_connector.py\n@@ -2438,9 +2438,30 @@ class MooncakeConnectorWorker:\n \n     async def _connect_to_prefiller_bootstrap(self, remote_bootstrap_addr: str):\n         url = remote_bootstrap_addr + \"/query\"\n+        max_attempts = _BOOTSTRAP_MAX_ATTEMPTS\n         try:\n-            async with httpx.AsyncClient() as client:\n-                response = await client.get(url)\n+            async with httpx.AsyncClient(\n+                timeout=envs.VLLM_MOONCAKE_CONNECTOR_TIMEOUT\n+            ) as client:\n+                retry_delay = 0.1\n+                for attempt in range(1, max_attempts + 1):\n+                    try:\n+                        response = await client.get(url)\n+                        break\n+                    except httpx.RequestError as e:\n+                        if attempt == max_attempts:\n+                            raise\n+                        logger.warning(\n+                            \"Bootstrap query to %s failed on attempt %d/%d \"\n+                            \"(%s: %s); retrying in %.1f seconds\",\n+                            remote_bootstrap_addr,\n+                            attempt,\n+                            max_attempts,\n+                            type(e).__name__,\n+                            e,\n+                            retry_delay,\n+                        )\n+                        await asyncio.sleep(retry_delay)\n                 response.raise_for_status()\n                 data: dict = response.json()\n                 for _, dp_entry in data.items():\n@@ -2455,8 +2476,9 @@ class MooncakeConnectorWorker:\n                     self._tp_size[remote_engine_id] = len(dp_entry[\"worker_addr\"])\n         except Exception as e:\n             logger.error(\n-                \"Failed to connect to bootstrap server %s: %s\",\n+                \"Failed to connect to bootstrap server %s (%s): %s\",\n                 remote_bootstrap_addr,\n+                type(e).__name__,\n                 e,\n             )\n \n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01H4uYMxHLzJnDsDJ7G9Ac6E",
+     "name": "search_commits",
+     "args": {
+      "query": "Mooncake prefill aborted request notify decoder failure",
+      "after": "2026-07-15",
+      "limit": 20
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 219,
+    "cache_creation_input_tokens": 1220,
+    "cache_read_input_tokens": 8632
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01H4uYMxHLzJnDsDJ7G9Ac6E",
+     "name": "search_commits",
+     "content": "8b1d18804  2026-09-16  [Bugfix][Mooncake] Report request-level KV load failures under HMA (#56855)\naa738c38c  2026-10-29  [KV Connector][Mooncake] Renew prefill KV leases from the decoder (#64193)\n4861833ae  2026-09-29  [Bugfix][Core] Allow AuxOutput reset after abort without running requests (#59060)\n8033bd08c  2026-09-23  [ROCm][CI] Validate Mooncake and NIXL prefill/decode accuracy (#58095)\n94ed0bf4e  2026-07-21  [Bugfix][KV Offloading] Handle queued request aborts without allocated KV blocks (#49146)\nc687c1abb  2026-08-04  [ci] Update CI notify workflow with PR write permissions (#51079)\n8ea646b82  2026-10-10  [Rust Frontend][gRPC] Remove `GenerateStream` producer task so disconnects abort requests (#60922)\nfb4a2174c  2026-11-04  [Rust][Benchmark] Keep transport failures visible in measured requests (#65284)\n3a386cfaf  2026-08-19  [ROCm] Give EngineCore cleanup grace after request abort (#52281)\nf14369c7f  2026-08-26  [Bugfix][Mooncake] Fix Mamba prefill truncation ordering (#53663)\nca67438c0  2026-09-15  [Bugfix][Frontend] Handle aborted requests in beam search (#56249)\ncbc77173e  2026-11-04  [Core] Handle new requests and aborts while waiting for model output (#65466)\n80ff32c69  2026-11-04  [KV Connector][Mooncake] Start async lookup when a request arrives via on_new_request (#61292)\n83c078d95  2026-10-23  [Bugfix] shm_broadcast: poll the notify socket from busy readers (#63165)\n95cf420ac  2026-09-08  [CI][Test][Spec Decode] Fix CI failure of Qwen3 Omni DSpark loader mock (#56011)\n4c51ceb11  2026-08-12  [Bugfix][Multimodal] Invalidate retained PyNvVideoCodec decoder after failure (#51139)\n62c9b6263  2026-11-02  [Bugfix][Mooncake] Let decodes reuse divergent local hybrid prefix hits (#63971)\ne0d27040d  2026-08-31  [Bugfix][KV Offload][P2P] Preserve aborted loads until abort completion (#52571)\nbf2866f8b  2026-08-19  [KV Connector] Add decode offloading to Mooncake Store consumers (#52466)\na9fe30e9f  2026-10-15  [Bugfix][Multimodal] Recover PyNvVideoCodec decoder slots after failures (#59597)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017nBH6Nix4CswmkUzN9n6eX",
+     "name": "show_commit",
+     "args": {
+      "ref": "aa738c38c"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 238,
+    "cache_creation_input_tokens": 1212,
+    "cache_read_input_tokens": 9852
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017nBH6Nix4CswmkUzN9n6eX",
+     "name": "show_commit",
+     "content": "commit aa738c38c\nmerged 2026-10-29T13:46:04-07:00\nauthor JunjieChen\nsubject [KV Connector][Mooncake] Renew prefill KV leases from the decoder (#64193)\n\nSigned-off-by: CJJ1008 <843515223@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (3):\n  docs/features/mooncake_connector_usage.md\n  tests/v1/kv_connector/unit/test_mooncake_connector.py\n  vllm/distributed/kv_transfer/kv_connector/v1/mooncake/mooncake_connector.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_014wGZEpGBPAWRXmZqJyrzMS",
+     "name": "show_commit",
+     "args": {
+      "ref": "aa738c38c",
+      "diff_path": "docs/features/mooncake_connector_usage.md"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 120,
+    "cache_creation_input_tokens": 493,
+    "cache_read_input_tokens": 11064
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_014wGZEpGBPAWRXmZqJyrzMS",
+     "name": "show_commit",
+     "content": "commit aa738c38c\nmerged 2026-10-29T13:46:04-07:00\nauthor JunjieChen\nsubject [KV Connector][Mooncake] Renew prefill KV leases from the decoder (#64193)\n\nSigned-off-by: CJJ1008 <843515223@qq.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (3):\n  docs/features/mooncake_connector_usage.md\n  tests/v1/kv_connector/unit/test_mooncake_connector.py\n  vllm/distributed/kv_transfer/kv_connector/v1/mooncake/mooncake_connector.py\n\ndiff of docs/features/mooncake_connector_usage.md:\ndiff --git a/docs/features/mooncake_connector_usage.md b/docs/features/mooncake_connector_usage.md\nindex 42c1dcd67..e0df25436 100644\n--- a/docs/features/mooncake_connector_usage.md\n+++ b/docs/features/mooncake_connector_usage.md\n@@ -66,6 +66,7 @@ cache), see [ECMooncakeConnector Usage Guide](mooncake_ec_connector_usage.md).\n - `VLLM_MOONCAKE_ABORT_REQUEST_TIMEOUT`: Timeout (in seconds) for automatically releasing the prefiller\u2019s KV cache for a particular request. (Optional)\n     - Default: 480\n     - If a request is aborted and the decoder has not yet notified the prefiller, the prefill instance will release its KV-cache blocks after this timeout to avoid holding them indefinitely.\n+    - When `kv_lease_duration` is set, the lease decides when those blocks are released instead. This timeout still bounds how long a pull waits for a prefill that has not finished.\n \n ## KV Transfer Config\n \n@@ -80,6 +81,10 @@ cache), see [ECMooncakeConnector Usage Guide](mooncake_ec_connector_usage.md).\n - **num_workers**: Size of thread pool for one prefiller worker to transfer KV caches by mooncake. (default 10)\n - **mooncake_protocol**: Mooncake connector protocol. (default \"rdma\")\n - **device_name**: Comma-separated whitelist of RDMA devices (e.g. `\"mlx5_0,mlx5_1\"`) to restrict topology discovery to. Empty discovers every device. Useful on hosts exposing a mix of InfiniBand and RoCE ports, where both peers must settle on the same link layer.\n+- **kv_lease_duration**: Seconds the prefiller holds a finished request's KV blocks before the decoder must renew them. (default unset)\n+    - Unset keeps the fixed `VLLM_MOONCAKE_ABORT_REQUEST_TIMEOUT`.\n+    - When set, the decoder renews the lease every `kv_lease_duration / 6` seconds from the time the request arrives until its pull settles, and each renewal extends it to at least `kv_lease_duration * 2 / 3` seconds from then, as in [NixlConnector](../design/nixl_kv_cache_lease.md). Blocks of a decoder that crashed are freed within about `kv_lease_duration` seconds, while requests queued on a busy decoder keep their blocks.\n+    - Set the same value on prefill and decode instances. A decoder without it does not renew, so its requests that wait longer than the lease lose their prefilled KV; a prefiller without it rejects renewals, and the decoder logs a warning. Prefill instances from releases without this option log an error for each renewal they receive, so upgrade them before enabling it on decode instances.\n - **bootstrap_server_address**: Optional `\"host:port\"` of an already running Mooncake bootstrap server. All prefiller ranks register with this endpoint instead of launching an embedded server. The caller owns the server lifetime and must configure the proxy to use the same endpoint. The example proxy assumes the bootstrap server is on the prefiller API host; a different host requires a proxy that supplies that address in `remote_bootstrap_addr`. Omit this option to use the embedded server and `VLLM_MOONCAKE_BOOTSTRAP_PORT`.\n \n ## Prometheus metrics\n@@ -102,8 +107,9 @@ The following Prometheus metrics are exported when MooncakeConnector is active,\n \n !!! tip\n     High `vllm:mooncake_num_kv_expired_reqs` indicates that the prefiller's\n-    lease duration is too short for your network or workload. Increase it via\n-    `VLLM_MOONCAKE_ABORT_REQUEST_TIMEOUT`.\n+    lease duration is too short for your network or workload. Increase\n+    `VLLM_MOONCAKE_ABORT_REQUEST_TIMEOUT`, or set `kv_lease_duration` on both\n+    instances so that queued requests keep their blocks.\n \n ## Example Scripts/Code\n \n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01QhfdComtC3eMJkfSSZTkr5",
+     "name": "search_commits",
+     "args": {
+      "query": "Mooncake P side ready pull waiting prefill not finished",
+      "after": "2026-07-15",
+      "limit": 20,
+      "path": "kv_connector"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 387,
+    "cache_creation_input_tokens": 1858,
+    "cache_read_input_tokens": 11557
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01QhfdComtC3eMJkfSSZTkr5",
+     "name": "search_commits",
+     "content": "5f30fc703  2026-10-03  [Bugfix][KV Connector][Mooncake] Suppress completion for empty pulls (#59347)\n34b1e9f7a  2026-09-07  [Bugfix][MooncakeStore] Fix finish-time save crash on hybrid models (#54643)\n34ac4f96a  2026-10-20  [Bugfix][KV Connector][Mooncake] Wait for all peers before completing failed receives to avoid potential KV block write-after-free (#62282)\nf14369c7f  2026-08-26  [Bugfix][Mooncake] Fix Mamba prefill truncation ordering (#53663)\n381c61e00  2026-09-14  [Bugfix][NIXL] Report a full prefix cache hit as finished (#56640)\naa738c38c  2026-10-29  [KV Connector][Mooncake] Renew prefill KV leases from the decoder (#64193)\n7cb9a88f5  2026-09-01  [Bugfix][Mooncake] Offload producer partial tails on request finish (#52832)\nfff03267d  2026-09-26  [Bugfix][NIXL] Release a dead peer's NIXL state without waiting for TTL (#50047)\n8033bd08c  2026-09-23  [ROCm][CI] Validate Mooncake and NIXL prefill/decode accuracy (#58095)\nd85708f7a  2026-08-27  [1/N][KV Connector] Identify externally transferable KV cache groups (#53779)\n429eb2278  2026-10-29  [Bugfix][KV Offload] Do not offload the partially computed block of a request that finished with an error (#63937)\nef70c6a23  2026-11-05  [Bugfix][Distributed] Fix PP rank derivation when prefill context parallelism is enabled (#65539)\n442f3d989  2026-10-26  [CI][ROCm] Take NIXL PD accuracy side-channel ports from below the ephemeral range (#63557)\n6a86bf626  2026-09-24  [PD][PushConnector] Record last activity of remotes on the D side (#52245)\nd4c4ceb31  2026-08-24  [Bugfix][NIXL] Fix Mamba prefill truncation ordering (#53523)\n8c0825090  2026-09-21  [Bugfix][NIXL] Fix DCP pulls across MLA cache regions (#57389)\n7879f3687  2026-10-17  [NIXL] Drop unreachable producer-side notif counting in push mode (#62210)\nf38f3d11f  2026-07-17  [Bugfix][KV Offloading] Offload last block at request finish and prevent reuse race (#48596)\n092334c82  2026-09-03  [Bugfix] Wait for offload keys before storing chunks (#52923)\n2841f08b4  2026-10-26  [KVConnector][Mooncake] Coalesce descending block ids to reduce descriptor number for Mooncake TE (#63142)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_011HTeoZpZrW7T5WBTLBxPiY",
+     "name": "search_commits",
+     "args": {
+      "query": "MultiConnector request_finished Mooncake",
+      "after": "2026-07-15",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 226,
+    "cache_creation_input_tokens": 1401,
+    "cache_read_input_tokens": 13415
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011HTeoZpZrW7T5WBTLBxPiY",
+     "name": "search_commits",
+     "content": "9a16d43ef  2026-10-16  [Bugfix][Mooncake] Fix MultiConnector stats and proxy SSE responses (#61218)\n3e47a9a82  2026-08-21  [CI] Fix MultiConnector accuracy test lifecycle (#53023)\n9cd2e98b5  2026-11-03  [Bugfix][KV Connector] Fix KV role detection for MultiConnector with nested connectors (#65060)\n2a0323b4e  2026-08-06  [XPU][Test] Support MultiConnector accuracy testing on XPU (#51160)\n2841f08b4  2026-10-26  [KVConnector][Mooncake] Coalesce descending block ids to reduce descriptor number for Mooncake TE (#63142)\n8ba87e018  2026-08-03  [CI] Mooncake PD integration tests (#46844)\n386ac2573  2026-09-27  [Bugfix][KV Connector] Retry Mooncake bootstrap registration on timeout (reopens #55763) (#58919)\n5b1e7a812  2026-08-20  [BugFix][Mooncake] Fix Mooncake saves from sparse Mamba block tables (#51362)\n01ab87600  2026-10-22  [KV Connector][Mooncake] Expose transfer stats via Prometheus (#56939)\n3acddf01e  2026-09-29  [Bugfix][ROCm] Keep Mooncake bootstrap ports bound during startup (#58967)\naa738c38c  2026-10-29  [KV Connector][Mooncake] Renew prefill KV leases from the decoder (#64193)\nce08bb5b3  2026-09-11  [Bugfix][Mooncake] Fix heterogeneous PP transfer completion (#56033)\n289740137  2026-10-27  [Perf][KV Connector][Mooncake] Vectorize transfer descriptor build (#62478)\nd2906091b  2026-09-09  [Bugfix] Fix Mooncake heterogeneous TP with replicated GQA heads (#52516)\n5f30fc703  2026-10-03  [Bugfix][KV Connector][Mooncake] Suppress completion for empty pulls (#59347)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_019hfiTkA2ubNt2RVpVGUFHg",
+     "name": "show_commit",
+     "args": {
+      "ref": "9a16d43ef"
+     }
+    },
+    {
+     "id": "toolu_01SS6N2KsaZrNAjEWXzx6Mot",
+     "name": "show_commit",
+     "args": {
+      "ref": "5f30fc703"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 182,
+    "cache_creation_input_tokens": 985,
+    "cache_read_input_tokens": 14816
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_019hfiTkA2ubNt2RVpVGUFHg",
+     "name": "show_commit",
+     "content": "commit 9a16d43ef\nmerged 2026-10-16T17:54:48+08:00\nauthor Hexiang Wang\nsubject [Bugfix][Mooncake] Fix MultiConnector stats and proxy SSE responses (#61218)\n\nSigned-off-by: whx-sjtu <xiaowang990929@gmail.com>\nSigned-off-by: Nicol\u00f2 Lucchesi <nicolo.lucchesi@gmail.com>\n\nfiles changed (5):\n  .buildkite/test_areas/misc.yaml\n  examples/disaggregated/mooncake_connector/mooncake_connector_proxy.py\n  tests/v1/kv_connector/unit/test_mooncake_proxy.py\n  tests/v1/kv_connector/unit/test_multi_connector.py\n  vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py"
+    },
+    {
+     "id": "toolu_01SS6N2KsaZrNAjEWXzx6Mot",
+     "name": "show_commit",
+     "content": "commit 5f30fc703\nmerged 2026-10-03T15:28:00+08:00\nauthor Yicong Wang\nsubject [Bugfix][KV Connector][Mooncake] Suppress completion for empty pulls (#59347)\n\nSigned-off-by: wangyicong <wangyicong@bytedance.com>\n\nfiles changed (2):\n  tests/v1/kv_connector/unit/test_mooncake_connector.py\n  vllm/distributed/kv_transfer/kv_connector/v1/mooncake/mooncake_connector.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01LWMs1fKg11uZXt5RNdRNVB",
+     "name": "submit",
+     "args": {
+      "pr_number": 64193,
+      "confidence": "low",
+      "reason": "This PR changes how long the prefiller holds KV blocks and how long a decode-side pull waits in MooncakeConnector. It adds decoder-renewed KV leases so requests queued on a busy decoder keep their prefilled KV, and its docs say VLLM_MOONCAKE_ABORT_REQUEST_TIMEOUT still bounds the wait for an unfinished prefill. The match is weak: I only read the docs diff, not the connector code, so I never found where \"Timeout waiting for P side ready\" is raised. And by those docs, the lease mainly covers already-finished prefills, while this error appears to mean the prefill never finished."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 525,
+    "cache_creation_input_tokens": 738,
+    "cache_read_input_tokens": 15801
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01LWMs1fKg11uZXt5RNdRNVB",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.15737
+}

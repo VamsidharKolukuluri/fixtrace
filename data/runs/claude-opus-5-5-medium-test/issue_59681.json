@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:59681",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 59751,
+  "confidence": "high",
+  "reason": "PR #59751 \"Restrict FlashInfer sparse MLA FULL graphs to decode\" changes flashinfer_mla_sparse.py so FULL graphs are used only for decode, not prefill. That is the crash in the report."
+ },
+ "failed": null,
+ "seconds": 7.55,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Vg3HuSmzPKCM7FhgXNQkQN",
+     "name": "search_commits",
+     "args": {
+      "query": "FlashInfer MLA sparse cudagraph support ALWAYS UNIFORM_BATCH",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 108,
+    "cache_creation_input_tokens": 3277,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Vg3HuSmzPKCM7FhgXNQkQN",
+     "name": "search_commits",
+     "content": "791f92135  2026-10-13  [Attention] Set ALWAYS cudagraph support for FA4 (#60908)\nc843f0cab  2026-09-23  [Bugfix][SM120][MLA] Support NoPE sparse MLA (GLM-5.3-Flash) on the FlashInfer SM120 backend (#55277)\n836bb3839  2026-09-15  [Bugfix] Prevent out-of-bounds access in FlashInfer SM90 sparse MLA mixed batches (#56969)\n4da2a82a2  2026-10-28  [Bugfix][Attention] FlashInfer sparse MLA: launch at most 65535 tokens per trtllm-gen call  (#63791)\n8977b13a1  2026-10-27  [Bugfix][Attention] Keep DSV4.1 sparse prefill out of FULL cudagraphs (#59986)\nc8d7a7dd1  2026-09-27  [Perf][Attention] Remove D2H sync from FlashInfer SM90 sparse MLA plan under async scheduling (#58684)\n30ab42823  2026-10-06  [Bugfix][Attention] Restrict FlashInfer sparse MLA FULL graphs to decode (#59751)\n2edbb32e5  2026-09-25  [Bugfix][GLM-5.3-Flash] SM90 sparse MLA: index_kpool mismatch leads to corruption via unread query token (#58704)\na369a7bec  2026-09-21  [Perf][Attention] Reduce GLM sparse MLA preparation overhead (#57458)\n80447d276  2026-09-17  [Bugfix][DSv4.1] Fix FlashInfer DSpark non-causal attention (#57432)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01VhFz2ZJAdMthgwR9Wb4hRY",
+     "name": "show_commit",
+     "args": {
+      "ref": "30ab42823"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 53,
+    "cache_creation_input_tokens": 704,
+    "cache_read_input_tokens": 3277
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01VhFz2ZJAdMthgwR9Wb4hRY",
+     "name": "show_commit",
+     "content": "commit 30ab42823\nmerged 2026-10-06T04:13:23Z\nauthor Tianyu Guo\nsubject [Bugfix][Attention] Restrict FlashInfer sparse MLA FULL graphs to decode (#59751)\n\nSigned-off-by: Tianyu Guo <guoty@inferact.ai>\n\nfiles changed (3):\n  tests/v1/attention/test_dspark_noncausal_sparse_mla.py\n  tests/v1/worker/test_attn_utils.py\n  vllm/v1/attention/backends/mla/flashinfer_mla_sparse.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_016bvZvQvDUFxfKppnaisJuT",
+     "name": "submit",
+     "args": {
+      "pr_number": 59751,
+      "confidence": "high",
+      "reason": "PR #59751 \"Restrict FlashInfer sparse MLA FULL graphs to decode\" changes flashinfer_mla_sparse.py so FULL graphs are used only for decode, not prefill. That is the crash in the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 508,
+    "cache_creation_input_tokens": 256,
+    "cache_read_input_tokens": 3981
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_016bvZvQvDUFxfKppnaisJuT",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03605
+}

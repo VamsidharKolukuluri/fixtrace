@@ -1,0 +1,148 @@
+{
+ "task_id": "issue:59642",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 59997,
+  "confidence": "medium",
+  "reason": "NIXL fix merged 2026-10-08 that transfers the whole Qwen3.8-Flash-Next PLE short-conv state page in disaggregated P/D; the decode side was resuming with stale side state, which is the reported hypothesis."
+ },
+ "failed": null,
+ "seconds": 10.27,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01TVBiu7RpMFqeAojqBJivvQ",
+     "name": "search_commits",
+     "args": {
+      "query": "nixl MTP acceptance disaggregated qwen4",
+      "after": "2026-09-01"
+     }
+    },
+    {
+     "id": "toolu_01QnDqa9ADUk5PeHrGuohx4A",
+     "name": "search_commits",
+     "args": {
+      "query": "QSA nixl kv transfer",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 199,
+    "cache_creation_input_tokens": 3153,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01TVBiu7RpMFqeAojqBJivvQ",
+     "name": "search_commits",
+     "content": "9b34fec74  2026-11-04  [Bugfix][ROCm][Qwen4Exp] Remap Quark layer names for the MTP draft model (#61770)\nfd4a15126  2026-09-04  [Kernel] Reuse Qwen4Exp HC combine-norm for MTP input (#54687)\ne90b608c4  2026-09-01  [CI] Split nightly MTP acceptance tests (#52353)\n60ad959b6  2026-09-08  Fix block FP8 MTP in ModelOpt mixed checkpoints (#55513)\n5c1eb11cb  2026-10-27  [Bugfix] Allow pipeline parallelism for Qwen4Exp PLE models and their MTP drafter (#60234)\nff305934f  2026-10-13  [Tests][Mamba] Wait for accepted counts in fake MTP proposer (#61342)\n72d59adc2  2026-10-08  [Bugfix][KV Connector][NIXL] Transfer the whole PLE short-conv page in disaggregated P/D (#59997)\ne52407ef4  2026-09-02  [ROCm][CI] Add MTP and other spec-decode acceptance coverage (#53399)\n70eaf457c  2026-11-03  [Bugfix][CI] Keep the chat template on NixlConnector PD + SD acceptance prompts (#65428)\n9ac3b7c69  2026-09-24  [ROCm][CI] Mirror the DSv4-Flash disaggregated DP EP group on MI355 (#58558)"
+    },
+    {
+     "id": "toolu_01QnDqa9ADUk5PeHrGuohx4A",
+     "name": "search_commits",
+     "content": "e0aaef85f  2026-09-08  [2/N][KV Connector][NIXL] Support per-region transfer geometry (#53780)\n7fe8fc803  2026-09-13  [NIXL][PCP][DCP] Expose PCP producer KV shards as transfer ranks (#56645)\n8b55f9195  2026-10-30  [KV Connector][NIXL] Pair KV regions by layer for every transfer (#63416)\n381c61e00  2026-09-14  [Bugfix][NIXL] Report a full prefix cache hit as finished (#56640)\n72d59adc2  2026-10-08  [Bugfix][KV Connector][NIXL] Transfer the whole PLE short-conv page in disaggregated P/D (#59997)\n164dca8d1  2026-09-18  [Nixl] Separate transport-failure metrics from KV expiry (#55854)\nafe2183f2  2026-10-19  [KV Connector] Support sleep mode with the NIXL pull connector (#59635)\n31f173d26  2026-10-29  [Bugfix][NIXL] Dedup transfer regions by (base_addr, block_len) (#57662)\n45779ef99  2026-09-15  [Bugfix][NIXL] Fix multiple handles xfer race (#56104)\n4ddc7aa40  2026-10-27  [KV Connector][NIXL] Read only a group's own regions in hybrid SSM transfers (#62317)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01LX4fiKS3BPpm8qH9tuPXqK",
+     "name": "show_commit",
+     "args": {
+      "ref": "59997"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 107,
+    "cache_creation_input_tokens": 1273,
+    "cache_read_input_tokens": 3153
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01LX4fiKS3BPpm8qH9tuPXqK",
+     "name": "show_commit",
+     "content": "commit 72d59adc2\nmerged 2026-10-08T23:58:13+04:00\nauthor Alberto Massidda\nsubject [Bugfix][KV Connector][NIXL] Transfer the whole PLE short-conv page in disaggregated P/D (#59997)\n\nSigned-off-by: Alberto Massidda <amassidda@nvidia.com>\nCo-authored-by: Alberto Massidda <amassidda@nvidia.com>\nCo-authored-by: Claude Fable 5.1 <noreply@anthropic.com>\nCo-authored-by: Artem Perevedentsev <aperevedents@nvidia.com>\n\nfiles changed (3):\n  tests/v1/kv_connector/unit/test_nixl_desc_geometry.py\n  vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py\n  vllm/distributed/kv_transfer/kv_connector/v1/nixl/metadata.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01S7uk3yEhdcu8ihaCJCukx7",
+     "name": "search_commits",
+     "args": {
+      "query": "Qwen4Exp disaggregated P/D state transfer",
+      "after": "2026-09-01"
+     }
+    },
+    {
+     "id": "toolu_01MsWhXRvqRmVvoKvTW6vwZh",
+     "name": "show_commit",
+     "args": {
+      "ref": "59997",
+      "diff_path": "vllm/distributed/kv_transfer/kv_connector/v1/nixl/metadata.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 237,
+    "cache_creation_input_tokens": 435,
+    "cache_read_input_tokens": 4426
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01S7uk3yEhdcu8ihaCJCukx7",
+     "name": "search_commits",
+     "content": "28e605fb3  2026-09-05  [Bugfix][Qwen4Exp] fix state index strides in fused PLE conv (#55375)\n967917378  2026-09-20  [KVConnector][MoRIIO] Transfer hybrid mamba/KDA recurrent state in READ mode (#51052)\nc6b2d6ecb  2026-11-08  [Bugfix][ROCm] Pad Qwen4Exp PLE n-gram inputs for piecewise CUDA graph replays (#62675)\n72d59adc2  2026-10-08  [Bugfix][KV Connector][NIXL] Transfer the whole PLE short-conv page in disaggregated P/D (#59997)\n0d7262756  2026-09-17  [Perf][EPD] Batch image requests per encoder (#57095)\n9ac3b7c69  2026-09-24  [ROCm][CI] Mirror the DSv4-Flash disaggregated DP EP group on MI355 (#58558)\n1c4c31979  2026-10-15  [Frontend] Advertise `--enable-x`/`--disable-x` for boolean CLI flags (#61479)\nb44a48cef  2026-10-30  [Qwen4Exp] PLE disk offload (#59958)\n3d81a510f  2026-10-27  [ROCm] DeepSeek-V4-Pro PD Disaggregation through MORI IO KV Connector on AMD GPUs (#48989)\n6fbb00b18  2026-09-07  [EPD] Add ECMooncakeConnector for encoder cache over Mooncake TransferEngine (#41567)"
+    },
+    {
+     "id": "toolu_01MsWhXRvqRmVvoKvTW6vwZh",
+     "name": "show_commit",
+     "content": "commit 72d59adc2\nmerged 2026-10-08T23:58:13+04:00\nauthor Alberto Massidda\nsubject [Bugfix][KV Connector][NIXL] Transfer the whole PLE short-conv page in disaggregated P/D (#59997)\n\nSigned-off-by: Alberto Massidda <amassidda@nvidia.com>\nCo-authored-by: Alberto Massidda <amassidda@nvidia.com>\nCo-authored-by: Claude Fable 5.1 <noreply@anthropic.com>\nCo-authored-by: Artem Perevedentsev <aperevedents@nvidia.com>\n\nfiles changed (3):\n  tests/v1/kv_connector/unit/test_nixl_desc_geometry.py\n  vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py\n  vllm/distributed/kv_transfer/kv_connector/v1/nixl/metadata.py\n\ndiff of vllm/distributed/kv_transfer/kv_connector/v1/nixl/metadata.py:\ndiff --git a/vllm/distributed/kv_transfer/kv_connector/v1/nixl/metadata.py b/vllm/distributed/kv_transfer/kv_connector/v1/nixl/metadata.py\nindex 8d0aad763..a33f620a0 100644\n--- a/vllm/distributed/kv_transfer/kv_connector/v1/nixl/metadata.py\n+++ b/vllm/distributed/kv_transfer/kv_connector/v1/nixl/metadata.py\n@@ -49,8 +49,9 @@ PUSH_REG_NOTIF_PREFIX = b\"PUSH_REG:\"\n #  11: Add per-region transfer geometry and memory types to NixlAgentMetadata\n #  12: Add per-region member names for PP push\n #  13: Add packed-member layouts and order-independent packed-push backend hashes\n+#  14: Add Qwen3.8-Flash-Next PLE page length - #59997\n #\n-NIXL_CONNECTOR_VERSION: int = 13\n+NIXL_CONNECTOR_VERSION: int = 14\n \n \n @dataclass\n@@ -73,6 +74,8 @@ class NixlAgentMetadata:\n     region_mem_types: list[str] | None = None\n     dcp_size: int = 1\n     pcp_size: int = 1\n+    # Page length of the PLE short-conv state (None when the model has none).\n+    ple_block_len: int | None = None\n     # Layer names sharing each advertised region, in region order.\n     region_members: list[list[str]] = field(default_factory=list)\n     # Packed member -> (byte offset in its region's block, bytes per page).\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01XgfBBy3joTyWqkuwhuSBPT",
+     "name": "submit",
+     "args": {
+      "pr_number": 59997,
+      "confidence": "medium",
+      "reason": "NIXL fix merged 2026-10-08 that transfers the whole Qwen3.8-Flash-Next PLE short-conv state page in disaggregated P/D; the decode side was resuming with stale side state, which is the reported hypothesis."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 212,
+    "cache_creation_input_tokens": 1772,
+    "cache_read_input_tokens": 4861
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01XgfBBy3joTyWqkuwhuSBPT",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.05079
+}

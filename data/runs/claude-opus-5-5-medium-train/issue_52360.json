@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:52360",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 52372,
+  "confidence": "high",
+  "reason": "Merged 2026-08-16. The PR makes in-flight Mooncake store jobs hold references on their GPU blocks, so preemption can't free blocks those jobs are still reading. That is exactly the block-lifetime bug in the report."
+ },
+ "failed": null,
+ "seconds": 3.88,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_0161v1gW2NzcZTwoAPvBrd8F",
+     "name": "search_commits",
+     "args": {
+      "query": "mooncake store preemption free blocks async store",
+      "after": "2026-07-15"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 87,
+    "cache_creation_input_tokens": 3830,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0161v1gW2NzcZTwoAPvBrd8F",
+     "name": "search_commits",
+     "content": "84030bbe3  2026-09-11  [Bugfix][Core] Stop zero-progress preemption cascades for deferred KV frees (#49675)\nf79a3a7d4  2026-10-29  [KV Connector] Mooncake store: skip padding in stored KV blocks (#63513)\n80ff32c69  2026-11-04  [KV Connector][Mooncake] Start async lookup when a request arrives via on_new_request (#61292)\n0b5a44fe0  2026-11-03  [Bugfix][KV Connector] Mooncake store: register the committed blocks of an extensible KV cache (#65331)\ndc9ae4b8a  2026-08-16  [Bugfix][Mooncake] Reference GPU blocks for in-flight store jobs and key the store ledger by store_job_id (#52372)\n34ac4f96a  2026-10-20  [Bugfix][KV Connector][Mooncake] Wait for all peers before completing failed receives to avoid potential KV block write-after-free (#62282)\n5b1e7a812  2026-08-20  [BugFix][Mooncake] Fix Mooncake saves from sparse Mamba block tables (#51362)\nd74285661  2026-07-26  [3/N][Core][KV Connector] Support reliable partial-tail KV offload for sub-block prompts (#49502)\n7dce8d697  2026-11-09  [CI][Bugfix] Use a free port for the Mooncake client in the weight-cache tests (#66504)\nbf2866f8b  2026-08-19  [KV Connector] Add decode offloading to Mooncake Store consumers (#52466)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01QTa45nVTUgUe3duEHTHasM",
+     "name": "submit",
+     "args": {
+      "pr_number": 52372,
+      "confidence": "high",
+      "reason": "Merged 2026-08-16. The PR makes in-flight Mooncake store jobs hold references on their GPU blocks, so preemption can't free blocks those jobs are still reading. That is exactly the block-lifetime bug in the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 172,
+    "cache_creation_input_tokens": 643,
+    "cache_read_input_tokens": 3830
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01QTa45nVTUgUe3duEHTHasM",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02833
+}

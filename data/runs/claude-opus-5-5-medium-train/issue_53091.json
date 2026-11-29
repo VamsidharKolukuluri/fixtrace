@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:53091",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 53165,
+  "confidence": "high",
+  "reason": "The fix encodes text correctly in mixed CLIP/SigLIP pooling batches. That matches text `input` requests that get batched together with image requests under load and come back as the empty-prompt embedding."
+ },
+ "failed": null,
+ "seconds": 5.33,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_013nvnRyVyeuYUhBqSueT8jP",
+     "name": "search_commits",
+     "args": {
+      "query": "CLIP text embedding mixed batch image",
+      "after": "2026-07-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 167,
+    "cache_creation_input_tokens": 3280,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_013nvnRyVyeuYUhBqSueT8jP",
+     "name": "search_commits",
+     "content": "342b8ebd8  2026-08-24  [Bugfix][Multimodal] Encode text in mixed CLIP/SigLIP pooling batches (#53165)\n32e0f4077  2026-11-10  [Bugfix][Pooling] Keep CLIP and SigLIP special tokens for chat text embeddings (#66417)\n9b9eeb283  2026-10-28  [Doc] Fix long-text embedding example pooler config and GPU pinning (#64170)\n5abf85d27  2026-09-22  [Bugfix][Frontend] Validate mixed prompt embedding mask lengths (#57006)\nf9f066d19  2026-08-18  [Bugfix][PaliGemma] Remove stale image embedding scaling (#52692)\n887cf91e3  2026-09-21  [Pooling] Fix normalization of chunked long-text embeddings (#57498)\n32601ef7a  2026-09-05  [Perf][Multimodal] Avoid duplicate text embedding in Qwen2.5-Omni (#55415)\ne0768d873  2026-11-04  [Bugfix][Frontend] Handle buffered JSON embedding responses in run-batch (#63189)\n23fbc2ec2  2026-10-14  [Model] Support precomputed image embeddings for LightOnOCR (#61585)\n836bb3839  2026-09-15  [Bugfix] Prevent out-of-bounds access in FlashInfer SM90 sparse MLA mixed batches (#56969)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01HfQhcoFzFdLJZaQJgyL1Jp",
+     "name": "show_commit",
+     "args": {
+      "ref": "53165"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 50,
+    "cache_creation_input_tokens": 682,
+    "cache_read_input_tokens": 3280
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01HfQhcoFzFdLJZaQJgyL1Jp",
+     "name": "show_commit",
+     "content": "commit 342b8ebd8\nmerged 2026-08-24T10:45:42-07:00\nauthor Prudhvi Vuda\nsubject [Bugfix][Multimodal] Encode text in mixed CLIP/SigLIP pooling batches (#53165)\n\nSigned-off-by: Prudhvivuda <prudhvi12042001@gmail.com>\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>\n\nfiles changed (5):\n  tests/models/multimodal/pooling/test_clip.py\n  tests/models/multimodal/pooling/test_dual_encoder_routing.py\n  tests/models/multimodal/pooling/test_siglip.py\n  vllm/model_executor/models/clip.py\n  vllm/model_executor/models/siglip.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Eg6RUqTEW1wN2tMSfyCrdw",
+     "name": "submit",
+     "args": {
+      "pr_number": 53165,
+      "confidence": "high",
+      "reason": "The fix encodes text correctly in mixed CLIP/SigLIP pooling batches. That matches text `input` requests that get batched together with image requests under load and come back as the empty-prompt embedding."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 184,
+    "cache_creation_input_tokens": 329,
+    "cache_read_input_tokens": 3962
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Eg6RUqTEW1wN2tMSfyCrdw",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03096
+}

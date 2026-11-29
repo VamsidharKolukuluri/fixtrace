@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:60162",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 60163,
+  "confidence": "high",
+  "reason": "The commit subject matches the report exactly: it fixes the Humming FP8 linear path for FP8 weights with per-tensor or per-channel scales."
+ },
+ "failed": null,
+ "seconds": 4.16,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_012uaotTR5xSavjZ15qRSVsB",
+     "name": "search_commits",
+     "args": {
+      "query": "humming fp8 per-tensor per-channel batch invariant",
+      "after": "2026-09-06"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 93,
+    "cache_creation_input_tokens": 3557,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_012uaotTR5xSavjZ15qRSVsB",
+     "name": "search_commits",
+     "content": "5cf5c8fa6  2026-10-29  [Bugfix][Quantization] Fix Humming FP8 linear for per-tensor/per-channel FP8 weights (#60163)\n4e0a414c4  2026-09-29  [Kernel][Perf] Add TP=2/4/8 per-rank shapes to the sm_120 batch-invariant matmul table (#58495)\nb33cb8123  2026-10-13  [Bugfix] Keep compressed-tensors wNa16 linear layers batch invariant (#60524)\nf869d6478  2026-10-23  [CI][ROCm] Run the online FP8 MoE batch-invariance test on ROCm (#63283)\n54beee831  2026-10-31  [Kernel] Batch invariance: pin FlashInfer FP8 bmm and W4A16 NVFP4 kernels (#62192)\ne0317b28c  2026-10-12  [Feature] Support batch invariance on ROCm (#52231)\n6d30b7abd  2026-10-23  [Bugfix] Make online FP8 MoE experts batch-invariant under VLLM_BATCH_INVARIANT (#57092)\n38cc054fc  2026-09-25  [Perf][Kernel] Vectorized flat abs-max for dynamic per-tensor FP8 quantization (#58194)\n3f898e55c  2026-11-09  [Rust Frontend][Perf] Reduce per-request output channel memory (#65629)\n23b898419  2026-11-02  [Perf][FlashAttention] FA4: pass no FP8 descale for a unit per-tensor scale (#63232)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01W7FFoLp31tqz11qUMQmDEG",
+     "name": "submit",
+     "args": {
+      "pr_number": 60163,
+      "confidence": "high",
+      "reason": "The commit subject matches the report exactly: it fixes the Humming FP8 linear path for FP8 weights with per-tensor or per-channel scales."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 143,
+    "cache_creation_input_tokens": 649,
+    "cache_read_input_tokens": 3557
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01W7FFoLp31tqz11qUMQmDEG",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02649
+}

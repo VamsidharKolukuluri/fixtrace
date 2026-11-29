@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:61766",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 61809,
+  "confidence": "high",
+  "reason": "The commit subject \"Validate draft-token capacity in forward benchmark\" describes exactly the fix the report asks for, and it was merged on 2026-10-17, two days after the report."
+ },
+ "failed": null,
+ "seconds": 5.27,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01U3SGc9h1qcHBdAfKdfqChs",
+     "name": "search_commits",
+     "args": {
+      "query": "bench forward verify draft capacity speculative",
+      "after": "2026-10-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 87,
+    "cache_creation_input_tokens": 4075,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01U3SGc9h1qcHBdAfKdfqChs",
+     "name": "search_commits",
+     "content": "39e6a1aaf  2026-10-25  [Benchmark] Include speculative drafting in bench forward (#63622)\nad2688ab3  2026-10-17  [Bugfix] Validate draft-token capacity in forward benchmark (#61809)\n871473fa2  2026-11-09  [Bench] Time target sampling in vllm bench forward (#66483)\ne3ba8d00d  2026-10-27  [Bugfix][Bench] Handle packed hybrid KV and speculative recurrent state (#63873)\n237d2ffd0  2026-10-25  [Benchmark] Add PCP support to vllm bench forward (#63613)\n2e8a5930f  2026-10-14  [Benchmark] Remove the temporary bench forward dummy loader (#61676)\n3788269c9  2026-10-19  [Benchmark][XPU] Support XPU in forward bench graph capture/profiling (#62375)\n5d88c034f  2026-10-14  [Security] Reject local verifier references in Speculators metadata (#61587)\nc0b6f74be  2026-10-17  [Benchmark] Add per-case kernel profiles to vllm bench forward (#61692)\na7407ab44  2026-10-25  [Benchmark] Add steady-state PP support to bench forward (#63616)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01PZauQx4Ls5GMBq4XRi6PuD",
+     "name": "submit",
+     "args": {
+      "pr_number": 61809,
+      "confidence": "high",
+      "reason": "The commit subject \"Validate draft-token capacity in forward benchmark\" describes exactly the fix the report asks for, and it was merged on 2026-10-17, two days after the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 152,
+    "cache_creation_input_tokens": 533,
+    "cache_read_input_tokens": 4075
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01PZauQx4Ls5GMBq4XRi6PuD",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02866
+}

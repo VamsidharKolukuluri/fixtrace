@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:61256",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 61257,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the request (\"Enable batch-sharded sampling for GPT-OSS\"), and it was merged two days after the report was filed."
+ },
+ "failed": null,
+ "seconds": 3.94,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01C78BTu3C4S82nXCdW9wtBR",
+     "name": "search_commits",
+     "args": {
+      "query": "gpt-oss compute_logits_local batch-sharded sampling"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 69,
+    "cache_creation_input_tokens": 2097,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01C78BTu3C4S82nXCdW9wtBR",
+     "name": "search_commits",
+     "content": "2c74fd187  2026-10-14  [Model Runner V2] Enable batch-sharded sampling for GPT-OSS (#61257)\nc03d46c7a  2026-11-05  [Bugfix][LoRA] Align GPT-OSS MXFP4 LoRA TP shards with base weights (#65825)\n7c3545509  2026-11-09  [Transformers backend] Support batch-sharded sampling (#66545)\n7050ef881  2026-10-24  [Sampling] Add adaptive verification support to batch-sharded sampling (#58466)\n97b6a67d9  2026-10-23  [Quantization] Honor MoE activation override for Humming MXFP4 (#62751)\na08dffe21  2026-09-15  [XPU][CI] update gpt-oss package version (#56783)\nb3de57ad5  2026-10-27  [CI][Bugfix] Set gpu_memory_utilization for the Spark GPQA eval config (#58232)\n5423fb8b9  2026-10-30  [Spec Decode][DSpark] Batch-sharded sequential block (#63886)\n00d4b7822  2026-10-28  [Rust Frontend] Count gpt-oss reasoning tokens like Python (#63960)\ndf6603f05  2026-10-22  [Bugfix][Frontend] Render GPT-OSS chats with Harmony in /tokenize (#62786)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01L9ZFHw2b8gfGEHFmRpu7iv",
+     "name": "submit",
+     "args": {
+      "pr_number": 61257,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the request (\"Enable batch-sharded sampling for GPT-OSS\"), and it was merged two days after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 145,
+    "cache_creation_input_tokens": 549,
+    "cache_read_input_tokens": 2097
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01L9ZFHw2b8gfGEHFmRpu7iv",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.01795
+}

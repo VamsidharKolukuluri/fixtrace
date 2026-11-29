@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:60204",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 60374,
+  "confidence": "high",
+  "reason": "\"Report NIXL submission failures\": it changes data/nixl.py and session/server.py so that NIXL errors raised while submitting a transfer get reported to the peer."
+ },
+ "failed": null,
+ "seconds": 5.73,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01QDybe3MjXNPg5Gog4Gbj2w",
+     "name": "search_commits",
+     "args": {
+      "query": "p2p write_blocks NIXL error fetch finalize",
+      "after": "2026-09-06"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 92,
+    "cache_creation_input_tokens": 3446,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01QDybe3MjXNPg5Gog4Gbj2w",
+     "name": "search_commits",
+     "content": "17bc3e106  2026-09-15  [KVConnector][P2P] Configurable unbound-store timeout and one-RTT rejection of a late fetch (#53453)\n5dcc7fb26  2026-11-08  [Bugfix][KV Offload][P2P] Fail never-sent fetches locally (#64298)\n71294c2e9  2026-10-26  [Bugfix][KV Offload][P2P] Exclude rc_gda lanes from the P2P NIXL agent (#63498)\n8a4b018f1  2026-10-26  [Bugfix][KV Offload] Roll back failed P2P NIXL registration (#63628)\ne2aabc8b1  2026-10-14  [Bugfix][KV Offload][P2P] Keep store pins and AbortAck until NIXL transfers stop (#59790)\n4bd75e952  2026-10-19  [Bugfix][KV Offload][P2P] Report NIXL submission failures and escalate persistent faults to session teardown (#60374)\n8b27d2740  2026-10-15  [Bugfix][KV Offload] Always attempt NIXL agent removal during peer teardown (#60279)\na2fb48273  2026-10-14  [KVConnector][P2P] Register peers off the scheduler thread (#57139)\na1cfd2c1b  2026-10-28  [Bugfix][KV Offload][P2P] Retain unconfirmed source WRITEs across session teardown (#64250)\n8644d2af2  2026-09-21  [CI][Build] Harden triton-cpu sleef submodule fetch in CPU image build (#57871)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017Xi2LYNEbKMaUD4EYbpvpM",
+     "name": "show_commit",
+     "args": {
+      "ref": "60374"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 50,
+    "cache_creation_input_tokens": 644,
+    "cache_read_input_tokens": 3446
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017Xi2LYNEbKMaUD4EYbpvpM",
+     "name": "show_commit",
+     "content": "commit 4bd75e952\nmerged 2026-10-19T07:31:50-07:00\nauthor liranschour\nsubject [Bugfix][KV Offload][P2P] Report NIXL submission failures and escalate persistent faults to session teardown (#60374)\n\nSigned-off-by: Liran Schour <lirans@il.ibm.com>\nCo-authored-by: Or Ozeri <oro@il.ibm.com>\n\nfiles changed (8):\n  tests/v1/kv_offload/tiering/p2p/test_data_transport.py\n  tests/v1/kv_offload/tiering/p2p/test_manager.py\n  tests/v1/kv_offload/tiering/p2p/test_sessions.py\n  vllm/v1/kv_offload/tiering/p2p/data/base.py\n  vllm/v1/kv_offload/tiering/p2p/data/nixl.py\n  vllm/v1/kv_offload/tiering/p2p/manager.py\n  vllm/v1/kv_offload/tiering/p2p/session/server.py\n  vllm/v1/kv_offload/tiering/p2p/session/session.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01BbvckuUEWENExyN8Mrfoo2",
+     "name": "submit",
+     "args": {
+      "pr_number": 60374,
+      "confidence": "high",
+      "reason": "\"Report NIXL submission failures\": it changes data/nixl.py and session/server.py so that NIXL errors raised while submitting a transfer get reported to the peer."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 191,
+    "cache_creation_input_tokens": 430,
+    "cache_read_input_tokens": 4090
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01BbvckuUEWENExyN8Mrfoo2",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.0308
+}

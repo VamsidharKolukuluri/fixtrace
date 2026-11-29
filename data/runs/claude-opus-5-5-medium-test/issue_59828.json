@@ -1,0 +1,81 @@
+{
+ "task_id": "issue:59828",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 59829,
+  "confidence": "high",
+  "reason": "The commit title matches the report exactly, and the commit changes async_utils.py."
+ },
+ "failed": null,
+ "seconds": 3.24,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01MtnxVaPcqCTduVC7UXBVQK",
+     "name": "search_commits",
+     "args": {
+      "query": "async_copy_to_np CPU copy alias",
+      "after": "2026-09-01"
+     }
+    },
+    {
+     "id": "toolu_0113MaHJozxCdLURmsFaL1vC",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/worker/gpu/async_utils.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 151,
+    "cache_creation_input_tokens": 3173,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01MtnxVaPcqCTduVC7UXBVQK",
+     "name": "search_commits",
+     "content": "6dc34b633  2026-09-22  [CPU] Add device-memory-utilization CLI alias (#56547)\n0376f8153  2026-09-27  [Perf][Pooling] Avoid blocking seq_lens GPU-to-CPU copy for pooling in FlashInfer metadata builder (#57214)\n2fcc52478  2026-09-15  [Bugfix] Avoid nested score cancellation handlers for /v1/score alias (#57024)\nd12c27685  2026-09-18  [Bugfix][ROCm] Alias SparseAttnIndexerKpool.forward_cuda to forward_native (GLM-5.3-Flash boot crash) (#57425)\n4611c2c3d  2026-10-08  [BugFix][DiffusionGemma][CPU] Copy async output snapshots instead of aliasing reused buffers (#59829)\n4aadb0f14  2026-09-08  [Core] Enhance cpu<->gpu sync checking to include paged async copies (#53491)\n528fa835f  2026-09-17  [ROCm] Stage large pageable H2D copies instead of registering them (#56343)\n4d7230955  2026-11-05  [Perf][Qwen4Exp] Route the PLE shard copy through copy_weight_ (#65692)\n9c778e9ff  2026-10-17  [Bugfix][EPLB] Wait for pending expert buffer copies before NIXL READs (#62081)\n47de9d4d0  2026-10-01  [KV Connector][NIXL] Coalesce host-buffer KV copies across cache groups (#54483)"
+    },
+    {
+     "id": "toolu_0113MaHJozxCdLURmsFaL1vC",
+     "name": "file_history",
+     "content": "cb628eee9  2026-11-09  [Perf] V2 runner decode optimizations for NVIDIA Confidential Computing (#59981)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\ne7bb7e2f2  2026-10-22  [bug-fix] Fix KV block leak with fault tolerance enabled in P/D disaggregation (#56430)\n4611c2c3d  2026-10-08  [BugFix][DiffusionGemma][CPU] Copy async output snapshots instead of aliasing reused buffers (#59829)\n70be6aae1  2026-10-01  [Feature][Spec Decode] Support sampling mask replay for MRV2 MTP (#59359)\nb721a4c70  2026-09-28  [Feature] Add fixed-token prefill scoring (#54335)\n0b7f11a1e  2026-09-21  [AuxOutput] Add block-keyed storage for routed-expert outputs (#45635)\n560ef78bf  2026-09-03  [Perf][Model Runner V2] Compact sampling masks on GPU instead of unpacking the full-vocab bitmask on CPU (#54901)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01PNweaP9ijKtfXSJZENbKv3",
+     "name": "submit",
+     "args": {
+      "pr_number": 59829,
+      "confidence": "high",
+      "reason": "The commit title matches the report exactly, and the commit changes async_utils.py."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 119,
+    "cache_creation_input_tokens": 1171,
+    "cache_read_input_tokens": 3173
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01PNweaP9ijKtfXSJZENbKv3",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02778
+}

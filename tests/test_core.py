@@ -15,13 +15,30 @@ from fixtrace.repo import Commit, History, parse_log, version_key
 from fixtrace.tasks import Task
 
 COMMITS = [
-    ("a" * 40, "2026-09-20T10:00:00+00:00", "[Core] Refactor scheduler queue (#100)", ["vllm/v1/core/sched.py"]),
-    ("b" * 40, "2026-10-05T10:00:00+00:00", "[Bugfix] Fix harmony parser crash on stop token (#200)",
-     ["vllm/parser/harmony.py", "tests/parser/test_harmony.py"]),
-    ("c" * 40, "2026-10-06T10:00:00+00:00", "[Doc] Mention report #777 in the tool calling guide (#201)",
-     ["docs/features/tool_calling.md"]),
-    ("d" * 40, "2026-08-01T10:00:00+00:00", "[Bugfix] Old harmony parser fix outside the window (#50)",
-     ["vllm/parser/harmony.py"]),
+    (
+        "a" * 40,
+        "2026-09-20T10:00:00+00:00",
+        "[Core] Refactor scheduler queue (#100)",
+        ["vllm/v1/core/sched.py"],
+    ),
+    (
+        "b" * 40,
+        "2026-10-05T10:00:00+00:00",
+        "[Bugfix] Fix harmony parser crash on stop token (#200)",
+        ["vllm/parser/harmony.py", "tests/parser/test_harmony.py"],
+    ),
+    (
+        "c" * 40,
+        "2026-10-06T10:00:00+00:00",
+        "[Doc] Mention report #777 in the tool calling guide (#201)",
+        ["docs/features/tool_calling.md"],
+    ),
+    (
+        "d" * 40,
+        "2026-08-01T10:00:00+00:00",
+        "[Bugfix] Old harmony parser fix outside the window (#50)",
+        ["vllm/parser/harmony.py"],
+    ),
 ]
 
 
@@ -31,10 +48,22 @@ def history(tmp_path: Path) -> History:
     idx.mkdir()
     with (idx / "commits.jsonl").open("w") as f:
         for sha, date, subject, files in sorted(COMMITS, key=lambda c: c[1]):
-            f.write(json.dumps({"sha": sha, "date": date, "author": "dev", "subject": subject, "body": "",
-                                "files": files}) + "\n")
-    (idx / "meta.json").write_text(json.dumps({"head": "HEAD", "since": "2026-06-01", "commits": 4,
-                                               "final_tags": {"v0.32.0": "b" * 40}}))
+            f.write(
+                json.dumps(
+                    {
+                        "sha": sha,
+                        "date": date,
+                        "author": "dev",
+                        "subject": subject,
+                        "body": "",
+                        "files": files,
+                    }
+                )
+                + "\n"
+            )
+    (idx / "meta.json").write_text(
+        json.dumps({"head": "HEAD", "since": "2026-06-01", "commits": 4, "final_tags": {"v0.32.0": "b" * 40}})
+    )
     h = History(tmp_path / "no-repo", idx)
     h.first_release = lambda sha: "v0.32.0" if sha == "b" * 40 else None  # type: ignore[method-assign]
     return h
@@ -42,14 +71,24 @@ def history(tmp_path: Path) -> History:
 
 @pytest.fixture()
 def task() -> Task:
-    return Task(id="issue:777", number=777, title="[Bug]: harmony parser crash with stop token",
-                body="HarmonyError in vllm/parser/harmony.py, see #777 and issues/777", gold_pr=200,
-                created_at="2026-10-01T00:00:00Z", gold_sha="b" * 40,
-                gold_merged_at="2026-10-05T10:00:00+00:00", gold_release="v0.32.0", split="test")
+    return Task(
+        id="issue:777",
+        number=777,
+        title="[Bug]: harmony parser crash with stop token",
+        body="HarmonyError in vllm/parser/harmony.py, see #777 and issues/777",
+        gold_pr=200,
+        created_at="2026-10-01T00:00:00Z",
+        gold_sha="b" * 40,
+        gold_merged_at="2026-10-05T10:00:00+00:00",
+        gold_release="v0.32.0",
+        split="test",
+    )
 
 
 def test_parse_log_and_pr_number():
-    raw = "\x1eabc\x1f2026-10-01T00:00:00+00:00\x1fme\x1fFix it (#42)\x1fbody text\x1f\nfile_a.py\nfile_b.py\n"
+    raw = (
+        "\x1eabc\x1f2026-10-01T00:00:00+00:00\x1fme\x1fFix it (#42)\x1fbody text\x1f\nfile_a.py\nfile_b.py\n"
+    )
     (c,) = parse_log(raw)
     assert (c.sha, c.pr, c.files) == ("abc", 42, ("file_a.py", "file_b.py"))
     assert Commit("x", "2026-01-01T00:00:00+00:00", "a", "no pr here", "", ()).pr is None
@@ -111,10 +150,12 @@ class Scripted:
 
 
 def test_agent_loop_runs_tools_and_stops_on_submit(history, task):
-    backend = Scripted([
-        Turn(calls=[ToolCall("1", "search_commits", {"query": "harmony parser crash"})]),
-        Turn(calls=[ToolCall("2", "submit", {"pr_number": 200, "confidence": "high", "reason": "r"})]),
-    ])
+    backend = Scripted(
+        [
+            Turn(calls=[ToolCall("1", "search_commits", {"query": "harmony parser crash"})]),
+            Turn(calls=[ToolCall("2", "submit", {"pr_number": 200, "confidence": "high", "reason": "r"})]),
+        ]
+    )
     trace = run_task(backend, history, task)
     assert trace["answer"]["pr_number"] == 200 and len(trace["turns"]) == 2
     assert "(#200)" in backend.seen[1][0][0]["content"], "the tool result must reach the next model turn"
@@ -154,18 +195,31 @@ def test_tasks_use_the_authors_text_and_drop_reports_that_name_their_fix(history
     from fixtrace.tasks import build_tasks, names_fix
 
     def issue(number, question, body):
-        return {"id": f"issue:{number}", "title": "[Bug]: harmony crash", "body": body,
-                "created_at": "2026-10-02T00:00:00Z",
-                "metadata": {"number": number, "question": question,
-                             "linked_prs": [{"number": "200", "merge_commit": "b" * 40}]}}
+        return {
+            "id": f"issue:{number}",
+            "title": "[Bug]: harmony crash",
+            "body": body,
+            "created_at": "2026-10-02T00:00:00Z",
+            "metadata": {
+                "number": number,
+                "question": question,
+                "linked_prs": [{"number": "200", "merge_commit": "b" * 40}],
+            },
+        }
 
     clean = "The harmony parser crashes on a stop token. " * 6
     footer = clean + "\n### Resolution\n- Fixed by #200: Fix harmony parser crash on stop token"
     path = tmp_path / "issues.jsonl"
-    path.write_text(json.dumps(issue(1, clean, footer)) + "\n"
-                    + json.dumps(issue(2, clean + " This is fixed by #200 I think.", footer)) + "\n")
+    path.write_text(
+        json.dumps(issue(1, clean, footer))
+        + "\n"
+        + json.dumps(issue(2, clean + " This is fixed by #200 I think.", footer))
+        + "\n"
+    )
     tasks, skipped = build_tasks(path, history)
     assert [t.number for t in tasks] == [1], "the report that names its own fix is dropped"
     assert "Resolution" not in tasks[0].body and "#200" not in tasks[0].body
     assert skipped["report_names_the_fix"] == 1
-    assert names_fix("see pull/200 for details", 200, "x (#200)") and not names_fix("see #2001", 200, "x (#200)")
+    assert names_fix("see pull/200 for details", 200, "x (#200)") and not names_fix(
+        "see #2001", 200, "x (#200)"
+    )

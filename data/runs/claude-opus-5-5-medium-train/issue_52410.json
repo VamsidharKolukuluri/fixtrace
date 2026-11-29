@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:52410",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 52430,
+  "confidence": "high",
+  "reason": "PR #52430, \"[Bugfix][Gemma4] Align parser enable_thinking default with template\", merged 2026-08-18, matches the report exactly. The diff was not opened to confirm."
+ },
+ "failed": null,
+ "seconds": 6.55,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01JNZqDqYgmPQdm14a3pXZrU",
+     "name": "search_commits",
+     "args": {
+      "query": "gemma4 enable_thinking default false parser",
+      "after": "2026-07-15"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 88,
+    "cache_creation_input_tokens": 3376,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01JNZqDqYgmPQdm14a3pXZrU",
+     "name": "search_commits",
+     "content": "d29dc3ab8  2026-08-18  [Bugfix][Gemma4] Align parser enable_thinking default with template (#52430)\n4e7af3b0d  2026-09-29  [Bugfix][Frontend] Enforce parallel_tool_calls=false in the required-tool grammar (#50502)\na529c1a74  2026-09-15  [Bugfix] Handle bare and malformed tool call openers in Gemma4 parser (#53444)\n4c5ea86f5  2026-10-14  [Bugfix][Parser] Stream Gemma4 string tool arguments incrementally (#61494)\n9c8e90eb2  2026-08-25  [Bugfix] Handle parenthesized Gemma4 tool calls (#53657)\n3f142bd85  2026-08-10  [Bugfix] Align deepseek v4 parser thinking default with tokenizer (#51296)\n24bfbd5d4  2026-09-15  [Refactor] Derive is_reasoning_end from the engine grammar (#56200)\naa0c433a3  2026-10-14  [Frontend] Accept `--reasoning-parser none` as the unset default (#61525)\n3439bad37  2026-09-01  [Rust Frontend] Bound recursive argument parsers (#54303)\n7de70fa7a  2026-09-10  [Bugfix][ROCm] Create linear layer biases with `requires_grad=False` (#56161)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_018yr3dms9r8azR1mBWWUjR4",
+     "name": "submit",
+     "args": {
+      "pr_number": 52430,
+      "confidence": "high",
+      "reason": "PR #52430, \"[Bugfix][Gemma4] Align parser enable_thinking default with template\", merged 2026-08-18, matches the report exactly. The diff was not opened to confirm."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 335,
+    "cache_creation_input_tokens": 579,
+    "cache_read_input_tokens": 3376
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_018yr3dms9r8azR1mBWWUjR4",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02893
+}

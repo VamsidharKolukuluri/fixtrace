@@ -1,0 +1,11 @@
+fixtrace
+Copyright 2026 Vamsidhar Kolukuluri
+
+This repository's code is licensed under the Apache License 2.0 (see LICENSE).
+
+Third-party content:
+- data/tasks/*.jsonl contain the titles and bodies of public GitHub issues from
+  vllm-project/vllm (https://github.com/vllm-project/vllm/issues), written by their authors.
+  They are included only as evaluation inputs.
+- data/runs/** contain tool outputs derived from the public vLLM git history (commit
+  subjects, authors, file paths and diff excerpts). vLLM is licensed under Apache-2.0.

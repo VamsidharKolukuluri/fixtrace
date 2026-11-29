@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:61486",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 62675,
+  "confidence": "high",
+  "reason": "The subject is an exact match: it pads the Qwen4Exp PLE n-gram inputs on ROCm so piecewise CUDA-graph replays don't read stale values."
+ },
+ "failed": null,
+ "seconds": 4.84,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_015FEqpECH5xB3vFGgrcS4rR",
+     "name": "search_commits",
+     "args": {
+      "query": "qwen4_exp amd ple query_start_loc stale piecewise"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 70,
+    "cache_creation_input_tokens": 3561,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_015FEqpECH5xB3vFGgrcS4rR",
+     "name": "search_commits",
+     "content": "c6b2d6ecb  2026-11-08  [Bugfix][ROCm] Pad Qwen4Exp PLE n-gram inputs for piecewise CUDA graph replays (#62675)\ne2414ec1d  2026-10-08  [ROCm][Qwen4Exp] Use fused PLE Triton kernels on the AMD backend (#60021)\n20b52e9f5  2026-09-28  [Perf][Qwen3.8] Reduce PLE metadata construction overhead (#58114)\n494663940  2026-10-18  [Qwen4Exp] Clean up HC and PLE implementations for Qwen3.8-Flash-Next (#61454)\n58f245c69  2026-10-31  [Kernel] Qwen4Exp: compute HyperConnection and PLE gate row offsets in int64 (#64820)\na7809d0cc  2026-11-06  [Docs][ROCm] Fix stale AMD recipe images for GLM-5 and GLM-5.1 (#65968)\n267eee54b  2026-09-24  [Qwen4Exp][ROCm] PLE n-gram table CPU offload (#57497)\n4e0681ed5  2026-10-14  [Quantization] Support packed NVFP4 Qwen4Exp PLE embeddings (#56273)\nc3a4a36c2  2026-09-29  [CI][ROCm] Fix stale basic_correctness path in Model Runner V2 Distributed (#59201)\n4d7230955  2026-11-05  [Perf][Qwen4Exp] Route the PLE shard copy through copy_weight_ (#65692)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01KQwR788TSQp8j5Y8AKn1vC",
+     "name": "submit",
+     "args": {
+      "pr_number": 62675,
+      "confidence": "high",
+      "reason": "The subject is an exact match: it pads the Qwen4Exp PLE n-gram inputs on ROCm so piecewise CUDA-graph replays don't read stale values."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 151,
+    "cache_creation_input_tokens": 626,
+    "cache_read_input_tokens": 3561
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01KQwR788TSQp8j5Y8AKn1vC",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02609
+}

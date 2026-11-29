@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:60067",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 48039,
+  "confidence": "high",
+  "reason": "\"Let pooling chunked prefill use full context\" was merged right after the report. It fixes the scheduler clamp that reserves a sampled-token slot for pooling requests, which is the cause the report describes."
+ },
+ "failed": null,
+ "seconds": 4.69,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01SkBczxEK9y76vjwXvdKToy",
+     "name": "search_commits",
+     "args": {
+      "query": "scheduler pooling max_model_len num_sampled_tokens_per_step hang",
+      "after": "2026-09-05"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 100,
+    "cache_creation_input_tokens": 3211,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01SkBczxEK9y76vjwXvdKToy",
+     "name": "search_commits",
+     "content": "04462732a  2026-10-09  [Bugfix] Reject max_num_scheduled_tokens=0 at config time instead of hanging (#60714)\n5b0b8f251  2026-10-12  [Bugfix][HiSparse] Fix TP group hang on steps without scheduled tokens (#60941)\ne6fc81bc7  2026-10-07  [Bugfix][Scheduler] Let pooling chunked prefill use full context (#48039)\nfd7701142  2026-11-06  [Bugfix][Frontend] Count prompts over max_model_len in Anthropic count_tokens (#65697)\n71a239284  2026-09-22  [Bugfix][V1] Read ModelState max_model_len from model config (#58149)\n9dbb5e37d  2026-11-06  [Bugfix][Attention] Fix KV-sharing fast prefill hang from unsynchronized host offsets (#64986)\n92e379001  2026-10-20  [Rust Frontend] Cap request token histogram buckets at max_model_len (#62644)\ncffc0cfa3  2026-10-16  [CI] Fix B200 FusedMoE Layer Kernels hang on NVSHMEM IB setup (#61695)\n2b08392a5  2026-10-27  [Bugfix][Spec Decode] Apply the draft max_model_len limit before model config hooks (#63853)\ne0ca7d9cc  2026-10-21  [Rust Frontend] Report prompts over max_model_len like Python (#62824)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_011TdNap1zr6tTuWxGVMZKSp",
+     "name": "submit",
+     "args": {
+      "pr_number": 48039,
+      "confidence": "high",
+      "reason": "\"Let pooling chunked prefill use full context\" was merged right after the report. It fixes the scheduler clamp that reserves a sampled-token slot for pooling requests, which is the cause the report describes."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 159,
+    "cache_creation_input_tokens": 617,
+    "cache_read_input_tokens": 3211
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011TdNap1zr6tTuWxGVMZKSp",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02499
+}

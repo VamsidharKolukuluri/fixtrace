@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:52834",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 53808,
+  "confidence": "high",
+  "reason": "The PR title matches the report exactly (\"Honor modality-scoped mm_processor_kwargs\"), and it changes qwen3_vl.py, qwen2_vl.py and multimodal/processing/context.py, where vLLM reads mm kwargs. Matched on title and file list only; the diff was not inspected."
+ },
+ "failed": null,
+ "seconds": 8.57,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01ED4Em4f24TfMdEjdWZaJxD",
+     "name": "search_commits",
+     "args": {
+      "query": "videos_kwargs modality-scoped mm_processor_kwargs Qwen3-VL",
+      "after": "2026-07-19"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 104,
+    "cache_creation_input_tokens": 3459,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01ED4Em4f24TfMdEjdWZaJxD",
+     "name": "search_commits",
+     "content": "7292ee279  2026-08-31  [Bugfix][Multimodal] Honor modality-scoped mm_processor_kwargs (#53808)\n295a0b8d6  2026-09-29  [Bugfix][Multimodal] Fix flat/scoped mm_processor_kwargs merge and resolution (#56372)\nc6bca6e58  2026-09-02  [Bugfix][Multimodal] Scope cache hash kwargs by modality (#54918)\n4f78a8fdd  2026-08-30  [Model] Honor cap_pixels_per_frame in Qwen3-VL memory profiling (#54380)\nb016ed8ea  2026-08-30  [Bugfix][Multimodal] Release Qwen2.5-VL and Qwen3-VL RoPE caches with the model (#54346)\n7d8d71e98  2026-09-10  [Bugfix] Qwen3-VL(-MoE): pass architectures to with_hf_config for pipeline parallelism (#43272)\nc7cda53c8  2026-11-09  [CPU][recipes] Add Qwen3-VL-4B-Instruct support for Intel Xeon 6 (#66238)\n3a9bfc209  2026-08-27  [Bugfix][Parser] Scope reasoning-end detection to the current turn via turn-boundary tokens (#54089)\na98247ab4  2026-10-10  [Model] Drop the 4x M-RoPE cache headroom for Qwen3-VL, Qwen3.5 and Qwen3.8 (#59853)\n7794b1e08  2026-08-05  [Bugfix] Skip Qwen3 deepstack buffers without vision (#49397)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01R5BzDVwTDzPwTEpzSRA4hf",
+     "name": "show_commit",
+     "args": {
+      "ref": "53808"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 50,
+    "cache_creation_input_tokens": 682,
+    "cache_read_input_tokens": 3459
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01R5BzDVwTDzPwTEpzSRA4hf",
+     "name": "show_commit",
+     "content": "commit 7292ee279\nmerged 2026-08-31T06:37:12Z\nauthor Prudhvi Vuda\nsubject [Bugfix][Multimodal] Honor modality-scoped mm_processor_kwargs (#53808)\n\nSigned-off-by: Prudhvivuda <prudhvi12042001@gmail.com>\n\nfiles changed (5):\n  tests/models/multimodal/processing/test_qwen3_vl.py\n  tests/multimodal/test_processing.py\n  vllm/model_executor/models/qwen2_vl.py\n  vllm/model_executor/models/qwen3_vl.py\n  vllm/multimodal/processing/context.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01M79kUvefs2X9UQoucdoCdQ",
+     "name": "submit",
+     "args": {
+      "pr_number": 53808,
+      "confidence": "high",
+      "reason": "The PR title matches the report exactly (\"Honor modality-scoped mm_processor_kwargs\"), and it changes qwen3_vl.py, qwen2_vl.py and multimodal/processing/context.py, where vLLM reads mm kwargs. Matched on title and file list only; the diff was not inspected."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 496,
+    "cache_creation_input_tokens": 276,
+    "cache_read_input_tokens": 4141
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01M79kUvefs2X9UQoucdoCdQ",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03664
+}

@@ -1,0 +1,192 @@
+{
+ "task_id": "issue:59756",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 59621,
+  "confidence": "high",
+  "reason": "This commit adds _QSA_LAYER_TYPES = (\"qwen_sparse_attention\", \"indexed_attention\") to the Qwen4Exp nvidia and amd model.py files and uses it in the layer-type checks, noting that Transformers 5.18 renamed the layer type."
+ },
+ "failed": null,
+ "seconds": 14.15,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01NYuUtttCQ4tsHW5VoE9gcH",
+     "name": "search_commits",
+     "args": {
+      "query": "Qwen4Exp indexed_attention layer_type",
+      "after": "2026-10-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 91,
+    "cache_creation_input_tokens": 3422,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01NYuUtttCQ4tsHW5VoE9gcH",
+     "name": "search_commits",
+     "content": "24df2d3fc  2026-10-02  [Model] Add Qwen4Exp to the Qwen GDN Triton warmup (#56742)\n4d7230955  2026-11-05  [Perf][Qwen4Exp] Route the PLE shard copy through copy_weight_ (#65692)\n96fc2da31  2026-10-13  [Perf][Qwen4Exp] Add SM121 TP=2 merged QSA projection plans (#61437)\n90309f6b7  2026-10-27  [Bugfix][Qwen4Exp] Reserve QSA indexer prefill workspace during memory profiling (#60490)\n82e89e994  2026-10-09  [Perf][Qwen4Exp] Retune H200 M=4 merged QSA LL-GEMM plan (#60776)\nc2bc94918  2026-11-05  [Bugfix] Honor checkpoint FP8 KV scales in Qwen4Exp QSA (#65812)\nf590eb244  2026-10-02  [Perf][Qwen4Exp] Add SM121 TP=1 skinny-GEMM plans (#59753)\nd9503dc50  2026-10-07  [Bugfix][Qwen4Exp] Derive the QSA head_dim from the unsharded head count (#59945)\n4f52fa35e  2026-10-05  [Bugfix] Fix Qwen4Exp PLE embedding rejecting INC (AutoRound) checkpoints (#59990)\nedca360f1  2026-10-05  [Bugfix][Qwen4Exp] Load PLE tables unquantized under Quark checkpoints (#59443)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01T773sYfD9tuFkJiJpGePa4",
+     "name": "search_commits",
+     "args": {
+      "query": "qwen_sparse_attention indexed_attention upstream config layer types",
+      "after": "2026-10-01",
+      "path": "qwen4_exp"
+     }
+    },
+    {
+     "id": "toolu_01E9xM8ML864cXnWSZjbRNhA",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/models/qwen4_exp/nvidia/mtp.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 190,
+    "cache_creation_input_tokens": 649,
+    "cache_read_input_tokens": 3422
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01T773sYfD9tuFkJiJpGePa4",
+     "name": "search_commits",
+     "content": "e3cae8d2a  2026-10-02  [Model] Use upstream GLM-5.3 and Qwen4-Exp configs and processor (#57387)\n9499c949b  2026-10-20  [Quantizaiton][Feature] Pluggable KV Cache Data Types (#52670)\n9b34fec74  2026-11-04  [Bugfix][ROCm][Qwen4Exp] Remap Quark layer names for the MTP draft model (#61770)\n2cc2e68d1  2026-10-13  [Core][Mamba] Remove leftovers of mamba_cache_mode=\"all\" (#60043)\nc75cb63cd  2026-10-12  [Qwen4Exp] support Sequence Parallelism for Qwen3.8-Flash-Next (#56322)\n29345f42a  2026-10-15  [ROCm][Qwen4Exp] Support HC and MoE sequence parallelism on ROCm (#61471)\na98247ab4  2026-10-10  [Model] Drop the 4x M-RoPE cache headroom for Qwen3-VL, Qwen3.5 and Qwen3.8 (#59853)\nb44a48cef  2026-10-30  [Qwen4Exp] PLE disk offload (#59958)\nbc01c0692  2026-10-20  [Perf][Qwen4Exp] Internal prefill checkpoints for the PLE short conv (#61601)\n4ff028d77  2026-10-05  [Bugfix][Qwen4Exp] Honor --kv-cache-dtype-skip-layers in QSA attention (#60023)"
+    },
+    {
+     "id": "toolu_01E9xM8ML864cXnWSZjbRNhA",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n9b34fec74  2026-11-04  [Bugfix][ROCm][Qwen4Exp] Remap Quark layer names for the MTP draft model (#61770)\n9a56d4fec  2026-11-04  [Perf][Qwen4Exp] Share the QSA top-k buffer across layers (#65619)\naf4db2a67  2026-10-28  [Quantization] Enable per-layer fused shared expert selection (#61457)\n5c1eb11cb  2026-10-27  [Bugfix] Allow pipeline parallelism for Qwen4Exp PLE models and their MTP drafter (#60234)\n29345f42a  2026-10-15  [ROCm][Qwen4Exp] Support HC and MoE sequence parallelism on ROCm (#61471)\nc75cb63cd  2026-10-12  [Qwen4Exp] support Sequence Parallelism for Qwen3.8-Flash-Next (#56322)\ne3cae8d2a  2026-10-02  [Model] Use upstream GLM-5.3 and Qwen4-Exp configs and processor (#57387)\ncb6458c5c  2026-10-01  [Core] Remove deprecated mamba_cache_mode \"all\" (#58997)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n60ad959b6  2026-09-08  Fix block FP8 MTP in ModelOpt mixed checkpoints (#55513)\nd9105ea80  2026-09-06  [Qwen3.8-Flash-Next] Remove torch.compile for NVIDIA implementation (#55272)\nfd4a15126  2026-09-04  [Kernel] Reuse Qwen4Exp HC combine-norm for MTP input (#54687)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01WgrsUDY2CmrN8BhpJ8mDin",
+     "name": "search_commits",
+     "args": {
+      "query": "Fix Qwen4Exp layer_types indexed attention after upstream config",
+      "after": "2026-10-02",
+      "before": "2026-10-20",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 197,
+    "cache_creation_input_tokens": 1443,
+    "cache_read_input_tokens": 4071
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01WgrsUDY2CmrN8BhpJ8mDin",
+     "name": "search_commits",
+     "content": "bb1438a93  2026-10-14  [CI] Fix Unlimited-OCR loading after upstream `model_type` rename (#61590)\nd095e61c0  2026-10-09  [Bugfix][Spec Decode] Fix GLM-5.3-Flash DFlash2/EAGLE3 aux hidden-state capture with the upstream config (#60763)\n24f632ca7  2026-10-15  [Bugfix] Engage indexer TP row sharding on total rows, not per-rank rows (#61647)\n042ab0305  2026-10-05  [Perf][Qwen4Exp] Merge QSA QKVG and indexer QK projections (#59533)\n4ff028d77  2026-10-05  [Bugfix][Qwen4Exp] Honor --kv-cache-dtype-skip-layers in QSA attention (#60023)\n4f52fa35e  2026-10-05  [Bugfix] Fix Qwen4Exp PLE embedding rejecting INC (AutoRound) checkpoints (#59990)\n222e00fc4  2026-10-14  [CI/Build] Fix test_deepseek_v41_mxfp8_scale_loading after #57797 (#61678)\nb965ee564  2026-10-15  [Chore] Use upstream Transformers DeepseekV4Config (#61392)\n8542c3eff  2026-10-05  [CI] Fix test_mixed_warmup_gate after #57053 (#60116)\nb0b23a48d  2026-10-06  [Bugfix] Fix Qwen4Exp FP8 PLE pinned lookup kernel failing to compile below SM89 (#60142)\nd6aca837c  2026-10-12  [Attention] Make the sparse MLA prefill workspace size configurable (#61023)\ne3cae8d2a  2026-10-02  [Model] Use upstream GLM-5.3 and Qwen4-Exp configs and processor (#57387)\n30d403236  2026-10-05  [Model][GLM-5.3-Flash] Support DCP for the kpool sparse indexer (#59211)\nf8112704d  2026-10-17  [Chore] Use upstream Transformers InklingProcessor (#61883)\n8486f1ebf  2026-10-01  [Perf][PCP] Shard decode requests across PCP ranks (#52162)\n6463d0460  2026-10-13  Fix write-after-write hazard in xpu KV RoPE triton kernel (#46685)\n0d2689e0d  2026-10-13  [ROCm][Perf] Skip redundant sparse index remap on non-indexer layers (#51309)\n48eb44b71  2026-10-06  [Bugfix][KVConnector][NIXL] Fix TP handshake test after per-region FA desc flags (#60157)\n751fa96a4  2026-10-02  [ROCm][Perf][GLM-5.3-Flash] Remove redundant copy after ragged sparse MLA (#58569)\ne96c82266  2026-10-14  [Bugfix][ROCm][MiniMax-M3] Reject unbuilt index-head counts in the AITER indexer (#60990)\n3e8e1364f  2026-10-11  [Perf][GLM-5.3-Flash] Shard long-context indexer prefill rows across TP (#54951)\na6009ea85  2026-10-12  [Kernel][Build] Bump DeepGEMM to the 26/09/30 release and adapt the sparse indexer (#61149)\n1afb02983  2026-10-08  [Bugfix][HiSparse] Route by swap-row capacity, not the index-group workspace (#60682)\n24df2d3fc  2026-10-02  [Model] Add Qwen4Exp to the Qwen GDN Triton warmup (#56742)\ne42d35d4f  2026-10-02  [Minimax-M3] Keep the native FP8 MMA in the Triton indexer scorers (#59481)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_014iABHHjTsHLC2cYXqanyNy",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/models/qwen4_exp/nvidia/model.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 116,
+    "cache_creation_input_tokens": 1534,
+    "cache_read_input_tokens": 5514
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_014iABHHjTsHLC2cYXqanyNy",
+     "name": "file_history",
+     "content": "5ea76f99b  2026-11-09  [Model][Qwen4Exp] Run routed experts on DeepGEMM MegaMoE (MXFP8 or MXFP4) (#64315)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n9a56d4fec  2026-11-04  [Perf][Qwen4Exp] Share the QSA top-k buffer across layers (#65619)\naf4db2a67  2026-10-28  [Quantization] Enable per-layer fused shared expert selection (#61457)\na91a1d06b  2026-10-27  [Bugfix][Model] Qwen3.8-Flash-Next: load checkpoints with quantized q/k/v and a BF16 QSA indexer (#62318)\n5c1eb11cb  2026-10-27  [Bugfix] Allow pipeline parallelism for Qwen4Exp PLE models and their MTP drafter (#60234)\n168a86ab8  2026-10-22  [Multimodal] Skip encoder towers on later PP stages under V2 (#60238)\n29345f42a  2026-10-15  [ROCm][Qwen4Exp] Support HC and MoE sequence parallelism on ROCm (#61471)\nc75cb63cd  2026-10-12  [Qwen4Exp] support Sequence Parallelism for Qwen3.8-Flash-Next (#56322)\n042ab0305  2026-10-05  [Perf][Qwen4Exp] Merge QSA QKVG and indexer QK projections (#59533)\n9e0b6fcf7  2026-10-04  [CI] Bump Transformers version to 5.18.0 (#59621)\ne3cae8d2a  2026-10-02  [Model] Use upstream GLM-5.3 and Qwen4-Exp configs and processor (#57387)\ncb6458c5c  2026-10-01  [Core] Remove deprecated mamba_cache_mode \"all\" (#58997)\n491f44adf  2026-09-29  [Model] Extend device-side mm normalization to Qwen3VL/Qwen3.5/Qwen4Next (#51289)\nd6cce94fd  2026-09-28  [Perf][Qwen4Exp] Fuse HC down projection and SiLU on NVIDIA (#58957)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\nec4a3a537  2026-09-16  [CI] Bump Transformers version to 5.17.0 (#56108)\n3f55ad2f0  2026-09-14  [Qwen3.8-Flash-Next] Fuse PLE residual and QSA output gate (#55309)\n3116c5d06  2026-09-09  [Qwen4Exp] Support UVA PLE-offload and Engram tensor parallelism (#54371)\nd9105ea80  2026-09-06  [Qwen3.8-Flash-Next] Remove torch.compile for NVIDIA implementation (#55272)\nfd4a15126  2026-09-04  [Kernel] Reuse Qwen4Exp HC combine-norm for MTP input (#54687)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01U1PdfJfK9Kuz2KBxHVnUYx",
+     "name": "show_commit",
+     "args": {
+      "ref": "9e0b6fcf7",
+      "diff_path": "vllm/models/qwen4_exp/nvidia/model.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 144,
+    "cache_creation_input_tokens": 1216,
+    "cache_read_input_tokens": 7048
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01U1PdfJfK9Kuz2KBxHVnUYx",
+     "name": "show_commit",
+     "content": "commit 9e0b6fcf7\nmerged 2026-10-04T00:42:35Z\nauthor Harry Mellor\nsubject [CI] Bump Transformers version to 5.18.0 (#59621)\n\nSigned-off-by: Harry Mellor <19981378+hmellor@users.noreply.github.com>\n\nfiles changed (22):\n  requirements/common.txt\n  requirements/test/cpu.txt\n  requirements/test/cuda.in\n  requirements/test/cuda.txt\n  requirements/test/nightly-torch.txt\n  requirements/test/rocm.in\n  requirements/test/rocm.txt\n  requirements/test/xpu.in\n  requirements/test/xpu.txt\n  tests/models/registry.py\n  vllm/config/model.py\n  vllm/config/speculative.py\n  vllm/model_executor/models/lightonocr.py\n  vllm/model_executor/models/longcat_flash.py\n  vllm/model_executor/models/longcat_flash_mtp.py\n  vllm/model_executor/models/longcat_flash_ngram.py\n  vllm/models/hy_v4/nvidia/attention.py\n  vllm/models/qwen4_exp/amd/model.py\n  vllm/models/qwen4_exp/nvidia/model.py\n  vllm/transformers_utils/config.py\n  vllm/transformers_utils/model_arch_config_convertor.py\n  vllm/v1/worker/gpu/attn_utils.py\n\ndiff of vllm/models/qwen4_exp/nvidia/model.py:\ndiff --git a/vllm/models/qwen4_exp/nvidia/model.py b/vllm/models/qwen4_exp/nvidia/model.py\nindex 95e920bc2..73fe2cc46 100644\n--- a/vllm/models/qwen4_exp/nvidia/model.py\n+++ b/vllm/models/qwen4_exp/nvidia/model.py\n@@ -79,6 +79,10 @@ from .ops.cute_dsl.hc_down_silu import request_hc_down_silu_warmup\n from .ple_layer import Qwen4ExpPLELayer\n from .qsa import Qwen4ExpQSAAttention\n \n+# Transformers v5.18 renamed `qwen_sparse_attention` to `indexed_attention`\n+# TODO: Delete qwen_... once Transformers 5.18.0 is the minimum required version.\n+_QSA_LAYER_TYPES = (\"qwen_sparse_attention\", \"indexed_attention\")\n+\n \n def without_modelopt_fp4(\n     quant_config: QuantizationConfig | None,\n@@ -209,7 +213,7 @@ class Qwen4ExpDecoderLayer(nn.Module):\n                 prefix=f\"{prefix}.linear_attn\",\n                 gqa_interleaved_layout=False,\n             )\n-        elif layer_type == \"qwen_sparse_attention\":\n+        elif layer_type in _QSA_LAYER_TYPES:\n             use_qsa = getattr(config, \"indexer_n_heads\", None) is not None\n             if not use_qsa:\n                 self.self_attn = Qwen3NextAttention(\n@@ -293,7 +297,7 @@ class Qwen4ExpDecoderLayer(nn.Module):\n \n         if self.layer_type == \"linear_attention\":\n             attn_out = self.linear_attn(hidden_states=block_input)\n-        elif self.layer_type == \"qwen_sparse_attention\":\n+        elif self.layer_type in _QSA_LAYER_TYPES:\n             attn_out = self.self_attn(\n                 hidden_states=block_input,\n                 positions=positions,\n@@ -373,7 +377,7 @@ class Qwen4ExpModel(nn.Module):\n         self._qsa_layer_ids = frozenset(\n             layer_idx\n             for layer_idx, layer_type in enumerate(config.layer_types)\n-            if layer_type == \"qwen_sparse_attention\"\n+            if layer_type in _QSA_LAYER_TYPES\n             and getattr(config, \"indexer_n_heads\", None) is not None\n         )\n         self.embed_tokens = VocabParallelEmbedding(self.vocab_size, config.hidden_size)\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_0178hEXia83HqTPEgqcUR5Qf",
+     "name": "submit",
+     "args": {
+      "pr_number": 59621,
+      "confidence": "high",
+      "reason": "This commit adds _QSA_LAYER_TYPES = (\"qwen_sparse_attention\", \"indexed_attention\") to the Qwen4Exp nvidia and amd model.py files and uses it in the layer-type checks, noting that Transformers 5.18 renamed the layer type."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 216,
+    "cache_creation_input_tokens": 1594,
+    "cache_read_input_tokens": 8264
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0178hEXia83HqTPEgqcUR5Qf",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.07409
+}

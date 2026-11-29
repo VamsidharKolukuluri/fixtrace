@@ -1,0 +1,81 @@
+{
+ "task_id": "issue:60580",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 60749,
+  "confidence": "high",
+  "reason": "Merged 2026-10-13 and changes backend_xgrammar.py. Its subject, \"Mask special added tokens in xgrammar JSON, regex and EBNF grammars\", is the per-request-type masking the report asks for."
+ },
+ "failed": null,
+ "seconds": 4.5,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01QFYE9BnMeQmqxcxN7FEsvM",
+     "name": "search_commits",
+     "args": {
+      "query": "xgrammar special tokens control tokens JSON bitmask",
+      "after": "2026-09-08"
+     }
+    },
+    {
+     "id": "toolu_01METd6tXVv5qQSoVrvCdV3B",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/structured_output/backend_xgrammar.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 158,
+    "cache_creation_input_tokens": 3965,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01QFYE9BnMeQmqxcxN7FEsvM",
+     "name": "search_commits",
+     "content": "818f70c29  2026-10-13  [Bugfix] Mask special added tokens in xgrammar JSON, regex and EBNF grammars (#60749)\n75c71390d  2026-09-17  [Bugfix] Escape control characters in xgrammar choice grammar (#48115)\n3c84ad13e  2026-09-21  [Bugfix] Fix xgrammar feature gate bypass when JSON Schema type is a list (#48416)\n3a092abe9  2026-11-09  [Rust Frontend] Keep special tokens' spelling in logprob tokens (#66477)\n81e42c998  2026-10-15  [Feature][Frontend] Control the log level of request JSON body using env var (#60630)\n87228cff0  2026-09-30  [Rust Frontend] Replay roundtrip output grammars through XGrammar (#59143)\nddefe40e1  2026-10-19  [Bugfix][Frontend] Match DeepSeek-V4.1 encoder to the 1017 reference encoding (#62199)\ne92bac311  2026-11-02  [Frontend] Validate JSON body and request_ids in /inference/v1/abort_requests (#63302)\ne423d3572  2026-11-04  [Rust][Benchmark] Record ramp-up runs in the result JSON and filename (#64308)\nf43e4c39e  2026-10-09  [Structured Output] Allow propertyNames with additionalProperties on xgrammar (#57594)"
+    },
+    {
+     "id": "toolu_01METd6tXVv5qQSoVrvCdV3B",
+     "name": "file_history",
+     "content": "690364833  2026-11-07  [Misc] Bump ruff to v0.17.2 and enable UP032, UP042, B007, F403 and F405 (#64528)\nc4f2bb4ab  2026-10-27  [Bugfix][Spec Decode] Preserve grammar-invalid drafts for rejection sampling (#61557)\ne0adacc9a  2026-10-19  [Bugfix][Rust Frontend] Use xgrammar for gRPC structured outputs (#61892)\n818f70c29  2026-10-13  [Bugfix] Mask special added tokens in xgrammar JSON, regex and EBNF grammars (#60749)\n54db759ee  2026-10-13  [Bugfix][Structured Output] Reject structural_tag and unhandled specs in backend validation (#58862)\nf43e4c39e  2026-10-09  [Structured Output] Allow propertyNames with additionalProperties on xgrammar (#57594)\n73c742b09  2026-10-08  [Bugfix] Make disable_any_whitespace actually disable whitespace on xgrammar (#58067)\n049507aa7  2026-10-06  [Bugfix][Structured Output] Flag multi-branch allOf as unsupported for xgrammar (#59061)\n5cd8a2626  2026-10-06  [Bugfix][Structured Output] Cap JSON schema nesting to prevent 500s and API-server stalls (#60036)\n17cc3cd80  2026-09-29  [Model] Engine based plamo3 parser (#56575)\n1f0bc49ee  2026-09-25  [Structured Outputs] Parse Lark grammars natively in the xgrammar backend (#58321)\n3c84ad13e  2026-09-21  [Bugfix] Fix xgrammar feature gate bypass when JSON Schema type is a list (#48416)\ncd10ed6f9  2026-09-15  [feature] [xgrammar] support `patternProperties`/`propertyNames`/`unevaluatedProperties` kw for object types (#42904)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01At7rTvbex24J7LvtBLrUsA",
+     "name": "submit",
+     "args": {
+      "pr_number": 60749,
+      "confidence": "high",
+      "reason": "Merged 2026-10-13 and changes backend_xgrammar.py. Its subject, \"Mask special added tokens in xgrammar JSON, regex and EBNF grammars\", is the per-request-type masking the report asks for."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 169,
+    "cache_creation_input_tokens": 1404,
+    "cache_read_input_tokens": 3965
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01At7rTvbex24J7LvtBLrUsA",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.0342
+}

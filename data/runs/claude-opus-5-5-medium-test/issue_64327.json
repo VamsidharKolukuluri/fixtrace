@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:64327",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 65201,
+  "confidence": "high",
+  "reason": "\"Avoid the MNNVL FlashInfer all-reduce with HiSparse\" changes flashinfer_all_reduce.py so HiSparse no longer uses the MNNVL backend that #61989 made the default. That matches the crash in the title."
+ },
+ "failed": null,
+ "seconds": 6.96,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01CqTspL8HoomiGnLvLgE3Mv",
+     "name": "search_commits",
+     "args": {
+      "query": "HiSparse MNNVL all-reduce",
+      "after": "2026-09-28"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 147,
+    "cache_creation_input_tokens": 3391,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01CqTspL8HoomiGnLvLgE3Mv",
+     "name": "search_commits",
+     "content": "4910ee107  2026-11-02  [Bugfix][HiSparse] Avoid the MNNVL FlashInfer all-reduce with HiSparse (#65201)\n101cfd100  2026-11-04  [Bugfix][Distributed] Keep cross-node MNNVL groups off CUDA IPC all-reduce (#55835)\nf9b40a5d4  2026-11-04  [Bugfix] Keep the HiSparse FlashInfer all-reduce backend on lazy workspace creation (#65522)\n2b85d9cb6  2026-10-17  [Perf][Bugfix] Prefer MNNVL for single-node FlashInfer allreduce again (#61989)\na2ecc8ac4  2026-10-26  [Perf][HiSparse] Reduce residency hash probes (#61263)\n0834bcf6f  2026-11-02  [Bugfix][Distributed] Gate FlashInfer all-reduce on 16-byte row widths  (#63123)\nba2d99fd4  2026-11-04  [Kernel] Accumulate ranks in absolute order in 2-stage custom all-reduce (#57042)\ne4e6bcaae  2026-10-21  [Model][Perf] Fuse Beam's TP all-reduce with its sandwich norms and MoE finalize (#62366)\n28dd46d79  2026-10-29  [Perf][HiSparse] Fuse per-layer slot invalidation and shorten the all-resident resolver path (#60103)\n764413559  2026-09-28  [Bugfix] Don't sync-police or retry FlashInfer all-reduce workspace creation in eager mode (#58498)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01QztysvPukhi9qQS8jLS5ZQ",
+     "name": "show_commit",
+     "args": {
+      "ref": "4910ee107"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 53,
+    "cache_creation_input_tokens": 715,
+    "cache_read_input_tokens": 3391
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01QztysvPukhi9qQS8jLS5ZQ",
+     "name": "show_commit",
+     "content": "commit 4910ee107\nmerged 2026-11-02T20:33:17Z\nauthor Matthew Bonanni\nsubject [Bugfix][HiSparse] Avoid the MNNVL FlashInfer all-reduce with HiSparse (#65201)\n\nSigned-off-by: Matthew Bonanni <mbonanni@redhat.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (2):\n  tests/distributed/test_comm_ops.py\n  vllm/distributed/device_communicators/flashinfer_all_reduce.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01SwwWvU9No9DDBSZ5RVGWH6",
+     "name": "submit",
+     "args": {
+      "pr_number": 65201,
+      "confidence": "high",
+      "reason": "\"Avoid the MNNVL FlashInfer all-reduce with HiSparse\" changes flashinfer_all_reduce.py so HiSparse no longer uses the MNNVL backend that #61989 made the default. That matches the crash in the title."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 201,
+    "cache_creation_input_tokens": 286,
+    "cache_read_input_tokens": 4106
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01SwwWvU9No9DDBSZ5RVGWH6",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03151
+}

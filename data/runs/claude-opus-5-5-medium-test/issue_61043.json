@@ -1,0 +1,109 @@
+{
+ "task_id": "issue:61043",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 61047,
+  "confidence": "high",
+  "reason": "PR #61047 changes StructuredOutputManager.clear_backend(): it shuts down the compile executors (wait=True, cancel_futures=True) before destroying the backend, then sets self.backend = None. That closes the shutdown race where _create_grammar used an XgrammarBackend whose compiler had been deleted."
+ },
+ "failed": null,
+ "seconds": 12.08,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01LrxknAzVEHDBuMfGET9Dv4",
+     "name": "search_commits",
+     "args": {
+      "query": "structured output clear_backend shutdown xgrammar compiler",
+      "after": "2026-10-01"
+     }
+    },
+    {
+     "id": "toolu_01BnTfQewCwUmE8aMH5rGG1K",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/structured_output/__init__.py",
+      "limit": 8
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 175,
+    "cache_creation_input_tokens": 4008,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01LrxknAzVEHDBuMfGET9Dv4",
+     "name": "search_commits",
+     "content": "f43e4c39e  2026-10-09  [Structured Output] Allow propertyNames with additionalProperties on xgrammar (#57594)\n049507aa7  2026-10-06  [Bugfix][Structured Output] Flag multi-branch allOf as unsupported for xgrammar (#59061)\n73c742b09  2026-10-08  [Bugfix] Make disable_any_whitespace actually disable whitespace on xgrammar (#58067)\ne0adacc9a  2026-10-19  [Bugfix][Rust Frontend] Use xgrammar for gRPC structured outputs (#61892)\n818f70c29  2026-10-13  [Bugfix] Mask special added tokens in xgrammar JSON, regex and EBNF grammars (#60749)\n54db759ee  2026-10-13  [Bugfix][Structured Output] Reject structural_tag and unhandled specs in backend validation (#58862)\n314ab8cff  2026-10-12  [Bugfix][Structured Output] Drain compilation tasks before releasing the backend (#61047)\nc4f2bb4ab  2026-10-27  [Bugfix][Spec Decode] Preserve grammar-invalid drafts for rejection sampling (#61557)\n5cd8a2626  2026-10-06  [Bugfix][Structured Output] Cap JSON schema nesting to prevent 500s and API-server stalls (#60036)\n13058ef4d  2026-10-22  [Core][Rust Frontend] Report structured-output compile failures as validation errors (#62872)"
+    },
+    {
+     "id": "toolu_01BnTfQewCwUmE8aMH5rGG1K",
+     "name": "file_history",
+     "content": "a28953d95  2026-11-07  [Perf][Startup] Don't import vllm.parser from vllm.v1.structured_output (#65589)\nfd75a7a92  2026-11-05  [Perf][Core] Keep prompt token ids as int32 buffers (#62702)\nc4f2bb4ab  2026-10-27  [Bugfix][Spec Decode] Preserve grammar-invalid drafts for rejection sampling (#61557)\n88077b746  2026-10-20  [Bugfix] Reject mixed structured output backends during validation (#49625)\n6540d5c8f  2026-10-18  [Bugfix][Spec Decode][Structured Output] Drive grammar masks from GPU logit counts (#52477)\n4ac1f8d2a  2026-10-16  [Bugfix][Structured Output] Mask grammar-invalid implicit reasoning ends (#61574)\n314ab8cff  2026-10-12  [Bugfix][Structured Output] Drain compilation tasks before releasing the backend (#61047)\nc23ca06b6  2026-10-08  [Bugfix][Structured Output] Feed the token that implicitly ends reasoning to the grammar (#59627)\n... 2 older commits not shown"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01FaV2QvVqb6uhqwhx52JVTZ",
+     "name": "show_commit",
+     "args": {
+      "ref": "314ab8cff",
+      "diff_path": "vllm/v1/structured_output/__init__.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 94,
+    "cache_creation_input_tokens": 1177,
+    "cache_read_input_tokens": 4008
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01FaV2QvVqb6uhqwhx52JVTZ",
+     "name": "show_commit",
+     "content": "commit 314ab8cff\nmerged 2026-10-12T16:25:36+03:00\nauthor DimensionSTP\nsubject [Bugfix][Structured Output] Drain compilation tasks before releasing the backend (#61047)\n\nSigned-off-by: DimensionSTP <65501090+DimensionSTP@users.noreply.github.com>\nCo-authored-by: Artem Perevedentsev <aperevedents@nvidia.com>\n\nfiles changed (2):\n  tests/v1/structured_output/test_structured_output_manager.py\n  vllm/v1/structured_output/__init__.py\n\ndiff of vllm/v1/structured_output/__init__.py:\ndiff --git a/vllm/v1/structured_output/__init__.py b/vllm/v1/structured_output/__init__.py\nindex 2163a800a..3f461ed47 100644\n--- a/vllm/v1/structured_output/__init__.py\n+++ b/vllm/v1/structured_output/__init__.py\n@@ -482,5 +482,14 @@ class StructuredOutputManager:\n         return grammar.accept_tokens(request.request_id, new_token_ids[grammar_start:])\n \n     def clear_backend(self) -> None:\n+        # Finish tasks that can still use the backend before releasing it.\n+        if not self.vllm_config.model_config.skip_tokenizer_init:\n+            self.executor.shutdown(wait=True, cancel_futures=True)\n+        if (\n+            self.fill_bitmask_parallel_threshold\n+            < self.vllm_config.scheduler_config.max_num_seqs\n+        ):\n+            self.executor_for_fillmask.shutdown(wait=True, cancel_futures=True)\n         if self.backend is not None:\n             self.backend.destroy()\n+            self.backend = None\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Uf3PcoDxuKenJSsiaDX3VW",
+     "name": "submit",
+     "args": {
+      "pr_number": 61047,
+      "confidence": "high",
+      "reason": "PR #61047 changes StructuredOutputManager.clear_backend(): it shuts down the compile executors (wait=True, cancel_futures=True) before destroying the backend, then sets self.backend = None. That closes the shutdown race where _create_grammar used an XgrammarBackend whose compiler had been deleted."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 663,
+    "cache_creation_input_tokens": 703,
+    "cache_read_input_tokens": 5185
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Uf3PcoDxuKenJSsiaDX3VW",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.04995
+}

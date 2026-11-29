@@ -1,0 +1,107 @@
+{
+ "task_id": "issue:51644",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 55099,
+  "confidence": "high",
+  "reason": "PR #55099 changes the ROCm base Dockerfiles (\"rocprofiler fixes\") and takes out both workarounds: the os._exit teardown bypass in parallel_utils.py, whose comment cites rocm-systems#6942, and the profiler-disabling change in test_deepep_moe.py."
+ },
+ "failed": null,
+ "seconds": 6.96,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01N3rmugjki7LDn1krhoTaky",
+     "name": "file_history",
+     "args": {
+      "path": "tests/kernels/moe/parallel_utils.py"
+     }
+    },
+    {
+     "id": "toolu_01JpqonXyaBP9ZMYZe2tBCT9",
+     "name": "file_history",
+     "args": {
+      "path": "tests/kernels/moe/test_deepep_moe.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 165,
+    "cache_creation_input_tokens": 2431,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01N3rmugjki7LDn1krhoTaky",
+     "name": "file_history",
+     "content": "0b6d07cbe  2026-10-14  [CI/Build] Use FileStore for DeepEP test rendezvous (#56595)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\nbc8587f82  2026-09-08  [ROCm][Perf][Bugfix] Multi-stream perf improvements; rocprofiler fixes (#55099)\n5bf0dbd6f  2026-08-19  [Bugfix] vLLM crashes at startup when DeepEP v2 is used with `--enforce-eager` wiht TRTLLM Bf16 (#51824)\nc2d800904  2026-08-05  [ROCm] Work around DeepEP teardown SIGSEGV in MoE test harness (#51174)\n5d8e90a96  2026-07-24  [WideEP] Update NCCL to 2.30.7 to enable DeepEPv2 in the vllm/vllm-openai image (#45321)"
+    },
+    {
+     "id": "toolu_01JpqonXyaBP9ZMYZe2tBCT9",
+     "name": "file_history",
+     "content": "07aea9dc1  2026-11-10  [Bugfix][Quantization] Index INT8 MoE per-channel weight scales independently of act quant - #58570 (#65177)\n1e330b101  2026-10-20  [MyPy][5/N] Fix mypy errors in hard tests/ dirs and enforce follow-imports=silent (#62142)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\nbc8587f82  2026-09-08  [ROCm][Perf][Bugfix] Multi-stream perf improvements; rocprofiler fixes (#55099)\n65addac70  2026-08-05  [ROCm][CI] Keep rocprofiler-sdk out of DeepEP HT MoE test workers (#51173)\nd91f7af7d  2026-07-30  [Hardware][AMD][Kernel][CI][Bugfix] Fix ROCm DeepEP FP8 max (#50467)\n99115fcdc  2026-07-28  [CI] Initialize DeepEP FP8 test weights (#49912)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01HTY938sgtdtUizu2cjnKvx",
+     "name": "show_commit",
+     "args": {
+      "ref": "bc8587f82",
+      "diff_path": "tests/kernels/moe/parallel_utils.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 95,
+    "cache_creation_input_tokens": 927,
+    "cache_read_input_tokens": 2431
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01HTY938sgtdtUizu2cjnKvx",
+     "name": "show_commit",
+     "content": "commit bc8587f82\nmerged 2026-09-08T17:42:34-07:00\nauthor Matt\nsubject [ROCm][Perf][Bugfix] Multi-stream perf improvements; rocprofiler fixes (#55099)\n\nSigned-off-by: Matthew Wong <Matthew.Wong2@amd.com>\n\nfiles changed (4):\n  docker/Dockerfile.rock_base\n  docker/Dockerfile.rocm_base\n  tests/kernels/moe/parallel_utils.py\n  tests/kernels/moe/test_deepep_moe.py\n\ndiff of tests/kernels/moe/parallel_utils.py:\ndiff --git a/tests/kernels/moe/parallel_utils.py b/tests/kernels/moe/parallel_utils.py\nindex 439e62425..f926b034b 100644\n--- a/tests/kernels/moe/parallel_utils.py\n+++ b/tests/kernels/moe/parallel_utils.py\n@@ -6,7 +6,6 @@ DeepEP test utilities\n \n import dataclasses\n import os\n-import sys\n import traceback\n from collections.abc import Callable\n from typing import Concatenate\n@@ -16,7 +15,6 @@ from torch.distributed import ProcessGroup\n from torch.multiprocessing import spawn  # pyright: ignore[reportPrivateImportUsage]\n from typing_extensions import ParamSpec\n \n-from vllm.platforms import current_platform\n from vllm.utils.import_utils import has_deep_ep, has_deep_ep_v2\n from vllm.utils.network_utils import get_open_port\n \n@@ -74,7 +72,6 @@ def _worker_parallel_launch(\n     barrier = torch.tensor([rank], device=device)\n     torch.distributed.all_reduce(barrier)\n \n-    exit_code = 0\n     try:\n         worker(\n             ProcessGroupInfo(\n@@ -91,18 +88,9 @@ def _worker_parallel_launch(\n     except Exception as ex:\n         print(ex)\n         traceback.print_exc()\n-        exit_code = 1\n         raise\n     finally:\n         torch.distributed.destroy_process_group()\n-        if current_platform.is_rocm():\n-            # Bypass a ROCm teardown use-after-free (SIGSEGV in HIP's atexit\n-            # handler; fixed by https://github.com/ROCm/rocm-systems/pull/6942).\n-            # Flush first since os._exit skips it, to keep a failing traceback.\n-            # TODO (Rohan138): Remove after ROCm 10.0 lands\n-            sys.stdout.flush()\n-            sys.stderr.flush()\n-            os._exit(exit_code)\n \n \n def parallel_launch(\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017a6wu4HfdKihQG9qyg1nW4",
+     "name": "submit",
+     "args": {
+      "pr_number": 55099,
+      "confidence": "high",
+      "reason": "PR #55099 changes the ROCm base Dockerfiles (\"rocprofiler fixes\") and takes out both workarounds: the os._exit teardown bypass in parallel_utils.py, whose comment cites rocm-systems#6942, and the profiler-disabling change in test_deepep_moe.py."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 196,
+    "cache_creation_input_tokens": 1047,
+    "cache_read_input_tokens": 3358
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017a6wu4HfdKihQG9qyg1nW4",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03233
+}

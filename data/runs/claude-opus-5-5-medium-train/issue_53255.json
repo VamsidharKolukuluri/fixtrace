@@ -1,0 +1,165 @@
+{
+ "task_id": "issue:53255",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 59324,
+  "confidence": "high",
+  "reason": "This commit removes the unconditional `is_finish_reason_tool_calls` (required + stop) expression in the non-streaming chat path. It replaces it with resolve_finish_reason(output.finish_reason, request, bool(message.tool_calls)), so \"tool_calls\" is only reported when calls exist, which matches the streaming path."
+ },
+ "failed": null,
+ "seconds": 11.92,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_015GtHiJVeYC4BZkt9eT9dHq",
+     "name": "search_commits",
+     "args": {
+      "query": "finish_reason tool_calls required empty tool_calls",
+      "after": "2026-07-22"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 91,
+    "cache_creation_input_tokens": 2988,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_015GtHiJVeYC4BZkt9eT9dHq",
+     "name": "search_commits",
+     "content": "b3f97dae2  2026-08-03  [Frontend] Require cache_salt to be non-empty via schema (#50816)\nfcf475046  2026-09-30  [Bugfix][Frontend] Constrain forced named tool choice with empty parameters to a JSON object (#45290)\nb33c8a657  2026-09-23  [Bugfix][Frontend] Keep length finish_reason for max_tokens-truncated streaming tool calls (#46303)\n0f0172d90  2026-11-05  [Bugfix][Parser] DeepSeek V4.1: don't leak a `<\uff5cDSML\uff5c tool_calls>` opener into content (#62517)\n50b404e71  2026-10-04  [Bugfix][Frontend] Preserve abort finish_reason for scale-out token streams (#47933)\n1b99dc5e8  2026-10-23  [Rust Frontend] Render empty tool call arguments as an empty object like Python (#63314)\nd98c8c030  2026-09-08  [Bugfix] Parse DSML tool calls when the model omits the tool_calls wrapper (#55954)\nb0898a493  2026-09-16  [Misc] Allow install empty package from pip (#41074)\ndb723d245  2026-09-10  [Bugfix] Honor explicit empty and zero CLI arguments (#55710)\n9e2570656  2026-09-10  [Bugfix] Tolerate misspelled DSML tool_calls wrapper (#56141)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_018GLPsPQ1uLHRqht5yCRjT4",
+     "name": "search_commits",
+     "args": {
+      "query": "tool_choice required finish_reason stop no tool call non-streaming",
+      "after": "2026-08-15",
+      "path": "chat_completion/serving.py"
+     }
+    },
+    {
+     "id": "toolu_01KLhagXMqV8H9HJQh9A9Yah",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/entrypoints/openai/chat_completion/serving.py",
+      "limit": 30
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 213,
+    "cache_creation_input_tokens": 594,
+    "cache_read_input_tokens": 2988
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_018GLPsPQ1uLHRqht5yCRjT4",
+     "name": "search_commits",
+     "content": "b33c8a657  2026-09-23  [Bugfix][Frontend] Keep length finish_reason for max_tokens-truncated streaming tool calls (#46303)\nf95913775  2026-10-24  [Bugfix][Frontend] Apply batch tool_choice rules to streamed tool calls (#63345)\ne879223b5  2026-10-23  [Frontend] Share non-streaming chat message assembly with batch derender (#63148)\n80dd705c1  2026-10-15  [Frontend] Make finish_reason and Responses item status truthful (#59324)\n027b6f3a2  2026-09-28  [Bugfix][Frontend] Use a fresh parser per choice in non-streaming chat completions (#58939)\n8b47e8b22  2026-09-25  [Perf][Frontend] Defer reasoning usage recounts for non-continuous chat streams (#56067)\n9bd993564  2026-10-02  [Frontend] Parse tool calls and reasoning from checkpoint response templates (#58604)\n8fa5ae844  2026-10-15  [Frontend] Let an unset `--tool-strict-level` fall back to the tool parser's default (#61328)\n5ea2c7ff1  2026-10-21  [Frontend] Share ChatStreamProcessor between chat streaming and derender (#62706)\neeb549a74  2026-08-31  [Frontend] Move engine/protocol.py out openai folder (#54492)"
+    },
+    {
+     "id": "toolu_01KLhagXMqV8H9HJQh9A9Yah",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n0f01fd2b0  2026-11-04  [Perf][Core] Keep per-request token and block id lists out of the cyclic GC (#65300)\naa59a1967  2026-11-03  [Bugfix][Frontend] Report the prompt cache split in the first streamed usage (#65036)\n41d9d1e14  2026-10-26  [Frontend] Add --reasoning-effort-map to rewrite request reasoning efforts (#61094)\nf95913775  2026-10-24  [Bugfix][Frontend] Apply batch tool_choice rules to streamed tool calls (#63345)\ne2b672312  2026-10-23  [entrypoints/openai] add kv params to streaming api response (#40186)\ne879223b5  2026-10-23  [Frontend] Share non-streaming chat message assembly with batch derender (#63148)\n5ea2c7ff1  2026-10-21  [Frontend] Share ChatStreamProcessor between chat streaming and derender (#62706)\n283d48f4e  2026-10-19  [Bugfix][Frontend] Preserve scheduling priority for online and offline beam search (#62253)\n5be4266f5  2026-10-17  [Bugfix][Frontend] Preserve Cohere and Anthropic streaming errors (#61947)\nb3a7e2ff6  2026-10-17  [RL][Frontend] Return weight-version spans on OpenAI completions and chat (#61347)\n8fa5ae844  2026-10-15  [Frontend] Let an unset `--tool-strict-level` fall back to the tool parser's default (#61328)\n3dcfaeb4e  2026-10-15  [Frontend] Apply each endpoint's top_logprobs cut in derender (#59518)\n80dd705c1  2026-10-15  [Frontend] Make finish_reason and Responses item status truthful (#59324)\nc1692c85f  2026-10-10  [Misc] mv chat_utils.py to renderers. (#60522)\nbab0ac61f  2026-10-08  [Bugfix][Frontend] Forward the reasoning wiring to the engine for batch chat completions (#59263)\n4a705c7b5  2026-10-05  [Bugfix][Frontend] Preserve logprobs when top_logprobs is null (#47838)\n18c8a65ed  2026-10-05  [BugFix][Frontend] Pass reasoning_ended through render \u2192 generate (#60059) (#60062)\nb0eb87fe4  2026-10-04  [Bugfix][Frontend] Return streaming errors before the first token (#40986)\n9bd993564  2026-10-02  [Frontend] Parse tool calls and reasoning from checkpoint response templates (#58604)\n027b6f3a2  2026-09-28  [Bugfix][Frontend] Use a fresh parser per choice in non-streaming chat completions (#58939)\nf339e0e75  2026-09-25  [Bugfix][Frontend] Keep logprobs of parser-suppressed streaming chunks (#58583)\n8b47e8b22  2026-09-25  [Perf][Frontend] Defer reasoning usage recounts for non-continuous chat streams (#56067)\nb33c8a657  2026-09-23  [Bugfix][Frontend] Keep length finish_reason for max_tokens-truncated streaming tool calls (#46303)\ndee37d891  2026-09-18  [Frontend] Add `--tool-strict-level` for server-side control for structural tag activation (#56268)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\ndafbef15a  2026-08-31  [Core] Add `max_num_queued_reqs` and `max_num_queued_tokens` for queue size management (#49445)\neeb549a74  2026-08-31  [Frontend] Move engine/protocol.py out openai folder (#54492)\nf94dcde5c  2026-08-21  Fix Cohere ChatV2 citation and tool handling issues (#52175)\n7cfb97e33  2026-08-20  [Frontend][Core][Spec Decode] Per-request acceptance stats in OpenAI API responses (#48915)\n... 7 older commits not shown"
+    }
+   ]
+  },
+  {
+   "text": "#59324 \"Make finish_reason and Responses item status truthful\" looks likely.",
+   "calls": [
+    {
+     "id": "toolu_01PppDf8V5RervjwT5vBr4yp",
+     "name": "show_commit",
+     "args": {
+      "ref": "80dd705c1",
+      "diff_path": "vllm/entrypoints/openai/chat_completion/serving.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 128,
+    "cache_creation_input_tokens": 2240,
+    "cache_read_input_tokens": 3582
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01PppDf8V5RervjwT5vBr4yp",
+     "name": "show_commit",
+     "content": "commit 80dd705c1\nmerged 2026-10-15T10:12:02+01:00\nauthor Flora Feng\nsubject [Frontend] Make finish_reason and Responses item status truthful (#59324)\n\nSigned-off-by: Flora Feng <4florafeng@gmail.com>\nSigned-off-by: sfeng33 <4florafeng@gmail.com>\nCo-authored-by: Chauncey <chaunceyjiang@gmail.com>\n\nfiles changed (14):\n  tests/entrypoints/openai/chat_completion/test_serving_chat.py\n  tests/entrypoints/openai/responses/test_parsable_context_unit.py\n  tests/entrypoints/openai/responses/test_responses_utils.py\n  tests/entrypoints/openai/responses/test_serving_responses.py\n  tests/entrypoints/scale_out/derender/test_derender.py\n  tests/entrypoints/scale_out/derender/test_derender_stream.py\n  vllm/entrypoints/openai/chat_completion/serving.py\n  vllm/entrypoints/openai/responses/context.py\n  vllm/entrypoints/openai/responses/protocol.py\n  vllm/entrypoints/openai/responses/serving.py\n  vllm/entrypoints/openai/responses/streaming_events.py\n  vllm/entrypoints/openai/responses/utils.py\n  vllm/entrypoints/serve/utils/tool_calls_utils.py\n  vllm/renderers/online_derenderer.py\n\ndiff of vllm/entrypoints/openai/chat_completion/serving.py:\ndiff --git a/vllm/entrypoints/openai/chat_completion/serving.py b/vllm/entrypoints/openai/chat_completion/serving.py\nindex 84061a882..007c961ca 100644\n--- a/vllm/entrypoints/openai/chat_completion/serving.py\n+++ b/vllm/entrypoints/openai/chat_completion/serving.py\n@@ -48,6 +48,7 @@ from vllm.entrypoints.serve.utils.api_utils import get_max_tokens, should_includ\n from vllm.entrypoints.serve.utils.request_logger import RequestLogger\n from vllm.entrypoints.serve.utils.tool_calls_utils import (\n     maybe_filter_parallel_tool_calls,\n+    resolve_finish_reason,\n )\n from vllm.exceptions import GenerationError\n from vllm.inputs import EngineInput, MultiModalPlaceholders\n@@ -491,11 +492,6 @@ class OpenAIServingChat(GenerateBaseServing):\n         num_cache_creation_tokens = None\n         tools_streamed = [False] * num_choices\n \n-        if isinstance(request.tool_choice, ChatCompletionNamedToolChoiceParam):\n-            tool_choice_function_name = request.tool_choice.function.name\n-        else:\n-            tool_choice_function_name = None\n-\n         previous_texts = [\"\"] * num_choices\n \n         try:\n@@ -764,25 +760,13 @@ class OpenAIServingChat(GenerateBaseServing):\n                     # if the model is finished generating\n                     else:\n                         # Send the finish response for each request.n only once\n-                        # In OpenAI's API, when a tool is called, the\n-                        # finish_reason is:\n-                        # \"tool_calls\" for \"auto\" or \"required\" tool calls,\n-                        # and \"stop\" for named tool calls.\n-                        if (\n-                            tools_streamed[i]\n-                            and not tool_choice_function_name\n-                            and output.finish_reason == \"stop\"\n-                        ):\n-                            finish_reason_ = \"tool_calls\"\n-                        else:\n-                            finish_reason_ = (\n-                                output.finish_reason if output.finish_reason else \"stop\"\n-                            )\n                         choice_data = ChatCompletionResponseStreamChoice(\n                             index=i,\n                             delta=delta_message,\n                             logprobs=logprobs,\n-                            finish_reason=finish_reason_,\n+                            finish_reason=resolve_finish_reason(\n+                                output.finish_reason, request, tools_streamed[i]\n+                            ),\n                             stop_reason=output.stop_reason,\n                             token_ids=(\n                                 as_list(output.token_ids) if include_token_ids else None\n@@ -1013,7 +997,6 @@ class OpenAIServingChat(GenerateBaseServing):\n                 tool_calls = []\n                 suppress_metadata = False\n \n-            auto_tools_called = False\n             is_named_tool_choice = (\n                 request.tool_choice is not None\n                 and type(request.tool_choice) is ChatCompletionNamedToolChoiceParam\n@@ -1056,7 +1039,6 @@ class OpenAIServingChat(GenerateBaseServing):\n                 and self.enable_auto_tools\n                 and tool_parser_cls\n             ):\n-                auto_tools_called = tool_calls is not None and len(tool_calls) > 0\n                 if tool_calls:\n                     message = self._create_chat_message(\n                         role=role,\n@@ -1093,15 +1075,6 @@ class OpenAIServingChat(GenerateBaseServing):\n             # metadata cached on the reasoning parser.\n             message = self._finalize_response_message(message, parser=parser)\n \n-            # In OpenAI's API, when a tool is called, the finish_reason is:\n-            # \"tool_calls\" for \"auto\" or \"required\" tool calls,\n-            # and \"stop\" for named tool calls.\n-            is_finish_reason_tool_calls = auto_tools_called or (\n-                request.tool_choice\n-                and request.tool_choice == \"required\"\n-                and output.finish_reason == \"stop\"\n-            )\n-\n             routed_experts_b64 = (\n                 numpy2base64(output.routed_experts)\n                 if output.routed_experts is not None\n@@ -1112,11 +1085,9 @@ class OpenAIServingChat(GenerateBaseServing):\n                 index=output.index,\n                 message=message,\n                 logprobs=logprobs,\n-                finish_reason=\"tool_calls\"\n-                if is_finish_reason_tool_calls\n-                else output.finish_reason\n-                if output.finish_reason\n-                else \"stop\",\n+                finish_reason=resolve_finish_reason(\n+                    output.finish_reason, request, bool(message.tool_calls)\n+                ),\n                 stop_reason=output.stop_reason,\n                 token_ids=(\n                     a\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01KHXoKBEsLX4beDHkQ53jme",
+     "name": "search_commits",
+     "args": {
+      "query": "finish_reason tool_calls without tool call required parser None",
+      "after": "2026-08-15",
+      "before": "2026-10-14"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 173,
+    "cache_creation_input_tokens": 2357,
+    "cache_read_input_tokens": 5822
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01KHXoKBEsLX4beDHkQ53jme",
+     "name": "search_commits",
+     "content": "d98c8c030  2026-09-08  [Bugfix] Parse DSML tool calls when the model omits the tool_calls wrapper (#55954)\ndfc8e0f3e  2026-09-29  [Frontend] Support strict MiMo-V2.6 tool calling (#58019)\nb33c8a657  2026-09-23  [Bugfix][Frontend] Keep length finish_reason for max_tokens-truncated streaming tool calls (#46303)\n2e06395fd  2026-10-05  [Bugfix][Frontend] Build tool-call grammars from the tools the prompt renders (#59879)\nfdfc171a7  2026-10-08  [Bugfix][ToolParser] Stream every tool call when one delta completes several (#60354)\ned825aafc  2026-10-08  [Bugfix][Frontend] Fix Responses namespace aliases in named tool calling (#59723)\n756794a9a  2026-09-12  [Frontend] create unified Cohere parser (#56392)\na529c1a74  2026-09-15  [Bugfix] Handle bare and malformed tool call openers in Gemma4 parser (#53444)\na3e0243b1  2026-10-06  [Bugfix][Parser] Mistral pre-v11: don't fail requests on unexpected tool call JSON (#54844)\nd1a974c14  2026-10-02  [Frontend] Constrain non-strict GLM-4.7 tool calls with a shallow structural tag (#56403)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_015oNzw2V8od7b4Y6BZ6xAqg",
+     "name": "submit",
+     "args": {
+      "pr_number": 59324,
+      "confidence": "high",
+      "reason": "This commit removes the unconditional `is_finish_reason_tool_calls` (required + stop) expression in the non-streaming chat path. It replaces it with resolve_finish_reason(output.finish_reason, request, bool(message.tool_calls)), so \"tool_calls\" is only reported when calls exist, which matches the streaming path."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 236,
+    "cache_creation_input_tokens": 681,
+    "cache_read_input_tokens": 8179
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_015oNzw2V8od7b4Y6BZ6xAqg",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.06528
+}

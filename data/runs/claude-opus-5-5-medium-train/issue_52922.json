@@ -1,0 +1,123 @@
+{
+ "task_id": "issue:52922",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 59468,
+  "confidence": "medium",
+  "reason": "This PR stops reserving the DFlash/DSpark draft slots (K-1) in the scheduler's token budget, which is the overly conservative charge the report describes. It changes the speculative config and adds scheduler tests."
+ },
+ "failed": null,
+ "seconds": 6.31,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01SkyTBt25TBidyq8m1NXarh",
+     "name": "search_commits",
+     "args": {
+      "query": "DSpark scheduler budget draft tokens",
+      "after": "2026-07-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 88,
+    "cache_creation_input_tokens": 2100,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01SkyTBt25TBidyq8m1NXarh",
+     "name": "search_commits",
+     "content": "7cd7982df  2026-10-16  [Spec Decode] Don't reserve DFlash/DSpark draft slots in the scheduler token budget (#59468)\n0914ed2e8  2026-08-10  [Perf] Adaptive budget for spec scheduled input tokens, ~60% better Kimi K3 DSpark TTFT (#51725)\n4d2a68d64  2026-08-16  [Bugfix][Spec Decode][Structured Output] DSpark: fix the grammar bitmask mapping when the draft budget is zero (#52436)\nc9fce07da  2026-11-06  [MRV2][Spec Decode] Fix mixed draft-model warmup token budget (#65270)\n2ac1f683f  2026-08-13  [BugFix] Reserve the bonus query slot in DFlash scheduling budget (#51256)\ne5377e672  2026-08-27  [Bugfix][Model] Fix K3 DSpark config for 96-head drafts (#54005)\nc676e4930  2026-09-14  [Spec Decode] Fix Qwen3 DSpark d2t requirement for padded-vocab drafts (#55133)\n073f883b5  2026-09-15  [Perf][DSpark] Collapse DeepSeek-V4.1 draft states before SP all-gather (#56903)\n41f5146b5  2026-10-26  [Spec Decode] Replace torch.compile'd AV draft-budget selection with a Triton kernel (#63421)\nf4eccdade  2026-09-05  [Bugfix][Multimodal] Bound renderer warmup to the prefill token budget (#55448)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01WR8YNHjdcwiR6A3TDY31sQ",
+     "name": "show_commit",
+     "args": {
+      "ref": "59468"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 50,
+    "cache_creation_input_tokens": 645,
+    "cache_read_input_tokens": 2100
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01WR8YNHjdcwiR6A3TDY31sQ",
+     "name": "show_commit",
+     "content": "commit 7cd7982df\nmerged 2026-10-16T01:23:58+08:00\nauthor qizixi\nsubject [Spec Decode] Don't reserve DFlash/DSpark draft slots in the scheduler token budget (#59468)\n\nSigned-off-by: zixi-qi <zixi@inferact.ai>\nCo-authored-by: Claude Opus 5.5 (1M context) <noreply@anthropic.com>\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>\n\nfiles changed (4):\n  tests/test_config.py\n  tests/v1/core/test_scheduler.py\n  vllm/config/speculative.py\n  vllm/config/vllm.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01S3VBAyGSREi6gmaf1KgofX",
+     "name": "search_commits",
+     "args": {
+      "query": "separate target and draft input budget speculative scheduler",
+      "after": "2026-08-19",
+      "before": "2026-10-16"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 151,
+    "cache_creation_input_tokens": 298,
+    "cache_read_input_tokens": 2745
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01S3VBAyGSREi6gmaf1KgofX",
+     "name": "search_commits",
+     "content": "7cd7982df  2026-10-16  [Spec Decode] Don't reserve DFlash/DSpark draft slots in the scheduler token budget (#59468)\nee2f3cdf1  2026-09-24  [Bugfix][Spec Decode] Separate DSpark width from MTP stage validation (#54631)\n23ab0cfdb  2026-08-24  speculative decoding under tensor parallelism (TP>1) , workspace creation select max hidden dim of target and draft model (#52193)\n6df7adc17  2026-08-20  [Bugfix][GDN] Reset speculative decode count for an empty draft schedule (#53077)\nfe755c889  2026-08-29  [Bugfix][Model Runner V2][Spec Decode] Decouple the draft's gumbel noise stream from the target's (#54282)\n784d1fff0  2026-10-15  [MRV2][Spec Decode] Quantized draft lm_head for drafters that share the target head (#59973)\n40e6042ec  2026-09-10  [Feature][Spec Decode] MTP with separate (possibly quantized) lm head for nemotron (#54574)\nc723a831a  2026-09-22  [Fast Start] Cache the MTP draft model in a separate daemon group (#57312)\n6ee9be6b3  2026-10-07  [Spec Decode] Rename AR speculators to StandaloneAR / TargetDependentAR (#60335)\nfe4df3df0  2026-10-12  [Bugfix][GLM-5.3-Flash] Restore MTP index sharing across draft iterations (#61079)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01MTqw99BCWJj16jB3UhMASQ",
+     "name": "submit",
+     "args": {
+      "pr_number": 59468,
+      "confidence": "medium",
+      "reason": "This PR stops reserving the DFlash/DSpark draft slots (K-1) in the scheduler's token budget, which is the overly conservative charge the report describes. It changes the speculative config and adds scheduler tests."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 186,
+    "cache_creation_input_tokens": 696,
+    "cache_read_input_tokens": 3043
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01MTqw99BCWJj16jB3UhMASQ",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02981
+}

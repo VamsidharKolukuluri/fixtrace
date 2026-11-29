@@ -1,0 +1,96 @@
+{
+ "task_id": "issue:51579",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 52596,
+  "confidence": "high",
+  "reason": "This PR unlinks the /dev/shm offload region once all workers have mapped it, which is the unlink-after-rendezvous fix the report asks for. With the file unlinked, it no longer leaks after a SIGKILL or any other unclean exit."
+ },
+ "failed": null,
+ "seconds": 5.25,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01UDKUYngkBZS3CEKyhdDGQT",
+     "name": "search_commits",
+     "args": {
+      "query": "shared offload region unlink mmap /dev/shm leak",
+      "after": "2026-07-10"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 92,
+    "cache_creation_input_tokens": 2745,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01UDKUYngkBZS3CEKyhdDGQT",
+     "name": "search_commits",
+     "content": "4c58a0c39  2026-08-31  [Bugfix][KV Offload] Unlink /dev/shm region after all workers map it (barrier variant of #51317) (#52596)\n58f09211d  2026-09-07  [CI] Synchronize shared offload unlink test before observing pathname (#55604)\n21f4b6dc8  2026-10-15  [KV Offload] Split the CPU offload region across shm files (#59546)\nb027ac831  2026-10-09  [XPU] Support register KV offload mmap region as pinned host memory on XPU (#51956)\n0f8fa53ac  2026-09-16  [Bugfix][KV Offload] Check cgroup memory before SHM allocation (#54014)\na6131b0e6  2026-09-23  [Bugfix][Engram] Fall back when /dev/shm is absent before sharing tables (#57914)\n0fec3d652  2026-08-11  [Bugfix][KV Offload] Centralize shared mmap cleanup in CPU worker (#51622)\n9833aa53d  2026-08-05  [Bugfix] Fail fast with a clear error when CPU offload region exceeds available space (#50358)\n5c0c987c0  2026-07-12  Make tiering offload region DP-replica aware (#47987)\nefad40009  2026-10-14  [HiSparse] Prefault the shared host pool in parallel (#60869)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01FEV48A2WwChJqfBpm4YSUR",
+     "name": "search_commits",
+     "args": {
+      "query": "unlink shm after workers attach offload",
+      "after": "2026-08-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 117,
+    "cache_creation_input_tokens": 569,
+    "cache_read_input_tokens": 2745
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01FEV48A2WwChJqfBpm4YSUR",
+     "name": "search_commits",
+     "content": "4c58a0c39  2026-08-31  [Bugfix][KV Offload] Unlink /dev/shm region after all workers map it (barrier variant of #51317) (#52596)\n58f09211d  2026-09-07  [CI] Synchronize shared offload unlink test before observing pathname (#55604)\n0f8fa53ac  2026-09-16  [Bugfix][KV Offload] Check cgroup memory before SHM allocation (#54014)\n21f4b6dc8  2026-10-15  [KV Offload] Split the CPU offload region across shm files (#59546)\n04b02fc8a  2026-10-09  [Core] shm tensor arena for efficient cpu->gpu worker broadcast (#51207)\n46e6a83ce  2026-08-06  [Bugfix][KV Offload] Clean up resources after initialization failure (#51227)\nb022bb7a4  2026-11-08  [Bugfix][KV Offload] Refresh streaming request keys after preemption (#65640)\n9b38c833e  2026-11-10  [Bugfix][KV Offload] Preserve confirmed junction after lookup retry (#66544)\na68dbbad0  2026-10-14  [Bugfix][KV Offload] Retain offload mappings after unsafe KVCR startup failure (#57500)\n43067f6df  2026-11-03  [Bugfix][KV Offload] Preserve SWA null-page offsets after store retry (#65279)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01XQ2RcTYmpQsXcszRWdiBow",
+     "name": "submit",
+     "args": {
+      "pr_number": 52596,
+      "confidence": "high",
+      "reason": "This PR unlinks the /dev/shm offload region once all workers have mapped it, which is the unlink-after-rendezvous fix the report asks for. With the file unlinked, it no longer leaks after a SIGKILL or any other unclean exit."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 175,
+    "cache_creation_input_tokens": 613,
+    "cache_read_input_tokens": 3314
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01XQ2RcTYmpQsXcszRWdiBow",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02856
+}

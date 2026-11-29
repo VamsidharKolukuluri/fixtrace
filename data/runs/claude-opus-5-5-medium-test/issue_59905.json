@@ -1,0 +1,242 @@
+{
+ "task_id": "issue:59905",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 59935,
+  "confidence": "medium",
+  "reason": "This change splits the Gemma4 tower quant config so the audio tower gets its own check instead of reusing the vision tower's quantization decision. That decision is exactly what made audio_tower linears expect GPTQ params when the checkpoint has unquantized weights."
+ },
+ "failed": null,
+ "seconds": 26.15,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01KqJxiiNNgVyig9biqSiAr3",
+     "name": "search_commits",
+     "args": {
+      "query": "gemma4 audio tower quantization",
+      "after": "2026-09-04"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 233,
+    "cache_creation_input_tokens": 3010,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01KqJxiiNNgVyig9biqSiAr3",
+     "name": "search_commits",
+     "content": "d39c2fb05  2026-10-14  [Bugfix][Gemma4] Quantize audio towers independently (#59935)\ndfe4a3025  2026-11-02  [Model] Nemotron-3.5-Transcribe: pack the audio tower's valid frames for MMEncoderAttention (#64944)\n1e47ec00d  2026-09-15  [Bugfix][Gemma 4] Don't read fft_length when profiling unified audio (#56721)\n268e54951  2026-10-22  [Bugfix][Model] Fix Gemma 4 image/audio placeholder strings (#61196)\n86564975c  2026-11-06  [Bugfix] Fix Gemma 4 vision crash with online FP8 quantization (#64168)\n44dd18fe0  2026-09-18  [Model][Gemma4] Load Weights with AutoWeightsLoader (#55911)\n097989299  2026-10-02  [Bugfix][Multimodal] Fix GLM-5.3-Flash vision tower crashes on image input (#59126)\nc0c02786a  2026-10-22  [Bugfix][Model] Build the skipped DeepSeek-VL2 vision tower without meta .item() (#63192)\n16070ed7e  2026-09-24  [Minimax-M3][Perf] Use triton_mrope for vision tower + int64 offset fix for triton_mrope (#58526)\nb65f94500  2026-11-08  [Bugfix][Model] Fix dots_ocr vision tower QKV split for TP > 1 (#64543)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_016ebsPuFs1eX4RGx69S3ToW",
+     "name": "show_commit",
+     "args": {
+      "ref": "59935"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 50,
+    "cache_creation_input_tokens": 765,
+    "cache_read_input_tokens": 3010
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_016ebsPuFs1eX4RGx69S3ToW",
+     "name": "show_commit",
+     "content": "commit d39c2fb05\nmerged 2026-10-14T11:27:44Z\nauthor sudhanshu shukla\nsubject [Bugfix][Gemma4] Quantize audio towers independently (#59935)\n\nSigned-off-by: sudhanshu shukla <sudhanshu112233shukla@users.noreply.github.com>\nSigned-off-by: Isotr0py <Isotr0py@outlook.com>\nCo-authored-by: sudhanshu shukla <sudhanshu112233shukla@users.noreply.github.com>\nCo-authored-by: Isotr0py <Isotr0py@outlook.com>\n\nfiles changed (1):\n  vllm/model_executor/models/gemma4_mm.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01FVHPtMShJNKXRRjkwTDR86",
+     "name": "show_commit",
+     "args": {
+      "ref": "59935",
+      "diff_path": "vllm/model_executor/models/gemma4_mm.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 108,
+    "cache_creation_input_tokens": 293,
+    "cache_read_input_tokens": 3775
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01FVHPtMShJNKXRRjkwTDR86",
+     "name": "show_commit",
+     "content": "commit d39c2fb05\nmerged 2026-10-14T11:27:44Z\nauthor sudhanshu shukla\nsubject [Bugfix][Gemma4] Quantize audio towers independently (#59935)\n\nSigned-off-by: sudhanshu shukla <sudhanshu112233shukla@users.noreply.github.com>\nSigned-off-by: Isotr0py <Isotr0py@outlook.com>\nCo-authored-by: sudhanshu shukla <sudhanshu112233shukla@users.noreply.github.com>\nCo-authored-by: Isotr0py <Isotr0py@outlook.com>\n\nfiles changed (1):\n  vllm/model_executor/models/gemma4_mm.py\n\ndiff of vllm/model_executor/models/gemma4_mm.py:\ndiff --git a/vllm/model_executor/models/gemma4_mm.py b/vllm/model_executor/models/gemma4_mm.py\nindex 204db6ce8..08aaaeeb8 100644\n--- a/vllm/model_executor/models/gemma4_mm.py\n+++ b/vllm/model_executor/models/gemma4_mm.py\n@@ -98,6 +98,28 @@ if TYPE_CHECKING:\n \n logger = init_logger(__name__)\n \n+\n+def _get_tower_quant_config(\n+    tower_config: Any,\n+    quant_config: \"QuantizationConfig | None\",\n+) -> \"QuantizationConfig | None\":\n+    # BNB/torchao/compressed-tensors handle arbitrary sizes; other methods\n+    # (Marlin, FP8, \u2026) require dimensions divisible by 64.\n+    # TODO(mgoin): remove this by fixing kernel padding.\n+    if quant_config and quant_config.get_name() in [\n+        \"bitsandbytes\",\n+        \"torchao\",\n+        \"compressed-tensors\",\n+    ]:\n+        return quant_config\n+    # The audio config has no intermediate_size; treat it as always divisible.\n+    intermediate_size = getattr(tower_config, \"intermediate_size\", None)\n+    quantizable = tower_config.hidden_size % 64 == 0 and (\n+        intermediate_size is None or intermediate_size % 64 == 0\n+    )\n+    return quant_config if quantizable else None\n+\n+\n # Video constants \u2014 match transformers Gemma4VideoProcessor defaults.\n _SUPPORTED_SOFT_TOKENS = (70, 140, 280, 560, 1120)\n _VIDEO_MAX_SOFT_TOKENS = 70  # soft tokens per video frame (vs 280 for images)\n@@ -1071,25 +1093,9 @@ class Gemma4ForConditionalGeneration(\n             lora_config is not None and lora_config.enable_tower_connector_lora\n         )\n \n-        # Only quantize towers when the quant method supports their\n-        # dimensions.  BNB/torchao handle arbitrary sizes; other methods\n-        # (Marlin, FP8, \u2026) require dimensions divisible by 64, which\n-        # the vision tower (intermediate_size=4304) does not satisfy.\n-        # TODO(mgoin): remove this by fixing kernel padding.\n-        tower_quant: QuantizationConfig | None\n-        if quant_config and quant_config.get_name() in [\n-            \"bitsandbytes\",\n-            \"torchao\",\n-            \"compressed-tensors\",\n-        ]:\n-            tower_quant = quant_config\n-        else:\n-            vision_cfg = config.vision_config\n-            quantizable = (\n-                vision_cfg.hidden_size % 64 == 0\n-                and vision_cfg.intermediate_size % 64 == 0\n-            )\n-            tower_quant = quant_config if quantizable else None\n+        # Apply the dimension check independently because the vision and audio\n+        # towers do not necessarily have the same hidden and intermediate sizes.\n+        vision_tower_quant = _get_tower_quant_config(config.vision_config, quant_config)\n \n         # ---- Vision tower (shared by image and video) ----\n         with self._mark_tower_model(vllm_config, {\"image\", \"video\"}):\n@@ -1097,18 +1103,21 @@ class Gemma4ForConditionalGeneration(\n             self.embed_vision = Gemma4MultimodalEmbedder(\n                 config.vision_config,\n                 config.text_config,\n-                quant_config=tower_quant,\n+                quant_config=vision_tower_quant,\n                 prefix=maybe_prefix(prefix, \"embed_vision\"),\n             )\n             recursive_replace_linear(\n                 self.vision_tower,\n-                tower_quant,\n+                vision_tower_quant,\n                 prefix=maybe_prefix(prefix, \"vision_tower\"),\n             )\n \n         # ---- Audio tower (variants with audio_config) ----\n         self.embed_audio: Gemma4MultimodalEmbedder | None\n         if config.audio_config is not None:\n+            audio_tower_quant = _get_tower_quant_config(\n+                config.audio_config, quant_config\n+            )\n             with self._mark_tower_model(vllm_config, \"audio\"):\n                 self.audio_tower = AutoModel.from_config(config=config.audio_config)\n                 # AutoModel.from_config does NOT call post_init(),\n@@ -1119,12 +1128,12 @@ class Gemma4ForConditionalGeneration(\n                 self.embed_audio = Gemma4MultimodalEmbedder(\n                     config.audio_config,\n                     config.text_config,\n-                    quant_config=tower_quant,\n+                    quant_config=audio_tower_quant,\n                     prefix=maybe_prefix(prefix, \"embed_audio\"),\n                 )\n                 recursive_replace_linear(\n                     self.audio_tower,\n-                    tower_quant,\n+                    audio_tower_quant,\n                     prefix=maybe_prefix(prefix, \"audio_tower\"),\n                 )\n         else:\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017QjS5x5LV43vGpFoLVNScm",
+     "name": "search_commits",
+     "args": {
+      "query": "gemma4 gptq autoround dynamic exclude tower unquantized",
+      "after": "2026-09-04"
+     }
+    },
+    {
+     "id": "toolu_01TmUWBo9gck41Eopmk9JPp9",
+     "name": "first_release",
+     "args": {
+      "ref": "59935"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 341,
+    "cache_creation_input_tokens": 2154,
+    "cache_read_input_tokens": 4068
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017QjS5x5LV43vGpFoLVNScm",
+     "name": "search_commits",
+     "content": "d39c2fb05  2026-10-14  [Bugfix][Gemma4] Quantize audio towers independently (#59935)\n6c13a380b  2026-11-06  [CPU] Enable gelu_tanh activation support for Gemma4 MoE (#61593)\n4f52fa35e  2026-10-05  [Bugfix] Fix Qwen4Exp PLE embedding rejecting INC (AutoRound) checkpoints (#59990)\n294fbb4f5  2026-09-07  add 2/3/5/6/7 CUDA support in AutoRound format (#52890)\n6ad2e06c4  2026-10-06  fix: exclude flashinfer-jit-cache from wheel install_requires (#60052)\n57371c4e2  2026-11-02  [Bugfix] Keep GPTQ linear layers batch invariant (#60479)\n2b50973f4  2026-10-19  [Quantization][Autoround][ARK] Add ARK W4A16(moe) Support (#50396)\n8321d1119  2026-10-28  [CI] Exclude nvidia-cuda-cccl from the ROCm test lockfile (#64302)\n5acd95906  2026-09-09  [Bugfix] Exclude DP token padding from draft attention metadata (#55458)\n625d2d74e  2026-11-04  [Feature][Quantization] Support AWQ/GPTQ Marlin cache restarts (#64182)"
+    },
+    {
+     "id": "toolu_01TmUWBo9gck41Eopmk9JPp9",
+     "name": "first_release",
+     "content": "d39c2fb05 first shipped in v0.33.0"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Am8kymiez57LRYuNyuk4gj",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/models/gemma4_mm.py",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 221,
+    "cache_creation_input_tokens": 901,
+    "cache_read_input_tokens": 6222
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Am8kymiez57LRYuNyuk4gj",
+     "name": "file_history",
+     "content": "bec08b701  2026-11-10  [MM] Support mm_device_do_normalize for Gemma 4 Unified (#65724)\nb6ed63d2a  2026-11-09  [Bugfix][LoRA] Use 3D MoE LoRA wrapper for Gemma4 (#64437)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n690364833  2026-11-07  [Misc] Bump ruff to v0.17.2 and enable UP032, UP042, B007, F403 and F405 (#64528)\n86564975c  2026-11-06  [Bugfix] Fix Gemma 4 vision crash with online FP8 quantization (#64168)\nde05fd1db  2026-11-06  [Model] Support data-parallel multimodal encoder for Gemma-4 (#60314)\n495c61cfd  2026-11-05  [MM] Support mm_device_do_normalize for Gemma 4 (#65577)\n4920df120  2026-10-24  [Bugfix][Model] Fix Gemma4 encoder CG with `max_soft_tokens` set (#60687)\n268e54951  2026-10-22  [Bugfix][Model] Fix Gemma 4 image/audio placeholder strings (#61196)\nec8b20fbf  2026-10-17  [Bugfix] Fix Gemma 4 encoder CUDA graph capture OOM at startup (#61365)\nd39c2fb05  2026-10-14  [Bugfix][Gemma4] Quantize audio towers independently (#59935)\n2c99ee933  2026-10-09  [Chore] Remove vendored code made redundant by Transformers 5.16.1 (#60623)\n8a5cf5438  2026-09-18  [Multimodal] Type dummy options per modality (#57576)\n44dd18fe0  2026-09-18  [Model][Gemma4] Load Weights with AutoWeightsLoader (#55911)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n0b9e018fb  2026-09-16  [MM] Further cleanup _apply_hf_processor_main (#53610)\n1e47ec00d  2026-09-15  [Bugfix][Gemma 4] Don't read fft_length when profiling unified audio (#56721)\na98777775  2026-09-13  [Bugfix][Gemma4] Keep image kwargs out of video preprocessing (#56652)\n442d36031  2026-09-10  [MM][CG] Enable encoder CUDA Graph for MiniCPM-V (#42785)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01HMBtZxHkziMYyaQJCQeXC1",
+     "name": "search_commits",
+     "args": {
+      "query": "recursive_replace_linear quant skip modules not quantized checkpoint",
+      "after": "2026-09-04"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 289,
+    "cache_creation_input_tokens": 1135,
+    "cache_read_input_tokens": 7123
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01HMBtZxHkziMYyaQJCQeXC1",
+     "name": "search_commits",
+     "content": "814301b26  2026-10-08  [Bugfix][Quant] Read safetensors headers of checkpoints with other file names (#60411)\nf0b4b3689  2026-10-02  [Bugfix][Quantization] Detect NVFP4 in ModelOpt mixed-precision checkpoints (#56050)\n08d77cad7  2026-10-01  [Bugfix] Gate Kimi-K3 KDA warmup on sys.modules to skip Kimi import for non-Kimi models (#59257)\n05737d01e  2026-11-06  [Quantization] Support w4afp8 checkpoints on the W4A8 FP8 MoE path (#64410)\nf85e39ea0  2026-10-20  [ROCm][Quantization][MOE] Enable fused shared experts for MXFP8 checkpoints (#57916)\n4a0dfc7b2  2026-11-02  [Perf][Kernel] Convert two FP8 values per cvt in the FP8 quant kernels (#61641)\n1291bdb85  2026-09-24  [EPD][Model Loader] Skip language-model checkpoint shards for `--mm-encoder-only` (#58086)\n85c94c170  2026-10-15  [Tests][XPU] Skip modelopt_fp4 online MoE re-quantization test on XPU (#61723)\na91a1d06b  2026-10-27  [Bugfix][Model] Qwen3.8-Flash-Next: load checkpoints with quantized q/k/v and a BF16 QSA indexer (#62318)\n8bf051cd5  2026-09-21  [Bugfix][Kernel] Skip the fused silu-mul block-quant fast path when a swiglu clamp is set (#57984)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Q6fePYDVSoTtEDQp2zrYfm",
+     "name": "show_commit",
+     "args": {
+      "ref": "64168",
+      "diff_path": "vllm/model_executor/models/gemma4_mm.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 343,
+    "cache_creation_input_tokens": 878,
+    "cache_read_input_tokens": 8258
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Q6fePYDVSoTtEDQp2zrYfm",
+     "name": "show_commit",
+     "content": "commit 86564975c\nmerged 2026-11-06T11:09:01Z\nauthor Vadim Gimpelson\nsubject [Bugfix] Fix Gemma 4 vision crash with online FP8 quantization (#64168)\n\nSigned-off-by: Vadim Gimpelson <vadim.gimpelson@gmail.com>\nSigned-off-by: Isotr0py <Isotr0py@outlook.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: Isotr0py <Isotr0py@outlook.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (2):\n  tests/models/multimodal/processing/test_gemma4.py\n  vllm/model_executor/models/gemma4_mm.py\n\ndiff of vllm/model_executor/models/gemma4_mm.py:\ndiff --git a/vllm/model_executor/models/gemma4_mm.py b/vllm/model_executor/models/gemma4_mm.py\nindex 5240cc602..cac1d67ed 100644\n--- a/vllm/model_executor/models/gemma4_mm.py\n+++ b/vllm/model_executor/models/gemma4_mm.py\n@@ -1331,9 +1331,16 @@ class Gemma4ForConditionalGeneration(\n         pixel_values = self.vision_input_norm(\n             pixel_values.reshape(-1, num_channels), self.model_dtype\n         ).view(pixel_values.shape)\n-        return self.vision_tower.patch_embedder(\n-            pixel_values, pixel_position_ids, padding_positions\n-        ).to(self.model_dtype)\n+        # Inline `Gemma4VisionPatchEmbedder.forward` with the pixel values in\n+        # the model dtype. Transformers casts them to `input_proj.weight.dtype`,\n+        # which is the storage dtype (e.g. FP8) once `input_proj` is quantized.\n+        embedder = self.vision_tower.patch_embedder\n+        pixel_values = (2 * (pixel_values - 0.5)).to(self.model_dtype)\n+        hidden_states = embedder.input_proj(pixel_values)\n+        position_embeddings = embedder._position_embeddings(\n+            pixel_position_ids, padding_positions\n+        )\n+        return (hidden_states + position_embeddings).to(self.model_dtype)\n \n     # ------------------------------------------------------------------ #\n     # Data-parallel ViT execution\n@@ -2247,11 +2254,7 @@ class Gemma4ForConditionalGeneration(\n             pooled_states = (pooled_states - vt.std_bias) * vt.std_scale\n \n         flat_pooled = pooled_states.reshape(-1, pooled_states.shape[-1])\n-        gathered_states = flat_pooled[gather_indices]\n-\n-        # Cast to the projection layer's dtype to resolve mixed-precision crash\n-        target_dtype = self.embed_vision.embedding_projection.weight.dtype\n-        gathered_states = gathered_states.to(target_dtype)\n+        gathered_states = flat_pooled[gather_indices].to(self.model_dtype)\n \n         flat_proj_embs = self.embed_vision(\n             inputs_embeds=gathered_states.unsqueeze(0)\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01MEnYYGBTbDBHQCLYMJyHHa",
+     "name": "submit",
+     "args": {
+      "pr_number": 59935,
+      "confidence": "medium",
+      "reason": "This change splits the Gemma4 tower quant config so the audio tower gets its own check instead of reusing the vision tower's quantization decision. That decision is exactly what made audio_tower linears expect GPTQ params when the checkpoint has unquantized weights."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 199,
+    "cache_creation_input_tokens": 1488,
+    "cache_read_input_tokens": 9136
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01MEnYYGBTbDBHQCLYMJyHHa",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.09719
+}

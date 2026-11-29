@@ -1,0 +1,121 @@
+{
+ "task_id": "issue:53137",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 53946,
+  "confidence": "high",
+  "reason": "The diff adds -cc to DICT_SHORT_ALIASES and makes is_option_token() recognize -cc.<path> tokens. It also makes argv_to_config() merge dotted values under compilation-config and coerces True/False to booleans. It cites the exact -cc.pass_config.fuse_rope_kvcache=True example."
+ },
+ "failed": null,
+ "seconds": 11.08,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Q2FZZoGGbxogGp35bLvRbN",
+     "name": "file_history",
+     "args": {
+      "path": "tools/recipes"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 52,
+    "cache_creation_input_tokens": 3538,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Q2FZZoGGbxogGp35bLvRbN",
+     "name": "file_history",
+     "content": "40837c5d0  2026-11-03  [Recipes Tool][CPU] Remove obsolete TP/DP NUMA binding workaround (#64797)\n115b59a2d  2026-10-27  [Recipes Tool] Fix TP auto-detection for heterogeneous per-layer attention models (#63857)\n196483e25  2026-10-09  [Tools] Recipes sweep workflow (#57307)\n9adba10f3  2026-10-09  [Bugfix] Fix pre-commit check (#60840)\n888074b42  2026-10-06  [CPU][Recipes] Detect model head constraints for automatic tensor parallel selection in vLLM Recipes Tool (#60170)\nccfd1cea7  2026-09-28  [CPU] Include vLLM Recipes tooling in release image to deploy models using vLLM Recipes (#58796)\n03f830138  2026-09-20  Add one-step recipe serving (#57306)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n79651d608  2026-08-27  [Tools][Recipes] Improve sweep recommendations and short-alias parsing (#53946)\n4af586e18  2026-08-25  Vllm recipes tool improve (#53325)\n9b3382685  2026-08-12  [Tools] vLLM Recipes conversion : support different data types variants and strategies (#51878)\n5b184f775  2026-08-11  connects vLLM Recipes with vLLM's native config-based deployment and benchmark (#51308)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01SmQ1MhYQM9scudB35kxsXg",
+     "name": "show_commit",
+     "args": {
+      "ref": "79651d608"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 52,
+    "cache_creation_input_tokens": 587,
+    "cache_read_input_tokens": 3538
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01SmQ1MhYQM9scudB35kxsXg",
+     "name": "show_commit",
+     "content": "commit 79651d608\nmerged 2026-08-27T06:58:23Z\nauthor Louie Tsai\nsubject [Tools][Recipes] Improve sweep recommendations and short-alias parsing (#53946)\n\nSigned-off-by: louie-tsai <louie.tsai@intel.com>\n\nfiles changed (7):\n  docs/models/hardware_supported_models/cpu.md\n  tools/recipes/README.md\n  tools/recipes/RUNTIME_TUNING.md\n  tools/recipes/SWEEP_TUNING.md\n  tools/recipes/recipe_json_to_vllm_config.py\n  tools/recipes/sweep_generation.py\n  tools/recipes/sweep_recommendation.py"
+    }
+   ]
+  },
+  {
+   "text": "Let me verify the diff covers -cc.",
+   "calls": [
+    {
+     "id": "toolu_011pBahhpL7iRe8U5Ww8d6WD",
+     "name": "show_commit",
+     "args": {
+      "ref": "79651d608",
+      "diff_path": "tools/recipes/recipe_json_to_vllm_config.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 112,
+    "cache_creation_input_tokens": 298,
+    "cache_read_input_tokens": 4125
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011pBahhpL7iRe8U5Ww8d6WD",
+     "name": "show_commit",
+     "content": "commit 79651d608\nmerged 2026-08-27T06:58:23Z\nauthor Louie Tsai\nsubject [Tools][Recipes] Improve sweep recommendations and short-alias parsing (#53946)\n\nSigned-off-by: louie-tsai <louie.tsai@intel.com>\n\nfiles changed (7):\n  docs/models/hardware_supported_models/cpu.md\n  tools/recipes/README.md\n  tools/recipes/RUNTIME_TUNING.md\n  tools/recipes/SWEEP_TUNING.md\n  tools/recipes/recipe_json_to_vllm_config.py\n  tools/recipes/sweep_generation.py\n  tools/recipes/sweep_recommendation.py\n\ndiff of tools/recipes/recipe_json_to_vllm_config.py:\ndiff --git a/tools/recipes/recipe_json_to_vllm_config.py b/tools/recipes/recipe_json_to_vllm_config.py\nindex 099b5a03c..5fd7b7729 100644\n--- a/tools/recipes/recipe_json_to_vllm_config.py\n+++ b/tools/recipes/recipe_json_to_vllm_config.py\n@@ -59,10 +59,36 @@ except ImportError as exc:\n \n DEFAULT_API_BASE = \"https://recipes.vllm.ai\"\n \n-SHORT_ALIASES = {\n-    \"-tp\": \"tensor-parallel-size\",\n+VALUE_SHORT_ALIASES = {\n+    \"-q\": \"quantization\",\n     \"-pp\": \"pipeline-parallel-size\",\n+    \"-n\": \"nnodes\",\n+    \"-r\": \"node-rank\",\n+    \"-tp\": \"tensor-parallel-size\",\n+    \"-dcp\": \"decode-context-parallel-size\",\n+    \"-pcp\": \"prefill-context-parallel-size\",\n     \"-dp\": \"data-parallel-size\",\n+    \"-dpn\": \"data-parallel-rank\",\n+    \"-dpr\": \"data-parallel-start-rank\",\n+    \"-dpl\": \"data-parallel-size-local\",\n+    \"-dpa\": \"data-parallel-address\",\n+    \"-dpp\": \"data-parallel-rpc-port\",\n+    \"-dpb\": \"data-parallel-backend\",\n+    \"-asc\": \"api-server-count\",\n+}\n+\n+FLAG_SHORT_ALIASES = {\n+    \"-dph\": \"data-parallel-hybrid-lb\",\n+    \"-dpe\": \"data-parallel-external-lb\",\n+    \"-dpm\": \"data-parallel-multi-port-external-lb\",\n+    \"-ep\": \"enable-expert-parallel\",\n+}\n+\n+DICT_SHORT_ALIASES = {\n+    \"-sc\": \"speculative-config\",\n+    \"-dc\": \"diffusion-config\",\n+    \"-cc\": \"compilation-config\",\n+    \"-ac\": \"attention-config\",\n }\n \n \n@@ -464,6 +490,11 @@ def discover_recipe_source(\n \n def coerce(value: str) -> Any:\n     \"\"\"Convert CLI string values to useful YAML scalar/object types.\"\"\"\n+    # Recipes may preserve Python-style booleans in dotted config aliases,\n+    # for example: -cc.pass_config.fuse_rope_kvcache=True.\n+    if value in (\"True\", \"False\"):\n+        return value == \"True\"\n+\n     try:\n         return json.loads(value)\n     except (json.JSONDecodeError, TypeError):\n@@ -473,8 +504,19 @@ def coerce(value: str) -> Any:\n def is_option_token(token: str) -> bool:\n     if token.startswith(\"--\"):\n         return True\n-    if token in SHORT_ALIASES or token == \"-O\":\n+\n+    short_name = token.split(\"=\", 1)[0]\n+    if (\n+        short_name in VALUE_SHORT_ALIASES\n+        or short_name in FLAG_SHORT_ALIASES\n+        or short_name in DICT_SHORT_ALIASES\n+        or token == \"-O\"\n+    ):\n         return True\n+\n+    if any(token.startswith(f\"{alias}.\") for alias in DICT_SHORT_ALIASES):\n+        return True\n+\n     return token.startswith(\"-O\") and len(token) > 2\n \n \n@@ -554,22 +596,85 @@ def argv_to_config(argv: list[Any]) -> dict[str, Any]:\n             i += 2\n             continue\n \n-        # Selected common short aliases.\n-        if token in SHORT_ALIASES:\n-            if i + 1 >= len(argv):\n-                raise ValueError(f\"{token} is missing its value\")\n+        # Dotted dictionary aliases accepted by FlexibleArgumentParser:\n+        #   -cc.mode=3\n+        #   -cc.mode 3\n+        #   -cc.pass_config.foo=True\n+        #   -cc.custom_ops+ -quant_fp8\n+        # The same syntax applies to -sc, -dc, and -ac.\n+        dotted_alias = next(\n+            (alias for alias in DICT_SHORT_ALIASES if token.startswith(f\"{alias}.\")),\n+            None,\n+        )\n+        if dotted_alias is not None:\n+            dotted = token[len(dotted_alias) + 1 :]\n+            raw_key, separator, raw_value = dotted.partition(\"=\")\n+\n+            append = raw_key.endswith(\"+\")\n+            if append:\n+                raw_key = raw_key[:-1]\n+\n+            if not raw_key:\n+                raise ValueError(f\"{token} must contain a key after {dotted_alias}.\")\n+\n+            if not separator:\n+                if i + 1 >= len(argv):\n+                    raise ValueError(f\"{token} is missing its value\")\n+                # Consume the next token unconditionally. Dotted list values may\n+                # themselves begin with \"-\", for example \"-quant_fp8\".\n+                raw_value = argv[i + 1]\n+                i += 2\n+            else:\n+                i += 1\n+\n+            value: Any = raw_value.split(\",\") if append else coerce(raw_value)\n+\n             merge_value(\n                 config,\n-                [SHORT_ALIASES[token]],\n-                coerce(argv[i + 1]),\n+                [DICT_SHORT_ALIASES[dotted_alias], *raw_key.split(\".\")],\n+                value,\n             )\n+            continue\n+\n+        # Support -alias=value for value-bearing and whole-dict aliases.\n+        if \"=\" in token:\n+            short_name, raw_value = token.split(\"=\", 1)\n+            if short_name in VALUE_SHORT_ALIASES:\n+                merge_value(\n+                    config,\n+                    [VALUE_SHORT_ALIASES[short_name]],\n+                    coerce(raw_value),\n+                )\n+                i += 1\n+                continue\n+            if short_name in DICT_SHORT_ALIASES:\n+                merge_value(\n+                    config,\n+                    [DICT_SHORT_ALIASES[short_name]],\n+                    coerce(raw_value),\n+                )\n+                i += 1\n+                continue\n+\n+        # Boolean short aliases are flags and do not consume a value.\n+    \n... (diff truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_0135tBJ4p2wPeZzX9ajtCTPP",
+     "name": "submit",
+     "args": {
+      "pr_number": 53946,
+      "confidence": "high",
+      "reason": "The diff adds -cc to DICT_SHORT_ALIASES and makes is_option_token() recognize -cc.<path> tokens. It also makes argv_to_config() merge dotted values under compilation-config and coerces True/False to booleans. It cites the exact -cc.pass_config.fuse_rope_kvcache=True example."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 732,
+    "cache_creation_input_tokens": 2550,
+    "cache_read_input_tokens": 4423
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0135tBJ4p2wPeZzX9ajtCTPP",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.05628
+}

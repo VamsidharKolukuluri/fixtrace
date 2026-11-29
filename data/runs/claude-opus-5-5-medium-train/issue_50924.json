@@ -1,0 +1,255 @@
+{
+ "task_id": "issue:50924",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 51727,
+  "confidence": "medium",
+  "reason": "This PR removes the DeepSeek V4 tokenizer's `__len__` override, which returned vocab_size + added tokens. That overcount produces the 4041-word bitmask (129,283 tokens) that doesn't fit the worker's 4040-word buffer, and the PR title names exactly this guided-decoding crash. One loose end: this tokenizer bug isn't specific to speculative decoding, so it doesn't explain why the report sees the crash only with dspark."
+ },
+ "failed": null,
+ "seconds": 19.96,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01CNeLVyfiSbaL9ibYaMjgnU",
+     "name": "search_commits",
+     "args": {
+      "query": "grammar bitmask width mismatch speculative structured outputs",
+      "after": "2026-07-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 93,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4212
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01CNeLVyfiSbaL9ibYaMjgnU",
+     "name": "search_commits",
+     "content": "4d2a68d64  2026-08-16  [Bugfix][Spec Decode][Structured Output] DSpark: fix the grammar bitmask mapping when the draft budget is zero (#52436)\n9815732c1  2026-09-22  [BugFix][Core] Make the structured-output grammar poll non-blocking (#55931)\n0416dab27  2026-07-23  [Bugfix][Structured Output][Spec Decode] Advance grammar across reasoning boundary (#44993)\n1f0bc49ee  2026-09-25  [Structured Outputs] Parse Lark grammars natively in the xgrammar backend (#58321)\n05f0a8001  2026-08-10  [Bugfix][Structured Output] Mask request stop tokens in xgrammar until grammar terminates (#49227)\n4ac1f8d2a  2026-10-16  [Bugfix][Structured Output] Mask grammar-invalid implicit reasoning ends (#61574)\n75c71390d  2026-09-17  [Bugfix] Escape control characters in xgrammar choice grammar (#48115)\nc23ca06b6  2026-10-08  [Bugfix][Structured Output] Feed the token that implicitly ends reasoning to the grammar (#59627)\ne6b2a8ad5  2026-08-13  [Bugfix][Structured Output] Mask request stop tokens in xgrammar until grammar terminates (#50595)\nc4f2bb4ab  2026-10-27  [Bugfix][Spec Decode] Preserve grammar-invalid drafts for rejection sampling (#61557)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_013P7MfAGzPVT1o8xvegDCv3",
+     "name": "search_commits",
+     "args": {
+      "query": "bitmask vocab_size dspark guidance",
+      "after": "2026-07-01"
+     }
+    },
+    {
+     "id": "toolu_01R6L1N4hXT7oPve6o8sB929",
+     "name": "show_commit",
+     "args": {
+      "ref": "52436"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 167,
+    "cache_creation_input_tokens": 640,
+    "cache_read_input_tokens": 4212
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_013P7MfAGzPVT1o8xvegDCv3",
+     "name": "search_commits",
+     "content": "4d2a68d64  2026-08-16  [Bugfix][Spec Decode][Structured Output] DSpark: fix the grammar bitmask mapping when the draft budget is zero (#52436)\n37cecc814  2026-10-01  [Bugfix][Tokenizer] Fix off-by-one max_token_id from vocab_size (#59491)\n60932a640  2026-10-05  [Bugfix][Structured Output] Preserve literal values in Guidance disable_additional_properties (#58709)\n4593e73c8  2026-11-06  [Bugfix][Structured Output] Handle EOS in speculative Guidance batches (#65710)\nad8a6065f  2026-10-09  [Bugfix] Validate guidance tokenizer compatibility before EngineCore (#52298)\n2014e4748  2026-08-25  [Pooling UX] Improve serve --task error guidance (#53467)\nd169c5a90  2026-10-07  [Docs] Add disagg PD flow-example guidance to /pr-checklist skill (#60111)\n560ef78bf  2026-09-03  [Perf][Model Runner V2] Compact sampling masks on GPU instead of unpacking the full-vocab bitmask on CPU (#54901)\nc55e15a44  2026-09-09  [Structured Output] Keep invalid structured-output requests from stopping the engine (#51450)\nb3079e6e4  2026-09-17  [Perf][DSpark] Stack DeepSeek V4 context WKV projections (#54674)"
+    },
+    {
+     "id": "toolu_01R6L1N4hXT7oPve6o8sB929",
+     "name": "show_commit",
+     "content": "commit 4d2a68d64\nmerged 2026-08-16T11:09:23Z\nauthor oops-oom\nsubject [Bugfix][Spec Decode][Structured Output] DSpark: fix the grammar bitmask mapping when the draft budget is zero (#52436)\n\nSigned-off-by: oops-oom <73481342@qq.com>\nCo-authored-by: oops-oom <73481342@qq.com>\nCo-authored-by: Claude Opus 4.8 <noreply@anthropic.com>\n\nfiles changed (3):\n  tests/v1/spec_decode/test_adaptive_verification.py\n  vllm/v1/worker/gpu/model_runner.py\n  vllm/v1/worker/gpu/structured_outputs.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01SddsTjJpEqdyL3wyDFbbdE",
+     "name": "show_commit",
+     "args": {
+      "ref": "52436",
+      "diff_path": "vllm/v1/worker/gpu/structured_outputs.py"
+     }
+    },
+    {
+     "id": "toolu_01DzarAjDagHwTgdZXaEf8D9",
+     "name": "show_commit",
+     "args": {
+      "ref": "59491"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 158,
+    "cache_creation_input_tokens": 989,
+    "cache_read_input_tokens": 4852
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01SddsTjJpEqdyL3wyDFbbdE",
+     "name": "show_commit",
+     "content": "commit 4d2a68d64\nmerged 2026-08-16T11:09:23Z\nauthor oops-oom\nsubject [Bugfix][Spec Decode][Structured Output] DSpark: fix the grammar bitmask mapping when the draft budget is zero (#52436)\n\nSigned-off-by: oops-oom <73481342@qq.com>\nCo-authored-by: oops-oom <73481342@qq.com>\nCo-authored-by: Claude Opus 4.8 <noreply@anthropic.com>\n\nfiles changed (3):\n  tests/v1/spec_decode/test_adaptive_verification.py\n  vllm/v1/worker/gpu/model_runner.py\n  vllm/v1/worker/gpu/structured_outputs.py\n\ndiff of vllm/v1/worker/gpu/structured_outputs.py:\ndiff --git a/vllm/v1/worker/gpu/structured_outputs.py b/vllm/v1/worker/gpu/structured_outputs.py\nindex 221163ae3..8437b0aed 100644\n--- a/vllm/v1/worker/gpu/structured_outputs.py\n+++ b/vllm/v1/worker/gpu/structured_outputs.py\n@@ -10,6 +10,32 @@ from vllm.v1.worker.gpu.buffer_utils import async_copy_to_gpu\n from vllm.v1.worker.gpu.input_batch import InputBatch\n \n \n+def _build_grammar_mapping(\n+    req_ids: list[str],\n+    grammar_req_ids: list[str],\n+    cu_num_logits_np: np.ndarray,\n+    num_draft_tokens_per_req: np.ndarray | None,\n+    num_bonus_tokens: int,\n+    mask_stride: int,\n+) -> list[int]:\n+    mapping: list[int] = []\n+    req_id_to_idx = {req_id: i for i, req_id in enumerate(req_ids)}\n+    for grammar_req_id in grammar_req_ids:\n+        req_idx = req_id_to_idx[grammar_req_id]\n+        if num_draft_tokens_per_req is None:\n+            num_positions = int(\n+                cu_num_logits_np[req_idx + 1] - cu_num_logits_np[req_idx]\n+            )\n+        else:\n+            # Grammar masks follow the scheduled layout even when adaptive\n+            # verification compacts the actual CPU logit offsets to bonus-only.\n+            num_positions = int(num_draft_tokens_per_req[req_idx]) + num_bonus_tokens\n+        mapping.extend(\n+            req_idx * mask_stride + position for position in range(num_positions)\n+        )\n+    return mapping\n+\n+\n class StructuredOutputsWorker:\n     def __init__(\n         self,\n@@ -17,6 +43,7 @@ class StructuredOutputsWorker:\n         vocab_size: int,\n         device: torch.device,\n         mask_stride: int,\n+        num_bonus_tokens: int,\n     ):\n         self.logits_indices = torch.zeros(\n             max_num_logits, dtype=torch.int32, device=device\n@@ -27,6 +54,7 @@ class StructuredOutputsWorker:\n         self.device = device\n         self.copy_stream = torch.cuda.Stream()\n         self.mask_stride = mask_stride\n+        self.num_bonus_tokens = num_bonus_tokens\n \n     def apply_grammar_bitmask(\n         self,\n@@ -45,21 +73,17 @@ class StructuredOutputsWorker:\n             )\n \n         # Construct bitmask -> logits mapping\n-        mapping: list[int] = []\n-        req_ids = input_batch.req_ids\n-        cu_num_logits = input_batch.cu_num_logits_np.tolist()\n-        req_id_to_idx = {req_id: i for i, req_id in enumerate(req_ids)}\n-        for grammar_req_id in grammar_req_ids:\n-            req_idx = req_id_to_idx[grammar_req_id]\n-            logits_start_idx = cu_num_logits[req_idx]\n-            logits_end_idx = cu_num_logits[req_idx + 1]\n-            # Key by (request, position) rather than absolute logit index:\n-            # adaptive verification finalizes per-request logit offsets on\n-            # device, so the kernel resolves them from the GPU cu_num_logits.\n-            mapping.extend(\n-                req_idx * self.mask_stride + position\n-                for position in range(logits_end_idx - logits_start_idx)\n-            )\n+        # Key by (request, position) rather than absolute logit index:\n+        # adaptive verification finalizes per-request logit offsets on\n+        # device, so the kernel resolves them from the GPU cu_num_logits.\n+        mapping = _build_grammar_mapping(\n+            input_batch.req_ids,\n+            grammar_req_ids,\n+            input_batch.cu_num_logits_np,\n+            input_batch.num_draft_tokens_per_req,\n+            self.num_bonus_tokens,\n+            self.mask_stride,\n+        )\n \n         # Asynchronously copy the mapping to GPU.\n         with torch.cuda.stream(self.copy_stream):\n"
+    },
+    {
+     "id": "toolu_01DzarAjDagHwTgdZXaEf8D9",
+     "name": "show_commit",
+     "content": "commit 37cecc814\nmerged 2026-10-01T05:43:30Z\nauthor Shijie Lyu\nsubject [Bugfix][Tokenizer] Fix off-by-one max_token_id from vocab_size (#59491)\n\nSigned-off-by: Shijie Lyu <lshjhf@gmail.com>\n\nfiles changed (2):\n  tests/tokenizers_/test_hf.py\n  vllm/tokenizers/hf.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01LdmMnuX9xNfoBqHeuWXfDp",
+     "name": "show_commit",
+     "args": {
+      "ref": "59491",
+      "diff_path": "vllm/tokenizers/hf.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 132,
+    "cache_creation_input_tokens": 2142,
+    "cache_read_input_tokens": 5841
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01LdmMnuX9xNfoBqHeuWXfDp",
+     "name": "show_commit",
+     "content": "commit 37cecc814\nmerged 2026-10-01T05:43:30Z\nauthor Shijie Lyu\nsubject [Bugfix][Tokenizer] Fix off-by-one max_token_id from vocab_size (#59491)\n\nSigned-off-by: Shijie Lyu <lshjhf@gmail.com>\n\nfiles changed (2):\n  tests/tokenizers_/test_hf.py\n  vllm/tokenizers/hf.py\n\ndiff of vllm/tokenizers/hf.py:\ndiff --git a/vllm/tokenizers/hf.py b/vllm/tokenizers/hf.py\nindex a091d8e10..a2e5e3a08 100644\n--- a/vllm/tokenizers/hf.py\n+++ b/vllm/tokenizers/hf.py\n@@ -124,10 +124,11 @@ def get_cached_tokenizer(tokenizer: HfTokenizer) -> HfTokenizer:\n     # Some tokenizers (e.g., QwenTokenizer) have special tokens that\n     # are added and included in the implementation of the vocab_size\n     # property, but not in get_vocab(); if there is an implementation\n-    # of vocab size, we should take the greater value.\n+    # of vocab size, we should take the greater value. vocab_size is a\n+    # count, so the largest id it implies is vocab_size - 1.\n     if hasattr(tokenizer, \"vocab_size\"):\n         with contextlib.suppress(NotImplementedError):\n-            max_token_id = max(max_token_id, tokenizer.vocab_size)\n+            max_token_id = max(max_token_id, tokenizer.vocab_size - 1)\n \n     class CachedTokenizer(tokenizer.__class__):  # type: ignore\n         @property\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01HAMY4bUWSD1jEtCZLMmKi4",
+     "name": "search_commits",
+     "args": {
+      "query": "spec decode grammar bitmask size mismatch model vocab",
+      "after": "2026-07-20",
+      "limit": 20
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 182,
+    "cache_creation_input_tokens": 730,
+    "cache_read_input_tokens": 7983
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01HAMY4bUWSD1jEtCZLMmKi4",
+     "name": "search_commits",
+     "content": "4d2a68d64  2026-08-16  [Bugfix][Spec Decode][Structured Output] DSpark: fix the grammar bitmask mapping when the draft budget is zero (#52436)\n8bcc916a9  2026-08-10  [Bugfix] Fix DeepSeek V4/3.2 tokenizer vocab size overcount crashing guided decoding (#51727)\nad0f67a7e  2026-10-06  [Bugfix][Spec Decode] Keep heterogeneous-vocab draft models on Model Runner V1 (#59541)\nc676e4930  2026-09-14  [Spec Decode] Fix Qwen3 DSpark d2t requirement for padded-vocab drafts (#55133)\n9446ea168  2026-09-15  [Bugfix][Spec Decode] Only create draft_id_to_target_id when draft vocab differs (#53458)\nd421a2e8f  2026-09-22  [Perf] Remove CPU-GPU sync in heterogeneous vocabulary speculative decoding (#57396)\n5b0e5b69a  2026-08-29  [Bugfix][Frontend] Validate stop_token_ids against vocab size (#54196)\n560ef78bf  2026-09-03  [Perf][Model Runner V2] Compact sampling masks on GPU instead of unpacking the full-vocab bitmask on CPU (#54901)\n0b6aa3c47  2026-07-28  [Bugfix][Spec Decode] Size DFlash query buffers for cudagraph-padded batches (#50065)\n0416dab27  2026-07-23  [Bugfix][Structured Output][Spec Decode] Advance grammar across reasoning boundary (#44993)\n21ef2e5b0  2026-11-09  [Bugfix][Model] Fix Inkling NVIDIA sconv cache block-size mismatch (#51951)\na512f0e72  2026-11-04  [Perf][Spec Decode] Skip vocab blocks with no target token in the resample kernel (#65100)\na7d00ec05  2026-07-21  [Bugfix] DFlash fc sized wrong when num_target_layers != num_hidden_layers (#48524)\nd0d6e5f3a  2026-10-05  [Bugfix] Fix Mamba page size AssertionError with spec decoding on GraniteMoeHybrid, FalconH1 and Zamba2 (#59975)\nb2dc864bb  2026-08-30  [Bugfix][Spec Decode] Keep default CUDA graph sizes memory-safe (#54418)\nc4f2bb4ab  2026-10-27  [Bugfix][Spec Decode] Preserve grammar-invalid drafts for rejection sampling (#61557)\n6540d5c8f  2026-10-18  [Bugfix][Spec Decode][Structured Output] Drive grammar masks from GPU logit counts (#52477)\nd6247d717  2026-07-29  [Spec Decode][Perf] Replicate DSpark Markov head across TP ranks (#49731)\nabf98672c  2026-11-03  [Core][CUDA Graph] Separate prefill (token) and decode (request) CUDA graph capture sizes (#63406)\n322f90a2a  2026-10-30  [Bugfix][Spec Decode] Per-request draft retention for structured output under PP (#63219)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01DJFVJ2ADmiStePmsZpm9FH",
+     "name": "show_commit",
+     "args": {
+      "ref": "51727"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 50,
+    "cache_creation_input_tokens": 1333,
+    "cache_read_input_tokens": 8713
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01DJFVJ2ADmiStePmsZpm9FH",
+     "name": "show_commit",
+     "content": "commit 8bcc916a9\nmerged 2026-08-10T23:00:08Z\nauthor Flora Feng\nsubject [Bugfix] Fix DeepSeek V4/3.2 tokenizer vocab size overcount crashing guided decoding (#51727)\n\nSigned-off-by: sfeng33 <4florafeng@gmail.com>\nCo-authored-by: Wentao Ye <44945378+yewentao256@users.noreply.github.com>\n\nfiles changed (2):\n  vllm/tokenizers/deepseek_v32.py\n  vllm/tokenizers/deepseek_v4.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_015rUdZGqu5YBFcTnFQP3rBR",
+     "name": "show_commit",
+     "args": {
+      "ref": "51727",
+      "diff_path": "vllm/tokenizers/deepseek_v4.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 161,
+    "cache_creation_input_tokens": 256,
+    "cache_read_input_tokens": 10046
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_015rUdZGqu5YBFcTnFQP3rBR",
+     "name": "show_commit",
+     "content": "commit 8bcc916a9\nmerged 2026-08-10T23:00:08Z\nauthor Flora Feng\nsubject [Bugfix] Fix DeepSeek V4/3.2 tokenizer vocab size overcount crashing guided decoding (#51727)\n\nSigned-off-by: sfeng33 <4florafeng@gmail.com>\nCo-authored-by: Wentao Ye <44945378+yewentao256@users.noreply.github.com>\n\nfiles changed (2):\n  vllm/tokenizers/deepseek_v32.py\n  vllm/tokenizers/deepseek_v4.py\n\ndiff of vllm/tokenizers/deepseek_v4.py:\ndiff --git a/vllm/tokenizers/deepseek_v4.py b/vllm/tokenizers/deepseek_v4.py\nindex ce5b902c3..2a0db215b 100644\n--- a/vllm/tokenizers/deepseek_v4.py\n+++ b/vllm/tokenizers/deepseek_v4.py\n@@ -19,8 +19,6 @@ def get_deepseek_v4_tokenizer(tokenizer: HfTokenizer) -> HfTokenizer:\n     dsv4_tokenizer = copy.copy(tokenizer)\n \n     added_vocab = tokenizer.get_added_vocab()\n-    added_vocab_size = len(added_vocab)\n-    tokenizer_vocab_size = tokenizer.vocab_size\n \n     class _DeepseekV4Tokenizer(tokenizer.__class__):  # type: ignore\n         def apply_chat_template(\n@@ -78,9 +76,6 @@ def get_deepseek_v4_tokenizer(tokenizer: HfTokenizer) -> HfTokenizer:\n         def num_special_tokens_to_add(self) -> int:\n             return len(self.encode(\"\"))\n \n-        def __len__(self) -> int:\n-            return tokenizer_vocab_size + added_vocab_size\n-\n         def get_added_vocab(self) -> dict[str, int]:\n             return added_vocab.copy()\n \n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01VcLxYckSYS2rTJq8ZFgW2c",
+     "name": "submit",
+     "args": {
+      "pr_number": 51727,
+      "confidence": "medium",
+      "reason": "This PR removes the DeepSeek V4 tokenizer's `__len__` override, which returned vocab_size + added tokens. That overcount produces the 4041-word bitmask (129,283 tokens) that doesn't fit the worker's 4040-word buffer, and the PR title names exactly this guided-decoding crash. One loose end: this tokenizer bug isn't specific to speculative decoding, so it doesn't explain why the report sees the crash only with dspark."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 314,
+    "cache_creation_input_tokens": 876,
+    "cache_read_input_tokens": 10302
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01VcLxYckSYS2rTJq8ZFgW2c",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.07127
+}

@@ -1,0 +1,135 @@
+{
+ "task_id": "issue:53368",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 56318,
+  "confidence": "medium",
+  "reason": "\"Expose cached prompt tokens by cache tier\" touches the tiering manager, P2P manager, cache_hit_source metrics and loggers, so it adds the per-tier prompt-token attribution the report asks for."
+ },
+ "failed": null,
+ "seconds": 9.58,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01TZZWuMNh4hsPFRcBPsrvCt",
+     "name": "search_commits",
+     "args": {
+      "query": "tier metrics P2P secondary tier offload load bytes source",
+      "after": "2026-07-23"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 93,
+    "cache_creation_input_tokens": 2574,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01TZZWuMNh4hsPFRcBPsrvCt",
+     "name": "search_commits",
+     "content": "da3a252fd  2026-07-26  [KVOffload][P2P] Generic P2P secondary tier: peer lookup and serving via ParentManager (#48021)\na1cfd2c1b  2026-10-28  [Bugfix][KV Offload][P2P] Retain unconfirmed source WRITEs across session teardown (#64250)\n41a7e7da0  2026-08-04  [KV Offload] Support partial secondary-tier load results (#50321)\n491067f44  2026-10-29  [Bugfix][KV Offload][P2P] Fault a peer whose source WRITE stalls (#64251)\n9f8c539a3  2026-11-05  [Bugfix][KV Offload][P2P] Abort inbound loads when draining for a cache reset (#65124)\n16777da34  2026-10-29  [Bugfix][KV Offload][P2P] Fail a timed-out load at once, defer releasing its slots (#64256)\n963399729  2026-10-26  [KV Offload][P2P] Fail faster: per-mode load timeout, shorter abort-ack and lookup timeouts (#63781)\ne0d27040d  2026-08-31  [Bugfix][KV Offload][P2P] Preserve aborted loads until abort completion (#52571)\na123159f7  2026-08-10  Add tiering offloading metrics (#48798)\ne10c10a64  2026-10-15  [Core] Add PROMOTION_LATENCY histogram metric for tiering offload (#53910)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01XS7GvyNjbc5GNKdSj92hBa",
+     "name": "search_commits",
+     "args": {
+      "query": "external prompt tokens by source cpu p2p metric",
+      "after": "2026-08-22"
+     }
+    },
+    {
+     "id": "toolu_01Bj22aY8y9czAMSSxzAjM2G",
+     "name": "search_commits",
+     "args": {
+      "query": "tiering offload metrics tier label",
+      "after": "2026-08-22"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 201,
+    "cache_creation_input_tokens": 606,
+    "cache_read_input_tokens": 2574
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01XS7GvyNjbc5GNKdSj92hBa",
+     "name": "search_commits",
+     "content": "491067f44  2026-10-29  [Bugfix][KV Offload][P2P] Fault a peer whose source WRITE stalls (#64251)\na1cfd2c1b  2026-10-28  [Bugfix][KV Offload][P2P] Retain unconfirmed source WRITEs across session teardown (#64250)\ne37e51dd2  2026-10-06  [Metrics] Expose cached prompt tokens by cache tier (#56318)\ndb7f2d7c4  2026-11-02  [Build] Fetch `triton_kernels` from a source tarball instead of a `git clone` (avoiding +400 MB pull) (#65162)\n138d137b5  2026-09-09  [Refactor][kv_offload]: rename `block`\u2192`chunk` (#52615)\n47e2b610b  2026-10-22  [Bugfix][Core] Validate prompt token ids when skip_tokenizer_init is set (#62911)\ncd1daf58a  2026-09-26  [Metrics][KV Offload] Add Prometheus metrics for SimpleCPUOffloadConnector (#57251)\n92dc3dd39  2026-10-16  [Bugfix] Honor OPT token embedding width for prompt embeddings (#61736)\n43b8d0571  2026-11-03  [Metrics][Frontend] Expose request render duration metric (#60213)\ne10c10a64  2026-10-15  [Core] Add PROMOTION_LATENCY histogram metric for tiering offload (#53910)"
+    },
+    {
+     "id": "toolu_01Bj22aY8y9czAMSSxzAjM2G",
+     "name": "search_commits",
+     "content": "e10c10a64  2026-10-15  [Core] Add PROMOTION_LATENCY histogram metric for tiering offload (#53910)\n775fefa80  2026-10-14  [Metrics][KV Offload] Add vllm:kv_offload_config_info - generic info metrics for offloading the offloading connector (#56867)\n0beab6c25  2026-10-28  [KV Offload][Tiering] Let a tier fail a promotion and defer releasing its chunks (#63779)\n23e26e058  2026-09-18  [KV Offloading] Back-pressure detection and remediation (#50045)\n138d137b5  2026-09-09  [Refactor][kv_offload]: rename `block`\u2192`chunk` (#52615)\n3735c2d5f  2026-09-10  [Security][Rust Frontend] Normalize HTTP method labels in metrics (#56058)\ne37e51dd2  2026-10-06  [Metrics] Expose cached prompt tokens by cache tier (#56318)\n5b06b5f8e  2026-10-26  [Metrics][KV Offload] Fill vllm:kv_offload_config_info with the CPU cache capacity (#53902)\n0f09cebe0  2026-11-05  [Rust Frontend] Add the max_lora label to vllm:lora_requests_info (#65850)\n000c7df9f  2026-09-15  [KV Offload] Add KVCR secondary-tier adapter (#53624)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_0191xJ572CuZnsH5oL6KKLNT",
+     "name": "show_commit",
+     "args": {
+      "ref": "e37e51dd2"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 55,
+    "cache_creation_input_tokens": 1256,
+    "cache_read_input_tokens": 3180
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0191xJ572CuZnsH5oL6KKLNT",
+     "name": "show_commit",
+     "content": "commit e37e51dd2\nmerged 2026-10-06T14:52:05-04:00\nauthor Cameron Quilici\nsubject [Metrics] Expose cached prompt tokens by cache tier (#56318)\n\nSigned-off-by: Cam Quilici <cjquilici@gmail.com>\nSigned-off-by: Cam Quilici <cameron@semianalysis.com>\nCo-authored-by: Cam Quilici <cameron@semianalysis.com>\nCo-authored-by: Nick Hill <nickhill123@gmail.com>\nCo-authored-by: Yifan Qiao <yifanqiao@inferact.ai>\n\nfiles changed (36):\n  rust/src/engine-core-client/src/metrics.rs\n  rust/src/engine-core-client/src/protocol/stats.rs\n  rust/src/metrics/src/scheduler.rs\n  tests/v1/core/test_scheduler.py\n  tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py\n  tests/v1/kv_connector/unit/offloading_connector/utils.py\n  tests/v1/kv_connector/unit/test_cache_pollution_prevention.py\n  tests/v1/kv_connector/unit/test_error_propagation.py\n  tests/v1/kv_connector/unit/test_invalid_blocks_correctness.py\n  tests/v1/kv_connector/unit/test_kv_load_failure_recovery.py\n  tests/v1/kv_connector/unit/test_mooncake_store_connector.py\n  tests/v1/kv_connector/unit/test_multi_connector.py\n  tests/v1/kv_connector/unit/test_nixl_simple_cpu_offload.py\n  tests/v1/kv_connector/unit/utils.py\n  tests/v1/kv_offload/tiering/test_factory.py\n  tests/v1/kv_offload/tiering/test_tiering_offloading.py\n  tests/v1/metrics/test_stats.py\n  tests/v1/simple_kv_offload/test_scheduler.py\n  tests/v1/worker/test_gpu_profiler.py\n  vllm/distributed/kv_transfer/kv_connector/v1/base.py\n  vllm/distributed/kv_transfer/kv_connector/v1/mooncake/mooncake_connector.py\n  vllm/distributed/kv_transfer/kv_connector/v1/moriio/moriio_connector.py\n  vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py\n  vllm/distributed/kv_transfer/kv_connector/v1/nixl/connector.py\n  vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py\n  vllm/distributed/kv_transfer/kv_connector/v1/offloading_connector.py\n  vllm/distributed/kv_transfer/kv_connector/v1/simple_cpu_offload_connector.py\n  vllm/v1/core/sched/scheduler.py\n  vllm/v1/kv_offload/base.py\n  vllm/v1/kv_offload/cpu/manager.py\n  vllm/v1/kv_offload/tiering/base.py\n  vllm/v1/kv_offload/tiering/manager.py\n  vllm/v1/kv_offload/tiering/p2p/manager.py\n  vllm/v1/metrics/cache_hit_source.py\n  vllm/v1/metrics/loggers.py\n  vllm/v1/metrics/stats.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01LzyKfpJsyBJm9FJmM8q2q1",
+     "name": "submit",
+     "args": {
+      "pr_number": 56318,
+      "confidence": "medium",
+      "reason": "\"Expose cached prompt tokens by cache tier\" touches the tiering manager, P2P manager, cache_hit_source metrics and loggers, so it adds the per-tier prompt-token attribution the report asks for."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 191,
+    "cache_creation_input_tokens": 1252,
+    "cache_read_input_tokens": 4436
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01LzyKfpJsyBJm9FJmM8q2q1",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.04132
+}

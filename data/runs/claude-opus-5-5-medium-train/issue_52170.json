@@ -1,0 +1,122 @@
+{
+ "task_id": "issue:52170",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 52923,
+  "confidence": "medium",
+  "reason": "This change to offloading/scheduler.py caps the number of storable chunks by len(offload_keys). That stops the store path from building jobs with fewer keys than block ids, which is exactly the length mismatch the assertion in _build_store_jobs catches."
+ },
+ "failed": null,
+ "seconds": 10.77,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01AsSZVREfRuCEVx9bWKmFch",
+     "name": "search_commits",
+     "args": {
+      "query": "offloading scheduler _build_store_jobs assertion",
+      "path": "offloading"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 88,
+    "cache_creation_input_tokens": 3023,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01AsSZVREfRuCEVx9bWKmFch",
+     "name": "search_commits",
+     "content": "eb24bc38c  2026-08-09  [Bugfix][KV Offload] Handle chunked local attention in offloading scheduler (#51161)\nddbe9beb7  2026-11-03  [Test][KV Offload] Update stale partial-tail scheduler expectations (#64993)\ndc02934a0  2026-09-06  [Bugfix][KV Offload] Stop offloading the final sampled token's KV slot (#54288)\n429eb2278  2026-10-29  [Bugfix][KV Offload] Do not offload the partially computed block of a request that finished with an error (#63937)\n092334c82  2026-09-03  [Bugfix] Wait for offload keys before storing chunks (#52923)\n4440f0e26  2026-10-29  [Bugfix][KV Offload] Make reset_cache re-entrant (#59099)\n75dc58826  2026-09-16  [KV Offload] Add per-request `max_load_tokens control` (#55885)\nc13d4a5a4  2026-10-26  [KV Offload] Expose the processed prefix at request finalization (#57646)\n482e47325  2026-10-29  [Bugfix][KV Offload] Pin a shared-prefix junction when a sparse group cuts the offload hit (#63566)\ndfe4d99e4  2026-10-30  [Bugfix][KV Offload] Preserve stored event prefix order (#63249)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_018LQVk4UGWTgJDT8ywRUMkp",
+     "name": "show_commit",
+     "args": {
+      "ref": "092334c82"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 80,
+    "cache_creation_input_tokens": 566,
+    "cache_read_input_tokens": 3023
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_018LQVk4UGWTgJDT8ywRUMkp",
+     "name": "show_commit",
+     "content": "commit 092334c82\nmerged 2026-09-03T11:07:35+03:00\nauthor chuanzhisongshu\nsubject [Bugfix] Wait for offload keys before storing chunks (#52923)\n\nSigned-off-by: chuanzhisongshu <49055103+982945902@users.noreply.github.com>\nCo-authored-by: lishuo121 <lishuo121@jd.com>\nCo-authored-by: Or Ozeri <oro@il.ibm.com>\n\nfiles changed (2):\n  tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py\n  vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_016jaPdYoN8jJzYQwoCY6YqS",
+     "name": "show_commit",
+     "args": {
+      "ref": "092334c82",
+      "diff_path": "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 109,
+    "cache_creation_input_tokens": 319,
+    "cache_read_input_tokens": 3589
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_016jaPdYoN8jJzYQwoCY6YqS",
+     "name": "show_commit",
+     "content": "commit 092334c82\nmerged 2026-09-03T11:07:35+03:00\nauthor chuanzhisongshu\nsubject [Bugfix] Wait for offload keys before storing chunks (#52923)\n\nSigned-off-by: chuanzhisongshu <49055103+982945902@users.noreply.github.com>\nCo-authored-by: lishuo121 <lishuo121@jd.com>\nCo-authored-by: Or Ozeri <oro@il.ibm.com>\n\nfiles changed (2):\n  tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py\n  vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py\n\ndiff of vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py:\ndiff --git a/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py b/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py\nindex 402bd55dc..435823eab 100644\n--- a/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py\n+++ b/vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py\n@@ -385,7 +385,7 @@ class RequestOffloadState:\n         group_state: RequestGroupState,\n         num_offloadable_tokens: int,\n     ) -> int:\n-        \"\"\"Number of allocated leading offloaded chunks eligible for store.\n+        \"\"\"Number of allocated and keyed leading chunks eligible for store.\n \n         For eagle/MTP groups the volatile trailing chunk of the offloadable\n         range is excluded while decoding: the draft-layer KV of the last\n@@ -405,7 +405,8 @@ class RequestOffloadState:\n         num_allocated_chunks = (\n             len(group_state.block_ids) // self.config.blocks_per_chunk\n         )\n-        return min(num_chunks, num_allocated_chunks)\n+        num_keyed_chunks = len(group_state.offload_keys)\n+        return min(num_chunks, num_allocated_chunks, num_keyed_chunks)\n \n     def advance_stored_idx(self, num_offloadable_tokens: int) -> None:\n         # max(): at the prefill->decode transition of a chunk-aligned prompt,\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_016XfEc7t4zUmgznxtemBNxJ",
+     "name": "submit",
+     "args": {
+      "pr_number": 52923,
+      "confidence": "medium",
+      "reason": "This change to offloading/scheduler.py caps the number of storable chunks by len(offload_keys). That stops the store path from building jobs with fewer keys than block ids, which is exactly the length mismatch the assertion in _build_store_jobs catches."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 224,
+    "cache_creation_input_tokens": 939,
+    "cache_read_input_tokens": 3908
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_016XfEc7t4zUmgznxtemBNxJ",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.0364
+}

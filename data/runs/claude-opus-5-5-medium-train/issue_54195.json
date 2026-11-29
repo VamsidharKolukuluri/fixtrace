@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:54195",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 54196,
+  "confidence": "high",
+  "reason": "The commit subject matches the proposed fix exactly: it validates stop_token_ids against the vocab size. It was merged one day after the report was filed."
+ },
+ "failed": null,
+ "seconds": 2.88,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01FTcEWKSUAK57ibFSzwecCy",
+     "name": "search_commits",
+     "args": {
+      "query": "validate stop_token_ids vocab size",
+      "after": "2026-07-29"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 86,
+    "cache_creation_input_tokens": 2893,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01FTcEWKSUAK57ibFSzwecCy",
+     "name": "search_commits",
+     "content": "5b0e5b69a  2026-08-29  [Bugfix][Frontend] Validate stop_token_ids against vocab size (#54196)\n8bcc916a9  2026-08-10  [Bugfix] Fix DeepSeek V4/3.2 tokenizer vocab size overcount crashing guided decoding (#51727)\nee0a4c46a  2026-09-03  [Bugfix] Account for PCP in multi-node world size validation (#55111)\n56e6da2c4  2026-10-08  [Bugfix][Frontend] Honor stop_token_ids on the Responses API (#56592)\ne2c8eeac4  2026-08-31  [kernel] Fused embedding kernel  (#53677)\n758c79e1c  2026-09-03  [Bugfix] Retain vocab embeddings during replacement (#55083)\nad0f67a7e  2026-10-06  [Bugfix][Spec Decode] Keep heterogeneous-vocab draft models on Model Runner V1 (#59541)\nf1e5fdd7f  2026-09-01  [Transformers backend] Replace vocab embeddings in `recursive_replace` (#54760)\nd421a2e8f  2026-09-22  [Perf] Remove CPU-GPU sync in heterogeneous vocabulary speculative decoding (#57396)\nc676e4930  2026-09-14  [Spec Decode] Fix Qwen3 DSpark d2t requirement for padded-vocab drafts (#55133)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_015nGSmjHtfCnpBMWNZ5Xj6g",
+     "name": "submit",
+     "args": {
+      "pr_number": 54196,
+      "confidence": "high",
+      "reason": "The commit subject matches the proposed fix exactly: it validates stop_token_ids against the vocab size. It was merged one day after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 141,
+    "cache_creation_input_tokens": 599,
+    "cache_read_input_tokens": 2893
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_015nGSmjHtfCnpBMWNZ5Xj6g",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.0226
+}

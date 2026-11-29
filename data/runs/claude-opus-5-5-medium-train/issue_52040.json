@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:52040",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 52041,
+  "confidence": "high",
+  "reason": "This PR, merged 2026-08-19, is titled \"Skip broadcasting mm tensor data to workers for prefix-cache-covered items\". That is exactly the inefficiency in the report: image tensors resent to TP workers even when the prefix cache already covers them. I matched on the title only and did not open its diff."
+ },
+ "failed": null,
+ "seconds": 5.16,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_0118qhK1bKUVnRFqevEgsCLX",
+     "name": "search_commits",
+     "args": {
+      "query": "skip sending mm features prefix cached encoder inputs workers",
+      "after": "2026-07-13"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 130,
+    "cache_creation_input_tokens": 3833,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0118qhK1bKUVnRFqevEgsCLX",
+     "name": "search_commits",
+     "content": "db92053e9  2026-08-19  [Core] Skip broadcasting mm tensor data to workers for prefix-cache-covered items (#52041)\n702ce313f  2026-10-09  [Perf][Multimodal] Sort multimodal encoder inputs by modality (#60196)\nea0e9c8f2  2026-07-20  [MRV2] Add encoder cache profiling implementation (#47985)\ndd856e48b  2026-08-06  [Bugfix][EPD][Model Runner V2] Skip gather mm embeddings for encoder only instance (#51222)\n5a4351ab0  2026-09-30  [MM] Keep device input normalization fused when encoder compilation is enabled (#59195)\n373614f66  2026-10-26  [Bugfix][Multimodal] Release consumed MRV2 CPU inputs (#57368)\n3199780ac  2026-11-05  [Feature][MooncakeStore] Add automatic deployment cache prefixes (#65160)\nc96112151  2026-09-23  [Bugfix] Disable prefix caching for encoder-only before model config hooks (#58287)\na82f1b388  2026-07-25  [Perf][V1] Skip LRU hash-split in free_blocks when prefix caching is off (#48017)\n69d4f5ef6  2026-07-17  [Bugfix][Multimodal] Fix Qwen3-Omni use_audio_in_video with mixed image/video inputs (#46213)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_011dpC3MffQKrsQbyx7dHsuG",
+     "name": "submit",
+     "args": {
+      "pr_number": 52041,
+      "confidence": "high",
+      "reason": "This PR, merged 2026-08-19, is titled \"Skip broadcasting mm tensor data to workers for prefix-cache-covered items\". That is exactly the inefficiency in the report: image tensors resent to TP workers even when the prefix cache already covers them. I matched on the title only and did not open its diff."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 295,
+    "cache_creation_input_tokens": 633,
+    "cache_read_input_tokens": 3833
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011dpC3MffQKrsQbyx7dHsuG",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03162
+}

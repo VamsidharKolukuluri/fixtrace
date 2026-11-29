@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:63732",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 64168,
+  "confidence": "high",
+  "reason": "The PR title \"Fix Gemma 4 vision crash with online FP8 quantization\" matches the report, and it changes gemma4_mm.py, the file in the v0.23.0 traceback. It was merged after the report was filed. I did not inspect the diff."
+ },
+ "failed": null,
+ "seconds": 6.66,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01MyGo1WtMH4MDDAnRQiFuX7",
+     "name": "search_commits",
+     "args": {
+      "query": "gemma4 vision patch_embedder fp8 quantization input_proj",
+      "after": "2026-09-26"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 97,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4623
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01MyGo1WtMH4MDDAnRQiFuX7",
+     "name": "search_commits",
+     "content": "86564975c  2026-11-06  [Bugfix] Fix Gemma 4 vision crash with online FP8 quantization (#64168)\nd39c2fb05  2026-10-14  [Bugfix][Gemma4] Quantize audio towers independently (#59935)\n0a95e4d73  2026-10-26  [XPU][FP8] Use per-token dynamic FP8 activation quantization (#61362)\n5cf5c8fa6  2026-10-29  [Bugfix][Quantization] Fix Humming FP8 linear for per-tensor/per-channel FP8 weights (#60163)\nb4b7eca0e  2026-10-14  [Bugfix][Quantization] Clamp FP8 scales before UE8M0 rounding (#58032)\n4a0dfc7b2  2026-11-02  [Perf][Kernel] Convert two FP8 values per cvt in the FP8 quant kernels (#61641)\n10f6ab01a  2026-10-02  [Perf] Use value-only reduction for native per-token FP8 quantization (#59800)\n05737d01e  2026-11-06  [Quantization] Support w4afp8 checkpoints on the W4A8 FP8 MoE path (#64410)\nc0fe6c499  2026-10-20  [Model] Support updated Ling FP8 quantization exclusions and MLA gates (#62681)\n3b5189828  2026-10-20  [Feature][Quantization] Gather MiMo fused-QKV FP8 rows exactly by default (#59053)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01BqC3iLDHkHAuQ8Jtd37T64",
+     "name": "show_commit",
+     "args": {
+      "ref": "86564975c"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 52,
+    "cache_creation_input_tokens": 619,
+    "cache_read_input_tokens": 4623
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01BqC3iLDHkHAuQ8Jtd37T64",
+     "name": "show_commit",
+     "content": "commit 86564975c\nmerged 2026-11-06T11:09:01Z\nauthor Vadim Gimpelson\nsubject [Bugfix] Fix Gemma 4 vision crash with online FP8 quantization (#64168)\n\nSigned-off-by: Vadim Gimpelson <vadim.gimpelson@gmail.com>\nSigned-off-by: Isotr0py <Isotr0py@outlook.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: Isotr0py <Isotr0py@outlook.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (2):\n  tests/models/multimodal/processing/test_gemma4.py\n  vllm/model_executor/models/gemma4_mm.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01SGPt2TnzRz2wmVBvEntj2g",
+     "name": "submit",
+     "args": {
+      "pr_number": 64168,
+      "confidence": "high",
+      "reason": "The PR title \"Fix Gemma 4 vision crash with online FP8 quantization\" matches the report, and it changes gemma4_mm.py, the file in the v0.23.0 traceback. It was merged after the report was filed. I did not inspect the diff."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 431,
+    "cache_creation_input_tokens": 328,
+    "cache_read_input_tokens": 5242
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01SGPt2TnzRz2wmVBvEntj2g",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.01926
+}

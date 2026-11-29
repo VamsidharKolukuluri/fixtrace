@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:52306",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 52412,
+  "confidence": "high",
+  "reason": "The commit title \"Don't split a multimodal item that a prefill chunk starts exactly on\" describes exactly this bug: the off-by-one in check (A) when num_computed_tokens == start_pos."
+ },
+ "failed": null,
+ "seconds": 5.04,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Jzi7PExnptNYcgvfhzxeHE",
+     "name": "search_commits",
+     "args": {
+      "query": "disable_chunked_mm_input off-by-one scheduler multimodal chunk",
+      "after": "2026-07-15"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 100,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4582
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Jzi7PExnptNYcgvfhzxeHE",
+     "name": "search_commits",
+     "content": "37cecc814  2026-10-01  [Bugfix][Tokenizer] Fix off-by-one max_token_id from vocab_size (#59491)\nf5e441de1  2026-08-31  [Bugfix][Test] Fix off-by-one error in sampled token rank causing flaky logprobs test (#53976)\n1b079c40f  2026-08-16  [Bugfix][Model Runner V2][Spec Decode] Fix off-by-one in bad_words draft-prefix matching (#52311)\n947bd30e0  2026-11-04  [Bugfix][Scheduler] Respect disabled chunked prefill for multimodal requests (#65399)\n12b005eef  2026-10-13  [Bugfix] Don't split a multimodal item that a prefill chunk starts exactly on (#52412)\n1bdd3fa2d  2026-10-12  [Bugfix][Core] Check multimodal chunk boundaries before encoder cache reuse (#59721)\n80c768392  2026-07-23  [Perf] Defer MM embeds loading off the event loop (#49477)\n2e52a558f  2026-09-30  [Bugfix][Core] Schedule encoder-only prompts larger than one step (#59029)\nb389f03ff  2026-11-09  [Perf][DSv4.1] Replay one row for far prefill chunks (#65524)\ne6fc81bc7  2026-10-07  [Bugfix][Scheduler] Let pooling chunked prefill use full context (#48039)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Lj4VSd1K9YTECqT7wLCao3",
+     "name": "submit",
+     "args": {
+      "pr_number": 52412,
+      "confidence": "high",
+      "reason": "The commit title \"Don't split a multimodal item that a prefill chunk starts exactly on\" describes exactly this bug: the off-by-one in check (A) when num_computed_tokens == start_pos."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 159,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 5195
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Lj4VSd1K9YTECqT7wLCao3",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.00716
+}

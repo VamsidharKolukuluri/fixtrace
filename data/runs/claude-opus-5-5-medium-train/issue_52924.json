@@ -1,0 +1,175 @@
+{
+ "task_id": "issue:52924",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 52925,
+  "confidence": "medium",
+  "reason": "Merged a day after the report, it adds `_apply_token_matches_with_placeholders` to `vllm/multimodal/processing/processor.py`, so placeholders come from the applied updates rather than a rescan. Its tests use the overlapping `PromptInsertion` [32000] \u2192 [32000, 32000] case from the report."
+ },
+ "failed": null,
+ "seconds": 10.73,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01SVpRYCjw2FxzSPFgwgKuz1",
+     "name": "search_commits",
+     "args": {
+      "query": "find_mm_placeholders PromptInsertion position"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 64,
+    "cache_creation_input_tokens": 2067,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01SVpRYCjw2FxzSPFgwgKuz1",
+     "name": "search_commits",
+     "content": "3284af6bf  2026-09-04  [Bugfix] Reject 0 or non-positive max concurrency (#54887)\n32e657e68  2026-07-29  [BugFix] eagle draft max position embeddings (#49343)\n5285b9b86  2026-10-20  [Bugfix][Model] Build Pixtral vision position ids on device (#62648)\n89dbb2644  2026-09-11  [Bugfix] Fix GLM-OCR MTP position masking during CUDA graph capture (#56447)\n8c417a2da  2026-10-06  [Bugfix][Model] Fix Qwen3-Omni interleaved M-RoPE boundary positions (#59842)\n0bce411a0  2026-09-22  [Bugfix] Annotate MTP draft KV cache groups positionally on the hybrid grouping path (#55390)\n53624fc95  2026-10-30  [Perf][DSv4.1] Bump FlashMLA to pass int64 positions to MegaAttn (#61971)\nbb7ea479c  2026-10-27  [ROCm][Bugfix][Kimi-K3] Pass zero positions to the fused MLA decode q-prep kernel (#63409)\nfbb17e780  2026-08-21  [Bugfix] Fix six quantization exception messages split across positional args (#50479)\n263c4ff95  2026-09-08  [Bugfix][Spec Decode] Cache the Mamba state at the block-grid position of EAGLE resume (#53945)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01R9sQeCguHJr5z6q8GkwhGF",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/multimodal/processing",
+      "limit": 30
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 79,
+    "cache_creation_input_tokens": 577,
+    "cache_read_input_tokens": 2067
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01R9sQeCguHJr5z6q8GkwhGF",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n690364833  2026-11-07  [Misc] Bump ruff to v0.17.2 and enable UP032, UP042, B007, F403 and F405 (#64528)\n8472c01d8  2026-10-30  [Bugfix] Preserve multimodal processor-cache hits during request eviction (#64495)\n61f084b5f  2026-10-11  [Bugfix][Multimodal] Fix per-video cache option reuse (#55203)\n21d975845  2026-10-08  Remove Python 3.10 support now that it is EOL (#60402)\n443dccd3c  2026-10-02  [Bugfix][Multimodal] Fix reference counting of the SHM processor cache (#59695)\n295a0b8d6  2026-09-29  [Bugfix][Multimodal] Fix flat/scoped mm_processor_kwargs merge and resolution (#56372)\nd88181250  2026-09-24  [Chore] Use Transformers v5 names and drop redundant processor `use_fast` (#58550)\n7853700d4  2026-09-21  [MM] Move get_dummy_processor_inputs into MM processor (#57967)\n751f6807d  2026-09-19  [Refactor] Use dynamic MM cache in processor (#57674)\n8a5cf5438  2026-09-18  [Multimodal] Type dummy options per modality (#57576)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n0b9e018fb  2026-09-16  [MM] Further cleanup _apply_hf_processor_main (#53610)\n5ff50f399  2026-09-11  [Bugfix][MM] Fix swapped H/W in dummy video profiling inputs (#56385)\n8a728663c  2026-09-03  [Bugfix] Reject tokenizer-less Qwen VL processor init (#54886)\nc6bca6e58  2026-09-02  [Bugfix][Multimodal] Scope cache hash kwargs by modality (#54918)\n1f1f62885  2026-09-01  [Feat][MM Hashing]  include media_io_kwargs in multi-modal hashes (#54241)\n7292ee279  2026-08-31  [Bugfix][Multimodal] Honor modality-scoped mm_processor_kwargs (#53808)\nf6895a5fc  2026-08-30  [Bugfix][Multimodal] Avoid caching full prompts in fallback (#54439)\necfa7bb37  2026-08-24  [MM] Cache common token sequences (#53560)\nebcd60646  2026-08-23  [MM] Simplify prompt updates: replace `PromptSeq` with `list[int]` (#53372)\n020829f66  2026-08-23  [MM] Remove renderer_applies_updates flag (#53385)\n040700aaa  2026-08-22  [MM] Address comments on #53275 (#53364)\n0b19ebcac  2026-08-22  [MM] Simplify _apply_hf_processor_main (#53275)\nb00f475f0  2026-08-20  [MM] Remove text components from ProcessorInputs (#53093)\ncb09dd748  2026-08-20  [Core][Multimodal] Skip redundant placeholder scan when token match succeeds (#52925)\nb1d9337e9  2026-08-19  [EPD] Allow KV consumers to omit MM embeddings (#52697)\n9a276d637  2026-08-13  [Mypy Fix] Mypy fix for \"vllm/model_executor/models/[cC][dD]\" (#52003)\n3fb7bb46d  2026-08-11  [Perf] Avoid repeated multimodal prompt update scans (#51774)\nf84df12c6  2026-08-05  [Bugfix][MM] Fix MiniCPM-V placeholder replacement and image processor loading on Transformers v5 (#48413)\n... 4 older commits not shown"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01TZ9ifmedKB89ewKxz5pKzD",
+     "name": "show_commit",
+     "args": {
+      "ref": "cb09dd748"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 102,
+    "cache_creation_input_tokens": 1461,
+    "cache_read_input_tokens": 2644
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01TZ9ifmedKB89ewKxz5pKzD",
+     "name": "show_commit",
+     "content": "commit cb09dd748\nmerged 2026-08-20T15:04:29Z\nauthor Yiqin\nsubject [Core][Multimodal] Skip redundant placeholder scan when token match succeeds (#52925)\n\nCo-authored-by: shenyiqin <shenyiqin1@huawei.com>\n\nfiles changed (4):\n  tests/multimodal/test_processing.py\n  vllm/model_executor/models/gemma3_mm.py\n  vllm/model_executor/models/gemma3n_mm.py\n  vllm/multimodal/processing/processor.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01JJwZhVHUtmHTjmePZsKovR",
+     "name": "show_commit",
+     "args": {
+      "ref": "cb09dd748",
+      "diff_path": "tests/multimodal/test_processing.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 91,
+    "cache_creation_input_tokens": 293,
+    "cache_read_input_tokens": 4105
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01JJwZhVHUtmHTjmePZsKovR",
+     "name": "show_commit",
+     "content": "commit cb09dd748\nmerged 2026-08-20T15:04:29Z\nauthor Yiqin\nsubject [Core][Multimodal] Skip redundant placeholder scan when token match succeeds (#52925)\n\nCo-authored-by: shenyiqin <shenyiqin1@huawei.com>\n\nfiles changed (4):\n  tests/multimodal/test_processing.py\n  vllm/model_executor/models/gemma3_mm.py\n  vllm/model_executor/models/gemma3n_mm.py\n  vllm/multimodal/processing/processor.py\n\ndiff of tests/multimodal/test_processing.py:\ndiff --git a/tests/multimodal/test_processing.py b/tests/multimodal/test_processing.py\nindex fa2f76730..601fe9b8a 100644\n--- a/tests/multimodal/test_processing.py\n+++ b/tests/multimodal/test_processing.py\n@@ -17,6 +17,7 @@ from vllm.multimodal.processing.processor import (\n     PromptInsertion,\n     PromptReplacement,\n     _apply_matches,\n+    _apply_token_matches_with_placeholders,\n     apply_text_matches,\n     apply_token_matches,\n     find_mm_placeholders,\n@@ -567,171 +568,309 @@ def test_find_update_text(\n             assert new_prompt == expected\n \n \n-@pytest.mark.parametrize(\n-    (\"prompt\", \"target_by_key\", \"repl_by_key\", \"expected_by_update_type_mm_count\"),  # noqa: E501\n-    [\n-        # Tokenized test cases of `test_find_update_text`\n-        # using the vocab of llava-hf/llava-v1.6-mistral-7b-hf\n-        (\n-            [1, 9833, 28747, 32000, 9833, 28747, 32000, 32000, 918],\n-            {\n-                # We use `<image>` before `Image:` to test matches that\n-                # occur out of order\n-                \"pattern_1\": [32000],\n-                \"pattern_2\": [9833, 28747],\n-                \"pattern_3\": [918],\n+FIND_UPDATE_TOKENS_TEST_CASES = [\n+    # Tokenized test cases of `test_find_update_text`\n+    # using the vocab of llava-hf/llava-v1.6-mistral-7b-hf\n+    (\n+        [1, 9833, 28747, 32000, 9833, 28747, 32000, 32000, 918],\n+        {\n+            # We use `<image>` before `Image:` to test matches that\n+            # occur out of order\n+            \"pattern_1\": [32000],\n+            \"pattern_2\": [9833, 28747],\n+            \"pattern_3\": [918],\n+        },\n+        {\n+            # Test whether target is confused with replacement\n+            \"pattern_1\": [32000, 32000],\n+            # Test empty replacement\n+            \"pattern_2\": [],\n+            # Test dynamic replacement (beyond the form of `unit * count`)\n+            \"pattern_3\": [1550, 918, 1550],\n+        },\n+        {\n+            PromptInsertion: {\n+                0: [1, 9833, 28747, 32000, 9833, 28747, 32000, 32000, 918],\n+                1: [\n+                    1,\n+                    9833,\n+                    28747,\n+                    32000,\n+                    32000,\n+                    32000,\n+                    9833,\n+                    28747,\n+                    32000,\n+                    32000,\n+                    918,\n+                    1550,\n+                    918,\n+                    1550,\n+                ],  # noqa: E501\n+                2: [\n+                    1,\n+                    9833,\n+                    28747,\n+                    32000,\n+                    32000,\n+                    32000,\n+                    32000,\n+                    32000,\n+                    9833,\n+                    28747,\n+                    32000,\n+                    32000,\n+                    918,\n+                    1550,\n+                    918,\n+                    1550,\n+                    1550,\n+                    918,\n+                    1550,\n+                ],  # noqa: E501\n             },\n-            {\n-                # Test whether target is confused with replacement\n-                \"pattern_1\": [32000, 32000],\n-                # Test empty replacement\n-                \"pattern_2\": [],\n-                # Test dynamic replacement (beyond the form of `unit * count`)\n-                \"pattern_3\": [1550, 918, 1550],\n+            PromptReplacement: {\n+                0: [1, 9833, 28747, 32000, 9833, 28747, 32000, 32000, 918],\n+                1: [1, 32000, 32000, 9833, 28747, 32000, 32000, 1550, 918, 1550],  # noqa: E501\n+                2: [1, 32000, 32000, 32000, 32000, 32000, 1550, 918, 1550],\n             },\n-            {\n-                PromptInsertion: {\n-                    0: [1, 9833, 28747, 32000, 9833, 28747, 32000, 32000, 918],\n-                    1: [\n-                        1,\n-                        9833,\n-                        28747,\n-                        32000,\n-                        32000,\n-                        32000,\n-                        9833,\n-                        28747,\n-                        32000,\n-                        32000,\n-                        918,\n-                        1550,\n-                        918,\n-                        1550,\n-                    ],  # noqa: E501\n-                    2: [\n-                        1,\n-                        9833,\n-                        28747,\n-                        32000,\n-                        32000,\n-                        32000,\n-                        32000,\n-                        32000,\n-                        9833,\n-                        28747,\n-                        32000,\n-                        32000,\n-                        918,\n-                        1550,\n-                        918,\n-                        1550,\n-                        1550,\n-                        918,\n-                        1550,\n-                    ],  # noqa: E501\n-          \n... (diff truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01EoFWPGRApZXmqcp4xGV6Ha",
+     "name": "search_commits",
+     "args": {
+      "query": "placeholder insertion overlap start_idx multimodal",
+      "after": "2026-08-15"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 152,
+    "cache_creation_input_tokens": 2022,
+    "cache_read_input_tokens": 4398
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01EoFWPGRApZXmqcp4xGV6Ha",
+     "name": "search_commits",
+     "content": "acd0af90e  2026-08-27  [Bugfix] Raise clear error on interleaved multimodal placeholder overcount (#53999)\ncb09dd748  2026-08-20  [Core][Multimodal] Skip redundant placeholder scan when token match succeeds (#52925)\n65ed0a264  2026-09-29  [Bugfix][GLM-5.3-Flash] Take video placeholder timestamps from the pixel path's frame sampler (#55647)\n9598487bc  2026-09-21  [Bugfix][Model] Mistral3: align placeholder grid with public processor (#53758)\nde216b6e6  2026-08-20  [Bugfix] Skip MM processor cache inserts larger than capacity (#53016)\n268e54951  2026-10-22  [Bugfix][Model] Fix Gemma 4 image/audio placeholder strings (#61196)\na3561ef8e  2026-08-22  [Bugfix][Model] Mistral3: fix image placeholder grid for processor size overrides (#52874)\nb2d07f59c  2026-11-01  [Bugfix][GDN] Restore in_proj_ba overlap on CUDA (#64999)\n87deddc7a  2026-09-02  [CI][Spec Decode] Add MTP placeholder-token regression coverage (#54893)\nfdcd42350  2026-09-17  [ROCm][Perf] Enable HCA dual-stream overlap for DeepSeek-V4 (#56853)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_015wRDzQfJ4CEpkXfiHEJC2v",
+     "name": "submit",
+     "args": {
+      "pr_number": 52925,
+      "confidence": "medium",
+      "reason": "Merged a day after the report, it adds `_apply_token_matches_with_placeholders` to `vllm/multimodal/processing/processor.py`, so placeholders come from the applied updates rather than a rescan. Its tests use the overlapping `PromptInsertion` [32000] \u2192 [32000, 32000] case from the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 234,
+    "cache_creation_input_tokens": 660,
+    "cache_read_input_tokens": 6420
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_015wRDzQfJ4CEpkXfiHEJC2v",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.05382
+}

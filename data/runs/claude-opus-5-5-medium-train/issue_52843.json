@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:52843",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 52844,
+  "confidence": "high",
+  "reason": "This commit's title matches the report exactly: \"Reject n > 1 in the /inference/v1/generate route\". It was merged on 2026-08-20, one day after the report was filed."
+ },
+ "failed": null,
+ "seconds": 3.16,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01W5yYe7sYxmRmayhKEf5CTD",
+     "name": "search_commits",
+     "args": {
+      "query": "rust frontend generate reject n > 1",
+      "after": "2026-07-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 86,
+    "cache_creation_input_tokens": 2407,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01W5yYe7sYxmRmayhKEf5CTD",
+     "name": "search_commits",
+     "content": "16cfe728d  2026-08-20  [Bugfix][Rust Frontend] Reject n > 1 in the `/inference/v1/generate` route (#52844)\n255e3a310  2026-10-20  [Rust Frontend] Reject silently dropped request fields on chat, completions, and generate (#62434)\n7fcb4dffd  2026-11-04  [Bugfix][Rust Frontend] Reject --dataset-path with synthetic vllm-bench datasets (#64551)\n654bd123b  2026-10-23  [Rust Frontend] Reject an empty chat tools array like Python (#63060)\nc4e9f09de  2026-08-03  [Bugfix][Frontend] Reject empty gRPC stop strings (#50746)\na1e212757  2026-10-29  [Bugfix][Rust Frontend] Rust vllm-bench accepts --max-concurrency 0 and hangs forever (Python rejects it since #54887) (#64390)\na70e48deb  2026-10-30  [Rust Frontend] Reject chat templates for native renderers (#64274)\n22f6e4ecc  2026-09-12  [Frontend][Rust] Reject empty structured-output values (#54821)\need1f3d0c  2026-09-12  [Rust Frontend] Support `generation` blocks in HF chat template (#56378)\n5dc9bcd8c  2026-10-09  [Rust Frontend] Pass reasoning controls through render -> generate (#60546)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01BZw2ED3XuhP9WTFj7ShADu",
+     "name": "submit",
+     "args": {
+      "pr_number": 52844,
+      "confidence": "high",
+      "reason": "This commit's title matches the report exactly: \"Reject n > 1 in the /inference/v1/generate route\". It was merged on 2026-08-20, one day after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 151,
+    "cache_creation_input_tokens": 596,
+    "cache_read_input_tokens": 2407
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01BZw2ED3XuhP9WTFj7ShADu",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02026
+}

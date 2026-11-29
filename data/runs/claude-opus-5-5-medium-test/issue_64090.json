@@ -1,0 +1,82 @@
+{
+ "task_id": "issue:64090",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 64107,
+  "confidence": "high",
+  "reason": "Commit \"[CI] Fix stale NVFP4 decode test selector on DGX Spark\" changes attention.yaml and was merged on 2026-10-27."
+ },
+ "failed": null,
+ "seconds": 4.24,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_016vNCMbzDR6tKx7Mdtupm2D",
+     "name": "search_commits",
+     "args": {
+      "query": "nvfp4_decode_correctness selector attention.yaml",
+      "after": "2026-10-22"
+     }
+    },
+    {
+     "id": "toolu_014jasMnsYWDspKEFTMh5Pgj",
+     "name": "file_history",
+     "args": {
+      "path": ".buildkite/test_areas/attention.yaml",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 175,
+    "cache_creation_input_tokens": 3102,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_016vNCMbzDR6tKx7Mdtupm2D",
+     "name": "search_commits",
+     "content": "bfa2a4334  2026-10-27  [CI] Fix stale NVFP4 decode test selector on DGX Spark (#64107)\n46f36fa29  2026-11-04  [CI] Let ci-selector decide csrc/ changes on CUDA (#65762)\n7187c01de  2026-11-05  [ROCm][Perf][MLA] Add opt-in FlyDSL FP8 prefill attention for AITER MLA (#59124)\n1bbbb4cb7  2026-11-09  [Attention] Sync FA with upstream (54b044c8) (#65203)\n2aca74f91  2026-11-06  [CI][ROCm] Run ROCm-capable tests that are currently skipped on AMD (#62298)\naa31fa038  2026-10-22  [CI] Move V1 Attention, core kernels and quantization AMD mirrors from fixed to automatic shards (#61862)\n00b6c4c56  2026-10-26  [ROCm] Octave KV (`ROCM_OCTAVE`): native 3-bit KV cache backend for AMD GPUs (#59774)\n6fe3d447a  2026-10-26  [CI][AMD] Mirror ReplaySSM, MiniMax-M3 attention kernels and Kimi K3 prefix cache on MI355 (#62141)\n1ecc9cc4c  2026-11-07  [Perf][DCP] Up-project the MLA decode output before the A2A merge (#64994)\nfa2881ed1  2026-10-25  [CI][Benchmarks] Fix attention smoke test backend names and failure exit status (#63177)"
+    },
+    {
+     "id": "toolu_014jasMnsYWDspKEFTMh5Pgj",
+     "name": "file_history",
+     "content": "2aca74f91  2026-11-06  [CI][ROCm] Run ROCm-capable tests that are currently skipped on AMD (#62298)\nda0b6ac22  2026-11-04  [Model] Add Unlimited-OCR-2 DASH attention support (#64016)\n39dbf5183  2026-11-03  [Perf][HiSparse] Prefetch speculative groups with bounded copy workers (#63801)\n4a8dc13ad  2026-10-30  [CI] Enroll the remaining Compile, PyTorch, CUDA and ABI jobs in automatic sharding (29 jobs) (#64595)\nbfa2a4334  2026-10-27  [CI] Fix stale NVFP4 decode test selector on DGX Spark (#64107)\n967c39f89  2026-10-26  [CI] List one test path per line in Buildkite pytest commands to avoid merge conflicts (#63408)\naa31fa038  2026-10-22  [CI] Move V1 Attention, core kernels and quantization AMD mirrors from fixed to automatic shards (#61862)\nc6936455a  2026-10-20  [CI] Add Nightly to optional Buildkite step labels (#61186)\n206e45d47  2026-10-13  [CI] Shard V1 Attention automatically instead of by fixed pytest shards (#61200)\n50b21a266  2026-10-12  [Perf] [Feat] [ROCm] Add densemha support to ROCm AITER Sparse MLA (#49263)\n... 2 older commits not shown"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01QUWE6h1HxFxEJvfZxx27rk",
+     "name": "submit",
+     "args": {
+      "pr_number": 64107,
+      "confidence": "high",
+      "reason": "Commit \"[CI] Fix stale NVFP4 decode test selector on DGX Spark\" changes attention.yaml and was merged on 2026-10-27."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 147,
+    "cache_creation_input_tokens": 1303,
+    "cache_read_input_tokens": 3102
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01QUWE6h1HxFxEJvfZxx27rk",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02911
+}

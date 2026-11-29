@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:63056",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 63138,
+  "confidence": "high",
+  "reason": "Commit subject matches the request exactly: \"Expose --sleep-mode-backend on the CLI\", merged the day the report was filed."
+ },
+ "failed": null,
+ "seconds": 5.21,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01U8MbPzdVuZD85EtAMLs18C",
+     "name": "search_commits",
+     "args": {
+      "query": "sleep-mode-backend CLI EngineArgs",
+      "after": "2026-09-22"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 91,
+    "cache_creation_input_tokens": 2571,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01U8MbPzdVuZD85EtAMLs18C",
+     "name": "search_commits",
+     "content": "d0eb5d2f2  2026-10-22  [Frontend] Expose --sleep-mode-backend on the CLI (#63138)\n5dd4a628d  2026-10-08  [ROCm][Bugfix] Map sleep-mode cuMem memory for the host (#60367)\nf8b116409  2026-11-07  [Sleep Mode] Level 2 discards only parameters (#66010)\ncebcc5d8c  2026-10-27  [Bugfix] Keep MRV2 model state in the runtime pool under sleep mode (#63548)\ncd914c98e  2026-10-22  [Core][Sleep Mode] Use torch.accelerator in CuMemAllocator free/sleep (#62701)\n5e56e9af2  2026-10-04  [Feature] Release the CUDA graph pool on sleep (#59160)\n86129933f  2026-10-20  [Bugfix][LoRA] Restore LoRA state on wake-up from level-2 sleep (#62358)\n8e58ac22a  2026-10-02  [Feature] Offload KV-init runtime state on sleep (#59158)\nf4917dadc  2026-09-29  [Bugfix][Quantization] Stop sleep(level=2) from zeroing compressed-tensors KV scales (#57163)\n0495a3de3  2026-10-21  [XPU][CI] Skip test_deep_sleep_lora_tp2 on non-CUDA platforms (#62679)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01TdNayN4V5oZKMW3kBbdHBC",
+     "name": "submit",
+     "args": {
+      "pr_number": 63138,
+      "confidence": "high",
+      "reason": "Commit subject matches the request exactly: \"Expose --sleep-mode-backend on the CLI\", merged the day the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 137,
+    "cache_creation_input_tokens": 589,
+    "cache_read_input_tokens": 2571
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01TdNayN4V5oZKMW3kBbdHBC",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.0209
+}

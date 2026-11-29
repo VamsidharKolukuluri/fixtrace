@@ -1,0 +1,148 @@
+{
+ "task_id": "issue:51871",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 52157,
+  "confidence": "medium",
+  "reason": "#52157 wires varlen trtllm-gen decode (cum_seq_lens_q/max_q_len) into the FlashInfer backend for adaptive verification, which is exactly the kernel-level change requested. It was merged about two weeks after the report. #57263 is a later end-to-end change that enables Gemma4 DSpark adaptive verification and is a possible alternative."
+ },
+ "failed": null,
+ "seconds": 9.68,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01YD4KHbnmVQHiuJChQzChHL",
+     "name": "search_commits",
+     "args": {
+      "query": "flashinfer trtllm decode varlen cum_seq_lens_q max_q_len",
+      "after": "2026-07-12"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 102,
+    "cache_creation_input_tokens": 1993,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01YD4KHbnmVQHiuJChQzChHL",
+     "name": "search_commits",
+     "content": "6a9c69fa8  2026-08-24  [Attention][Spec Decode] Support varlen trtllm-gen decode for adaptive verification (#52157)\n35d6fb318  2026-09-29  [Perf][Spec Decode] Enable fused multi-step draft decode for FlashInfer trtllm-gen (#58371)\n3dc6def36  2026-10-16  [Attention][Spec Decode] Enable varlen Mamba2 decode for adaptive verification (#53036)\n1d2d83a07  2026-08-11  [Attention] Add FlashInfer XQA decode support on SM12x (#49718)\n7b569ec89  2026-10-20  [Attention] Use trtllm-gen for the FlashInfer DCP prefill context pass (#62029)\n29e58d1bb  2026-11-04  [Bugfix][Attention] Keep FlashInfer TRTLLM prefill query offsets in a persistent buffer (#65598)\nbd8865a29  2026-08-20  [Kernel] Add FlashInfer TRTLLM MXFP8 linear backend (#52204)\n39724758e  2026-09-25  [Bugfix] GLM-5.3-Flash: launch the kpool paged MQA logits in the varlen mode its schedule was built with (#55270)\n837e87e1c  2026-10-17  [Feature][LoRA][MoE] Expert LoRA for FlashInfer TRTLLM MXFP4 experts (#61979)\nbfb6c1349  2026-08-20  [Bugfix][MoE] Tune FlashInfer experts to scheduler token limit (#52989)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01LUeBsAFgxYwMSARmLu2iKF",
+     "name": "show_commit",
+     "args": {
+      "ref": "52157"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 50,
+    "cache_creation_input_tokens": 660,
+    "cache_read_input_tokens": 1993
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01LUeBsAFgxYwMSARmLu2iKF",
+     "name": "show_commit",
+     "content": "commit 6a9c69fa8\nmerged 2026-08-24T14:43:57-04:00\nauthor Guan-Ming Chiu\nsubject [Attention][Spec Decode] Support varlen trtllm-gen decode for adaptive verification (#52157)\n\nSigned-off-by: Guan-Ming (Wesley) Chiu <105915352+guan404ming@users.noreply.github.com>\n\nfiles changed (2):\n  tests/kernels/attention/test_flashinfer_trtllm_attention.py\n  vllm/v1/attention/backends/flashinfer.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01EuwUATmEibZiaXttkRB9qX",
+     "name": "search_commits",
+     "args": {
+      "query": "Gemma4 DSpark adaptive varlen",
+      "after": "2026-07-12"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 119,
+    "cache_creation_input_tokens": 245,
+    "cache_read_input_tokens": 2653
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01EuwUATmEibZiaXttkRB9qX",
+     "name": "search_commits",
+     "content": "3dc6def36  2026-10-16  [Attention][Spec Decode] Enable varlen Mamba2 decode for adaptive verification (#53036)\n6a9c69fa8  2026-08-24  [Attention][Spec Decode] Support varlen trtllm-gen decode for adaptive verification (#52157)\n4a394bfcd  2026-07-16  [Spec Decode][DSpark] Add Gemma4-12B DSpark draft model (#47216)\na4eb3f25d  2026-09-26  [Spec Decode] Enable Gemma4 DSpark adaptive verification with FlashInfer (#57263)\ne34685dfc  2026-09-21  [ROCm][DSv4] Enable DSpark adaptive verification (#52362)\n7de96050c  2026-08-25  [Spec Decode] Enable adaptive DSpark on SM100 sparse MLA (#52783)\n10d2c6083  2026-10-15  [ROCm][DSv4.1] Enable DSpark adaptive verification (#58151)\n39724758e  2026-09-25  [Bugfix] GLM-5.3-Flash: launch the kpool paged MQA logits in the varlen mode its schedule was built with (#55270)\n0914ed2e8  2026-08-10  [Perf] Adaptive budget for spec scheduled input tokens, ~60% better Kimi K3 DSpark TTFT (#51725)\nb7f0dda50  2026-10-29  [ROCm][Kimi-K3] Allow DSpark adaptive verification with DCP on ROCM_AITER_MLA (#62990)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_015EURW3aMiPVxsxbbwi6W9A",
+     "name": "show_commit",
+     "args": {
+      "ref": "57263"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 89,
+    "cache_creation_input_tokens": 671,
+    "cache_read_input_tokens": 2898
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_015EURW3aMiPVxsxbbwi6W9A",
+     "name": "show_commit",
+     "content": "commit a4eb3f25d\nmerged 2026-09-26T17:01:17+08:00\nauthor qizixi\nsubject [Spec Decode] Enable Gemma4 DSpark adaptive verification with FlashInfer (#57263)\n\nSigned-off-by: zixi-qi <zixi@inferact.ai>\nCo-authored-by: OpenAI Codex <noreply@openai.com>\nCo-authored-by: Claude Opus 5.5 (1M context) <noreply@anthropic.com>\nCo-authored-by: Nick Hill <nickhill123@gmail.com>\n\nfiles changed (24):\n  docs/design/cuda_graphs.md\n  tests/distributed/test_dcp_direct_a2a_lse_reduce.py\n  tests/models/language/generation/test_gemma.py\n  tests/test_config.py\n  tests/transformers_utils/test_config.py\n  tests/v1/attention/test_attention_backends.py\n  tests/v1/cudagraph/test_cudagraph_manager.py\n  tests/v1/spec_decode/test_adaptive_verification.py\n  tests/v1/worker/test_attn_utils.py\n  vllm/config/speculative.py\n  vllm/model_executor/models/gemma4_dspark.py\n  vllm/models/minimax_m3/amd/indexer_aiter.py\n  vllm/transformers_utils/config.py\n  vllm/v1/attention/backend.py\n  vllm/v1/attention/backends/flashinfer.py\n  vllm/v1/attention/backends/mla/index_group.py\n  vllm/v1/attention/backends/mla/sparse_swa.py\n  vllm/v1/attention/ops/dcp.py\n  vllm/v1/hisparse/runtime.py\n  vllm/v1/worker/gpu/attn_utils.py\n  vllm/v1/worker/gpu/cudagraph_utils.py\n  vllm/v1/worker/gpu/dp_utils.py\n  vllm/v1/worker/gpu/model_runner.py\n  vllm/v1/worker/gpu/spec_decode/adaptive_verification.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01PEaDWVSc6sqXUG4RLwhwUp",
+     "name": "submit",
+     "args": {
+      "pr_number": 52157,
+      "confidence": "medium",
+      "reason": "#52157 wires varlen trtllm-gen decode (cum_seq_lens_q/max_q_len) into the FlashInfer backend for adaptive verification, which is exactly the kernel-level change requested. It was merged about two weeks after the report. #57263 is a later end-to-end change that enables Gemma4 DSpark adaptive verification and is a possible alternative."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 460,
+    "cache_creation_input_tokens": 811,
+    "cache_read_input_tokens": 3569
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01PEaDWVSc6sqXUG4RLwhwUp",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.04057
+}

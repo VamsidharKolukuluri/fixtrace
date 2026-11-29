@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:59608",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 59627,
+  "confidence": "high",
+  "reason": "The subject matches the report exactly: \"Feed the token that implicitly ends reasoning to the grammar\". It was merged on 2026-10-08, a week after the report was filed."
+ },
+ "failed": null,
+ "seconds": 4.36,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01YPPt9pwF6Wapc7mtyJ6Wx3",
+     "name": "search_commits",
+     "args": {
+      "query": "structured output reasoning end tool_call implicit grammar start token",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 93,
+    "cache_creation_input_tokens": 4332,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01YPPt9pwF6Wapc7mtyJ6Wx3",
+     "name": "search_commits",
+     "content": "c23ca06b6  2026-10-08  [Bugfix][Structured Output] Feed the token that implicitly ends reasoning to the grammar (#59627)\n4ac1f8d2a  2026-10-16  [Bugfix][Structured Output] Mask grammar-invalid implicit reasoning ends (#61574)\n818f70c29  2026-10-13  [Bugfix] Mask special added tokens in xgrammar JSON, regex and EBNF grammars (#60749)\n5f446bfb8  2026-10-19  docs: explain parser boundary tokens in custom grammars (#58219)\n9815732c1  2026-09-22  [BugFix][Core] Make the structured-output grammar poll non-blocking (#55931)\nfaccd2f9d  2026-10-23  [Rust Frontend] End prefilled Kimi K3 reasoning at the response opener like Python (#63062)\n1f0bc49ee  2026-09-25  [Structured Outputs] Parse Lark grammars natively in the xgrammar backend (#58321)\n75c71390d  2026-09-17  [Bugfix] Escape control characters in xgrammar choice grammar (#48115)\n26fec6d18  2026-09-09  [Bugfix] Fix Step-3.5 reasoning parser for structured outputs (#53174)\n0a742da27  2026-09-08  [Perf] Eliminate full-history reasoning scans for structured outputs (#55223)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_012MNsadjiXErgWkLEaNZNG8",
+     "name": "submit",
+     "args": {
+      "pr_number": 59627,
+      "confidence": "high",
+      "reason": "The subject matches the report exactly: \"Feed the token that implicitly ends reasoning to the grammar\". It was merged on 2026-10-08, a week after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 150,
+    "cache_creation_input_tokens": 589,
+    "cache_read_input_tokens": 4332
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_012MNsadjiXErgWkLEaNZNG8",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03036
+}

@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:60304",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 60309,
+  "confidence": "high",
+  "reason": "The subject matches the report exactly: \"Return 4xx for client errors in /cohere/v2/chat\". It was merged on 2026-10-07, one day after the report was filed."
+ },
+ "failed": null,
+ "seconds": 3.86,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01TpfGMkSKxttAz4BF5r1Bu5",
+     "name": "search_commits",
+     "args": {
+      "query": "cohere v2 chat error response 400",
+      "path": "cohere"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 82,
+    "cache_creation_input_tokens": 2934,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01TpfGMkSKxttAz4BF5r1Bu5",
+     "name": "search_commits",
+     "content": "ef014bdf0  2026-10-07  [Bugfix][Frontend] Return logprobs in Cohere Chat v2 responses (#59072)\n43b4aaea3  2026-10-07  [Bugfix][Frontend] Return 4xx for client errors in /cohere/v2/chat (#60309)\ne73fa0098  2026-10-14  [Bugfix][Frontend] Apply the JSON schema in Cohere Chat v2 response_format (#60586)\nd9a543c50  2026-10-13  [Bugfix][Frontend] Forward --enable-log-outputs to the Cohere Chat v2 (#61089)\n5be4266f5  2026-10-17  [Bugfix][Frontend] Preserve Cohere and Anthropic streaming errors (#61947)\n756794a9a  2026-09-12  [Frontend] create unified Cohere parser (#56392)\n5cd8a2626  2026-10-06  [Bugfix][Structured Output] Cap JSON schema nesting to prevent 500s and API-server stalls (#60036)\n669f85e68  2026-10-13  [Misc] Break chat_utils into more maintainable modules. (#60972)\na9e90b9d1  2026-10-15  [Bugfix][Frontend] Reject Cohere REQUIRED tool choice without tools (#61825)\nc1692c85f  2026-10-10  [Misc] mv chat_utils.py to renderers. (#60522)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01BadNBKV8ioz6XwwukQiwmY",
+     "name": "submit",
+     "args": {
+      "pr_number": 60309,
+      "confidence": "high",
+      "reason": "The subject matches the report exactly: \"Return 4xx for client errors in /cohere/v2/chat\". It was merged on 2026-10-07, one day after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 150,
+    "cache_creation_input_tokens": 582,
+    "cache_read_input_tokens": 2934
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01BadNBKV8ioz6XwwukQiwmY",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02283
+}

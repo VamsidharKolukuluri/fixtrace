@@ -1,0 +1,281 @@
+{
+ "task_id": "issue:60791",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 61294,
+  "confidence": "medium",
+  "reason": "The report names #61294 as an open fix for item 1, PP startup on SM100 failing with \"Workers disagree on supported KV cache layouts\". That PR was merged on 2026-10-28 as \"Merge supported KV cache layouts across pipeline stages instead of asserting they match\", which removes the assert behind that error."
+ },
+ "failed": null,
+ "seconds": 21.12,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_018ZwHyHpGbiztqME9hMJfDw",
+     "name": "search_commits",
+     "args": {
+      "query": "MiniMax-M3 MSA sparse prefill OOM",
+      "after": "2026-10-01"
+     }
+    },
+    {
+     "id": "toolu_01GkeCFwVDHSEC8muFveH3Ku",
+     "name": "search_commits",
+     "args": {
+      "query": "NIXL regions hybrid KV cache DSpark partition",
+      "after": "2026-10-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 243,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4452
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_018ZwHyHpGbiztqME9hMJfDw",
+     "name": "search_commits",
+     "content": "6a6f80479  2026-11-05  [Bugfix][MiniMax-M3.1] Reserve MSA Q8KV4 prefill workspace (#64856)\n2eb491e18  2026-10-11  [Perf][MiniMax-M3] MSA prefill attends with the E4M3 query; bump fmha_sm100 to 968061a (#60684)\n3f550129e  2026-10-13  [Perf][Attention][MiniMax-M3] Select CUTLASS MSA by EAGLE3 decode shape (#55838)\n7566d83bd  2026-10-01  [Attention][MiniMax-M3] NVFP4 KV cache on the MSA sparse attention path (#59300)\n8e26dec5f  2026-10-27  [Kernel][MiniMax-M3] Add Triton query-tiled sparse prefill tuned on Hopper (#57420)\n644f05205  2026-11-05  [Perf][MiniMax-M3] Don't sync when building sparse-attention prefill metadata (#65883)\ncba669d45  2026-10-24  [ROCm][PERF] Enable MiniMax-M3 Indexer CP (#57909)\n87187154b  2026-11-07  [ROCm][Perf][MiniMax-M3.1] Emit the o_proj MXFP8 input from the NVFP4 sparse decode kernel (#65508)\n5a4377a10  2026-11-07  [Chore] Use upstream Transformers MiniMaxM3VLConfig (#61813)\n1664c4f44  2026-10-08  [Bugfix][MiniMax-M3] Guard sparse decode sentinel indices (#54597)"
+    },
+    {
+     "id": "toolu_01GkeCFwVDHSEC8muFveH3Ku",
+     "name": "search_commits",
+     "content": "4ddc7aa40  2026-10-27  [KV Connector][NIXL] Read only a group's own regions in hybrid SSM transfers (#62317)\n2537629eb  2026-10-06  [Bugfix][KVConnector][NIXL] Size per-region replicate flags by each region's block count (#60107)\n31f173d26  2026-10-29  [Bugfix][NIXL] Dedup transfer regions by (base_addr, block_len) (#57662)\n8084f0624  2026-10-29  [Bugfix][KV Connector][NIXL] Fix Mamba region stride on block-outermost layouts (#64582)\n7020600b1  2026-10-15  [KV Connector][NIXL] Register packed MLA KV rows as a single region (#61074)\n48eb44b71  2026-10-06  [Bugfix][KVConnector][NIXL] Fix TP handshake test after per-region FA desc flags (#60157)\n8b55f9195  2026-10-30  [KV Connector][NIXL] Pair KV regions by layer for every transfer (#63416)\na93c7fb73  2026-10-30  [Doc] Fix Case 4 math rendering in hybrid KV cache manager (#64188)\n8f17dbf70  2026-10-19  [Bugfix][KV Connector] Pair non-divisible hybrid MLA block sizes in NixlConnector (#61002)\n33212db2c  2026-10-15  [KV Connector][NIXL] Reject NVFP4 KV cache with heterogeneous TP head split (#61865)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01C2Kv3vNRTAFx8fYqv3wEE1",
+     "name": "search_commits",
+     "args": {
+      "query": "NIXL DSpark draft KV cache view regions",
+      "after": "2026-10-01"
+     }
+    },
+    {
+     "id": "toolu_01W1QuGNhrRrScNnxJ8HC7zB",
+     "name": "search_commits",
+     "args": {
+      "query": "M3 attention warmup pipeline parallel hang",
+      "after": "2026-10-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 204,
+    "cache_creation_input_tokens": 1393,
+    "cache_read_input_tokens": 4452
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01C2Kv3vNRTAFx8fYqv3wEE1",
+     "name": "search_commits",
+     "content": "2537629eb  2026-10-06  [Bugfix][KVConnector][NIXL] Size per-region replicate flags by each region's block count (#60107)\n31f173d26  2026-10-29  [Bugfix][NIXL] Dedup transfer regions by (base_addr, block_len) (#57662)\nc6f6e6a98  2026-10-27  [GLM5.3 Perf] Enable dspark fp8 kv cache for draft model, 5.38 GB GPU Memory saved per rank (#63841)\n8084f0624  2026-10-29  [Bugfix][KV Connector][NIXL] Fix Mamba region stride on block-outermost layouts (#64582)\nb4acf7bb2  2026-11-04  [GLM 5.3 Perf] Enable fp8 kv cache for glm 5.3 flash draft model dspark, 960MB GPU memory saved each rank (#65553)\n7020600b1  2026-10-15  [KV Connector][NIXL] Register packed MLA KV rows as a single region (#61074)\n4ddc7aa40  2026-10-27  [KV Connector][NIXL] Read only a group's own regions in hybrid SSM transfers (#62317)\n48eb44b71  2026-10-06  [Bugfix][KVConnector][NIXL] Fix TP handshake test after per-region FA desc flags (#60157)\n8b55f9195  2026-10-30  [KV Connector][NIXL] Pair KV regions by layer for every transfer (#63416)\na55937f25  2026-10-25  [ROCm][Perf] Restore 32-bit buffer addressing for TRITON_ATTN KV cache views (#60084)"
+    },
+    {
+     "id": "toolu_01W1QuGNhrRrScNnxJ8HC7zB",
+     "name": "search_commits",
+     "content": "213e64562  2026-11-04  [MiniMax-M3] Support sequence parallelism with pipeline parallelism (#65537)\n7c9042c05  2026-10-17  [Bugfix][MRV2] Fix speculative warmup deadlock with pipeline parallelism (#62129)\n3fe917abb  2026-10-11  [Bugfix][MRV2] Fix FlashInfer attention and ReplaySSM warmups on MRV2 (#61013)\n153b76b30  2026-10-21  [ROCm][Model][MiniMax-M3] Context-parallel sparse lightning indexer (Triton, opt-in) (#57832)\n258f42076  2026-10-23  [Fast Start] Fix weight cache daemon GPU memory and warm-cache warmup hang (#62583)\n9b0c92495  2026-11-03  [CI][Test] Skip multi-node-only pipeline-parallel cases at collection (#65443)\n1e89fd112  2026-11-06  [Perf][ROCm][MiniMax-M3.1] Add opt-in parallel decode top-k (#65267)\n9dbb5e37d  2026-11-06  [Bugfix][Attention] Fix KV-sharing fast prefill hang from unsynchronized host offsets (#64986)\n15166efab  2026-11-09  [DeepSeek-V4] Support sequence parallelism with pipeline parallelism for MegaMoE (#65766)\ncffc0cfa3  2026-10-16  [CI] Fix B200 FusedMoE Layer Kernels hang on NVSHMEM IB setup (#61695)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_015r5vd98JoeMgaUcfJobrDd",
+     "name": "search_commits",
+     "args": {
+      "query": "flashinfer autotune pipeline parallel stages warmup",
+      "after": "2026-10-11"
+     }
+    },
+    {
+     "id": "toolu_01GqroR7D4M7epBSrFrDUZtT",
+     "name": "search_commits",
+     "args": {
+      "query": "offloading connector hybrid KV cache manager DSpark reload",
+      "after": "2026-10-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 234,
+    "cache_creation_input_tokens": 1380,
+    "cache_read_input_tokens": 5845
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_015r5vd98JoeMgaUcfJobrDd",
+     "name": "search_commits",
+     "content": "71c20f73f  2026-10-17  [FlashInfer] Migrate autotune warmup to flashinfer.autotune_v2 managed cache (#55671)\n8729aad3a  2026-11-09  [Bugfix] Fix Granite 4.1 Vision deepstack handoff between pipeline stages (#65818)\n7c9042c05  2026-10-17  [Bugfix][MRV2] Fix speculative warmup deadlock with pipeline parallelism (#62129)\n94a29d316  2026-10-25  [Fast Start] Add daemon-to-daemon warmup cache seeding for Preload (#63088)\n8a1c02efc  2026-10-19  [Bugfix][DeepSeek V4.1] Inject Engram at pipeline stage entry (#62208)\n72a340466  2026-11-01  [Bugfix][DSv4.1] Autotune the sparse indexer's wq_b GEMM (#60543)\n1a2bb39cd  2026-11-06  [Bugfix][Gemma4] Read per-layer embeddings on later pipeline stages (#65989)\n9b0c92495  2026-11-03  [CI][Test] Skip multi-node-only pipeline-parallel cases at collection (#65443)\n213e64562  2026-11-04  [MiniMax-M3] Support sequence parallelism with pipeline parallelism (#65537)\nedad8b03c  2026-10-28  [Bugfix] Merge supported KV cache layouts across pipeline stages instead of asserting they match (#61294)"
+    },
+    {
+     "id": "toolu_01GqroR7D4M7epBSrFrDUZtT",
+     "name": "search_commits",
+     "content": "a93c7fb73  2026-10-30  [Doc] Fix Case 4 math rendering in hybrid KV cache manager (#64188)\n14aefcd4f  2026-10-26  [Bugfix][KV Offload] Hold promotions after a cache reset until jobs report (#62929)\n5b06b5f8e  2026-10-26  [Metrics][KV Offload] Fill vllm:kv_offload_config_info with the CPU cache capacity (#53902)\n8c8d25a96  2026-11-02  [Bugfix][KV Offload] Drain unfetched P2P stores before cache reset (#63988)\n775fefa80  2026-10-14  [Metrics][KV Offload] Add vllm:kv_offload_config_info - generic info metrics for offloading the offloading connector (#56867)\ne37e51dd2  2026-10-06  [Metrics] Expose cached prompt tokens by cache tier (#56318)\n6af9fc27f  2026-10-20  [Bugfix][KV Offload] Capture event metadata for pending promotions (#59855)\n226104db5  2026-11-04  [KV Offload] Describe complete stores from request context (#63696)\n51d43b368  2026-10-26  [Test][UMBP][4/10] Cover async lookup, hybrid cache, events, and metrics (#61792)\n5d55ef159  2026-11-01  [KV Offload] Remove unused touch from CachePolicy and OffloadingManager (#63900)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01EranooLJZSk6HjKToj5Aog",
+     "name": "search_commits",
+     "args": {
+      "query": "non-causal attention NVFP4 KV cache DSpark draft",
+      "after": "2026-10-01"
+     }
+    },
+    {
+     "id": "toolu_01FsBsb6KPgyjN4PtbD95cbh",
+     "name": "search_commits",
+     "args": {
+      "query": "Mooncake recompute load failure retried forever",
+      "after": "2026-10-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 212,
+    "cache_creation_input_tokens": 1313,
+    "cache_read_input_tokens": 7225
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01EranooLJZSk6HjKToj5Aog",
+     "name": "search_commits",
+     "content": "9367d8b96  2026-10-07  [Bugfix][MLA] Scope DSpark non-causal capability to builder layers (#57992)\n09109f962  2026-11-06  [Spec Decode] DSpark: sliding-window MLA draft layers (#63795)\nc6f6e6a98  2026-10-27  [GLM5.3 Perf] Enable dspark fp8 kv cache for draft model, 5.38 GB GPU Memory saved per rank (#63841)\nb4acf7bb2  2026-11-04  [GLM 5.3 Perf] Enable fp8 kv cache for glm 5.3 flash draft model dspark, 960MB GPU memory saved each rank (#65553)\nfff10d207  2026-10-08  [Attention] Allow an NVFP4 KV cache on SM90 with fa2 (#60620)\n554340f3d  2026-10-07  [Attention] Support NVFP4 KV cache on SM8x and SM12x with FlashInfer (#46963)\n9bd074a99  2026-10-09  [Attention] Decode an NVFP4 KV cache with XQA on SM12x (#60452)\n741584f8c  2026-10-27  [Bugfix][MLA] Gather nvfp4_ds_mla chunked-context KV with the NVFP4 kernel (#58744)\ndbd49af22  2026-10-28  [New Model] Add MiniMax-M3.1-Flash Model and Kernels (#64111)\n1fbbfa165  2026-10-08  [Bugfix][Kimi-K3] Declare max_tp_shards on the DSpark MLA KV cache spec (#59733)"
+    },
+    {
+     "id": "toolu_01FsBsb6KPgyjN4PtbD95cbh",
+     "name": "search_commits",
+     "content": "bc713cf8c  2026-10-09  [Bugfix]MooncakeConnect add query timeout and retry (#55923)\nfeb4cb019  2026-11-10  [Bugfix][Tests] Fix iteration-details recomputation test setup (#66744)\na1e212757  2026-10-29  [Bugfix][Rust Frontend] Rust vllm-bench accepts --max-concurrency 0 and hangs forever (Python rejects it since #54887) (#64390)\n0bfeb8d0e  2026-10-22  [Bugfix][Spec Decode] DFlash/DSpark no longer drop the last prefix-cache block (mamba align context recompute) (#54163)\n8b9a4341d  2026-10-30  [Bugfix] Retry incomplete HTTP response bodies (#62674)\nf29cbad49  2026-11-06  [Bugfix] Do not retry safetensors metadata lookup in offline mode (#66012)\nca0df1f12  2026-10-03  [Bugfix][Core] Exempt exactly the blocks an async KV load writes from zeroing (#59504)\n38127f629  2026-10-19  [Multimodal][Docs] State that retried media downloads count toward the request budget (#62204)\n9b38c833e  2026-11-10  [Bugfix][KV Offload] Preserve confirmed junction after lookup retry (#66544)\nef63c23d3  2026-10-07  [Bugfix][DSv4.1] Skip SWA bounded replay for KV loads that carry the window (#59197)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Mdzb8Zkz6pv786iMDwUH6J",
+     "name": "show_commit",
+     "args": {
+      "ref": "55297"
+     }
+    },
+    {
+     "id": "toolu_01BDHLiQsGK3ghJyDqmYKXFk",
+     "name": "search_commits",
+     "args": {
+      "query": "MooncakeStore kv_load_failure_policy recompute",
+      "after": "2026-10-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 173,
+    "cache_creation_input_tokens": 1355,
+    "cache_read_input_tokens": 8538
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Mdzb8Zkz6pv786iMDwUH6J",
+     "name": "show_commit",
+     "content": "Error: no commit found for '55297'. Give a sha from a search result or a PR number."
+    },
+    {
+     "id": "toolu_01BDHLiQsGK3ghJyDqmYKXFk",
+     "name": "search_commits",
+     "content": "feb4cb019  2026-11-10  [Bugfix][Tests] Fix iteration-details recomputation test setup (#66744)\n0bfeb8d0e  2026-10-22  [Bugfix][Spec Decode] DFlash/DSpark no longer drop the last prefix-cache block (mamba align context recompute) (#54163)\n3199780ac  2026-11-05  [Feature][MooncakeStore] Add automatic deployment cache prefixes (#65160)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_012GrEdpDk5Nbhnot8REodMP",
+     "name": "search_commits",
+     "args": {
+      "query": "MiniMax-M3 sparse prefill workspace memory profiling concurrent prefill out of memory",
+      "after": "2026-10-09"
+     }
+    },
+    {
+     "id": "toolu_01DtKTRw5DGNa4ghr2SbV1Rk",
+     "name": "search_commits",
+     "args": {
+      "query": "MiniMax-M3 PP startup pipeline parallel KV cache layouts",
+      "after": "2026-10-09"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 275,
+    "cache_creation_input_tokens": 420,
+    "cache_read_input_tokens": 9893
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_012GrEdpDk5Nbhnot8REodMP",
+     "name": "search_commits",
+     "content": "6a6f80479  2026-11-05  [Bugfix][MiniMax-M3.1] Reserve MSA Q8KV4 prefill workspace (#64856)\n90309f6b7  2026-10-27  [Bugfix][Qwen4Exp] Reserve QSA indexer prefill workspace during memory profiling (#60490)\n8e26dec5f  2026-10-27  [Kernel][MiniMax-M3] Add Triton query-tiled sparse prefill tuned on Hopper (#57420)\n644f05205  2026-11-05  [Perf][MiniMax-M3] Don't sync when building sparse-attention prefill metadata (#65883)\n2eb491e18  2026-10-11  [Perf][MiniMax-M3] MSA prefill attends with the E4M3 query; bump fmha_sm100 to 968061a (#60684)\n70a609ac4  2026-10-20  [Doc] Document MiniMax-M3 GB200 Dynamo AgentX profile (#62543)\ne96b490b1  2026-10-28  [Bugfix][Kimi-K3] Reserve KDA prefill workspace before profiling (#63989)\necd1e1255  2026-10-23  [Recipe] MiniMax-M3: add B200 NVFP4 AgentX aggregated profile (#63163)\n1815ffd94  2026-10-23  [Doc] MiniMax-M3: update the B300 NVFP4 InferenceX AgentX profile (#63407)\n9b8944f50  2026-10-27  [Docs][Recipe] Align MiniMax-M3 MI355X AgentX monokernel profile (#63868)"
+    },
+    {
+     "id": "toolu_01DtKTRw5DGNa4ghr2SbV1Rk",
+     "name": "search_commits",
+     "content": "213e64562  2026-11-04  [MiniMax-M3] Support sequence parallelism with pipeline parallelism (#65537)\nedad8b03c  2026-10-28  [Bugfix] Merge supported KV cache layouts across pipeline stages instead of asserting they match (#61294)\n5a4377a10  2026-11-07  [Chore] Use upstream Transformers MiniMaxM3VLConfig (#61813)\n153b76b30  2026-10-21  [ROCm][Model][MiniMax-M3] Context-parallel sparse lightning indexer (Triton, opt-in) (#57832)\n901f26dfc  2026-11-02  [ROCm][Perf][MiniMax-M3] Enable the fp8 indexer cache on gfx942 (#62270)\n1e89fd112  2026-11-06  [Perf][ROCm][MiniMax-M3.1] Add opt-in parallel decode top-k (#65267)\nca66f0906  2026-11-02  [MiniMax-M3.1][P/D] NIXL KV-head re-sharding for per-head-contiguous NVFP4 pages (#64475)\ncc329910b  2026-11-03  [Bugfix][MiniMax-M3] Don't emit MXFP8 from the input norm under sequence parallelism (#65496)\n5621649ce  2026-11-10  [Bugfix][ROCm] Avoid unused index caches in MiniMax-M3 sharing layers (#64403)\n3cfa8ae3a  2026-11-09  [CI][Test] Add pipeline-parallel equivalence tests for text models (#66291)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01B4L6Ew7Z6nXVXEeyNR7HQ4",
+     "name": "submit",
+     "args": {
+      "pr_number": 61294,
+      "confidence": "medium",
+      "reason": "The report names #61294 as an open fix for item 1, PP startup on SM100 failing with \"Workers disagree on supported KV cache layouts\". That PR was merged on 2026-10-28 as \"Merge supported KV cache layouts across pipeline stages instead of asserting they match\", which removes the assert behind that error."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 280,
+    "cache_creation_input_tokens": 1445,
+    "cache_read_input_tokens": 10313
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01B4L6Ew7Z6nXVXEeyNR7HQ4",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.07916
+}

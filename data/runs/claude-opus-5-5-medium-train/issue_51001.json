@@ -1,0 +1,81 @@
+{
+ "task_id": "issue:51001",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 51002,
+  "confidence": "high",
+  "reason": "The commit \"[Bugfix][LoRA] Guard TrtLlm BF16 MoE LoRA gate on activation type\" was merged on 2026-08-06, two days after the report. It adds the missing activation check to the TrtLlm BF16 LoRA gate."
+ },
+ "failed": null,
+ "seconds": 4.73,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017WoCdcXygyVJcFXUAYbguZ",
+     "name": "search_commits",
+     "args": {
+      "query": "TrtLlmBf16LoRAExperts non-gated activation fallback Triton LoRA",
+      "after": "2026-07-05"
+     }
+    },
+    {
+     "id": "toolu_01SgYWK9JmFEhEHHqMifqchM",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/layers/fused_moe/oracle/unquantized.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 176,
+    "cache_creation_input_tokens": 2821,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017WoCdcXygyVJcFXUAYbguZ",
+     "name": "search_commits",
+     "content": "872fd5973  2026-08-06  [Bugfix][LoRA] Guard TrtLlm BF16 MoE LoRA gate on activation type (#51002)\ncd1effa2e  2026-11-03  [Bugfix][LoRA][XPU] Skip MoE-LoRA shrink/expand when no LoRA is active (#65051)\n08d77cad7  2026-10-01  [Bugfix] Gate Kimi-K3 KDA warmup on sys.modules to skip Kimi import for non-Kimi models (#59257)\n83db1ab49  2026-10-19  [Bugfix][LoRA] Keep failed activations retryable (#61618)\n30c740589  2026-10-08  [MoE] MXFP4 oracle: add CUTLASS W4A4 backend and BF16 activation fallback (#60079)\n51eeb0c58  2026-10-05  [Bugfix] Load stacked expert weights for non-gated MoE (#59031)\n4f49b55c1  2026-10-15  [MoE] Shape-based padding for FlashInfer TRT-LLM MXFP8 experts (gated and non-gated) (#61293)\n1c787a25c  2026-10-28  [Bugfix][LoRA] Reject non-linear expert placement with EP (#62797)\ne08111211  2026-08-06  [Kernel] Support Nvfp4 Cutedsl Moe Swiglu-oai and Relu2(non-gated) Activation (#47106)\n364bc81a9  2026-10-10  [Bugfix][LoRA] Fix GPT-OSS gate/up interleaving with mixed MoE LoRA formats (#60812)"
+    },
+    {
+     "id": "toolu_01SgYWK9JmFEhEHHqMifqchM",
+     "name": "file_history",
+     "content": "055539017  2026-11-09  [XPU] All-to-all Expert-Parallellism backend for batched MoE (#46871)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n0dbab8add  2026-11-06  [MOE oracle][Refactor][1/N] Deduplicate the MoE oracle selection and backend code (#63349)\n24a49203e  2026-11-05  [MoE][DeepEPV2] Add PaddedStandard activation format (#54109)\n183625d4f  2026-10-13  [Bugfix] Fall back to auto for unquantized MoE layers when --moe-backend is marlin (#60219)\nf7ba007b5  2026-10-13  [ROCm][MoE] Split AiterExperts by weight-quantization key (#60322)\n4e1182a3a  2026-09-30  [ROCm][MoE] Pad the AITER MoE intermediate size at allocation time, and round the expert-group count to a kernel that exists (#55368)\ne4340e41c  2026-09-22  [Feat][XPU] VLLM_BATCH_INVARIANT support for Dense/MoE models (#55881)\n911548247  2026-09-18  [Distributed][MoonEP] BF16 integration of MoonEP balanced EP backend (#52101)\nac78445bc  2026-09-17  [MoE] Encapsulate TRT-LLM BF16 weight layout handling (#57405)\n0eae9acd4  2026-09-17  [Bugfix][ROCm][MoE] Fall back instead of crashing when AITER MoE is requested for a non-gated (is_act_and_mul=False) model (#56590)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n5d09eb2cf  2026-09-03  [Bugfix][MoE] Preserve unquantized weight storage on ROCm (#46009)\ne126687a9  2026-08-31  [Model] Support Qwen3.8-Flash-Next (#53896)\n61826c1c6  2026-08-13  [Hardware][Power] Unqualized MoE Backend for Power (VSX) (#51624)\n... 9 older commits not shown"
+    }
+   ]
+  },
+  {
+   "text": "The first search turned up a commit that matches the report closely.",
+   "calls": [
+    {
+     "id": "toolu_01PyRztve3CrkRWdX6ekbMrs",
+     "name": "submit",
+     "args": {
+      "pr_number": 51002,
+      "confidence": "high",
+      "reason": "The commit \"[Bugfix][LoRA] Guard TrtLlm BF16 MoE LoRA gate on activation type\" was merged on 2026-08-06, two days after the report. It adds the missing activation check to the TrtLlm BF16 LoRA gate."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 201,
+    "cache_creation_input_tokens": 1578,
+    "cache_read_input_tokens": 2821
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01PyRztve3CrkRWdX6ekbMrs",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03012
+}

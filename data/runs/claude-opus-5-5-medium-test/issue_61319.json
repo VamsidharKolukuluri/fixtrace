@@ -1,0 +1,251 @@
+{
+ "task_id": "issue:61319",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 62367,
+  "confidence": "low",
+  "reason": "LFM2/ShortConv-specific determinism change merged after the report (Nov 3): marks ShortConv backend as supporting batch invariance, enabling deterministic greedy outputs for LFM2 models. No more direct bugfix found."
+ },
+ "failed": null,
+ "seconds": 14.87,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01LtDW5zDi1yxuD8zdnUM2Ro",
+     "name": "search_commits",
+     "args": {
+      "query": "mamba nondeterministic greedy decoding hybrid fix",
+      "after": "2026-09-13"
+     }
+    },
+    {
+     "id": "toolu_01EQaDYcKfqpharPbAXFNTnV",
+     "name": "search_commits",
+     "args": {
+      "query": "LFM2 short conv bugfix",
+      "after": "2026-09-13"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 210,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4448
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01LtDW5zDi1yxuD8zdnUM2Ro",
+     "name": "search_commits",
+     "content": "7dbd0a8d2  2026-09-24  [Bugfix][MRV2] Treat padded prompt tails as spec-decode rows for hybrid models (#58434)\nc8dbb1cb2  2026-10-30  [Perf][Spec Decode] Split-vocabulary Triton argmax for the DSpark greedy draft (#57770)\n10cc2f6ae  2026-10-10  [Bugfix] Bound GDN speculative decode query widths (#55504)\nc1407a7e8  2026-10-14  [Spec Decode][MRV2] Warm up top-k/top-p and greedy rejection kernels for speculative decoding (#59260)\n4c12fce79  2026-10-23  [Perf] Watermarking: skip greedy-fallback argmax when no request is greedy (#62654)\n3d6853b32  2026-10-07  [Bugfix] Seed hybrid mamba state index with mamba_block_size on prefix-cache hits (#55601)\n62c9b6263  2026-11-02  [Bugfix][Mooncake] Let decodes reuse divergent local hybrid prefix hits (#63971)\n8c175f403  2026-10-12  [CI][ROCm] Compare greedy output only in the AITER attn+quant test (#61185)\n0f0b352dd  2026-11-09  [Bugfix][Spec Decode][XPU] greedy_argmax: treat NaN as -inf on the torch fallback (#64897)\ne7c903609  2026-09-28  [Perf][MRV2] Allow FULL decode graphs for one-token prompt tails (#58400)"
+    },
+    {
+     "id": "toolu_01EQaDYcKfqpharPbAXFNTnV",
+     "name": "search_commits",
+     "content": "9226d6e59  2026-11-03  [Feature] Support batch invariance for ShortConv (LFM2) models (#62367)\n72d59adc2  2026-10-08  [Bugfix][KV Connector][NIXL] Transfer the whole PLE short-conv page in disaggregated P/D (#59997)\nbc01c0692  2026-10-20  [Perf][Qwen4Exp] Internal prefill checkpoints for the PLE short conv (#61601)\n21ef2e5b0  2026-11-09  [Bugfix][Model] Fix Inkling NVIDIA sconv cache block-size mismatch (#51951)\nde096755a  2026-10-27  [Bugfix] Fuse GLM-5.3 KDA q|k|v convs into one conv1d parameter (#60991)\n20b52e9f5  2026-09-28  [Perf][Qwen3.8] Reduce PLE metadata construction overhead (#58114)\nf3871c3cb  2026-10-24  [Bugfix][CPU] Match GPU conv-state layout in GDN spec decode (#63339)\nff440c780  2026-10-10  [BreakableCG] Add eager break for Mamba-family ops (#57881)\n94b35f378  2026-10-26  [Bugfix][ROCm] Keep the AITER GDN decode fast path off for the DS conv-state layout (#63558)\nb51564864  2026-10-17  [Doc] Host model recipes in recipes/ (#61302)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_011wHAhnNLtdBM7BYzyPARhX",
+     "name": "show_commit",
+     "args": {
+      "ref": "62367"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 94,
+    "cache_creation_input_tokens": 1317,
+    "cache_read_input_tokens": 4448
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011wHAhnNLtdBM7BYzyPARhX",
+     "name": "show_commit",
+     "content": "commit 9226d6e59\nmerged 2026-11-03T09:49:35-05:00\nauthor Wenfei (Charles) Qi\nsubject [Feature] Support batch invariance for ShortConv (LFM2) models (#62367)\n\nSigned-off-by: wenfei qi <ms1419344875@outlook.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (2):\n  docs/features/batch_invariance.md\n  vllm/v1/attention/backends/short_conv_attn.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_011cCS7Vkfqc1ZZDzu3ZNkwF",
+     "name": "search_commits",
+     "args": {
+      "query": "deterministic reproducible output LFM2 MoE",
+      "after": "2026-09-13"
+     }
+    },
+    {
+     "id": "toolu_01SSnb3pjFmjBW78wmXP5om6",
+     "name": "show_commit",
+     "args": {
+      "ref": "62367",
+      "diff_path": "vllm/v1/attention/backends/short_conv_attn.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 224,
+    "cache_creation_input_tokens": 348,
+    "cache_read_input_tokens": 5765
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011cCS7Vkfqc1ZZDzu3ZNkwF",
+     "name": "search_commits",
+     "content": "cbee82324  2026-10-07  [Docs][RL] Move pause/resume and batch invariance examples to examples/rl (#59949)\n4ab4404e2  2026-11-05  [CI][Kernels] Make the MiniMax-M3 decode top-k test deterministic (#65763)\nb9767299d  2026-10-07  [Bugfix] Respect Inductor deterministic mode in combo-kernel defaults (#59074)\n138810056  2026-10-04  [Kernel][LoRA] Add deterministic split-K=8 LoRA shrink for batch invariance (#59377)\n9226d6e59  2026-11-03  [Feature] Support batch invariance for ShortConv (LFM2) models (#62367)\nb51564864  2026-10-17  [Doc] Host model recipes in recipes/ (#61302)\n283d76d56  2026-10-07  [Bugfix] Widen ep_gather output offset to int64 (#58373)\n34b495a4d  2026-11-10  [Bugfix][MoE] Only divide shared expert output in FP16 for models that compensate (#65842)\n8b660ce96  2026-09-23  [ROCm][Test] Cover MoRI graph replay and output lifetime (#58093)\n0b7f11a1e  2026-09-21  [AuxOutput] Add block-keyed storage for routed-expert outputs (#45635)"
+    },
+    {
+     "id": "toolu_01SSnb3pjFmjBW78wmXP5om6",
+     "name": "show_commit",
+     "content": "commit 9226d6e59\nmerged 2026-11-03T09:49:35-05:00\nauthor Wenfei (Charles) Qi\nsubject [Feature] Support batch invariance for ShortConv (LFM2) models (#62367)\n\nSigned-off-by: wenfei qi <ms1419344875@outlook.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (2):\n  docs/features/batch_invariance.md\n  vllm/v1/attention/backends/short_conv_attn.py\n\ndiff of vllm/v1/attention/backends/short_conv_attn.py:\ndiff --git a/vllm/v1/attention/backends/short_conv_attn.py b/vllm/v1/attention/backends/short_conv_attn.py\nindex 52016c0dd..3d7a8512d 100644\n--- a/vllm/v1/attention/backends/short_conv_attn.py\n+++ b/vllm/v1/attention/backends/short_conv_attn.py\n@@ -40,6 +40,11 @@ class ShortConvAttentionBackend(AttentionBackend):\n     def is_ssm(cls) -> bool:\n         return True\n \n+    @classmethod\n+    def supports_batch_invariance(cls) -> bool:\n+        # causal_conv1d computes each token from its own window only.\n+        return True\n+\n \n @dataclass\n class ShortConvAttentionMetadata(BaseMambaAttentionMetadata):\n@@ -105,6 +110,11 @@ class PleShortConvAttentionBackend(ShortConvAttentionBackend):\n     def get_builder_cls() -> type[\"PleShortConvAttentionMetadataBuilder\"]:\n         return PleShortConvAttentionMetadataBuilder\n \n+    @classmethod\n+    def supports_batch_invariance(cls) -> bool:\n+        # The dilated PLE conv path has not been validated.\n+        return False\n+\n \n class PleShortConvAttentionMetadataBuilder(ShortConvAttentionMetadataBuilder):\n     metadata_cls = PleShortConvAttentionMetadata\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017UXT1Y8kQP1Sj3QHdF88iZ",
+     "name": "search_commits",
+     "args": {
+      "query": "nondeterminism repeated generate same prompts differ",
+      "after": "2026-10-01"
+     }
+    },
+    {
+     "id": "toolu_01PsWu8XSSSshPzFgit1nMaL",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/models/lfm2_moe.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 205,
+    "cache_creation_input_tokens": 1541,
+    "cache_read_input_tokens": 6113
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017UXT1Y8kQP1Sj3QHdF88iZ",
+     "name": "search_commits",
+     "content": "705e124c0  2026-10-08  [Bugfix] Followup to #59299: preserve Unicode in structured decision state prompts (#60651)\ncfc9f681e  2026-11-03  [Perf][Spec Decode] Pad DFlash draft inputs on extra programs of the same launch (#65488)\n528772a4b  2026-10-05  [Bugfix][Core] Retain encoder cache references for repeated multimodal inputs (#59942)\nc19c263ac  2026-10-13  [GLM 5.3 Perf] Handle two elements at the same time for per token group quant, 2.8% E2E ITL improvement (#60927)\nd0ab3ba9b  2026-10-29  [Perf][KV Offload] Avoid repeated hash-prefix scans (#59322)\na64fc9408  2026-10-26  [Bugfix][KV Offload] Preserve new loads during same-step resume (#60574)\n92dc3dd39  2026-10-16  [Bugfix] Honor OPT token embedding width for prompt embeddings (#61736)\nca65eb67d  2026-10-01  [Perf][HiSparse] Avoid repeated prefix scans and residency updates (#57930)\n80e2e486f  2026-11-08  [Bugfix][KV Connector] Keep same-host NIXL on NVLink with the extensible KV cache (#65137)\n83ed0c7c0  2026-10-09  [Bugfix][NIXL] Fix receive post-process for different P/D block sizes (#58860)"
+    },
+    {
+     "id": "toolu_01PsWu8XSSSshPzFgit1nMaL",
+     "name": "file_history",
+     "content": "2c99ee933  2026-10-09  [Chore] Remove vendored code made redundant by Transformers 5.16.1 (#60623)\ncb6458c5c  2026-10-01  [Core] Remove deprecated mamba_cache_mode \"all\" (#58997)\nde6674b00  2026-09-23  [MoE] Use GateLinear for all MoE models (#58234)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_018yaHVQb8iCJFHiGQ1ify3s",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/worker/mamba_utils.py"
+     }
+    },
+    {
+     "id": "toolu_01XJ1BnJY6CpNd482rWAw7Pj",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/layers/mamba/short_conv.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 153,
+    "cache_creation_input_tokens": 945,
+    "cache_read_input_tokens": 7654
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_018yaHVQb8iCJFHiGQ1ify3s",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nd42c8a8d8  2026-11-05  [XPU][Perf] Reuse GDN metadata across KV cache groups on XPU (#64479)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\n8a26869bc  2026-10-07  [Bugfix] Index Mamba align state copies by request slot in MRV2 (#60210)\ncb6458c5c  2026-10-01  [Core] Remove deprecated mamba_cache_mode \"all\" (#58997)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n7dbc3d62c  2026-09-14  [Cleanup] Remove vestigial `tpu_input_batch.py` (#56898)"
+    },
+    {
+     "id": "toolu_01XJ1BnJY6CpNd482rWAw7Pj",
+     "name": "file_history",
+     "content": "ff440c780  2026-10-10  [BreakableCG] Add eager break for Mamba-family ops (#57881)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01AFAJXfbnjRs1E3kwziQhQA",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/layers/mamba/ops/causal_conv1d.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 98,
+    "cache_creation_input_tokens": 623,
+    "cache_read_input_tokens": 8599
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01AFAJXfbnjRs1E3kwziQhQA",
+     "name": "file_history",
+     "content": "690364833  2026-11-07  [Misc] Bump ruff to v0.17.2 and enable UP032, UP042, B007, F403 and F405 (#64528)\nc96e5f60b  2026-11-06  [Model] Add LFM3-Text (#65826)\n2cc2e68d1  2026-10-13  [Core][Mamba] Remove leftovers of mamba_cache_mode=\"all\" (#60043)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01MtoSrDpk9KoHcHWne8qg6U",
+     "name": "submit",
+     "args": {
+      "pr_number": 62367,
+      "confidence": "low",
+      "reason": "LFM2/ShortConv-specific determinism change merged after the report (Nov 3): marks ShortConv backend as supporting batch invariance, enabling deterministic greedy outputs for LFM2 models. No more direct bugfix found."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 213,
+    "cache_creation_input_tokens": 283,
+    "cache_read_input_tokens": 9222
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01MtoSrDpk9KoHcHWne8qg6U",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.05854
+}

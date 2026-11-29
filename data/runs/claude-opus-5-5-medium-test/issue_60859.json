@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:60859",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 60885,
+  "confidence": "high",
+  "reason": "The commit \"Reject mismatched float16/bfloat16 KV cache dtype\" was merged after the report. It matches the validation the report asks for: rejecting the float16 KV cache with a bf16 model."
+ },
+ "failed": null,
+ "seconds": 3.19,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01VhnQKmEZqJyWvspztrRVzc",
+     "name": "search_commits",
+     "args": {
+      "query": "kv_cache_dtype float16 bfloat16 model dtype mismatch flash attention",
+      "after": "2026-09-09"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 103,
+    "cache_creation_input_tokens": 4013,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01VhnQKmEZqJyWvspztrRVzc",
+     "name": "search_commits",
+     "content": "48f17b77b  2026-10-15  [Bugfix] Reject mismatched float16/bfloat16 KV cache dtype (#60885)\nae66f9a97  2026-09-30  [Hardware][PowerPC] Prioritize bfloat16 for auto dtype on PowerPC (#58528)\n49c330739  2026-11-06  [Bugfix] Fix DP ViT all-gather dtype mismatch when the first parameter is fp32 (#65808)\nd79b52b18  2026-10-12  [Misc] Consolidate csrc shared headers and prune dead code (#60721)\n2edbb32e5  2026-09-25  [Bugfix][GLM-5.3-Flash] SM90 sparse MLA: index_kpool mismatch leads to corruption via unread query token (#58704)\nf0a5f111f  2026-10-09  [XPU] Add tuned Mamba SSU configs for Intel Arc Pro B60 (#56765)\nc37f86e57  2026-09-29  [Bugfix] GLM-5.3-Flash: fp8 plan dtype on SM90 sparse MLA, and right-size the indexer prefill workspace (#55222)\nf26d9f432  2026-10-11  [Bugfix][GLM-5.3-Flash] Honor `--mamba-ssm-cache-dtype` for the KDA recurrent state (#59147)\n4cf1307e7  2026-10-08  [XPU] Add tuned Mamba SSU configs for 2 more B70 shapes (#57565)\n78161c28d  2026-10-31  [Bugfix][Model] Fix CohereASR FP16 attention bias dtype (#54399)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01SdKGcViHBsZdH6dtFWxS8d",
+     "name": "submit",
+     "args": {
+      "pr_number": 60885,
+      "confidence": "high",
+      "reason": "The commit \"Reject mismatched float16/bfloat16 KV cache dtype\" was merged after the report. It matches the validation the report asks for: rejecting the float16 KV cache with a bf16 model."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 161,
+    "cache_creation_input_tokens": 679,
+    "cache_read_input_tokens": 4013
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01SdKGcViHBsZdH6dtFWxS8d",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02957
+}

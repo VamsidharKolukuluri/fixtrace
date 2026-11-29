@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:63346",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 63345,
+  "confidence": "high",
+  "reason": "Title matches exactly (\"Apply batch tool_choice rules to streamed tool calls\"). It touches stream_processor.py, message_assembly.py and the derender stream tests, and was merged the day after the report."
+ },
+ "failed": null,
+ "seconds": 8.08,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_016vd1o2G9TUMNxYQaaPiQ1C",
+     "name": "search_commits",
+     "args": {
+      "query": "ChatStreamProcessor tool_choice none streaming gate tool calls",
+      "after": "2026-10-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 98,
+    "cache_creation_input_tokens": 3414,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_016vd1o2G9TUMNxYQaaPiQ1C",
+     "name": "search_commits",
+     "content": "fc9b7e654  2026-10-21  [XPU][Test] Relax streaming/non-streaming equality in mistral tool_choice=none test (#62638)\ncaec40bce  2026-11-04  [Rust Frontend] Drop tool calls under tool_choice=none for split tool parsers (#65377)\nf95913775  2026-10-24  [Bugfix][Frontend] Apply batch tool_choice rules to streamed tool calls (#63345)\n57988c08c  2026-11-10  [Doc] Named and required tool_choice need a tool parser (#64663)\n81f7c6957  2026-10-19  [Bugfix][Tool Calling] Tool parser non-streaming parse drops post-tool-call text that streaming returns (#56270)\n5ea2c7ff1  2026-10-21  [Frontend] Share ChatStreamProcessor between chat streaming and derender (#62706)\n441d97820  2026-11-04  [Perf][ToolParser] Scan Kimi K3 streaming tool calls incrementally (#62203)\nfdfc171a7  2026-10-08  [Bugfix][ToolParser] Stream every tool call when one delta completes several (#60354)\nb088eba94  2026-10-16  [Perf][Parser] Stream MiniMax M2 tool argument values incrementally (16 KB call: 5.9 s to 26 ms) (#62035)\n5c1c90350  2026-10-17  [Perf][Parser] Stream Qwen3 tool argument values incrementally (12 KB call: 2.1 s to 11 ms) (#62027)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_019f5LnXetkEZiVb1TfT3kX8",
+     "name": "show_commit",
+     "args": {
+      "ref": "63345"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 50,
+    "cache_creation_input_tokens": 642,
+    "cache_read_input_tokens": 3414
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_019f5LnXetkEZiVb1TfT3kX8",
+     "name": "show_commit",
+     "content": "commit f95913775\nmerged 2026-10-24T06:36:02Z\nauthor Martin Hickey\nsubject [Bugfix][Frontend] Apply batch tool_choice rules to streamed tool calls (#63345)\n\nSigned-off-by: Martin Hickey <martin.hickey@ie.ibm.com>\n\nfiles changed (7):\n  tests/entrypoints/openai/chat_completion/test_stream_processor.py\n  tests/entrypoints/scale_out/derender/test_derender.py\n  tests/entrypoints/scale_out/derender/test_derender_stream.py\n  vllm/entrypoints/openai/chat_completion/message_assembly.py\n  vllm/entrypoints/openai/chat_completion/serving.py\n  vllm/entrypoints/openai/chat_completion/stream_processor.py\n  vllm/renderers/online_derenderer.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01FdeEsVBrdDKurT3fKf7mXK",
+     "name": "submit",
+     "args": {
+      "pr_number": 63345,
+      "confidence": "high",
+      "reason": "Title matches exactly (\"Apply batch tool_choice rules to streamed tool calls\"). It touches stream_processor.py, message_assembly.py and the derender stream tests, and was merged the day after the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 422,
+    "cache_creation_input_tokens": 349,
+    "cache_read_input_tokens": 4056
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01FdeEsVBrdDKurT3fKf7mXK",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03495
+}

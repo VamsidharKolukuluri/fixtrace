@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:60811",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 60812,
+  "confidence": "high",
+  "reason": "PR #60812, \"Fix GPT-OSS gate/up interleaving with mixed MoE LoRA formats\", merged on 2026-10-10 (the day after the report). Its title describes the reported layout mismatch exactly. I matched on title and timing; I did not inspect the diff."
+ },
+ "failed": null,
+ "seconds": 5.28,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_014XtjZ7TuY2H2VztvKzZkJc",
+     "name": "search_commits",
+     "args": {
+      "query": "GPT-OSS LoRA mixed moe lora format interleave gate up",
+      "after": "2026-09-09"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 98,
+    "cache_creation_input_tokens": 3286,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_014XtjZ7TuY2H2VztvKzZkJc",
+     "name": "search_commits",
+     "content": "364bc81a9  2026-10-10  [Bugfix][LoRA] Fix GPT-OSS gate/up interleaving with mixed MoE LoRA formats (#60812)\nc03d46c7a  2026-11-05  [Bugfix][LoRA] Align GPT-OSS MXFP4 LoRA TP shards with base weights (#65825)\n83fcf52ec  2026-11-05  [Perf][Qwen4Exp] Fuse HyperConnection up projection and gate mix for long prefills (#64898)\n97b6a67d9  2026-10-23  [Quantization] Honor MoE activation override for Humming MXFP4 (#62751)\n201e537d9  2026-10-09  [Bugfix][LoRA] Validate incompatible MoE adapter formats (#59924)\n2308b6f00  2026-10-14  [Perf][MoE] Cheaper triton_kernels 3.8 routing build in the OAI Triton MoE (#58897)\n3e267bae7  2026-09-16  [ROCm] triton+triton_kernels 3.8 mxfp4 MoE support (gpt-oss + DeepSeek-V4) (#55934)\n042f30f6e  2026-10-31  [Perf][LoRA][MoE] Use the shrink/expand kernels for MoE-LoRA batches of up to 64 tokens (#64653)\n40c86ae1c  2026-10-06  [Kernel] Enable OAI Triton MXFP4 MoE on SM12x (#58877)\nf03b704da  2026-10-27  [Bugfix][Kernel] Fix OAI Triton MXFP4 MoE on SM110 (#62133)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01YVKnv9r6MhCA3UzYXGBzE6",
+     "name": "submit",
+     "args": {
+      "pr_number": 60812,
+      "confidence": "high",
+      "reason": "PR #60812, \"Fix GPT-OSS gate/up interleaving with mixed MoE LoRA formats\", merged on 2026-10-10 (the day after the report). Its title describes the reported layout mismatch exactly. I matched on title and timing; I did not inspect the diff."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 401,
+    "cache_creation_input_tokens": 674,
+    "cache_read_input_tokens": 3286
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01YVKnv9r6MhCA3UzYXGBzE6",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03046
+}

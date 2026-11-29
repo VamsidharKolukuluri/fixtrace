@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:60223",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 60225,
+  "confidence": "high",
+  "reason": "\"Reject PEFT adapter features vLLM does not implement\" changes peft_helper.py, and it was merged three days after the report was filed."
+ },
+ "failed": null,
+ "seconds": 5.92,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01SDC5GGxZKyHz7csjKsvkYm",
+     "name": "search_commits",
+     "args": {
+      "query": "PEFTHelper reject unsupported lora_bias init_lora_weights layer_replication",
+      "after": "2026-09-06"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 103,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4381
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01SDC5GGxZKyHz7csjKsvkYm",
+     "name": "search_commits",
+     "content": "114abd1c1  2026-09-09  [Bugfix][Frontend] Reject unsupported Responses API input items with 400 instead of 500 (#55974)\n28d76f3ba  2026-10-09  [Bugfix][Structured Output] Reject unsupported regex inside groups (#60359)\nbbf59fbad  2026-10-19  [Kernel] Reject unsupported layouts in CUTLASS 3.x scaled_mm (#55537)\nf9b0a11fe  2026-10-22  [Bugfix][CPU] Reject unsupported --kv-cache-dtype at CPU attention backend selection (#62665)\n12972ae40  2026-09-21  [Bugfix][ROCm] Reject unsupported EP for monolithic AITER MXFP4 MoE (#57866)\n9179bcd41  2026-09-21  [Bugfix][MoE] Reject hash routing for unsupported monolithic backends (#57867)\na5603f21a  2026-09-24  [Rust Frontend] Recognize new frontend-owned serve args as unsupported or no-op (#58330)\n195bc9c4a  2026-09-07  [CI][ROCm] Temporarily skip unsupported HY-V4 initialization (#55653)\n9cc7793e3  2026-09-06  [Bugfix] Gracefully handle unsupported reasoning_effort in chat templates (#54022)\n6b6bf6b3c  2026-09-16  [Bugfix] Remove unsupported comma-separated detailed trace values (#55702)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01TXb2nFKg4ns8XgxF4YTr1N",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/lora/peft_helper.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 60,
+    "cache_creation_input_tokens": 632,
+    "cache_read_input_tokens": 4381
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01TXb2nFKg4ns8XgxF4YTr1N",
+     "name": "file_history",
+     "content": "dc9278ee2  2026-10-29  [Bugfix][LoRA] Load the head of SEQ_CLS adapters saved without modules_to_save (#63286)\n4c36d2128  2026-10-12  [Bugfix][LoRA] Apply PEFT rank_pattern / alpha_pattern scaling per module (#59801)\n1ee69dde9  2026-10-09  [Bugfix][LoRA] Reject PEFT adapter features vLLM does not implement (#60225)\nf9c9e8ac2  2026-10-05  [LoRA] Remove tensorizer (#60024)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\nc81eb3e69  2026-09-16  [LoRA] Support modules_to_save for sequence classification (#53555)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01NHkx3fNNtErMiGNH7aLEg9",
+     "name": "submit",
+     "args": {
+      "pr_number": 60225,
+      "confidence": "high",
+      "reason": "\"Reject PEFT adapter features vLLM does not implement\" changes peft_helper.py, and it was merged three days after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 139,
+    "cache_creation_input_tokens": 349,
+    "cache_read_input_tokens": 5013
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01NHkx3fNNtErMiGNH7aLEg9",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.01373
+}

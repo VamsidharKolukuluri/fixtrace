@@ -1,0 +1,118 @@
+{
+ "task_id": "issue:63514",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 63614,
+  "confidence": "medium",
+  "reason": "The commit subject points back to this report (\"#[this-report]\"). It fixes the hadacore kernel's partial-chunk warp path for odd row counts in hadamard_transform_cuda.cu and adds tests. A different commit, #61944, which stops loads past the input, was merged before the report was filed and is also related."
+ },
+ "failed": null,
+ "seconds": 8.52,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01PtyUDtoQYJ6Q83emeytLRV",
+     "name": "search_commits",
+     "args": {
+      "query": "hadacore odd rows mask out-of-bounds read"
+     }
+    },
+    {
+     "id": "toolu_01TYdzBPQHCAo43XFtgMmKGL",
+     "name": "file_history",
+     "args": {
+      "path": "csrc/libtorch_stable/quantization/hadamard/hadacore"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 133,
+    "cache_creation_input_tokens": 4007,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01PtyUDtoQYJ6Q83emeytLRV",
+     "name": "search_commits",
+     "content": "a625e6206  2026-11-03  [Bugfix][Kernel] hadacore: fix skipped wait_group on partial-chunk warp for odd row counts (#[this-report]) (#63614)\nebaa81247  2026-10-27  [Bugfix][HiSparse] Pad staged prefill KV to avoid a trtllm-gen out-of-bounds read (#61659)\n331382598  2026-10-06  [Bugfix][DiffusionGemma] Read the causal mask as int32 and compile the sample step (#59992)\n628c455e9  2026-11-02  [Bugfix][Attention] Bound SM100 decode indexer logits with query-row chunks (#64806)\n87a4bf664  2026-10-01  [Perf][GDN] Slice pure spec-decode rows instead of a host-mask gather (#58763)\nac28877f0  2026-10-12  [Bugfix] Fix out-of-bounds lookahead in adaptive block verification (#60945)\n08a65e287  2026-10-17  [Bugfix][Kernel] hadacore: don't load past the input on a partial last warp (#61944)\n5a92788a1  2026-11-06  [Bugfix] Read generate usage.prompt_tokens in non-streaming derender (#64781)\n4a9d6f957  2026-10-01  [Bugfix] Preserve sampling masks in DELTA and TITO streaming outputs (#55935)\n74f4404f5  2026-10-12  [Bugfix][Distributed] Own SHM out-of-band buffers before releasing read slots (#61000)"
+    },
+    {
+     "id": "toolu_01TYdzBPQHCAo43XFtgMmKGL",
+     "name": "file_history",
+     "content": "No commits in the window changed 'csrc/libtorch_stable/quantization/hadamard/hadacore'. Check the path with find_files."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Fuc2wrczFjrgPsuxRPNJU4",
+     "name": "show_commit",
+     "args": {
+      "ref": "a625e6206"
+     }
+    },
+    {
+     "id": "toolu_01W4w6mEsNG3nDhDHQuBnbrf",
+     "name": "first_release",
+     "args": {
+      "ref": "61944"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 242,
+    "cache_creation_input_tokens": 772,
+    "cache_read_input_tokens": 4007
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Fuc2wrczFjrgPsuxRPNJU4",
+     "name": "show_commit",
+     "content": "commit a625e6206\nmerged 2026-11-03T14:57:31+02:00\nauthor Bandham Manikanta\nsubject [Bugfix][Kernel] hadacore: fix skipped wait_group on partial-chunk warp for odd row counts (#[this-report]) (#63614)\n\nSigned-off-by: Manikanta Bandham <bandham.manikanta@gmail.com>\nSigned-off-by: Manikanta Bandham <bandhammanikanta@gmail.com>\nCo-authored-by: Artem Perevedentsev <aperevedents@nvidia.com>\n\nfiles changed (2):\n  csrc/quantization/hadamard/hadacore/hadamard_transform_cuda.cu\n  tests/kernels/quantization/test_hadacore.py"
+    },
+    {
+     "id": "toolu_01W4w6mEsNG3nDhDHQuBnbrf",
+     "name": "first_release",
+     "content": "08a65e287 first shipped in v0.33.0"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_015iE3tJ9SwNGHMJ55Y4SKJe",
+     "name": "submit",
+     "args": {
+      "pr_number": 63614,
+      "confidence": "medium",
+      "reason": "The commit subject points back to this report (\"#[this-report]\"). It fixes the hadacore kernel's partial-chunk warp path for odd row counts in hadamard_transform_cuda.cu and adds tests. A different commit, #61944, which stops loads past the input, was merged before the report was filed and is also related."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 260,
+    "cache_creation_input_tokens": 574,
+    "cache_read_input_tokens": 4779
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_015iE3tJ9SwNGHMJ55Y4SKJe",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.04125
+}

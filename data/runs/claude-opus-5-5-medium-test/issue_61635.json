@@ -1,0 +1,70 @@
+{
+ "task_id": "issue:61635",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 61636,
+  "confidence": "high",
+  "reason": "Merged 2026-10-26, after the report. Its subject covers both reported problems: the 3D MoE LoRA being pinned twice and the dummy LoRA being sized wrong under EP."
+ },
+ "failed": null,
+ "seconds": 4.93,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_011xVjkwzFWq1SwH7oJLHUVM",
+     "name": "search_commits",
+     "args": {
+      "query": "MoE LoRA pin_memory double gate_up dummy lora EP global experts",
+      "path": "vllm/lora/model_manager.py",
+      "after": "2026-10-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 133,
+    "cache_creation_input_tokens": 2460,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011xVjkwzFWq1SwH7oJLHUVM",
+     "name": "search_commits",
+     "content": "14d593115  2026-10-26  [Bugfix][LoRA] Fix double pinning of 3D MoE LoRA and EP dummy LoRA sizing (#61636)\n201e537d9  2026-10-09  [Bugfix][LoRA] Validate incompatible MoE adapter formats (#59924)\ne58f8dde7  2026-10-08  [Bugfix] Use FusedMoEWithLoRA for shared MoE LoRAs on 3D models (#60098)\ne3af5bf3c  2026-10-05  [LoRA] Code cleanup (#60017)\nf5aa164b5  2026-10-29  [Bugfix][LoRA] Refuse adapters with LoRA on modules vLLM does not wrap (#63489)\n7dc170543  2026-10-19  [Bugfix][LoRA] Apply text-only LoRAs to the LM of multimodal wrappers (#62224)\nbc09e63d7  2026-11-02  [Bugfix][LoRA] respect `attention_k_eq_v=True` QKK LoRA layers (#61267)\n3709632ff  2026-10-10  [Refactor] Remove dead code multiple places (#60120)\ne8e43c6a0  2026-10-21  [LoRA] Support BERT token classification heads (#61391)\nc9e4cb2b7  2026-11-07  [Model] Migrate Aria to the Transformers modeling backend (#59767)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01YMAXzjv6UyWUrH96fyb7sz",
+     "name": "submit",
+     "args": {
+      "pr_number": 61636,
+      "confidence": "high",
+      "reason": "Merged 2026-10-26, after the report. Its subject covers both reported problems: the 3D MoE LoRA being pinned twice and the dummy LoRA being sized wrong under EP."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 157,
+    "cache_creation_input_tokens": 625,
+    "cache_read_input_tokens": 2460
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01YMAXzjv6UyWUrH96fyb7sz",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02174
+}

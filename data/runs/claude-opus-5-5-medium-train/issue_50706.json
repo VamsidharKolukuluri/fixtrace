@@ -1,0 +1,339 @@
+{
+ "task_id": "issue:50706",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 54192,
+  "confidence": "low",
+  "reason": "My best guess is that on transformers 5.13 the HF-format Mistral3 tokenizer loads as MistralCommonBackend, which would make PixtralProcessor fail on the dummy '[IMG]' text during profiling. I didn't confirm that cause. PR #54192 stops vLLM from using MistralCommonBackend for HF tokenizers. With transformers older than 5.15 and Mistral tokenizer files in the repo, it raises a clear error instead of crashing."
+ },
+ "failed": null,
+ "seconds": 32.75,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Faxkb7yJQrDNB4LRSnu7Ca",
+     "name": "search_commits",
+     "args": {
+      "query": "Mistral3 PixtralProcessor profiling dummy inputs",
+      "after": "2026-07-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 96,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4622
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Faxkb7yJQrDNB4LRSnu7Ca",
+     "name": "search_commits",
+     "content": "5ff50f399  2026-09-11  [Bugfix][MM] Fix swapped H/W in dummy video profiling inputs (#56385)\n861a299ad  2026-09-17  [Bugfix][Model Runner V2] Route dummy tokens to MoE experts during profiling (#57270)\nbf578e1ab  2026-07-18  [Bugfix][GLM4V] Fix video dummy profiling and memory usage (#48729)\nd86cf9124  2026-09-29  [MM][Mistral3] Image preprocessing optimization (#57531)\ndc89fdfb0  2026-09-14  [CPU][Profiler] Group torch profiler tables by input shape when record_shapes is on (#56016)\n90c4a1a73  2026-10-21  [Bugfix] Preserve image normalization constants during dummy loading (#62767)\n310f15d35  2026-09-23  [Bugfix][MRV2] Align dummy idx_mapping dtype to avoid runtime jit (#58462)\ne5e38ba9b  2026-10-01  [Model Runner V2] Support randomized dummy inputs (#58411)\n9598487bc  2026-09-21  [Bugfix][Model] Mistral3: align placeholder grid with public processor (#53758)\n50aa83048  2026-07-27  [BugFix][MRV2] Don't create dummy requests longer than `max_model_len` (#49751)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01B2rdGBsn6pFasBcMQ9nxHh",
+     "name": "show_commit",
+     "args": {
+      "ref": "53758"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 50,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 5203
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01B2rdGBsn6pFasBcMQ9nxHh",
+     "name": "show_commit",
+     "content": "commit 9598487bc\nmerged 2026-09-21T06:36:59Z\nauthor Oliver Holworthy\nsubject [Bugfix][Model] Mistral3: align placeholder grid with public processor (#53758)\n\nSigned-off-by: Oliver Holworthy <1216955+oliverholworthy@users.noreply.github.com>\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>\n\nfiles changed (2):\n  tests/models/multimodal/processing/test_mistral3.py\n  vllm/model_executor/models/mistral3.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Pfkt2bF9N7aJMXvXxrSrA4",
+     "name": "search_commits",
+     "args": {
+      "query": "Mistral3 Pixtral processor transformers v5 fix",
+      "after": "2026-07-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 111,
+    "cache_creation_input_tokens": 256,
+    "cache_read_input_tokens": 5203
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Pfkt2bF9N7aJMXvXxrSrA4",
+     "name": "search_commits",
+     "content": "b558f160a  2026-10-02  [Bugfix] Fix minimax-m3 multimodal processor compatability with Transformers v5.18 (#59613)\n3e0c88751  2026-07-21  [Bugfix] Fix Ovis2_5 special tokens for transformers v5 (#47298)\n399247cc8  2026-08-31  [Bugfix][MM] Fix MiniCPM-o image processor reuse on Transformers v5 (#54501)\nf84df12c6  2026-08-05  [Bugfix][MM] Fix MiniCPM-V placeholder replacement and image processor loading on Transformers v5 (#48413)\na3561ef8e  2026-08-22  [Bugfix][Model] Mistral3: fix image placeholder grid for processor size overrides (#52874)\n9598487bc  2026-09-21  [Bugfix][Model] Mistral3: align placeholder grid with public processor (#53758)\nd86cf9124  2026-09-29  [MM][Mistral3] Image preprocessing optimization (#57531)\n638d6e975  2026-07-23  [Bugfix][CI/Build] Fix Plamo2 HF runner crash on transformers v5 (_tied_weights_keys list\u2192dict) (#44239)\nf95e3f0ed  2026-07-15  [Tests] Gate Step3VL under Transformers v5 (#44349)\n7cc89a7dd  2026-09-07  [Tests] Update SarvamMLA transformers v5 compatibility reason to hf (#55728)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01MJJHbtKVxr7o3RbHXbrPGf",
+     "name": "show_commit",
+     "args": {
+      "ref": "52874",
+      "diff_path": "vllm/model_executor/models/mistral3.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 160,
+    "cache_creation_input_tokens": 637,
+    "cache_read_input_tokens": 5459
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01MJJHbtKVxr7o3RbHXbrPGf",
+     "name": "show_commit",
+     "content": "commit a3561ef8e\nmerged 2026-08-22T21:34:38-07:00\nauthor anmolgupt\nsubject [Bugfix][Model] Mistral3: fix image placeholder grid for processor size overrides (#52874)\n\nSigned-off-by: Anmol Gupta <14880251+anmolgupt@users.noreply.github.com>\n\nfiles changed (3):\n  tests/models/multimodal/processing/test_mistral3.py\n  vllm/model_executor/models/lightonocr.py\n  vllm/model_executor/models/mistral3.py\n\ndiff of vllm/model_executor/models/mistral3.py:\ndiff --git a/vllm/model_executor/models/mistral3.py b/vllm/model_executor/models/mistral3.py\nindex 11f214c65..23c632361 100644\n--- a/vllm/model_executor/models/mistral3.py\n+++ b/vllm/model_executor/models/mistral3.py\n@@ -1,6 +1,7 @@\n # SPDX-License-Identifier: Apache-2.0\n # SPDX-FileCopyrightText: Copyright contributors to the vLLM project\n \n+import math\n from collections.abc import Iterable, Mapping, Sequence\n from typing import Annotated, Literal\n \n@@ -22,7 +23,11 @@ from vllm.multimodal.inputs import (\n     MultiModalFieldConfig,\n     MultiModalKwargsItems,\n )\n-from vllm.multimodal.parse import ImageProcessorItems, ImageSize, MultiModalDataItems\n+from vllm.multimodal.parse import (\n+    ImageProcessorItems,\n+    ImageSize,\n+    MultiModalDataItems,\n+)\n from vllm.multimodal.processing import (\n     BaseDummyInputsBuilder,\n     BaseMultiModalProcessor,\n@@ -50,7 +55,6 @@ from .utils import (\n     init_vllm_registered_model,\n     maybe_prefix,\n )\n-from .vision import get_vision_encoder_info\n \n \n class Mistral3ImagePixelInputs(TensorSchema):\n@@ -170,12 +174,57 @@ class Mistral3MultiModalProjector(nn.Module):\n         return hidden_states\n \n \n+class Mistral3HFEncoderInfo(PixtralHFEncoderInfo):\n+    def __init__(self, hf_config: Mistral3Config, image_size: int) -> None:\n+        super().__init__(hf_config)\n+        self.image_size = image_size\n+\n+    def get_image_size(self) -> int:\n+        return self.image_size\n+\n+    def get_patch_grid_size(\n+        self,\n+        *,\n+        image_width: int,\n+        image_height: int,\n+    ) -> tuple[int, int]:\n+        max_size = self.get_image_size()\n+        ratio = max(image_width / max_size, image_height / max_size)\n+\n+        if ratio > 1:\n+            image_width = math.floor(image_width / ratio)\n+            image_height = math.floor(image_height / ratio)\n+\n+        patch_size = self.vision_config.patch_size\n+        spatial_merge_size = self.hf_config.spatial_merge_size\n+\n+        # The HF processor rounds each dimension up to the vision patch size\n+        # before the projector drops incomplete spatial-merge groups. This is\n+        # not equivalent to rounding directly to the merged patch size.\n+        num_width_patches = (image_width - 1) // patch_size + 1\n+        num_height_patches = (image_height - 1) // patch_size + 1\n+\n+        ncols = num_width_patches // spatial_merge_size\n+        nrows = num_height_patches // spatial_merge_size\n+        return ncols, nrows\n+\n+\n class Mistral3ProcessingInfo(BaseProcessingInfo):\n     def get_hf_config(self) -> Mistral3Config:\n         return self.ctx.get_hf_config(Mistral3Config)\n \n-    def get_vision_encoder_info(self):\n-        return get_vision_encoder_info(self.get_hf_config())\n+    def get_vision_encoder_info(\n+        self,\n+        mm_processor_kwargs: Mapping[str, object] | None = None,\n+    ) -> Mistral3HFEncoderInfo:\n+        processor = self.get_hf_processor()\n+        size = processor.image_processor.size\n+        merged_kwargs = self.ctx.get_merged_mm_kwargs(mm_processor_kwargs or {})\n+        if override_size := merged_kwargs.get(\"size\"):\n+            size = size | override_size\n+\n+        image_size = size[\"longest_edge\"]\n+        return Mistral3HFEncoderInfo(self.get_hf_config(), image_size)\n \n     def get_hf_processor(self, **kwargs: object):\n         return self.ctx.get_hf_processor(PixtralProcessor, **kwargs)\n@@ -284,7 +333,7 @@ class Mistral3MultiModalProcessor(BaseMultiModalProcessor[Mistral3ProcessingInfo\n         image_end_id = vocab[processor.image_end_token]\n \n         assert isinstance(hf_config.vision_config, PixtralVisionConfig)\n-        encoder_info = PixtralHFEncoderInfo(hf_config)\n+        encoder_info = self.info.get_vision_encoder_info(hf_processor_mm_kwargs)\n \n         def get_replacement(item_idx: int):\n             images = mm_items.get_items(\"image\", ImageProcessorItems)\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Kja4icVsTMg5a2kkaTVbdq",
+     "name": "show_commit",
+     "args": {
+      "ref": "53758",
+      "diff_path": "vllm/model_executor/models/mistral3.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 157,
+    "cache_creation_input_tokens": 2064,
+    "cache_read_input_tokens": 6096
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Kja4icVsTMg5a2kkaTVbdq",
+     "name": "show_commit",
+     "content": "commit 9598487bc\nmerged 2026-09-21T06:36:59Z\nauthor Oliver Holworthy\nsubject [Bugfix][Model] Mistral3: align placeholder grid with public processor (#53758)\n\nSigned-off-by: Oliver Holworthy <1216955+oliverholworthy@users.noreply.github.com>\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>\n\nfiles changed (2):\n  tests/models/multimodal/processing/test_mistral3.py\n  vllm/model_executor/models/mistral3.py\n\ndiff of vllm/model_executor/models/mistral3.py:\ndiff --git a/vllm/model_executor/models/mistral3.py b/vllm/model_executor/models/mistral3.py\nindex 41352dc42..a70d8e1de 100644\n--- a/vllm/model_executor/models/mistral3.py\n+++ b/vllm/model_executor/models/mistral3.py\n@@ -192,18 +192,13 @@ class Mistral3HFEncoderInfo(PixtralHFEncoderInfo):\n             image_width = math.floor(image_width / ratio)\n             image_height = math.floor(image_height / ratio)\n \n-        patch_size = self.vision_config.patch_size\n         assert isinstance(self.hf_config, Mistral3Config)\n-        spatial_merge_size = self.hf_config.spatial_merge_size\n-\n-        # The HF processor rounds each dimension up to the vision patch size\n-        # before the projector drops incomplete spatial-merge groups. This is\n-        # not equivalent to rounding directly to the merged patch size.\n-        num_width_patches = (image_width - 1) // patch_size + 1\n-        num_height_patches = (image_height - 1) // patch_size + 1\n+        merged_patch_size = (\n+            self.vision_config.patch_size * self.hf_config.spatial_merge_size\n+        )\n \n-        ncols = num_width_patches // spatial_merge_size\n-        nrows = num_height_patches // spatial_merge_size\n+        ncols = (image_width - 1) // merged_patch_size + 1\n+        nrows = (image_height - 1) // merged_patch_size + 1\n         return ncols, nrows\n \n \n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_0176xYqGq6QWEnKrMCnS5LGb",
+     "name": "search_commits",
+     "args": {
+      "query": "Mistral3 Pixtral HF processor failed to apply text-only image token",
+      "after": "2026-07-25",
+      "before": "2026-09-15"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 186,
+    "cache_creation_input_tokens": 934,
+    "cache_read_input_tokens": 8160
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0176xYqGq6QWEnKrMCnS5LGb",
+     "name": "search_commits",
+     "content": "a3561ef8e  2026-08-22  [Bugfix][Model] Mistral3: fix image placeholder grid for processor size overrides (#52874)\n5ed3faa43  2026-07-28  [Rust Frontend] Add ordinary-text tokenizer encoding (#49992)\ne68bfc282  2026-07-27  [CI][ROCm] Soft-fail Python-only installation mirror (#50041)\ncbc3a8720  2026-07-27  [Tokenizer] Use HF config for HF tokenizers (#49907)\nc23e15be9  2026-09-02  [CI][Fix] Resolved the Ascend NPU test build image fail and add file dependencies (#50504)\nfebea17f6  2026-08-06  [Model] Fix weight prefix mapping for native Qwen3.5 text-only checkp\u2026 (#50355)\n900d09f91  2026-08-10  [Bugfix][Model] Fix Qwen3.5 MTP for text-only checkpoints (#50734)\n983b7e28c  2026-09-10  [Bugfix] Avoid MistralCommonBackend for HF tokenizers (#54192)\n28b484e5d  2026-08-26  [Model] Pixtral: use packed multimodal encoder attention (#52185)\nf84df12c6  2026-08-05  [Bugfix][MM] Fix MiniCPM-V placeholder replacement and image processor loading on Transformers v5 (#48413)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_013czCMjW4P32zX1om9fZ8ty",
+     "name": "show_commit",
+     "args": {
+      "ref": "54192"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 155,
+    "cache_creation_input_tokens": 682,
+    "cache_read_input_tokens": 9094
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_013czCMjW4P32zX1om9fZ8ty",
+     "name": "show_commit",
+     "content": "commit 983b7e28c\nmerged 2026-09-10T17:57:44Z\nauthor Julien Denize\nsubject [Bugfix] Avoid MistralCommonBackend for HF tokenizers (#54192)\n\nSigned-off-by: Julien Denize <40604584+juliendenize@users.noreply.github.com>\n\nfiles changed (7):\n  tests/tokenizers_/test_registry.py\n  tests/v1/structured_output/test_mistral_common_tokenizer.py\n  vllm/tokenizers/hf.py\n  vllm/tokenizers/registry.py\n  vllm/v1/structured_output/__init__.py\n  vllm/v1/structured_output/backend_guidance.py\n  vllm/v1/structured_output/utils.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01D4Gu4K2GmPaeGQLszRPFMD",
+     "name": "show_commit",
+     "args": {
+      "ref": "54192",
+      "diff_path": "vllm/tokenizers/hf.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 250,
+    "cache_creation_input_tokens": 411,
+    "cache_read_input_tokens": 9776
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01D4Gu4K2GmPaeGQLszRPFMD",
+     "name": "show_commit",
+     "content": "commit 983b7e28c\nmerged 2026-09-10T17:57:44Z\nauthor Julien Denize\nsubject [Bugfix] Avoid MistralCommonBackend for HF tokenizers (#54192)\n\nSigned-off-by: Julien Denize <40604584+juliendenize@users.noreply.github.com>\n\nfiles changed (7):\n  tests/tokenizers_/test_registry.py\n  tests/v1/structured_output/test_mistral_common_tokenizer.py\n  vllm/tokenizers/hf.py\n  vllm/tokenizers/registry.py\n  vllm/v1/structured_output/__init__.py\n  vllm/v1/structured_output/backend_guidance.py\n  vllm/v1/structured_output/utils.py\n\ndiff of vllm/tokenizers/hf.py:\ndiff --git a/vllm/tokenizers/hf.py b/vllm/tokenizers/hf.py\nindex bdc767acd..3d35952c5 100644\n--- a/vllm/tokenizers/hf.py\n+++ b/vllm/tokenizers/hf.py\n@@ -116,17 +116,10 @@ def get_cached_tokenizer(tokenizer: HfTokenizer) -> HfTokenizer:\n     tokenizer_all_special_tokens = tokenizer.all_special_tokens\n     tokenizer_vocab = tokenizer.get_vocab()\n     tokenizer_len = len(tokenizer)\n-    # The underlying tokenizer class could be MistralCommonBackend,\n-    # which does not implement is_fast in Transformers\n+    # The underlying tokenizer class could be a specific backend,\n+    # which does not always implement is_fast in Transformers\n     tokenizer_is_fast = getattr(tokenizer, \"is_fast\", True)\n \n-    # MistralCommonBackend is tekken-backed and needs byte-fallback-aware tokenization.\n-    mistral_tekkenizer = None\n-    if getattr(getattr(tokenizer, \"tokenizer\", None), \"instruct_tokenizer\", None):\n-        from vllm.tokenizers.mistral import mistral_common_tekkenizer\n-\n-        mistral_tekkenizer = mistral_common_tekkenizer(tokenizer)\n-\n     max_token_id = max(tokenizer_vocab.values())\n     max_chars_per_token = max(len(tok) for tok in tokenizer_vocab)\n \n@@ -159,27 +152,6 @@ def get_cached_tokenizer(tokenizer: HfTokenizer) -> HfTokenizer:\n         def is_fast(self) -> bool:\n             return tokenizer_is_fast\n \n-        def convert_ids_to_tokens(self, ids, skip_special_tokens: bool = False):\n-            if mistral_tekkenizer is not None:\n-                from vllm.tokenizers.mistral import tekken_convert_ids_to_tokens\n-\n-                return tekken_convert_ids_to_tokens(mistral_tekkenizer, ids)\n-            return super().convert_ids_to_tokens(\n-                ids, skip_special_tokens=skip_special_tokens\n-            )\n-\n-        def convert_tokens_to_string(self, tokens: list[str]) -> str:\n-            if mistral_tekkenizer is not None:\n-                from vllm.tokenizers.mistral import tekken_convert_tokens_to_string\n-\n-                return tekken_convert_tokens_to_string(mistral_tekkenizer, tokens)\n-            try:\n-                return super().convert_tokens_to_string(tokens)\n-            except NotImplementedError:\n-                # The underlying tokenizer class could be MistralCommonBackend,\n-                # which does not implement convert_tokens_to_string in Transformers\n-                return \"\".join(tokens)\n-\n         def get_vocab(self) -> dict[str, int]:\n             return tokenizer_vocab\n \n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_013Gsnven8nb7gz1QGvdmbib",
+     "name": "show_commit",
+     "args": {
+      "ref": "54192",
+      "diff_path": "vllm/tokenizers/registry.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 122,
+    "cache_creation_input_tokens": 1582,
+    "cache_read_input_tokens": 10187
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_013Gsnven8nb7gz1QGvdmbib",
+     "name": "show_commit",
+     "content": "commit 983b7e28c\nmerged 2026-09-10T17:57:44Z\nauthor Julien Denize\nsubject [Bugfix] Avoid MistralCommonBackend for HF tokenizers (#54192)\n\nSigned-off-by: Julien Denize <40604584+juliendenize@users.noreply.github.com>\n\nfiles changed (7):\n  tests/tokenizers_/test_registry.py\n  tests/v1/structured_output/test_mistral_common_tokenizer.py\n  vllm/tokenizers/hf.py\n  vllm/tokenizers/registry.py\n  vllm/v1/structured_output/__init__.py\n  vllm/v1/structured_output/backend_guidance.py\n  vllm/v1/structured_output/utils.py\n\ndiff of vllm/tokenizers/registry.py:\ndiff --git a/vllm/tokenizers/registry.py b/vllm/tokenizers/registry.py\nindex b9c922667..46446ecd6 100644\n--- a/vllm/tokenizers/registry.py\n+++ b/vllm/tokenizers/registry.py\n@@ -7,9 +7,15 @@ from pathlib import Path\n from typing import TYPE_CHECKING\n \n import huggingface_hub\n+import transformers\n+from packaging.version import Version\n+from transformers.models.auto.tokenization_auto import (\n+    TOKENIZER_MAPPING_NAMES as _HF_TOKENIZER_MAPPING_NAMES,\n+)\n+from transformers.utils.import_utils import is_mistral_common_available\n from typing_extensions import TypeVar, assert_never\n \n-import vllm.envs as envs\n+from vllm import envs\n from vllm.logger import init_logger\n from vllm.transformers_utils.config import _maybe_register_hf_config, get_config\n from vllm.transformers_utils.repo_utils import (\n@@ -26,6 +32,8 @@ if TYPE_CHECKING:\n \n logger = init_logger(__name__)\n \n+_MIN_TRANSFORMERS_VERSION_FOR_HF_MISTRAL = Version(\"5.15.0\")\n+\n \n # Model types whose hub tokenizer_class is incorrect and should be overridden with\n # TokenizersBackend (the generic fast tokenizer). Adding a model type here is always a\n@@ -74,8 +82,6 @@ class _TokenizerRegistry:\n \n         self.tokenizers[tokenizer_mode] = (module, class_name)\n \n-        return None\n-\n     def load_tokenizer_cls(self, tokenizer_mode: str) -> type[TokenizerLike]:\n         if tokenizer_mode not in self.tokenizers:\n             raise ValueError(f\"No tokenizer registered for {tokenizer_mode=!r}.\")\n@@ -150,12 +156,15 @@ def resolve_tokenizer_args(\n     if (\n         tokenizer_mode == \"auto\"\n         and is_mistral_model_repo(\n-            model_name_or_path=str(tokenizer_name), revision=revision\n+            model_name_or_path=str(tokenizer_name),\n+            revision=revision,\n+            token=kwargs.get(\"token\"),\n         )\n         and any_pattern_in_repo_files(\n             model_name_or_path=str(tokenizer_name),\n             allow_patterns=[\"tekken.json\", \"tokenizer.model.v*\"],\n             revision=revision,\n+            token=kwargs.get(\"token\"),\n         )\n     ):\n         tokenizer_mode = \"mistral\"\n@@ -164,6 +173,13 @@ def resolve_tokenizer_args(\n     if tokenizer_mode == \"auto\":\n         tokenizer_mode = \"hf\"\n \n+    if tokenizer_mode == \"hf\":\n+        if kwargs.pop(\"mistral_format\", False):\n+            raise ValueError(\n+                \"mistral_format=True is not supported with tokenizer_mode='hf'\"\n+            )\n+        kwargs[\"mistral_format\"] = False\n+\n     return tokenizer_mode, tokenizer_name, args, kwargs\n \n \n@@ -231,6 +247,27 @@ def get_tokenizer(\n             trust_remote_code=trust_remote_code,\n             revision=revision,\n             config_format=config_format,\n+            token=kwargs.get(\"token\"),\n+        )\n+\n+    # TODO: delete when Transformers version dependency is bumped >= 5.15.0\n+    if (\n+        tokenizer_mode == \"hf\"\n+        and Version(transformers.__version__) < _MIN_TRANSFORMERS_VERSION_FOR_HF_MISTRAL\n+        and is_mistral_common_available()\n+        and _HF_TOKENIZER_MAPPING_NAMES.get(getattr(config, \"model_type\", None))\n+        == \"MistralCommonBackend\"\n+        and any_pattern_in_repo_files(\n+            model_name_or_path=str(tokenizer_name),\n+            allow_patterns=[\"tekken.json\", \"tokenizer.model.v*\"],\n+            revision=revision,\n+            token=kwargs.get(\"token\"),\n+        )\n+    ):\n+        raise ValueError(\n+            \"Loading Mistral models with tokenizer_mode='hf' requires \"\n+            f\"transformers>={_MIN_TRANSFORMERS_VERSION_FOR_HF_MISTRAL}. \"\n+            \"Please upgrade transformers or delete Mistral tokenizer files.\"\n         )\n \n     # Some models have an incorrect tokenizer_class on the hub.\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01R2LFiF4nk8CpPTYy7crgbB",
+     "name": "search_commits",
+     "args": {
+      "query": "Mistral HF format tokenizer_mode auto multimodal processor MistralTokenizer",
+      "after": "2026-07-15",
+      "before": "2026-10-15"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 297,
+    "cache_creation_input_tokens": 2020,
+    "cache_read_input_tokens": 11769
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01R2LFiF4nk8CpPTYy7crgbB",
+     "name": "search_commits",
+     "content": "710ac56e6  2026-10-05  [Security] Restrict Pillow image formats on untrusted media paths (#60022)\n818cf61e9  2026-07-20  [Rust Frontend] Fix macro-based content format detection (#49042)\n56d001faf  2026-09-09  [Bugfix] Detect OpenAI content format when message.content is passed through macro parameters (#53824)\n294fbb4f5  2026-09-07  add 2/3/5/6/7 CUDA support in AutoRound format (#52890)\n0ad5652a5  2026-09-01  [Bugfix][Frontend] Restore the chat template content format mismatch warning (#54622)\n3facf822b  2026-10-12  [Performance] Load HF tokenizers and processors from a local snapshot (#60825)\n581692cc0  2026-10-09  [Bugfix][Spec Decode] Fix multimodal embedding merge in Llama 4 and Mistral Large 3 EAGLE drafters (#57633)\n4f686e182  2026-08-24  [MISC] Cleanup deprecated parameters (#53559)\n668d6c3a7  2026-09-17  [CI] Shard multimodal Processor 1->4 (#56316)\n983b7e28c  2026-09-10  [Bugfix] Avoid MistralCommonBackend for HF tokenizers (#54192)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Tf7Dhu5E83f4nSZDUXgvjN",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/models/mistral3.py",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 152,
+    "cache_creation_input_tokens": 763,
+    "cache_read_input_tokens": 13789
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Tf7Dhu5E83f4nSZDUXgvjN",
+     "name": "file_history",
+     "content": "690364833  2026-11-07  [Misc] Bump ruff to v0.17.2 and enable UP032, UP042, B007, F403 and F405 (#64528)\n2142c95e6  2026-11-03  [MM] Mistral vision Encoder CG support  (#56277)\n23fbc2ec2  2026-10-14  [Model] Support precomputed image embeddings for LightOnOCR (#61585)\n5d20979fc  2026-10-02  [Misc] Remove code paths for Transformers < 5.16.1 (#59762)\nd86cf9124  2026-09-29  [MM][Mistral3] Image preprocessing optimization (#57531)\n295a0b8d6  2026-09-29  [Bugfix][Multimodal] Fix flat/scoped mm_processor_kwargs merge and resolution (#56372)\n9598487bc  2026-09-21  [Bugfix][Model] Mistral3: align placeholder grid with public processor (#53758)\n8a5cf5438  2026-09-18  [Multimodal] Type dummy options per modality (#57576)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n0b9e018fb  2026-09-16  [MM] Further cleanup _apply_hf_processor_main (#53610)\nc615b1fd6  2026-09-04  [Mypy] Fix mypy typing for L models (#54177)\n76f3249fb  2026-09-01  [Mypy] Fix typing for M models (#54262)\na3561ef8e  2026-08-22  [Bugfix][Model] Mistral3: fix image placeholder grid for processor size overrides (#52874)\n0b19ebcac  2026-08-22  [MM] Simplify _apply_hf_processor_main (#53275)\nb00f475f0  2026-08-20  [MM] Remove text components from ProcessorInputs (#53093)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01QmtG9UBYR3bu9NzAZXMfm1",
+     "name": "submit",
+     "args": {
+      "pr_number": 54192,
+      "confidence": "low",
+      "reason": "My best guess is that on transformers 5.13 the HF-format Mistral3 tokenizer loads as MistralCommonBackend, which would make PixtralProcessor fail on the dummy '[IMG]' text during profiling. I didn't confirm that cause. PR #54192 stops vLLM from using MistralCommonBackend for HF tokenizers. With transformers older than 5.15 and Mistral tokenizer files in the repo, it raises a clear error instead of crashing."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 312,
+    "cache_creation_input_tokens": 828,
+    "cache_read_input_tokens": 14552
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01QmtG9UBYR3bu9NzAZXMfm1",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.11274
+}

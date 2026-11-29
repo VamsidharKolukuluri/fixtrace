@@ -1,0 +1,149 @@
+{
+ "task_id": "issue:52448",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 52492,
+  "confidence": "medium",
+  "reason": "This fix landed 2 days after the report. It stops the DSv4 indexer's \"every candidate is selected\" shortcut from being baked into a breakable CUDA graph during capture. Once baked in, replays at longer lengths skip top-k scoring, so attention comes out wrong only in graph mode. That fits a decode loop that appears with breakable graphs but not with --enforce-eager."
+ },
+ "failed": null,
+ "seconds": 9.96,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Vxa7keRZMEtPMkdWApFRWf",
+     "name": "search_commits",
+     "args": {
+      "query": "dspark breakable cuda graph",
+      "after": "2026-07-16"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 116,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4596
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Vxa7keRZMEtPMkdWApFRWf",
+     "name": "search_commits",
+     "content": "c711f740b  2026-09-12  [ROCm] Auto-enable breakable CUDA graphs for DeepseekV41ForCausalLM (#56349)\ncc5dd0a85  2026-09-11  [MRV1] Scope breakable cudagraphs to the piecewise path only (#56312)\n711fc55c1  2026-09-23  [Perf] Use breakable CUDA graphs (no torch.compile) by default under VLLM_BATCH_INVARIANT so the tuned matmul configs see the runtime M (#57586)\n292187dd8  2026-08-17  [Bugfix][DSv4] Keep indexer scoring in breakable graphs (#52492)\n40941f2c4  2026-11-03  [Bugfix][CI/Build] Use compilation config to control breakable cuda graph (#65091)\n9662ab083  2026-08-28  [Bugfix] Set breakable graph env before Ray actor import (#53293)\ne5d9bad98  2026-11-04  [ROCm][HY4] Use breakable graphs without torch.compile (#64763)\nbfa7e5b7a  2026-10-12  [XPU][CI] Enable XPU graph in graph tests (#60784)\n5e56e9af2  2026-10-04  [Feature] Release the CUDA graph pool on sleep (#59160)\n95307ac6d  2026-10-08  [Doc] Update ViT CUDA graph design doc (#60519)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_016ttLr5dDWQbmvX8G4PmjdU",
+     "name": "show_commit",
+     "args": {
+      "ref": "52492"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 50,
+    "cache_creation_input_tokens": 612,
+    "cache_read_input_tokens": 4596
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_016ttLr5dDWQbmvX8G4PmjdU",
+     "name": "show_commit",
+     "content": "commit 292187dd8\nmerged 2026-08-17T03:01:13Z\nauthor Lucas Wilkinson\nsubject [Bugfix][DSv4] Keep indexer scoring in breakable graphs (#52492)\n\nSigned-off-by: Lucas Wilkinson <lwilkins@redhat.com>\nCo-authored-by: OpenAI Codex <codex@openai.com>\nCo-authored-by: Yongye Zhu <zyy1102000@gmail.com>\n\nfiles changed (1):\n  vllm/models/deepseek_v4/attention.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01F74bC4mMUDaMed2ZcMW8nk",
+     "name": "search_commits",
+     "args": {
+      "query": "DSv4 dspark concurrency garbage output fix",
+      "after": "2026-08-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 115,
+    "cache_creation_input_tokens": 245,
+    "cache_read_input_tokens": 5208
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01F74bC4mMUDaMed2ZcMW8nk",
+     "name": "search_commits",
+     "content": "523d74e2a  2026-10-16  [Bugfix][LoRA] Fix garbage/NaN lora_expand output on SM90 with fp32 i\u2026 (#61906)\n74370a0e3  2026-09-22  [Bugfix] hadacore_transform: respect inplace parameter to fix garbage outputs with QuIP transforms (#43462)\nb42f25b00  2026-10-29  [Bugfix][NVFP4] Fix NaN logits and garbage output from uninitialized fused act+quant scales (#63382)\n80447d276  2026-09-17  [Bugfix][DSv4.1] Fix FlashInfer DSpark non-causal attention (#57432)\n088e6a4d6  2026-10-26  [CI][ROCm] Skip the AITER MoE garbage-rows test for fp8 per-tensor until the AITER fix (#63559)\n4d2a68d64  2026-08-16  [Bugfix][Spec Decode][Structured Output] DSpark: fix the grammar bitmask mapping when the draft budget is zero (#52436)\n5fd7a8883  2026-08-17  [CI/Build] Fix accident pre-commit breakage due to concurrent merge (#52578)\ne34685dfc  2026-09-21  [ROCm][DSv4] Enable DSpark adaptive verification (#52362)\n10d2c6083  2026-10-15  [ROCm][DSv4.1] Enable DSpark adaptive verification (#58151)\n3d18166d4  2026-11-02  [Perf][DSpark][DSv4.1] Fuse the Markov sampling loop on NVIDIA by inverse CDF (#64442)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Wku52hmMw2i2eDZgJDMxWB",
+     "name": "show_commit",
+     "args": {
+      "ref": "52492",
+      "diff_path": "vllm/models/deepseek_v4/attention.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 114,
+    "cache_creation_input_tokens": 685,
+    "cache_read_input_tokens": 5453
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Wku52hmMw2i2eDZgJDMxWB",
+     "name": "show_commit",
+     "content": "commit 292187dd8\nmerged 2026-08-17T03:01:13Z\nauthor Lucas Wilkinson\nsubject [Bugfix][DSv4] Keep indexer scoring in breakable graphs (#52492)\n\nSigned-off-by: Lucas Wilkinson <lwilkins@redhat.com>\nCo-authored-by: OpenAI Codex <codex@openai.com>\nCo-authored-by: Yongye Zhu <zyy1102000@gmail.com>\n\nfiles changed (1):\n  vllm/models/deepseek_v4/attention.py\n\ndiff of vllm/models/deepseek_v4/attention.py:\ndiff --git a/vllm/models/deepseek_v4/attention.py b/vllm/models/deepseek_v4/attention.py\nindex ff7b92c6b..128debf70 100644\n--- a/vllm/models/deepseek_v4/attention.py\n+++ b/vllm/models/deepseek_v4/attention.py\n@@ -906,7 +906,10 @@ class DeepseekV4Indexer(nn.Module):\n         attn_metadata = get_forward_context().attn_metadata\n         if isinstance(attn_metadata, dict):\n             indexer_metadata = cast(Any, attn_metadata[self.k_cache.prefix])\n-            if indexer_metadata.max_seq_len // self.compress_ratio <= self.topk_tokens:\n+            if (\n+                indexer_metadata.max_seq_len // self.compress_ratio <= self.topk_tokens\n+                and not torch.cuda.is_current_stream_capturing()\n+            ):\n                 # candidates num smaller than topk, every candidate is selected\n                 # but we still need to build k cache\n                 compressor(compressed_kv_score, positions, rotary_emb)\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01RoAYuE9gtaQPtssCTtZmYX",
+     "name": "submit",
+     "args": {
+      "pr_number": 52492,
+      "confidence": "medium",
+      "reason": "This fix landed 2 days after the report. It stops the DSv4 indexer's \"every candidate is selected\" shortcut from being baked into a breakable CUDA graph during capture. Once baked in, replays at longer lengths skip top-k scoring, so attention comes out wrong only in graph mode. That fits a decode loop that appears with breakable graphs but not with --enforce-eager."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 291,
+    "cache_creation_input_tokens": 721,
+    "cache_read_input_tokens": 6138
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01RoAYuE9gtaQPtssCTtZmYX",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03028
+}

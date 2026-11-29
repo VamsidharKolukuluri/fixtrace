@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:62703",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 62704,
+  "confidence": "high",
+  "reason": "Its subject matches the report exactly: \"Return 400 for structurally-corrupted PNG images\". It was merged on 2026-10-22, two days after the report was filed."
+ },
+ "failed": null,
+ "seconds": 4.97,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01GKoj49RTmN55yCuuMHX8m2",
+     "name": "search_commits",
+     "args": {
+      "query": "image SyntaxError broken PNG 400",
+      "after": "2026-09-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 87,
+    "cache_creation_input_tokens": 2818,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01GKoj49RTmN55yCuuMHX8m2",
+     "name": "search_commits",
+     "content": "49dbf7c44  2026-10-22  [Bugfix][Multimodal] Return 400 for structurally-corrupted PNG images (#62704)\nd81d6a93c  2026-10-27  [Bugfix][Multimodal] Return 400 for corrupt AVIF and BLP images (#63433)\n0bebae99a  2026-11-06  [Bugfix][Frontend] Return 400 for images rejected by Pillow's bomb check (#60308)\n2268d83bd  2026-10-16  [Bugfix][Multimodal] Honor RGB PNG transparency when loading images (#61986)\n64a48b19b  2026-09-22  [CI] Emit a kernel symbol map from the csrc build (opt-in, for test selection) (#58097)\n69d54eb07  2026-10-12  [Docs] Fix broken llm-d.ai links on the llm-d integration page (#61022)\nc1249873a  2026-10-22  [CI] Expect 400 from /v1/embeddings for bge-m3 token_embed (#63067)\n9bf4e5103  2026-10-06  [Bugfix][Frontend] Malformed `$defs` in a tool schema should be a 400, not a 500 (#54850)\n3cd3a7ad1  2026-11-06  [Doc][Bugfix] Fix strict docs build broken by subclassing mocked torch classes (#66062)\ndb7f2d7c4  2026-11-02  [Build] Fetch `triton_kernels` from a source tarball instead of a `git clone` (avoiding +400 MB pull) (#65162)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01R1m9ZWjqLYNz17vMXcFD87",
+     "name": "submit",
+     "args": {
+      "pr_number": 62704,
+      "confidence": "high",
+      "reason": "Its subject matches the report exactly: \"Return 400 for structurally-corrupted PNG images\". It was merged on 2026-10-22, two days after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 148,
+    "cache_creation_input_tokens": 628,
+    "cache_read_input_tokens": 2818
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01R1m9ZWjqLYNz17vMXcFD87",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02252
+}

@@ -1,0 +1,150 @@
+{
+ "task_id": "issue:52088",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 52246,
+  "confidence": "medium",
+  "reason": "Merged 3 days after the report. It replaces the hard-coded HTTP 500 in /v1/messages with create_error_response, so client-caused errors such as validation failures during conversion now come back as 4xx."
+ },
+ "failed": null,
+ "seconds": 8.33,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_015VmWeP7EziirJyPyWprVby",
+     "name": "search_commits",
+     "args": {
+      "query": "anthropic stop_sequences messages validation",
+      "after": "2026-07-14"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 87,
+    "cache_creation_input_tokens": 2399,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_015VmWeP7EziirJyPyWprVby",
+     "name": "search_commits",
+     "content": "e85dd2149  2026-08-20  fix: report stop_sequence stop_reason in Anthropic Messages API (#45807)\n360f33f61  2026-09-10  [Bugfix] Set stop_sequence explicitly in streaming message_delta event (#55325)\n5829ca82e  2026-10-31  [Frontend] Reject Anthropic-defined tools by type in /v1/messages (#64575)\n81a42d37b  2026-08-01  [Frontend] Add cache_salt support to Anthropic Messages API (#49498)\nc3fd4ff44  2026-11-03  [Bugfix][Frontend] Support min_tokens in the Anthropic Messages API (#65459)\ne12b73510  2026-10-01  [Test] Make Anthropic messages test compatible with SDK 1.x via extra_body (#57780)\nf25c2692f  2026-08-26  [Frontend] Add `/v1/messages/render` endpoint for the Anthropic Messages API (#45803)\n971378f46  2026-10-29  [Bugfix][Frontend] Probe non-jinja renderers for inline system message support (Anthropic API) (#63594)\n70aaec832  2026-08-16  [Bugfix][Anthropic] Return 4xx for client-caused errors in /v1/messages (#52246)\nbeb72da79  2026-11-05  [Bugfix][Frontend] Accept Anthropic thinking.type=between_tools on the Messages API (#65954)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01SZDZ9TP62KQvX2o4Qe4byK",
+     "name": "show_commit",
+     "args": {
+      "ref": "70aaec832"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 53,
+    "cache_creation_input_tokens": 593,
+    "cache_read_input_tokens": 2399
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01SZDZ9TP62KQvX2o4Qe4byK",
+     "name": "show_commit",
+     "content": "commit 70aaec832\nmerged 2026-08-16T01:05:17-07:00\nauthor Do_it_now_!\nsubject [Bugfix][Anthropic] Return 4xx for client-caused errors in /v1/messages (#52246)\n\nSigned-off-by: Do_it_now_! <lizhengcheng233@gmail.com>\n\nfiles changed (3):\n  tests/entrypoints/anthropic/test_anthropic_messages_conversion.py\n  tests/entrypoints/serve/exception_handling/test_error_sanitization.py\n  vllm/entrypoints/anthropic/api_router.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_0141Cg7GHykQbk2kNx8ojjj8",
+     "name": "search_commits",
+     "args": {
+      "query": "stop_sequences max items schema ChatCompletionRequest stop",
+      "after": "2026-08-01",
+      "before": "2026-09-30"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 146,
+    "cache_creation_input_tokens": 260,
+    "cache_read_input_tokens": 2992
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0141Cg7GHykQbk2kNx8ojjj8",
+     "name": "search_commits",
+     "content": "360f33f61  2026-09-10  [Bugfix] Set stop_sequence explicitly in streaming message_delta event (#55325)\ne85dd2149  2026-08-20  fix: report stop_sequence stop_reason in Anthropic Messages API (#45807)\n114abd1c1  2026-09-09  [Bugfix][Frontend] Reject unsupported Responses API input items with 400 instead of 500 (#55974)\n3284af6bf  2026-09-04  [Bugfix] Reject 0 or non-positive max concurrency (#54887)\nae71862c5  2026-09-10  [Bugfix][Frontend] Check EC requirements for each metadata item (#56070)\n3f1af35e0  2026-09-03  [Bugfix][Multimodal] Handle prefix-covered items in SHM worker cache (#54994)\n1fd119def  2026-09-15  [Pooling] Cap max-length padding for chunked embeddings (#56505)\n09c379ab6  2026-09-17  [Bugfix] Max-load throughput cliff when `max_num_seqs` is not a multiple of 8 (#57355)\ndb92053e9  2026-08-19  [Core] Skip broadcasting mm tensor data to workers for prefix-cache-covered items (#52041)\n28f673957  2026-09-29  [Rust Frontend] Relax schema-aware tool argument conversion (#59004)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01L5wAAC53DiWqPmT1yAprcW",
+     "name": "show_commit",
+     "args": {
+      "ref": "70aaec832",
+      "diff_path": "vllm/entrypoints/anthropic/api_router.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 96,
+    "cache_creation_input_tokens": 628,
+    "cache_read_input_tokens": 3252
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01L5wAAC53DiWqPmT1yAprcW",
+     "name": "show_commit",
+     "content": "commit 70aaec832\nmerged 2026-08-16T01:05:17-07:00\nauthor Do_it_now_!\nsubject [Bugfix][Anthropic] Return 4xx for client-caused errors in /v1/messages (#52246)\n\nSigned-off-by: Do_it_now_! <lizhengcheng233@gmail.com>\n\nfiles changed (3):\n  tests/entrypoints/anthropic/test_anthropic_messages_conversion.py\n  tests/entrypoints/serve/exception_handling/test_error_sanitization.py\n  vllm/entrypoints/anthropic/api_router.py\n\ndiff of vllm/entrypoints/anthropic/api_router.py:\ndiff --git a/vllm/entrypoints/anthropic/api_router.py b/vllm/entrypoints/anthropic/api_router.py\nindex 7c6d23183..584a29580 100644\n--- a/vllm/entrypoints/anthropic/api_router.py\n+++ b/vllm/entrypoints/anthropic/api_router.py\n@@ -17,7 +17,9 @@ from vllm.entrypoints.anthropic.protocol import (\n )\n from vllm.entrypoints.anthropic.serving import AnthropicServingMessages\n from vllm.entrypoints.openai.engine.protocol import ErrorResponse\n-from vllm.entrypoints.serve.exception_handling.utils import sanitize_message\n+from vllm.entrypoints.serve.exception_handling.error_response import (\n+    create_error_response,\n+)\n from vllm.entrypoints.serve.utils.api_utils import (\n     load_aware_call,\n     validate_json_request,\n@@ -71,15 +73,7 @@ async def create_messages(request: AnthropicMessagesRequest, raw_request: Reques\n         generator = await handler.create_messages(request, raw_request)\n     except Exception as e:\n         logger.exception(\"Error in create_messages: %s\", e)\n-        return JSONResponse(\n-            status_code=HTTPStatus.INTERNAL_SERVER_ERROR.value,\n-            content=AnthropicErrorResponse(\n-                error=AnthropicError(\n-                    type=\"internal_error\",\n-                    message=sanitize_message(str(e)),\n-                )\n-            ).model_dump(),\n-        )\n+        return translate_error_response(create_error_response(e))\n \n     if isinstance(generator, ErrorResponse):\n         return translate_error_response(generator)\n@@ -117,15 +111,7 @@ async def count_tokens(request: AnthropicCountTokensRequest, raw_request: Reques\n         response = await handler.count_tokens(request, raw_request)\n     except Exception as e:\n         logger.exception(\"Error in count_tokens: %s\", e)\n-        return JSONResponse(\n-            status_code=HTTPStatus.INTERNAL_SERVER_ERROR.value,\n-            content=AnthropicErrorResponse(\n-                error=AnthropicError(\n-                    type=\"internal_error\",\n-                    message=sanitize_message(str(e)),\n-                )\n-            ).model_dump(),\n-        )\n+        return translate_error_response(create_error_response(e))\n \n     if isinstance(response, ErrorResponse):\n         return translate_error_response(response)\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Gbu7N5iLey2xMvQ28oqWNy",
+     "name": "submit",
+     "args": {
+      "pr_number": 52246,
+      "confidence": "medium",
+      "reason": "Merged 3 days after the report. It replaces the hard-coded HTTP 500 in /v1/messages with create_error_response, so client-caused errors such as validation failures during conversion now come back as 4xx."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 189,
+    "cache_creation_input_tokens": 1208,
+    "cache_read_input_tokens": 3880
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Gbu7N5iLey2xMvQ28oqWNy",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03941
+}

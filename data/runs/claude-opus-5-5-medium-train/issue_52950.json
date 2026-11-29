@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:52950",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 52951,
+  "confidence": "high",
+  "reason": "The commit subject matches the fix: it reuses the CUDA streams in packed weight transfer so reserved memory stops growing. It was merged on 2026-08-23, four days after the report."
+ },
+ "failed": null,
+ "seconds": 4.67,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01P3PkP74SEKqWCKNjQBeUz3",
+     "name": "search_commits",
+     "args": {
+      "query": "packed tensor weight transfer stream reuse cache",
+      "after": "2026-07-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 90,
+    "cache_creation_input_tokens": 3829,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01P3PkP74SEKqWCKNjQBeUz3",
+     "name": "search_commits",
+     "content": "26858770e  2026-08-23  [Bugfix] Reuse CUDA streams in packed weight transfer to cap reserved-memory waste (#52951)\nc723f6d3e  2026-10-22  [Bugfix][RL] Fix cross-stream reuse of packed NCCL receive buffers (#62555)\n3c062d391  2026-10-11  [Bugfix] Support 0-dim tensors in packed weight transfer (#52235)\nf37dff22f  2026-08-11  [Bugfix] Import each packed IPC export once on the consumer side (#51259)\n1e10a92d1  2026-10-27  [Bugfix][ROCm] Wait on per-slot events in packed NCCL consumer (#63833)\n57ab2f35a  2026-10-25  [Hardware] Use accelerator APIs in weight transfer (#63457)\n21ea5b4fa  2026-08-07  [rl] Stateful Trainer Send: NCCL + Sparse NCCL [3/N] (#50902)\nfce64bc5c  2026-10-20  [RL] Send NCCL weight metadata once and reuse it (#35911)\n30b4e7f47  2026-07-30  [rl] Stateful Trainer Send: IPC [2/N] (#48981)\n567f745c1  2026-09-15  [Bugfix] Export weight-cache IPC tensors separately for each client (#56472)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01V2RjbZAvH6124Vzyxn1EeF",
+     "name": "submit",
+     "args": {
+      "pr_number": 52951,
+      "confidence": "high",
+      "reason": "The commit subject matches the fix: it reuses the CUDA streams in packed weight transfer so reserved memory stops growing. It was merged on 2026-08-23, four days after the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 154,
+    "cache_creation_input_tokens": 570,
+    "cache_read_input_tokens": 3829
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01V2RjbZAvH6124Vzyxn1EeF",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02766
+}

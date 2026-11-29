@@ -1,0 +1,122 @@
+{
+ "task_id": "issue:61078",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 61081,
+  "confidence": "high",
+  "reason": "The PR's diff adds /fault_tolerance/apply, /fault_tolerance/status, /metrics and /kv_event_sources to the list of unauthenticated endpoints in docs/usage/security.md. These are exactly the gaps the report describes, and it was merged the day after the report."
+ },
+ "failed": null,
+ "seconds": 9.57,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01XFJu2zhZKHWqDweG8RrGf5",
+     "name": "search_commits",
+     "args": {
+      "query": "security docs API key limitations metrics kv_event_sources fault_tolerance",
+      "after": "2026-09-11"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 98,
+    "cache_creation_input_tokens": 2547,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01XFJu2zhZKHWqDweG8RrGf5",
+     "name": "search_commits",
+     "content": "9a35c081e  2026-09-11  [Docs] Correct API key authentication scope (/inference does NOT bypass the API key) (#56269)\nfbf2c5e8b  2026-09-16  [Frontend] Add per-request metrics to Responses API (#55084)\nbdd31c31d  2026-10-04  [CI] Stop requiring both API servers to record weight sync metrics (#59521)\n75d14e84e  2026-10-30  [Docs] Fix dead links to moved llm-d, Dynamo, TPU, Ray and Tensorizer pages (#64666)\na5db4c9ff  2026-11-03  [KV Offload] Adapt to the new KVCR key adapter API (#65455)\n8bc31bd21  2026-09-30  [CI] Deflake the multi-API-server metrics test and Mooncake PD ports (#59507)\ne5f3d08d7  2026-09-29  [Frontend][RL] Align sleep-mode API responses and operation metrics (#52864)\n79e205e8c  2026-09-14  [Doc] Clarify ITL vs TPOT Prometheus metrics (#55283)\n4187ade7b  2026-10-07  [Frontend] Consolidate rl entrypoints. (#57849)\n055f150df  2026-09-25  [Perf][Rust Frontend] Make histogram observations lock-free (#58574)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01MJ3ZyD53oHy3zDd1QRRXoA",
+     "name": "file_history",
+     "args": {
+      "path": "docs/usage/security.md"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 55,
+    "cache_creation_input_tokens": 571,
+    "cache_read_input_tokens": 2547
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01MJ3ZyD53oHy3zDd1QRRXoA",
+     "name": "file_history",
+     "content": "b2b5ae8f7  2026-11-10  [Rust Frontend] Accept media_io_kwargs video fps over gRPC (#66187)\n75d14e84e  2026-10-30  [Docs] Fix dead links to moved llm-d, Dynamo, TPU, Ray and Tensorizer pages (#64666)\n491067f44  2026-10-29  [Bugfix][KV Offload][P2P] Fault a peer whose source WRITE stalls (#64251)\n05a303fdc  2026-10-27  [Core][Frontend] Process checkpoint lifecycle with HTTP prepare/status/resume (#62570)\n38127f629  2026-10-19  [Multimodal][Docs] State that retried media downloads count toward the request budget (#62204)\n71c20f73f  2026-10-17  [FlashInfer] Migrate autotune warmup to flashinfer.autotune_v2 managed cache (#55671)\nc923e7769  2026-10-14  [Feat] Add text-only OpenAI Decisions API MVP (#60465)\n7173c64e2  2026-10-13  [Security] Bound decoded and downloaded media per request (#61226)\n2534a96fc  2026-10-12  [Docs] List additional unauthenticated endpoints (#61081)\n93d2cab35  2026-10-11  [Security] Fix P2P ZMQ socket exhaustion via unbounded peer sessions (#51504)\n1789f0958  2026-10-11  [Frontend] Explain disabled scale-out endpoints with opt-in hints (#61042)\n75e3b17c0  2026-10-09  [Frontend] Add cache salt support to generative scoring (#60841)\n18c19eaf2  2026-10-09  [Frontend] Add cache salt and tracing to structured decisions (#60786)\nd33872dfe  2026-10-08  [Feat] Structured decisions endpoint (`/v1/systemone`) (#59299)\n8bd7737a0  2026-10-06  [Docs] Clarify that vLLM does not isolate tenants sharing a server (#59811)\n... 6 older commits not shown"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01SKWHwKkT2nTRyyNGVWTzqJ",
+     "name": "show_commit",
+     "args": {
+      "ref": "2534a96fc",
+      "diff_path": "docs/usage/security.md"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 86,
+    "cache_creation_input_tokens": 780,
+    "cache_read_input_tokens": 3118
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01SKWHwKkT2nTRyyNGVWTzqJ",
+     "name": "show_commit",
+     "content": "commit 2534a96fc\nmerged 2026-10-12T11:47:52+02:00\nauthor Jimmy Wang\nsubject [Docs] List additional unauthenticated endpoints (#61081)\n\nSigned-off-by: Jimmy Wang <53066820+JimmyWang0417@users.noreply.github.com>\nCo-authored-by: Juan P\u00e9rez de Algaba <124347725+jperezdealgaba@users.noreply.github.com>\n\nfiles changed (1):\n  docs/usage/security.md\n\ndiff of docs/usage/security.md:\ndiff --git a/docs/usage/security.md b/docs/usage/security.md\nindex f069de0de..0d7894a46 100644\n--- a/docs/usage/security.md\n+++ b/docs/usage/security.md\n@@ -208,9 +208,13 @@ The following endpoints **do not require authentication** even when `--api-key`\n - `/update_weights` - Update model weights (can alter model behavior)\n - `/get_world_size` - Get distributed world size\n - `/abort_requests` - Abort in-flight requests (available with `--tokens-only`. Use the authenticated `/inference/v1/abort_requests` otherwise)\n+- `/fault_tolerance/apply` - Trigger fault-recovery operations across ranks (available when fault tolerance is enabled)\n+- `/fault_tolerance/status` - Query fault-recovery status (available when fault tolerance is enabled)\n \n **Utility endpoints:**\n \n+- `/metrics` - Prometheus metrics, including model, throughput, queue, and KV-cache statistics\n+- `/kv_event_sources` - KV-event publisher configuration for each data-parallel rank, which may reveal internal transport endpoints (when KV events are configured)\n - `/tokenize` - Tokenize text (not gated by `--enable-scale-out`)\n - `/detokenize` - Detokenize tokens\n - `/health` - Health check\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_019Rbs9Z2wKA7Ng8ohXZmpcv",
+     "name": "submit",
+     "args": {
+      "pr_number": 61081,
+      "confidence": "high",
+      "reason": "The PR's diff adds /fault_tolerance/apply, /fault_tolerance/status, /metrics and /kv_event_sources to the list of unauthenticated endpoints in docs/usage/security.md. These are exactly the gaps the report describes, and it was merged the day after the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 452,
+    "cache_creation_input_tokens": 749,
+    "cache_read_input_tokens": 3898
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_019Rbs9Z2wKA7Ng8ohXZmpcv",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03901
+}

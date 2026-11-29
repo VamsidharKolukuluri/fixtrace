@@ -1,0 +1,122 @@
+{
+ "task_id": "issue:51801",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 51823,
+  "confidence": "high",
+  "reason": "Merged 2026-08-17. In init_pooling_io_processors it registers an IO processor for the 'embed&token_classify' task, so the KeyError on BGE-M3 /pooling no longer happens. It also updates the BGE-M3 docs."
+ },
+ "failed": null,
+ "seconds": 8.66,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_011RL2HY1Va47iCdtS5cSoHB",
+     "name": "search_commits",
+     "args": {
+      "query": "bge-m3 embed&token_classify io processor pooling",
+      "after": "2026-07-12"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 92,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4134
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011RL2HY1Va47iCdtS5cSoHB",
+     "name": "search_commits",
+     "content": "55c98e370  2026-08-02  [Model Runner v2] Enable BGE M3 pooling embed token_classify (#50661)\n95901ce70  2026-08-17  fix(pooling): validate BGE-M3 combined task ownership (#51823)\nd9aa35161  2026-07-21  Update BGE-M3 token expectations for leading spaces (#49269)\n4f686e182  2026-08-24  [MISC] Cleanup deprecated parameters (#53559)\n65a886c69  2026-10-21  [Bugfix][Pooling] Reject multimodal inputs in chunked embeddings (#62859)\n61c9ef986  2026-07-22  [Frontend] Parallelize preprocessing within the same request for pooling models online serving. (#49153)\n99af1568c  2026-11-10  [Misc] Normalize filename by replacing typing with types. (#66693)\n3e90d015b  2026-07-16  [Frontend] Overlap preprocessing and computation for pooling models offline inference  (#47699)\n0f112d180  2026-10-08  [Bugfix][Pooling] Preserve cache_salt for chunked embeddings (#47696)\nc1249873a  2026-10-22  [CI] Expect 400 from /v1/embeddings for bge-m3 token_embed (#63067)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_019pM23gsoSquAdXFJvfTvNY",
+     "name": "show_commit",
+     "args": {
+      "ref": "95901ce70"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 53,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4676
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_019pM23gsoSquAdXFJvfTvNY",
+     "name": "show_commit",
+     "content": "commit 95901ce70\nmerged 2026-08-17T10:30:35Z\nauthor Ola\nsubject fix(pooling): validate BGE-M3 combined task ownership (#51823)\n\nSigned-off-by: Zhe Li <2843409461@qq.com>\nCo-authored-by: OpenAI Codex <noreply@openai.com>\n\nfiles changed (4):\n  docs/models/pooling_models/specific_models.md\n  tests/entrypoints/pooling/test_factories.py\n  vllm/entrypoints/pooling/factories.py\n  vllm/entrypoints/pooling/pooling/io_processor.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01BP4RoirCwKTMdh6MPtwho1",
+     "name": "show_commit",
+     "args": {
+      "ref": "95901ce70",
+      "diff_path": "vllm/entrypoints/pooling/factories.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 122,
+    "cache_creation_input_tokens": 265,
+    "cache_read_input_tokens": 4676
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01BP4RoirCwKTMdh6MPtwho1",
+     "name": "show_commit",
+     "content": "commit 95901ce70\nmerged 2026-08-17T10:30:35Z\nauthor Ola\nsubject fix(pooling): validate BGE-M3 combined task ownership (#51823)\n\nSigned-off-by: Zhe Li <2843409461@qq.com>\nCo-authored-by: OpenAI Codex <noreply@openai.com>\n\nfiles changed (4):\n  docs/models/pooling_models/specific_models.md\n  tests/entrypoints/pooling/test_factories.py\n  vllm/entrypoints/pooling/factories.py\n  vllm/entrypoints/pooling/pooling/io_processor.py\n\ndiff of vllm/entrypoints/pooling/factories.py:\ndiff --git a/vllm/entrypoints/pooling/factories.py b/vllm/entrypoints/pooling/factories.py\nindex dd3d873b3..c7615054d 100644\n--- a/vllm/entrypoints/pooling/factories.py\n+++ b/vllm/entrypoints/pooling/factories.py\n@@ -65,10 +65,16 @@ def init_pooling_io_processors(\n \n         processors[\"token_embed\"] = TokenEmbedIOProcessor\n \n-    if has_io_processor(\n+    if pooling_task == \"embed&token_classify\":\n+        from .pooling.io_processor import UnsupportedCombinedTaskIOProcessor\n+\n+        processors[pooling_task] = UnsupportedCombinedTaskIOProcessor\n+\n+    has_plugin = has_io_processor(\n         vllm_config,\n         model_config.io_processor_plugin,\n-    ):\n+    )\n+    if has_plugin:\n         from .pooling.io_processor import PluginWithIOProcessorPlugins\n \n         processors[\"plugin\"] = PluginWithIOProcessorPlugins\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01CSJUBztqqL2ZC6t3dht1L9",
+     "name": "submit",
+     "args": {
+      "pr_number": 51823,
+      "confidence": "high",
+      "reason": "Merged 2026-08-17. In init_pooling_io_processors it registers an IO processor for the 'embed&token_classify' task, so the KeyError on BGE-M3 /pooling no longer happens. It also updates the BGE-M3 docs."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 218,
+    "cache_creation_input_tokens": 739,
+    "cache_read_input_tokens": 4941
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01CSJUBztqqL2ZC6t3dht1L9",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.01845
+}

@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:50725",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 50746,
+  "confidence": "high",
+  "reason": "The commit \"[Bugfix][Frontend] Reject empty gRPC stop strings\" was merged the day after the report was filed. It adds the validation the report says is missing from the gRPC path."
+ },
+ "failed": null,
+ "seconds": 5.35,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01P2qGQ8mGPuRog4mw82oogv",
+     "name": "search_commits",
+     "args": {
+      "query": "empty stop string grpc validation rust",
+      "after": "2026-07-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 85,
+    "cache_creation_input_tokens": 3804,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01P2qGQ8mGPuRog4mw82oogv",
+     "name": "search_commits",
+     "content": "c4e9f09de  2026-08-03  [Bugfix][Frontend] Reject empty gRPC stop strings (#50746)\nd6938b740  2026-07-31  [Bugfix][Rust Frontend] Select earliest-completing stop string (#50200)\n3cc015acd  2026-08-27  [Rust Frontend][gRPC] Enforce LoRA path validation across transports (#53756)\n1ad84fea8  2026-07-23  [Bugfix][Spec Decode] Select earliest-completing stop string in check_stop_strings (#49391)\n68098c7c4  2026-10-20  [Rust Frontend] Accept empty stream_options without streaming (#62643)\n51144dd83  2026-10-09  [Bugfix][Spec Decode] Trim token_ids/logprobs left past a stop string under speculative decoding (#47616)\n654bd123b  2026-10-23  [Rust Frontend] Reject an empty chat tools array like Python (#63060)\n22f6e4ecc  2026-09-12  [Frontend][Rust] Reject empty structured-output values (#54821)\n85a4d15d6  2026-11-05  [Rust Frontend] Accept an empty tools array like OpenAI (#65854)\n217a0b5ce  2026-08-25  [Bugfix][Frontend] Apply the stop string limit to Cohere requests (#53750)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01SNyCn3GPXnmsbYUKL2pd48",
+     "name": "submit",
+     "args": {
+      "pr_number": 50746,
+      "confidence": "high",
+      "reason": "The commit \"[Bugfix][Frontend] Reject empty gRPC stop strings\" was merged the day after the report was filed. It adds the validation the report says is missing from the gRPC path."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 156,
+    "cache_creation_input_tokens": 562,
+    "cache_read_input_tokens": 3804
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01SNyCn3GPXnmsbYUKL2pd48",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02743
+}

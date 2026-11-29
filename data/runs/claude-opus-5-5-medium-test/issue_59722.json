@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:59722",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 59736,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: \"Fail token-less streams in vllm-bench openai-chat\"."
+ },
+ "failed": null,
+ "seconds": 4.07,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01JYJCvA5biRa4apQyxfQLZH",
+     "name": "search_commits",
+     "args": {
+      "query": "vllm-bench openai-chat success first token TTFT",
+      "path": "rust"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 87,
+    "cache_creation_input_tokens": 2396,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01JYJCvA5biRa4apQyxfQLZH",
+     "name": "search_commits",
+     "content": "ae43d045c  2026-10-22  [Bench] Save server queue time and TTFT in detailed results (#55809)\naf261bab7  2026-11-04  [Bugfix][Rust Frontend] Fail token-less streams in vllm-bench openai-chat (#59736)\n31ec1c3aa  2026-10-01  [Bugfix][Rust Frontend] Stop vllm-bench chat latency at the last token (#59251)\n32a73034d  2026-10-30  [Bugfix][Rust Frontend] Count tool call deltas as generated tokens in vllm-bench openai-responses (#64557)\ne11a5ada5  2026-11-03  [Bugfix][Rust Frontend] Don't count content-free chunks as streamed outputs in vllm-bench chat (#64626)\n6376fda7a  2026-10-28  [Bugfix][Rust Frontend] Use server-reported prompt_tokens in vllm-bench (#59694)\n924f8ae7e  2026-10-27  [Rust Frontend] Serialize unset completions and first-chunk keys as null like Python (#63766)\na801d9ea3  2026-11-03  [Bugfix][Benchmark] Preserve Rust SSE payloads across chunks and comments (#60177)\n473cc8ec7  2026-10-20  [Rust][Benchmark] Add openai-responses backend to vllm-bench (#59489)\nec5ef92c8  2026-10-01  [Rust Frontend] Anchor tokens after pending UTF-8 bytes at their own first byte (#58357)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01DZrSVcqmf4xC5Kpe2ALBZ1",
+     "name": "submit",
+     "args": {
+      "pr_number": 59736,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: \"Fail token-less streams in vllm-bench openai-chat\"."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 130,
+    "cache_creation_input_tokens": 628,
+    "cache_read_input_tokens": 2396
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01DZrSVcqmf4xC5Kpe2ALBZ1",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.01996
+}

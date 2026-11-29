@@ -1,0 +1,107 @@
+{
+ "task_id": "issue:51562",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 51565,
+  "confidence": "high",
+  "reason": "Commit \"[Bugfix][GDN] Fix stateless first-chunk classification (#51565)\" modifies the base gdn_attn.py builder and its test, the shared-layer counterpart to the Kimi-K3 fix #51483 that the report references."
+ },
+ "failed": null,
+ "seconds": 8.35,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01JAWnpqmfs7VgH1MG3VL1WX",
+     "name": "search_commits",
+     "args": {
+      "query": "GDN metadata builder first chunk prefill classification has_initial_state",
+      "after": "2026-07-10"
+     }
+    },
+    {
+     "id": "toolu_01VPiT3LkjdiW5GmqLLFCSEi",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/attention/backends/gdn_attn.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 160,
+    "cache_creation_input_tokens": 3867,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01JAWnpqmfs7VgH1MG3VL1WX",
+     "name": "search_commits",
+     "content": "79468c20e  2026-09-22  [Bugfix][GDN] Fix stateless first-chunk classification (#51565)\n937d6c19d  2026-10-14  [Perf][GDN] Skip FLA chunk metadata when FlashInfer GDN prefill is active (#61569)\nb538d807f  2026-10-01  [Bugfix][MRV2] Keep GDN prefill checkpoint metadata local to each cache group (#59536)\nf8b5c1146  2026-09-16  [Bugfix][Kimi-K3] Do not classify a stateless first chunk as a decode (#51483)\nf96261637  2026-08-13  [ROCm][Perf] Kimi-K3 Remove prefill pipeline stall in chunk KDA (#51862)\n3e2a7e74a  2026-09-29  [Feat][Model] Enable KDA prefill checkpoints for GLM-5.3-Flash (#56960)\nbadfcdbf9  2026-10-14  [Perf][GDN] Internal prefill checkpoints for the FlashInfer GDN prefill backend (#60050)\n4fe358738  2026-11-03  [Kernel] Enable CuteDSL GDN prefill on SM110 (#65050)\ndd3bc9c72  2026-09-28  [Perf][MRV2] Reuse Mamba/GDN metadata across KV cache groups (#58762)\n87a4bf664  2026-10-01  [Perf][GDN] Slice pure spec-decode rows instead of a host-mask gather (#58763)"
+    },
+    {
+     "id": "toolu_01VPiT3LkjdiW5GmqLLFCSEi",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nd42c8a8d8  2026-11-05  [XPU][Perf] Reuse GDN metadata across KV cache groups on XPU (#64479)\na12e12220  2026-11-03  [ROCm][Kernel] New \"hip\" GDN backend for gfx1151 (#56307)\ncebe10972  2026-10-29  [Spec Decode][GLM-5.3-Flash] Support adaptive verification (#60229)\n38168d5b8  2026-10-19  [XPU] [Feature] Adding triton/sycl GDN toggle (#56835)\nbadfcdbf9  2026-10-14  [Perf][GDN] Internal prefill checkpoints for the FlashInfer GDN prefill backend (#60050)\n937d6c19d  2026-10-14  [Perf][GDN] Skip FLA chunk metadata when FlashInfer GDN prefill is active (#61569)\n548597367  2026-10-07  [ROCm][Perf] Add AITER FlyDSL GDN prefill backend (#57560)\n0eac15270  2026-10-06  [Bugfix] Route every speculation-capable row through the speculative path so recurrent state stays consistent (#56531)\nb538d807f  2026-10-01  [Bugfix][MRV2] Keep GDN prefill checkpoint metadata local to each cache group (#59536)\n87a4bf664  2026-10-01  [Perf][GDN] Slice pure spec-decode rows instead of a host-mask gather (#58763)\n3e2a7e74a  2026-09-29  [Feat][Model] Enable KDA prefill checkpoints for GLM-5.3-Flash (#56960)\ndd3bc9c72  2026-09-28  [Perf][MRV2] Reuse Mamba/GDN metadata across KV cache groups (#58762)\n1417022c3  2026-09-25  [ROCm][Kimi-K3] Optimize low-concurrency speculative KDA (#58045)\n... 10 older commits not shown"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_019LKudzEqp1QutHdWfJiFQv",
+     "name": "show_commit",
+     "args": {
+      "ref": "79468c20e"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 53,
+    "cache_creation_input_tokens": 1508,
+    "cache_read_input_tokens": 3867
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_019LKudzEqp1QutHdWfJiFQv",
+     "name": "show_commit",
+     "content": "commit 79468c20e\nmerged 2026-09-22T09:11:49+08:00\nauthor cherry77-cloud\nsubject [Bugfix][GDN] Fix stateless first-chunk classification (#51565)\n\nSigned-off-by: taking-lying-flat <1615405@qq.com>\nSigned-off-by: zjy0516 <riverclouds.zhu@qq.com>\nCo-authored-by: zjy0516 <riverclouds.zhu@qq.com>\n\nfiles changed (2):\n  tests/v1/attention/test_gdn_metadata_builder.py\n  vllm/v1/attention/backends/gdn_attn.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01NzGzfMXRvpQmt3h6tu1ALf",
+     "name": "submit",
+     "args": {
+      "pr_number": 51565,
+      "confidence": "high",
+      "reason": "Commit \"[Bugfix][GDN] Fix stateless first-chunk classification (#51565)\" modifies the base gdn_attn.py builder and its test, the shared-layer counterpart to the Kimi-K3 fix #51483 that the report references."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 623,
+    "cache_creation_input_tokens": 272,
+    "cache_read_input_tokens": 5375
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01NzGzfMXRvpQmt3h6tu1ALf",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.04684
+}

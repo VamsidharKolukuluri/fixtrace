@@ -1,0 +1,122 @@
+{
+ "task_id": "issue:53254",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 53513,
+  "confidence": "high",
+  "reason": "Adds get_mm_mapping to the Muse-Glimmer model so LoRA treats the vision encoder/connector as tower modules rather than language-model layers, which removes the LoRA token-mapping mismatch during multimodal profiling. Merged 2026-08-24, right after the report."
+ },
+ "failed": null,
+ "seconds": 7.45,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01NC2DHuBGSugr48Kv25xGyU",
+     "name": "search_commits",
+     "args": {
+      "query": "LoRA multimodal profile_run token_lora_mapping lora_shrink assertion",
+      "after": "2026-07-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 140,
+    "cache_creation_input_tokens": 2937,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01NC2DHuBGSugr48Kv25xGyU",
+     "name": "search_commits",
+     "content": "73bd7c83c  2026-08-26  [Bugfix][Processor] Replace bare asserts with ValueError in DeepseekVLV2/OCR processors (#53854)\n7dc170543  2026-10-19  [Bugfix][LoRA] Apply text-only LoRAs to the LM of multimodal wrappers (#62224)\n460c08bc8  2026-08-24  [LoRA] Add Qwen3-Omni multimodal LoRA support (#52786)\n00ca27d0c  2026-08-26  [XPU][TEST]Move LoRA Multimodal to B70 in Intel GPU CI (#53841)\n0f09c4b7c  2026-10-22  [Bugfix] Apply default multimodal LoRA per batch conversation (#62906)\n68ca6fd02  2026-08-03  [Bugfix] Remove bad startup assertion (#50869)\n741edeebe  2026-09-29  [Bugfix][CI] Assert the logger call the Anthropic merge warning makes (#59202)\n8c2bbe00d  2026-08-24  [Bugfix][LoRA] Add multimodal module mapping for Muse-Glimmer (#53513)\n1a16c2ad2  2026-08-29  [CI][Test] Deflake the rms_norm scaling-property assertions (#54271)\nf4f3bcd4b  2026-08-28  [Test] Assert co-located RayExecutorV2 stores publish distinct ports (#54310)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01F6NzcgKK9F8nK9UqqncZ4H",
+     "name": "show_commit",
+     "args": {
+      "ref": "53513"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 50,
+    "cache_creation_input_tokens": 647,
+    "cache_read_input_tokens": 2937
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01F6NzcgKK9F8nK9UqqncZ4H",
+     "name": "show_commit",
+     "content": "commit 8c2bbe00d\nmerged 2026-08-24T05:51:43Z\nauthor linitra24\nsubject [Bugfix][LoRA] Add multimodal module mapping for Muse-Glimmer (#53513)\n\nSigned-off-by: linitra24 <Joy25810@foxmail.com>\n\nfiles changed (1):\n  vllm/model_executor/models/muse_glimmer.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01HhoKHZmc7aaTNu12KkGDAj",
+     "name": "show_commit",
+     "args": {
+      "ref": "53513",
+      "diff_path": "vllm/model_executor/models/muse_glimmer.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 93,
+    "cache_creation_input_tokens": 187,
+    "cache_read_input_tokens": 3584
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01HhoKHZmc7aaTNu12KkGDAj",
+     "name": "show_commit",
+     "content": "commit 8c2bbe00d\nmerged 2026-08-24T05:51:43Z\nauthor linitra24\nsubject [Bugfix][LoRA] Add multimodal module mapping for Muse-Glimmer (#53513)\n\nSigned-off-by: linitra24 <Joy25810@foxmail.com>\n\nfiles changed (1):\n  vllm/model_executor/models/muse_glimmer.py\n\ndiff of vllm/model_executor/models/muse_glimmer.py:\ndiff --git a/vllm/model_executor/models/muse_glimmer.py b/vllm/model_executor/models/muse_glimmer.py\nindex cba3b152c..6b6530e9a 100644\n--- a/vllm/model_executor/models/muse_glimmer.py\n+++ b/vllm/model_executor/models/muse_glimmer.py\n@@ -69,6 +69,7 @@ from vllm.model_executor.layers.vocab_parallel_embedding import (\n     ParallelLMHead,\n     VocabParallelEmbedding,\n )\n+from vllm.model_executor.models.module_mapping import MultiModelKeys\n from vllm.multimodal import MULTIMODAL_REGISTRY\n from vllm.multimodal.inputs import MultiModalFieldConfig, MultiModalKwargsItems\n from vllm.multimodal.parse import ImageSize, MultiModalDataItems\n@@ -1646,3 +1647,13 @@ class MuseGlimmerForCausalLM(\n     def load_weights(self, weights: Iterable[tuple[str, torch.Tensor]]) -> set[str]:\n         loader = AutoWeightsLoader(self)\n         return loader.load_weights(weights, mapper=self.hf_to_vllm_mapper)\n+\n+    def get_mm_mapping(self) -> MultiModelKeys:\n+        \"\"\"\n+        Get the module prefix in multimodal models\n+        \"\"\"\n+        return MultiModelKeys.from_string_field(\n+            language_model=\"model\",\n+            connector=[\"vision_adapter.\", \"vision_projection.\"],\n+            tower_model=\"vision_encoder.\",\n+        )\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01W3FfCToyCF9j76osdRNk58",
+     "name": "submit",
+     "args": {
+      "pr_number": 53513,
+      "confidence": "high",
+      "reason": "Adds get_mm_mapping to the Muse-Glimmer model so LoRA treats the vision encoder/connector as tower modules rather than language-model layers, which removes the LoRA token-mapping mismatch during multimodal profiling. Merged 2026-08-24, right after the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 221,
+    "cache_creation_input_tokens": 820,
+    "cache_read_input_tokens": 3771
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01W3FfCToyCF9j76osdRNk58",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03513
+}

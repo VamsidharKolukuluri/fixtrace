@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:63049",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 63054,
+  "confidence": "high",
+  "reason": "Subject matches exactly: 64-bit row offsets in Triton W4A16 GEMM on ROCm, merged after report."
+ },
+ "failed": null,
+ "seconds": 2.95,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_013qD9TMkZ7DrPY8AG1PaMnQ",
+     "name": "search_commits",
+     "args": {
+      "query": "triton w4a16 int64 offsets overflow"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 63,
+    "cache_creation_input_tokens": 2426,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_013qD9TMkZ7DrPY8AG1PaMnQ",
+     "name": "search_commits",
+     "content": "f81a414fa  2026-10-30  [Bugfix][ROCm] Use 64-bit row offsets in the Triton W4A16 GEMM (#63054)\ned7ae705a  2026-10-09  [Bugfix][MRV2] Use int64 index mappings to fix row-offset overflow (#60736)\n283d76d56  2026-10-07  [Bugfix] Widen ep_gather output offset to int64 (#58373)\n58f245c69  2026-10-31  [Kernel] Qwen4Exp: compute HyperConnection and PLE gate row offsets in int64 (#64820)\n3d23773f1  2026-11-02  [Bugfix][ROCm] Use 64-bit row offsets in the RDNA hybrid W4A16 GEMM (#64614)\n16070ed7e  2026-09-24  [Minimax-M3][Perf] Use triton_mrope for vision tower + int64 offset fix for triton_mrope (#58526)\n2f6f7861b  2026-10-30  [Bugfix] Fix int32 token offset overflows in Qwen3.5 attention and GDN prefill kernels (#63761)\n689effee6  2026-10-18  [Bugfix][Attention] Fix Triton MLA decode int32 overflow and logits workspace accounting (#61938)\n536854bf1  2026-10-26  [ROCm] Enable expert parallelism for AITER Triton W4A16 MoE (#59255)\n33a73daf1  2026-10-26  [2/N][Bugfix] Make persistent TopK exact on candidate overflow (#62936)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01RS4UkmoRD3tyc6nRUUUCbN",
+     "name": "submit",
+     "args": {
+      "pr_number": 63054,
+      "confidence": "high",
+      "reason": "Subject matches exactly: 64-bit row offsets in Triton W4A16 GEMM on ROCm, merged after report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 136,
+    "cache_creation_input_tokens": 611,
+    "cache_read_input_tokens": 2426
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01RS4UkmoRD3tyc6nRUUUCbN",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.01967
+}

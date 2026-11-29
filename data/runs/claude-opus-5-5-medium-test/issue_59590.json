@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:59590",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 60437,
+  "confidence": "high",
+  "reason": "The commit subject \"Resolve logprobs on the parsed streaming derender path\" matches the requested feature exactly, and it was merged after #58181, which the report says this work depends on."
+ },
+ "failed": null,
+ "seconds": 5.02,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_011qJjDjkLPYzqXPAxiDbbbF",
+     "name": "search_commits",
+     "args": {
+      "query": "derender streaming logprobs parsed path"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 60,
+    "cache_creation_input_tokens": 2572,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011qJjDjkLPYzqXPAxiDbbbF",
+     "name": "search_commits",
+     "content": "024c5188b  2026-10-16  [Frontend] Resolve logprobs on the parsed streaming derender path (#60437)\n4dc57d44c  2026-09-29  [Frontend] Attach resolved logprobs to streaming derender chunks (#55029)\n26cc01901  2026-10-22  [Bugfix][Frontend] Keep completion derender stream logprob offsets aligned with tokens (#62163)\n4c40d683c  2026-11-06  [Bugfix][Frontend] Honor token ID logprob overrides on derender paths (#63173)\n3fb1cd796  2026-10-05  [Frontend] Extract parse and assembly out of batch chat derender (#60073)\n7b665f7a5  2026-10-06  [Frontend] Integer token IDs for generate output logprobs (GenerateLogProbs) (#58181)\n5747d4500  2026-09-24  [Perf][Frontend] Offload streaming derender detokenization (#57528)\n8b98b7d0b  2026-09-21  [Frontend] Add streaming parity tests and docs for derender (#57922)\n663d7f679  2026-09-13  [Bugfix] Fix --lora-modules name=path parsing when path contains '=' (#53353)\n5ea2c7ff1  2026-10-21  [Frontend] Share ChatStreamProcessor between chat streaming and derender (#62706)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01NJGFbqXE9NGJDu4HQrSzRs",
+     "name": "submit",
+     "args": {
+      "pr_number": 60437,
+      "confidence": "high",
+      "reason": "The commit subject \"Resolve logprobs on the parsed streaming derender path\" matches the requested feature exactly, and it was merged after #58181, which the report says this work depends on."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 151,
+    "cache_creation_input_tokens": 537,
+    "cache_read_input_tokens": 2572
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01NJGFbqXE9NGJDu4HQrSzRs",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.0203
+}

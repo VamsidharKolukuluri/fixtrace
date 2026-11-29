@@ -1,0 +1,70 @@
+{
+ "task_id": "issue:61114",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 61161,
+  "confidence": "high",
+  "reason": "The commit subject is \"Avoid reusing random draws across block verification rounds\". That is exactly the cause in the report, and it was merged four days after the report was filed."
+ },
+ "failed": null,
+ "seconds": 4.49,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01KaJW5H6TR7rZaTDzhkLLTC",
+     "name": "search_commits",
+     "args": {
+      "query": "block verification rejection sample uniform seed position",
+      "path": "spec_decode",
+      "after": "2026-09-11"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 112,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4321
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01KaJW5H6TR7rZaTDzhkLLTC",
+     "name": "search_commits",
+     "content": "ac28877f0  2026-10-12  [Bugfix] Fix out-of-bounds lookahead in adaptive block verification (#60945)\n9edcc7fa7  2026-10-15  [Bugfix][Spec Decode] Avoid reusing random draws across block verification rounds (#61161)\nc1dc2e9cf  2026-10-19  [Spec Decode][ROCm] Add FLy: entropy-gated deferred verification for draft-model speculative decoding (#53987)\na512f0e72  2026-11-04  [Perf][Spec Decode] Skip vocab blocks with no target token in the resample kernel (#65100)\n7050ef881  2026-10-24  [Sampling] Add adaptive verification support to batch-sharded sampling (#58466)\n663e53564  2026-10-16  [Perf][Spec Decode] Skip bonus-logit reduction for short drafts in rejection sampling (#61451)\nd295942d0  2026-10-29  [Spec Decode] Support trace replay with speculative decoding (#63275)\ne8ec12c5e  2026-11-02  [Bugfix][Spec Decode] V2 rejection sampler: return logprob_token_ids scores (#61219)\n70be6aae1  2026-10-01  [Feature][Spec Decode] Support sampling mask replay for MRV2 MTP (#59359)\n34c458d27  2026-10-01  [Bugfix] Don't let a structured-output request sample from an unmasked row (#54442)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Mbaw3gCX6adT9mbBimaGXH",
+     "name": "submit",
+     "args": {
+      "pr_number": 61161,
+      "confidence": "high",
+      "reason": "The commit subject is \"Avoid reusing random draws across block verification rounds\". That is exactly the cause in the report, and it was merged four days after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 145,
+    "cache_creation_input_tokens": 626,
+    "cache_read_input_tokens": 4321
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Mbaw3gCX6adT9mbBimaGXH",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.01002
+}

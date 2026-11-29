@@ -1,0 +1,188 @@
+{
+ "task_id": "issue:63278",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 63489,
+  "confidence": "medium",
+  "reason": "Merged after the report, this PR makes vLLM reject adapters that put LoRA on modules it does not wrap, instead of silently skipping them. Its test uses bert.pooler.dense on cross-encoder/ms-marco-MiniLM-L6-v2, the same layer and model as the report. The suggested #60211 head-declaration fix is not merged."
+ },
+ "failed": null,
+ "seconds": 11.55,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_014n5yS3ArLYYa9SPkSXdqUv",
+     "name": "search_commits",
+     "args": {
+      "query": "BERT pooler LoRA sequence classification",
+      "after": "2026-09-23"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 88,
+    "cache_creation_input_tokens": 2762,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_014n5yS3ArLYYa9SPkSXdqUv",
+     "name": "search_commits",
+     "content": "953f90d25  2026-09-28  [LoRA] Support variable num_labels for sequence classification (#57766)\ne8e43c6a0  2026-10-21  [LoRA] Support BERT token classification heads (#61391)\nf5aa164b5  2026-10-29  [Bugfix][LoRA] Refuse adapters with LoRA on modules vLLM does not wrap (#63489)\n7e005d0f9  2026-10-22  [Model][LoRA] Enable LoRA support for BERT cross-encoders (#61279)\nf3cb10b69  2026-10-12  [Model][LoRA] Enable LoRA support for BERT and RoBERTa embedding models (#61033)\n6ec2f84e1  2026-09-25  [Pooling] Preserve BERT-family heads for raw logits (#57664)\nfb91712b3  2026-09-30  [Model] Make the BERT/RoBERTa embedding class a class attribute (#59348)\n163327145  2026-10-31  [Pooling] Speed up ColBERT reranking with batched token heads (#64269)\n703c29179  2026-10-07  [TEST][XPU][CI] Generalize model runner prefill tail classification tests to all platforms (#60201)\n61d9c777b  2026-10-13  [CI] Run the Clef pooler test on GPU (#61409)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01RaF5L4enosJhyS26GcTKsf",
+     "name": "search_commits",
+     "args": {
+      "query": "LoRA classification head linears declare pooler dense",
+      "after": "2026-10-01"
+     }
+    },
+    {
+     "id": "toolu_01UGJLEY25HiZ3yvmnEdqeFA",
+     "name": "show_commit",
+     "args": {
+      "ref": "63489"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 182,
+    "cache_creation_input_tokens": 549,
+    "cache_read_input_tokens": 2762
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01RaF5L4enosJhyS26GcTKsf",
+     "name": "search_commits",
+     "content": "e8e43c6a0  2026-10-21  [LoRA] Support BERT token classification heads (#61391)\n163327145  2026-10-31  [Pooling] Speed up ColBERT reranking with batched token heads (#64269)\nf5aa164b5  2026-10-29  [Bugfix][LoRA] Refuse adapters with LoRA on modules vLLM does not wrap (#63489)\ndc9278ee2  2026-10-29  [Bugfix][LoRA] Load the head of SEQ_CLS adapters saved without modules_to_save (#63286)\ne6e84f350  2026-10-13  [Feature][Pooling] Add offline fixed-length late chunking (#60164)\n1c787a25c  2026-10-28  [Bugfix][LoRA] Reject non-linear expert placement with EP (#62797)\n3c01fae69  2026-11-02  [Perf] Skip custom-op dispatch for FlashInfer dense GEMMs in eager (#64417)\n94ad4dfba  2026-10-27  [ROCm][Perf] W4A16: opt-in dense weight cache for RDNA hybrid prefill (#60710)\n5b698ca44  2026-11-06  [Bugfix][LoRA] Handle leading missing packed groups (#57851)\nb1f229fb7  2026-10-05  [Model] Declare SupportsEagle3 on Qwen3ASRForConditionalGeneration (#52824)"
+    },
+    {
+     "id": "toolu_01UGJLEY25HiZ3yvmnEdqeFA",
+     "name": "show_commit",
+     "content": "commit f5aa164b5\nmerged 2026-10-29T09:12:01+08:00\nauthor Park Soobin\nsubject [Bugfix][LoRA] Refuse adapters with LoRA on modules vLLM does not wrap (#63489)\n\nSigned-off-by: subin9 <101092510+subin9@users.noreply.github.com>\nCo-authored-by: linitra24 <renshuang.zhou@daocloud.io>\n\nfiles changed (4):\n  tests/lora/test_sequence_classification.py\n  vllm/lora/lora_model.py\n  vllm/lora/model_manager.py\n  vllm/lora/worker_manager.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01WAnBhEocgsVS9AUrpCLZ5v",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/models/bert.py",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 117,
+    "cache_creation_input_tokens": 946,
+    "cache_read_input_tokens": 3311
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01WAnBhEocgsVS9AUrpCLZ5v",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n7e005d0f9  2026-10-22  [Model][LoRA] Enable LoRA support for BERT cross-encoders (#61279)\ne8e43c6a0  2026-10-21  [LoRA] Support BERT token classification heads (#61391)\na9104fd3d  2026-10-19  [Pooling] Improve SPLADE throughput 3.6% to 7.8%  (#62250)\nf3cb10b69  2026-10-12  [Model][LoRA] Enable LoRA support for BERT and RoBERTa embedding models (#61033)\n3709632ff  2026-10-10  [Refactor] Remove dead code multiple places (#60120)\nfb91712b3  2026-09-30  [Model] Make the BERT/RoBERTa embedding class a class attribute (#59348)\n6ec2f84e1  2026-09-25  [Pooling] Preserve BERT-family heads for raw logits (#57664)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01SinpMydFUwMbyHNgLGGgW2",
+     "name": "show_commit",
+     "args": {
+      "ref": "63489",
+      "diff_path": "tests/lora/test_sequence_classification.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 136,
+    "cache_creation_input_tokens": 487,
+    "cache_read_input_tokens": 4257
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01SinpMydFUwMbyHNgLGGgW2",
+     "name": "show_commit",
+     "content": "commit f5aa164b5\nmerged 2026-10-29T09:12:01+08:00\nauthor Park Soobin\nsubject [Bugfix][LoRA] Refuse adapters with LoRA on modules vLLM does not wrap (#63489)\n\nSigned-off-by: subin9 <101092510+subin9@users.noreply.github.com>\nCo-authored-by: linitra24 <renshuang.zhou@daocloud.io>\n\nfiles changed (4):\n  tests/lora/test_sequence_classification.py\n  vllm/lora/lora_model.py\n  vllm/lora/model_manager.py\n  vllm/lora/worker_manager.py\n\ndiff of tests/lora/test_sequence_classification.py:\ndiff --git a/tests/lora/test_sequence_classification.py b/tests/lora/test_sequence_classification.py\nindex 773e5448c..3ed3cf390 100644\n--- a/tests/lora/test_sequence_classification.py\n+++ b/tests/lora/test_sequence_classification.py\n@@ -1,7 +1,11 @@\n # SPDX-License-Identifier: Apache-2.0\n # SPDX-FileCopyrightText: Copyright contributors to the vLLM project\n \n+import json\n+\n+import pytest\n import torch\n+from safetensors.torch import save_file\n \n from tests.utils import multi_gpu_test\n from vllm import LLM, PoolingParams\n@@ -10,6 +14,7 @@ from vllm.lora.request import LoRARequest\n \n MODEL_NAME = \"Qwen/Qwen3-0.6B\"\n NATIVE_MODEL_NAME = \"Skywork/Skywork-Reward-V2-Qwen3-0.6B\"\n+BERT_MODEL_NAME = \"cross-encoder/ms-marco-MiniLM-L6-v2\"\n PROMPTS = {\n     \"star_trek\": \"Does warp drive appear in Star Trek?\",\n     \"new_zealand\": \"Wellington is the capital of New Zealand.\",\n@@ -100,6 +105,54 @@ def test_native_classification_model_with_modules_to_save(\n     cleanup_dist_env_and_memory()\n \n \n+def _save_dense_adapter(path, hidden_size: int, modules: list[str]) -> str:\n+    path.mkdir()\n+    config = {\"r\": 8, \"lora_alpha\": 16, \"target_modules\": [\"dense\"]}\n+    (path / \"adapter_config.json\").write_text(json.dumps(config))\n+    tensors = {}\n+    for module in modules:\n+        tensors[f\"base_model.model.{module}.lora_A.weight\"] = torch.zeros(\n+            8, hidden_size\n+        )\n+        tensors[f\"base_model.model.{module}.lora_B.weight\"] = torch.zeros(\n+            hidden_size, 8\n+        )\n+    save_file(tensors, str(path / \"adapter_model.safetensors\"))\n+    return str(path)\n+\n+\n+def test_lora_on_unsupported_module_is_rejected(tmp_path) -> None:\n+    \"\"\"BERT's pooler.dense is an nn.Linear that LoRA does not wrap. Its LoRA\n+    weights must fail the load instead of being ignored, while the encoder's\n+    dense layers with the same suffix still load.\"\"\"\n+    llm = LLM(\n+        model=BERT_MODEL_NAME,\n+        runner=\"pooling\",\n+        dtype=\"float16\",\n+        enable_lora=True,\n+        max_lora_rank=8,\n+        enforce_eager=True,\n+        max_model_len=512,\n+        gpu_memory_utilization=0.3,\n+    )\n+    hidden_size = llm.llm_engine.model_config.get_hidden_size()\n+    encoder_dense = \"bert.encoder.layer.0.attention.output.dense\"\n+    pooler_adapter = _save_dense_adapter(\n+        tmp_path / \"pooler\", hidden_size, [encoder_dense, \"bert.pooler.dense\"]\n+    )\n+    encoder_adapter = _save_dense_adapter(\n+        tmp_path / \"encoder\", hidden_size, [encoder_dense]\n+    )\n+\n+    with pytest.raises(Exception, match=\"bert.pooler.dense\"):\n+        llm.llm_engine.add_lora(LoRARequest(\"pooler\", 1, pooler_adapter))\n+    assert llm.llm_engine.add_lora(LoRARequest(\"encoder\", 2, encoder_adapter))\n+    assert set(llm.llm_engine.list_loras()) == {2}\n+\n+    del llm\n+    cleanup_dist_env_and_memory()\n+\n+\n def _test_batched_loras(\n     qwen3_guard_star_trek_lora_files: str,\n     qwen3_guard_new_zealand_lora_files: str,\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_014eUmuLAiCFVbc4mxaEmxqi",
+     "name": "show_commit",
+     "args": {
+      "ref": "60211"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 88,
+    "cache_creation_input_tokens": 1786,
+    "cache_read_input_tokens": 4744
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_014eUmuLAiCFVbc4mxaEmxqi",
+     "name": "show_commit",
+     "content": "Error: no commit found for '60211'. Give a sha from a search result or a PR number."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_014R17M8m37hGGNhUsnUoBmD",
+     "name": "submit",
+     "args": {
+      "pr_number": 63489,
+      "confidence": "medium",
+      "reason": "Merged after the report, this PR makes vLLM reject adapters that put LoRA on modules it does not wrap, instead of silently skipping them. Its test uses bert.pooler.dense on cross-encoder/ms-marco-MiniLM-L6-v2, the same layer and model as the report. The suggested #60211 head-declaration fix is not merged."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 227,
+    "cache_creation_input_tokens": 127,
+    "cache_read_input_tokens": 6530
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_014R17M8m37hGGNhUsnUoBmD",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.05442
+}

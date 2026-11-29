@@ -1,0 +1,81 @@
+{
+ "task_id": "issue:52023",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 52193,
+  "confidence": "high",
+  "reason": "Subject matches exactly: under TP>1 speculative decoding, workspace creation now uses the max hidden dim of the target and draft models. It changes allreduce_rms_fusion.py."
+ },
+ "failed": null,
+ "seconds": 4.73,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01EmTZ6q9wqScD7jEKgrDEoR",
+     "name": "search_commits",
+     "args": {
+      "query": "allreduce rms fusion workspace draft model hidden_size",
+      "after": "2026-07-13"
+     }
+    },
+    {
+     "id": "toolu_01LFa5qSmu3ihi81FRt48C5Z",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/compilation/passes/fusion/allreduce_rms_fusion.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 164,
+    "cache_creation_input_tokens": 3592,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01EmTZ6q9wqScD7jEKgrDEoR",
+     "name": "search_commits",
+     "content": "23ab0cfdb  2026-08-24  speculative decoding under tensor parallelism (TP>1) , workspace creation select max hidden dim of target and draft model (#52193)\n7e724dca8  2026-08-06  [ROCm] Fix AITER all-reduce fusion coverage (#50802)\nabad32a71  2026-10-12  [ROCm][Perf] Fix Gemma AR+RMS prefill fallback (#58547)\n8eac21a60  2026-07-24  [ROCM] Fix AITER Fused AllReduce RMSNorm for Transformers Backend (#49673)\n92643d68f  2026-07-31  K3 DSpark AR fusion (#50242)\ne078a2238  2026-08-14  [Bugfix] Widen flashinfer.comm import guard so a failed import doesn't abort engine startup (#52241)\n5fa015444  2026-07-29  [Rubin] Enable NVLink all-reduce paths on SM107 (#49647)\nf472ab0a4  2026-07-28  Remove triton per group quant [ROCm] [Bugfix] (#49621)\n8c1d1c297  2026-09-11  [Misc] Log FlashInfer allreduce workspace init failure as error (#55127)\nb50ef9c6e  2026-07-14  [ROCm][MiniMax-M2] Dispatch fused QK-norm + AllReduce via AITER (#44849)"
+    },
+    {
+     "id": "toolu_01LFa5qSmu3ihi81FRt48C5Z",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\nabad32a71  2026-10-12  [ROCm][Perf] Fix Gemma AR+RMS prefill fallback (#58547)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)\n199cb9b96  2026-09-06  [Kernel] Remove unused fake implementation (#55535)\n88e1b1131  2026-08-26  [Perf] Tune FlashInfer all-reduce thresholds for single-node TP8 on SM103 (#53606)\n23ab0cfdb  2026-08-24  speculative decoding under tensor parallelism (TP>1) , workspace creation select max hidden dim of target and draft model (#52193)\ne078a2238  2026-08-14  [Bugfix] Widen flashinfer.comm import guard so a failed import doesn't abort engine startup (#52241)\n7e724dca8  2026-08-06  [ROCm] Fix AITER all-reduce fusion coverage (#50802)\n5fa015444  2026-07-29  [Rubin] Enable NVLink all-reduce paths on SM107 (#49647)\nf472ab0a4  2026-07-28  Remove triton per group quant [ROCm] [Bugfix] (#49621)\nb5b61c622  2026-07-26  [Core][Distributed] Add process-checkpoint lifecycle hooks for communicators (starting with Flashinfer) (#46877)\n213f681f8  2026-07-24  Revert \"[Perf][GLM-5.2] Blackwell decode optimizations\" (#49768)\ndd72658e7  2026-07-23  [Perf][GLM-5.2] Blackwell decode optimizations (#48597)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01GDaYdJQgjwy7tPknsmEgh2",
+     "name": "submit",
+     "args": {
+      "pr_number": 52193,
+      "confidence": "high",
+      "reason": "Subject matches exactly: under TP>1 speculative decoding, workspace creation now uses the max hidden dim of the target and draft models. It changes allreduce_rms_fusion.py."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 164,
+    "cache_creation_input_tokens": 1393,
+    "cache_read_input_tokens": 3592
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01GDaYdJQgjwy7tPknsmEgh2",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03223
+}

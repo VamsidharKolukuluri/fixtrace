@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:62965",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 63155,
+  "confidence": "high",
+  "reason": "Its subject matches the request exactly: it captures the DSv4.1 decoder replay graphs on the model graphs' stream, and it was merged after the report."
+ },
+ "failed": null,
+ "seconds": 3.91,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01LPJidsmj9Fwn7ZRxsxCN9Z",
+     "name": "search_commits",
+     "args": {
+      "query": "decoder replay cudagraph capture stream share graph pool",
+      "after": "2026-09-21"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 92,
+    "cache_creation_input_tokens": 4002,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01LPJidsmj9Fwn7ZRxsxCN9Z",
+     "name": "search_commits",
+     "content": "274a5e19a  2026-10-27  [Perf][DSv4.1] Capture the decoder replay graphs on the model graphs' stream (#63155)\nd2c5f9ad5  2026-11-08  [Multimodal][Bugfix] Fix Step3-VL encoder output aliasing and guard shared CUDA graph capture buffers (#65351)\n23110a0c9  2026-09-24  [Bugfix] Capture prefill kernels for mixed FULL graphs (#58275)\n04730e827  2026-09-24  [DFlash] Capture the context K/V precompute in the draft CUDA graph (#57632)\nabf98672c  2026-11-03  [Core][CUDA Graph] Separate prefill (token) and decode (request) CUDA graph capture sizes (#63406)\neb2901b73  2026-10-05  [Perf][DSv4.1] Run decoder replay layers in CUDA graphs and trim in PIECEWISE graphs (#59532)\nebc97ad8d  2026-11-08  [Multimodal] Refactor encoder cuda graph to support share graph buffer reuse (#65084)\n02d8a94e6  2026-10-07  [CI][ROCm] Skip DSv4.1 decoder replay graph test on ROCm (#60378)\n45fc9fd04  2026-11-03  [Bugfix][MM] Keep FlashInfer cu_seqlens halves aligned in Qwen3-VL encoder CUDA graph replay (#64984)\n71f9a7492  2026-10-07  [CI][ROCm] Re-enable the DSv4.1 decoder replay graph test on ROCm (#60392)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01JBW8GTfkT7i1rtWzB6duYW",
+     "name": "submit",
+     "args": {
+      "pr_number": 63155,
+      "confidence": "high",
+      "reason": "Its subject matches the request exactly: it captures the DSv4.1 decoder replay graphs on the model graphs' stream, and it was merged after the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 144,
+    "cache_creation_input_tokens": 663,
+    "cache_read_input_tokens": 4002
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01JBW8GTfkT7i1rtWzB6duYW",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02887
+}

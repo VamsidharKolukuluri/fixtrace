@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:52484",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 52491,
+  "confidence": "high",
+  "reason": "\"[Bugfix][EPD] Fix encoder round-robin fan-out\" changes disagg_epd_proxy.py, the affected file, and was merged 2026-08-20, four days after the report."
+ },
+ "failed": null,
+ "seconds": 3.33,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01QhkUuxZeLYanGoN8WrgmHn",
+     "name": "file_history",
+     "args": {
+      "path": "examples/disaggregated/disaggregated_encoder/disagg_epd_proxy.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 77,
+    "cache_creation_input_tokens": 2521,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01QhkUuxZeLYanGoN8WrgmHn",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n690364833  2026-11-07  [Misc] Bump ruff to v0.17.2 and enable UP032, UP042, B007, F403 and F405 (#64528)\ndc61c6d02  2026-10-21  [EPD] Support metadata-only audio-in-video requests (#62573)\n3ee2906f4  2026-09-23  [EPD] Support metadata-only audio inputs (#57887)\n70fc7bd69  2026-09-20  [Feature][EPD] Support dynamic EPD (EC-connector) proxy (#54176)\n0d7262756  2026-09-17  [Perf][EPD] Batch image requests per encoder (#57095)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n1678b3962  2026-09-14  [Bugfix][EPD] Preserve media processing options in encoder requests (#56786)\n319cc5ef1  2026-09-13  [Performance][EPD] Reduce Python proxy serialization overhead (#56657)\n479611c0c  2026-09-10  [Frontend][EPD] Use JSON arrays for multimodal metadata (#56090)\n6fbb00b18  2026-09-07  [EPD] Add ECMooncakeConnector for encoder cache over Mooncake TransferEngine (#41567)\n8a0a7ee40  2026-09-04  [EC Connector] P2P NIXL + CPU EC Connector (#47941)\n555ea65e8  2026-08-31  [Frontend] Add video embeds input support (#54242)\nd66300a1b  2026-08-20  [Bugfix][EPD] Fix encoder round-robin fan-out (#52491)\nb30291cf0  2026-08-05  [EPD] Remove duplicate image preprocessing in EPD and enable preprocess on GPU (#50390)\n... 1 older commits not shown"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01NnTC6waAZzmp4cmsvJRXLG",
+     "name": "submit",
+     "args": {
+      "pr_number": 52491,
+      "confidence": "high",
+      "reason": "\"[Bugfix][EPD] Fix encoder round-robin fan-out\" changes disagg_epd_proxy.py, the affected file, and was merged 2026-08-20, four days after the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 159,
+    "cache_creation_input_tokens": 775,
+    "cache_read_input_tokens": 2521
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01NnTC6waAZzmp4cmsvJRXLG",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02173
+}

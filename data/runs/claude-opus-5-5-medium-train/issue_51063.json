@@ -1,0 +1,191 @@
+{
+ "task_id": "issue:51063",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 51665,
+  "confidence": "medium",
+  "reason": "\"Fix weight tying\" (merged 2026-08-20) adds ModelConfig.maybe_untie_word_embeddings plus a new weight_tying.py that checks what the checkpoint actually contains. This would stop vLLM from silently dropping a real lm_head.weight when the config says the weights are tied."
+ },
+ "failed": null,
+ "seconds": 12.92,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Vxsc5zhxSznuXakzP7Uve7",
+     "name": "search_commits",
+     "args": {
+      "query": "tie_word_embeddings text_config composite VLM",
+      "after": "2026-07-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 90,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4179
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Vxsc5zhxSznuXakzP7Uve7",
+     "name": "search_commits",
+     "content": "93dc587bd  2026-10-26  [Bugfix] Fix Qwen3-VL reranker crash on missing tie_word_embeddings in text config (#59989)\nb339d75a4  2026-09-07  [Bugfix][Spec Decode] Resolve n_predict from text_config for Qwen3.5 multimodal MTP (#55369)\n6cbbea872  2026-09-29  [Bugfix] Hoist $defs/definitions in Cohere parser tool schema composition (#49602)\n8cf9de908  2026-09-13  [Test][Determinism] Cover VLM batch invariance in default execution mode (#56528)\nf120f1dbf  2026-10-23  [Bugfix][ROCm][MiniMax-M3] Reject IndexCache overrides that miss text_config (#63082)\n87b9b5b8d  2026-08-30  [Test][VLM] Add batch-invariance tests for Qwen3-VL (#53531)\nd6d5412ca  2026-10-21  [XPU][Attention] Route multimodal prefix masks through the Triton/FlashAttention composite (#62014)\ne3c1cb54f  2026-08-16  [CI/Build] Avoid duplicate runner startup for multimodal test (#52417)\n82a85dc1d  2026-09-13  [Attention] Add Triton/FlashInfer composite for multimodal prefix attention (#56305)\na828536fb  2026-08-08  [Bugfix][multi_modal] Fix pos_ids being unitialized for minicpmv2.6 in hf runner (#51432)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01End5U7JFQg1k2EjKjpbSR4",
+     "name": "search_commits",
+     "args": {
+      "query": "tie_word_embeddings mistral3 lm_head",
+      "after": "2026-07-01"
+     }
+    },
+    {
+     "id": "toolu_013tyJwpGHWXAqhgbFBke8UK",
+     "name": "search_commits",
+     "args": {
+      "query": "tie_word_embeddings",
+      "after": "2026-08-01",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 192,
+    "cache_creation_input_tokens": 633,
+    "cache_read_input_tokens": 4179
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01End5U7JFQg1k2EjKjpbSR4",
+     "name": "search_commits",
+     "content": "93dc587bd  2026-10-26  [Bugfix] Fix Qwen3-VL reranker crash on missing tie_word_embeddings in text config (#59989)\n9598487bc  2026-09-21  [Bugfix][Model] Mistral3: align placeholder grid with public processor (#53758)\na3561ef8e  2026-08-22  [Bugfix][Model] Mistral3: fix image placeholder grid for processor size overrides (#52874)\nd86cf9124  2026-09-29  [MM][Mistral3] Image preprocessing optimization (#57531)\nde83f5584  2026-10-29  [ROCm][DSv4.1] Lift the skinny-GEMM cap in the gfx942 draft lm_head test (#64532)\n83cadd65d  2026-10-01  [Bugfix] Tie lm_head.weight for Nemotron Parse when checkpoint omits it (#53020)\n4f7fffb92  2026-07-15  [Core][LoRA] Support fp32 lm_head (head_dtype) on the LoRA path (#48525)\n775792f2d  2026-10-08  [Bugfix] Reland #53020: tie lm_head.weight for Nemotron Parse when checkpoint omits it (#60272)\n7cfd23353  2026-10-02  Revert \"[Bugfix] Tie lm_head.weight for Nemotron Parse when checkpoint omits it\" (#53020) (#59805)\n43111fd1f  2026-10-27  [Bugfix][Spec Decode] Fix eagle draft sharing with a quantized lm_head (#53104)"
+    },
+    {
+     "id": "toolu_013tyJwpGHWXAqhgbFBke8UK",
+     "name": "search_commits",
+     "content": "93dc587bd  2026-10-26  [Bugfix] Fix Qwen3-VL reranker crash on missing tie_word_embeddings in text config (#59989)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017ssdPcNvM1KPwrhDk7i7M3",
+     "name": "search_commits",
+     "args": {
+      "query": "tied embeddings text config wrapper untied lm_head",
+      "after": "2026-08-01",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 136,
+    "cache_creation_input_tokens": 851,
+    "cache_read_input_tokens": 4812
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017ssdPcNvM1KPwrhDk7i7M3",
+     "name": "search_commits",
+     "content": "83cadd65d  2026-10-01  [Bugfix] Tie lm_head.weight for Nemotron Parse when checkpoint omits it (#53020)\n7cfd23353  2026-10-02  Revert \"[Bugfix] Tie lm_head.weight for Nemotron Parse when checkpoint omits it\" (#53020) (#59805)\n775792f2d  2026-10-08  [Bugfix] Reland #53020: tie lm_head.weight for Nemotron Parse when checkpoint omits it (#60272)\n9b9eeb283  2026-10-28  [Doc] Fix long-text embedding example pooler config and GPU pinning (#64170)\nf10b0408b  2026-11-10  [Bugfix][Model] Build the tied embedding on the last PP rank for ERNIE 4.5 MoE and Falcon-H1 (#65983)\n7841981e7  2026-11-09  [Transformers backend] Support LoRA on lm_head and on any input embedding name (#66413)\nd29f7f5c9  2026-08-21  [Bugfix] Load untied Gemma LM head weights (#53170)\n7dc170543  2026-10-19  [Bugfix][LoRA] Apply text-only LoRAs to the LM of multimodal wrappers (#62224)\n887cf91e3  2026-09-21  [Pooling] Fix normalization of chunked long-text embeddings (#57498)\n32601ef7a  2026-09-05  [Perf][Multimodal] Avoid duplicate text embedding in Qwen2.5-Omni (#55415)\n9a4fd57ca  2026-08-03  [Model] Support jina-embeddings-v5-text-nano (EuroBERT encoder backbone) (#50688)\n75aa189ba  2026-08-26  [LoRA] Cleanup VocabParallelEmbedding (#53843)\n784d1fff0  2026-10-15  [MRV2][Spec Decode] Quantized draft lm_head for drafters that share the target head (#59973)\n32e0f4077  2026-11-10  [Bugfix][Pooling] Keep CLIP and SigLIP special tokens for chat text embeddings (#66417)\n20bf65ad3  2026-10-27  [Bugfix][Rust Frontend] Read the text config under `thinker_config` (#61128)\n9a0f9b45d  2026-10-29  [Bugfix][Pooling] Skip weight tying for omitted LM heads (#64019)\n40b2f6206  2026-09-01  [ROCm][CI] Stabilize the sqrt-softplus top-k tie oracle (#54403)\ne01d4acbb  2026-09-01  [ROCm][CI] Handle tied experts in softplus sqrt top-k test (#52679)\n7900d2eab  2026-10-12  [Test] Accept tied tokens at the k-th value in the Triton top-k test (#60726)\nde83f5584  2026-10-29  [ROCm][DSv4.1] Lift the skinny-GEMM cap in the gfx942 draft lm_head test (#64532)\nefb8d85f2  2026-10-07  [ROCm][CI] Add FP32 rounding slack to accuracy test near-tie upper bounds (#60292)\nc191787a6  2026-09-11  [Bugfix] Align vLLM YaRN with Transformers and stop re-scaling max_model_len (#56446)\n43111fd1f  2026-10-27  [Bugfix][Spec Decode] Fix eagle draft sharing with a quantized lm_head (#53104)\nf0c14b4f7  2026-08-20  Fix weight tying (#51665)\n06e172b5c  2026-10-28  [Bugfix][Spec Decode] Align MRV2 lm_head LoRA with logits rows (#59341)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01AaTiMGSk44HtcWeUunM56M",
+     "name": "show_commit",
+     "args": {
+      "ref": "51665"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 79,
+    "cache_creation_input_tokens": 1436,
+    "cache_read_input_tokens": 5663
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01AaTiMGSk44HtcWeUunM56M",
+     "name": "show_commit",
+     "content": "commit f0c14b4f7\nmerged 2026-08-20T10:31:55Z\nauthor Harry Mellor\nsubject Fix weight tying (#51665)\n\nSigned-off-by: Harry Mellor <19981378+hmellor@users.noreply.github.com>\n\nfiles changed (70):\n  tests/model_executor/model_loader/test_weight_tying.py\n  tests/models/test_utils.py\n  tests/test_config.py\n  tests/transformers_utils/test_config.py\n  tests/transformers_utils/test_repo_utils.py\n  vllm/config/model.py\n  vllm/config/vllm.py\n  vllm/model_executor/model_loader/utils.py\n  vllm/model_executor/model_loader/weight_tying.py\n  vllm/model_executor/models/apertus.py\n  vllm/model_executor/models/arcee.py\n  vllm/model_executor/models/arctic.py\n  vllm/model_executor/models/bailing_moe.py\n  vllm/model_executor/models/bloom.py\n  vllm/model_executor/models/chameleon.py\n  vllm/model_executor/models/cohere2_moe.py\n  vllm/model_executor/models/commandr.py\n  vllm/model_executor/models/ernie45_moe.py\n  vllm/model_executor/models/ernie_mtp.py\n  vllm/model_executor/models/exaone.py\n  vllm/model_executor/models/exaone4.py\n  vllm/model_executor/models/exaone_moe.py\n  vllm/model_executor/models/fairseq2_llama.py\n  vllm/model_executor/models/falcon.py\n  vllm/model_executor/models/falcon_h1.py\n  vllm/model_executor/models/gemma.py\n  vllm/model_executor/models/gemma2.py\n  vllm/model_executor/models/gemma3.py\n  vllm/model_executor/models/gemma4.py\n  vllm/model_executor/models/glm4.py\n  vllm/model_executor/models/gpt_oss.py\n  vllm/model_executor/models/granite.py\n  vllm/model_executor/models/granitemoe.py\n  vllm/model_executor/models/granitemoeshared.py\n  vllm/model_executor/models/hrm_text.py\n  vllm/model_executor/models/hunyuan_v1.py\n  vllm/model_executor/models/hunyuan_vision.py\n  vllm/model_executor/models/hy_v3.py\n  vllm/model_executor/models/hyperclovax.py\n  vllm/model_executor/models/internlm2.py\n  vllm/model_executor/models/iquest_loopcoder.py\n  vllm/model_executor/models/jais2.py\n  vllm/model_executor/models/laguna.py\n  vllm/model_executor/models/lfm2.py\n  vllm/model_executor/models/lfm2_moe.py\n  vllm/model_executor/models/llama.py\n  vllm/model_executor/models/llama4.py\n  vllm/model_executor/models/mimo.py\n  vllm/model_executor/models/minicpm.py\n  vllm/model_executor/models/minicpm_eagle.py\n  vllm/model_executor/models/mistral.py\n  vllm/model_executor/models/mpt.py\n  vllm/model_executor/models/nemotron_nas.py\n  vllm/model_executor/models/olmo3.py\n  vllm/model_executor/models/olmo_hybrid.py\n  vllm/model_executor/models/openpangu.py\n  vllm/model_executor/models/opt.py\n  vllm/model_executor/models/plamo3.py\n  vllm/model_executor/models/qwen2.py\n  vllm/model_executor/models/qwen3.py\n  ... and 10 more"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01WERX7acFB325hv913kEHEq",
+     "name": "show_commit",
+     "args": {
+      "ref": "51665",
+      "diff_path": "vllm/model_executor/model_loader/weight_tying.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 128,
+    "cache_creation_input_tokens": 1344,
+    "cache_read_input_tokens": 7099
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01WERX7acFB325hv913kEHEq",
+     "name": "show_commit",
+     "content": "commit f0c14b4f7\nmerged 2026-08-20T10:31:55Z\nauthor Harry Mellor\nsubject Fix weight tying (#51665)\n\nSigned-off-by: Harry Mellor <19981378+hmellor@users.noreply.github.com>\n\nfiles changed (70):\n  tests/model_executor/model_loader/test_weight_tying.py\n  tests/models/test_utils.py\n  tests/test_config.py\n  tests/transformers_utils/test_config.py\n  tests/transformers_utils/test_repo_utils.py\n  vllm/config/model.py\n  vllm/config/vllm.py\n  vllm/model_executor/model_loader/utils.py\n  vllm/model_executor/model_loader/weight_tying.py\n  vllm/model_executor/models/apertus.py\n  vllm/model_executor/models/arcee.py\n  vllm/model_executor/models/arctic.py\n  vllm/model_executor/models/bailing_moe.py\n  vllm/model_executor/models/bloom.py\n  vllm/model_executor/models/chameleon.py\n  vllm/model_executor/models/cohere2_moe.py\n  vllm/model_executor/models/commandr.py\n  vllm/model_executor/models/ernie45_moe.py\n  vllm/model_executor/models/ernie_mtp.py\n  vllm/model_executor/models/exaone.py\n  vllm/model_executor/models/exaone4.py\n  vllm/model_executor/models/exaone_moe.py\n  vllm/model_executor/models/fairseq2_llama.py\n  vllm/model_executor/models/falcon.py\n  vllm/model_executor/models/falcon_h1.py\n  vllm/model_executor/models/gemma.py\n  vllm/model_executor/models/gemma2.py\n  vllm/model_executor/models/gemma3.py\n  vllm/model_executor/models/gemma4.py\n  vllm/model_executor/models/glm4.py\n  vllm/model_executor/models/gpt_oss.py\n  vllm/model_executor/models/granite.py\n  vllm/model_executor/models/granitemoe.py\n  vllm/model_executor/models/granitemoeshared.py\n  vllm/model_executor/models/hrm_text.py\n  vllm/model_executor/models/hunyuan_v1.py\n  vllm/model_executor/models/hunyuan_vision.py\n  vllm/model_executor/models/hy_v3.py\n  vllm/model_executor/models/hyperclovax.py\n  vllm/model_executor/models/internlm2.py\n  vllm/model_executor/models/iquest_loopcoder.py\n  vllm/model_executor/models/jais2.py\n  vllm/model_executor/models/laguna.py\n  vllm/model_executor/models/lfm2.py\n  vllm/model_executor/models/lfm2_moe.py\n  vllm/model_executor/models/llama.py\n  vllm/model_executor/models/llama4.py\n  vllm/model_executor/models/mimo.py\n  vllm/model_executor/models/minicpm.py\n  vllm/model_executor/models/minicpm_eagle.py\n  vllm/model_executor/models/mistral.py\n  vllm/model_executor/models/mpt.py\n  vllm/model_executor/models/nemotron_nas.py\n  vllm/model_executor/models/olmo3.py\n  vllm/model_executor/models/olmo_hybrid.py\n  vllm/model_executor/models/openpangu.py\n  vllm/model_executor/models/opt.py\n  vllm/model_executor/models/plamo3.py\n  vllm/model_executor/models/qwen2.py\n  vllm/model_executor/models/qwen3.py\n  ... and 10 more\n\ndiff of vllm/model_executor/model_loader/weight_tying.py:\ndiff --git a/vllm/model_executor/model_loader/weight_tying.py b/vllm/model_executor/model_loader/weight_tying.py\nnew file mode 100644\nindex 000000000..d0c309d2c\n--- /dev/null\n+++ b/vllm/model_executor/model_loader/weight_tying.py\n@@ -0,0 +1,99 @@\n+# SPDX-License-Identifier: Apache-2.0\n+# SPDX-FileCopyrightText: Copyright contributors to the vLLM project\n+\"\"\"Reconcile word embedding tying with what the checkpoint actually contains.\"\"\"\n+\n+from dataclasses import dataclass\n+\n+import torch\n+from torch import nn\n+\n+from vllm.config import ModelConfig\n+from vllm.logger import init_logger\n+from vllm.model_executor.layers.vocab_parallel_embedding import (\n+    ParallelLMHead,\n+    UnquantizedEmbeddingMethod,\n+    VocabParallelEmbedding,\n+)\n+\n+logger = init_logger(__name__)\n+\n+\n+@dataclass\n+class _UntiedLMHead:\n+    name: str\n+    lm_head: ParallelLMHead\n+    embed_tokens: VocabParallelEmbedding\n+\n+    @property\n+    def weight_name(self) -> str:\n+        return f\"{self.name}.weight\"\n+\n+    def tie(self, model: nn.Module) -> None:\n+        parent_name, _, attr = self.name.rpartition(\".\")\n+        parent = model.get_submodule(parent_name) if parent_name else model\n+        setattr(parent, attr, self.lm_head.tie_weights(self.embed_tokens))\n+\n+\n+def _get_untied_lm_head(model: nn.Module) -> _UntiedLMHead | None:\n+    \"\"\"Locate an `lm_head` that could be tied to the input embeddings.\n+\n+    Returns `None` unless the model has exactly one of each, so that models with\n+    several heads (such as MTP) or with already tied weights are left alone.\n+    Both are found by type rather than by name, because `get_input_embeddings`\n+    takes different arguments on multimodal models and the `lm_head` of a\n+    multimodal model is nested inside its language model.\n+\n+    A quantized `lm_head` is also left alone. Its weights may be packed under\n+    another name, and online quantization creates them after loading, so\n+    neither their contents nor whether they were loaded can be established here.\n+    Note that this is a property of the layer, not of the model: most quantized\n+    models leave the `lm_head` and the input embeddings unquantized.\n+    \"\"\"\n+    heads = list[tuple[str, ParallelLMHead]]()\n+    embeddings = list[VocabParallelEmbedding]()\n+    for name, module in model.named_modules():\n+        if not isinstance(module, VocabParallelEmbedding):\n+            continue\n+        if not isinstance(module.quant_method, UnquantizedEmbeddingMethod):\n+            continue\n+        if isinstance(module, ParallelLMHead):\n+            heads.append((name, module))\n+        else:\n+            embeddings.append(module)\n+\n+    if len(heads) != 1 or len(embeddings) != 1:\n+        return None\n+\n+    (name, lm_head), embed_tokens = heads[0], embeddings[0]\n+    if lm_head.weight.shape != embed_tokens.weight.shape:\n+        return None\n+    return _UntiedLMHead(name, lm_head, embed_tokens)\n+\n+\n+def maybe_retie_word_embeddings(model: nn.Module, model_config: ModelConfig) -> None:\n+    \"\"\"Re-tie word embeddings that\n+    [ModelConfig.maybe_untie_word_embeddings][vllm.config.ModelConfig.maybe_untie_word_embeddings]\n+    untied, if the loaded `lm_head` turned out to be identical to the input embeddings\n+    after all.\n+\n+    Checkpoints produced by quantization or fine-tuning tooling often ke\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017MRW78mUNe4TSgWXAmwAf2",
+     "name": "submit",
+     "args": {
+      "pr_number": 51665,
+      "confidence": "medium",
+      "reason": "\"Fix weight tying\" (merged 2026-08-20) adds ModelConfig.maybe_untie_word_embeddings plus a new weight_tying.py that checks what the checkpoint actually contains. This would stop vLLM from silently dropping a real lm_head.weight when the config says the weights are tied."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 265,
+    "cache_creation_input_tokens": 2791,
+    "cache_read_input_tokens": 8443
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017MRW78mUNe4TSgWXAmwAf2",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.06001
+}

@@ -1,0 +1,81 @@
+{
+ "task_id": "issue:50877",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 50932,
+  "confidence": "high",
+  "reason": "The commit subject \"buffer size insuffient Dspark sd for FlashInfer MNNVL allreduce\" matches the report directly."
+ },
+ "failed": null,
+ "seconds": 5.25,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_0168zTacP1WU648pwZ88PtAY",
+     "name": "search_commits",
+     "args": {
+      "query": "DSpark flashinfer allreduce buffer size embed_input_ids"
+     }
+    },
+    {
+     "id": "toolu_01Jit19FiYwhddT35gkAkwRc",
+     "name": "search_commits",
+     "args": {
+      "query": "flashinfer all reduce workspace insufficient",
+      "path": "flashinfer_all_reduce"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 162,
+    "cache_creation_input_tokens": 2259,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0168zTacP1WU648pwZ88PtAY",
+     "name": "search_commits",
+     "content": "c7b0467c2  2026-08-27  buffer size insuffient Dspark sd for FlashInfer MNNVL allreduce (#50932)\n75fe92a31  2026-07-13  [Distributed][Perf] Enable FlashInfer MNNVL allreduce RMS quant fusion (#48064)\n8c1d1c297  2026-09-11  [Misc] Log FlashInfer allreduce workspace init failure as error (#55127)\nd40c3e3c0  2026-08-10  Fix DSpark warmup without sparse index buffer (#50693)\n0b6aa3c47  2026-07-28  [Bugfix][Spec Decode] Size DFlash query buffers for cudagraph-padded batches (#50065)\n2b85d9cb6  2026-10-17  [Perf][Bugfix] Prefer MNNVL for single-node FlashInfer allreduce again (#61989)\nb048630a1  2026-10-19  [Bugfix] Size the HiSparse hot buffer from the rounded sparse top-k width (#60805)\n1dfe9fbda  2026-10-10  [Core] Release FlashInfer allreduce workspace with --enable-nccl-comm-suspend (#59360)\n399f97424  2026-08-13  [Bugfix][R3] Size monolithic routing replay buffer for DP (#50874)\n29e58d1bb  2026-11-04  [Bugfix][Attention] Keep FlashInfer TRTLLM prefill query offsets in a persistent buffer (#65598)"
+    },
+    {
+     "id": "toolu_01Jit19FiYwhddT35gkAkwRc",
+     "name": "search_commits",
+     "content": "f9b40a5d4  2026-11-04  [Bugfix] Keep the HiSparse FlashInfer all-reduce backend on lazy workspace creation (#65522)\n764413559  2026-09-28  [Bugfix] Don't sync-police or retry FlashInfer all-reduce workspace creation in eager mode (#58498)\n81962bb69  2026-07-27  [Bugfix]Reject invalid FlashInfer MNNVL workspaces (#49043)\n8c1d1c297  2026-09-11  [Misc] Log FlashInfer allreduce workspace init failure as error (#55127)\n1dfe9fbda  2026-10-10  [Core] Release FlashInfer allreduce workspace with --enable-nccl-comm-suspend (#59360)\n0834bcf6f  2026-11-02  [Bugfix][Distributed] Gate FlashInfer all-reduce on 16-byte row widths  (#63123)\n4910ee107  2026-11-02  [Bugfix][HiSparse] Avoid the MNNVL FlashInfer all-reduce with HiSparse (#65201)\ne6e1af4ca  2026-08-24  [Perf] Tune FlashInfer all-reduce selection on SM103 (#53318)\nce4917424  2026-10-03  [Bugfix] Fix FlashInfer all_reduce backend selection (#56891)\n2b85d9cb6  2026-10-17  [Perf][Bugfix] Prefer MNNVL for single-node FlashInfer allreduce again (#61989)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01X4f6HmC7SrjV7t6aumVLKD",
+     "name": "submit",
+     "args": {
+      "pr_number": 50932,
+      "confidence": "high",
+      "reason": "The commit subject \"buffer size insuffient Dspark sd for FlashInfer MNNVL allreduce\" matches the report directly."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 138,
+    "cache_creation_input_tokens": 1269,
+    "cache_read_input_tokens": 2259
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01X4f6HmC7SrjV7t6aumVLKD",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02412
+}

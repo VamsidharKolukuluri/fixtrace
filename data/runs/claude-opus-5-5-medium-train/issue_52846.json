@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:52846",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 58780,
+  "confidence": "high",
+  "reason": "Its title says it fixes incremental streaming of DeepSeek V4/V3.2 string tool arguments, and it changes vllm/parser/deepseek_v4.py, where the report's root cause (arg_structural_chars) lives. It also adds DeepSeek V4 parser tests."
+ },
+ "failed": null,
+ "seconds": 6.99,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_0157kDeQTmUtu8fH4eUBeaJz",
+     "name": "search_commits",
+     "args": {
+      "query": "DeepSeek V4 stream string tool arguments arg_structural_chars",
+      "after": "2026-07-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 98,
+    "cache_creation_input_tokens": 3878,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0157kDeQTmUtu8fH4eUBeaJz",
+     "name": "search_commits",
+     "content": "974927f80  2026-10-29  [Bugfix][Parser] Stream DeepSeek V4/V3.2 string tool arguments incrementally (#58780)\n4c5ea86f5  2026-10-14  [Bugfix][Parser] Stream Gemma4 string tool arguments incrementally (#61494)\n96710245e  2026-11-10  [Rust Frontend] Stream DeepSeek DSML tool-call arguments (#66529)\n39e33db7f  2026-09-18  [Frontend] Fix the parsing of missing `string=` in DeepSeek V4 (#56271)\ne5d33a36e  2026-10-02  [Bugfix][Rust Frontend] Preserve whitespace in GLM string arguments (#59654)\n79c137c6a  2026-09-11  [Bugfix][Rust Frontend][Renderer] Align DeepSeek tool-call arguments with deepseek-recipe (#56260)\n3f4527305  2026-10-26  [Bugfix][Tool Parser] Anchor Jamba streamed tool arguments to what was sent (#55669)\n9824159d9  2026-10-08  [Bugfix] Fix InternLM2 tool parser dropping characters from streamed arguments (#60709)\n410ab341a  2026-11-02  [Bugfix][Tool Parser] Parse bare FunctionGemma arguments and stream them as valid JSON (#63992)\n1423569ff  2026-07-25  [Bugfix][Tool Parser] Fix dropped streaming arguments in Jamba and InternLM2 parsers (#48852)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01VQ6aQ3gLobEiZn54nTaqME",
+     "name": "show_commit",
+     "args": {
+      "ref": "58780"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 50,
+    "cache_creation_input_tokens": 647,
+    "cache_read_input_tokens": 3878
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01VQ6aQ3gLobEiZn54nTaqME",
+     "name": "show_commit",
+     "content": "commit 974927f80\nmerged 2026-10-29T14:17:48Z\nauthor Eugenio \"Jay\" Zuccarelli\nsubject [Bugfix][Parser] Stream DeepSeek V4/V3.2 string tool arguments incrementally (#58780)\n\nSigned-off-by: Eugenio \"Jay\" Zuccarelli <11176606+jayzuccarelli@users.noreply.github.com>\nSigned-off-by: Ben Browning <56071+bbrowning@users.noreply.github.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: Ben Browning <56071+bbrowning@users.noreply.github.com>\n\nfiles changed (7):\n  tests/parser/engine/test_deepseek_v4.py\n  tests/parser/engine/test_deepseek_v41.py\n  tests/tool_parsers/test_deepseekv32_tool_parser.py\n  tests/tool_parsers/test_deepseekv4_tool_parser.py\n  vllm/parser/deepseek_v32.py\n  vllm/parser/deepseek_v4.py\n  vllm/parser/deepseek_v41.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_013iQ73uk8iqvwEktGQR9nkC",
+     "name": "submit",
+     "args": {
+      "pr_number": 58780,
+      "confidence": "high",
+      "reason": "Its title says it fixes incremental streaming of DeepSeek V4/V3.2 string tool arguments, and it changes vllm/parser/deepseek_v4.py, where the report's root cause (arg_structural_chars) lives. It also adds DeepSeek V4 parser tests."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 447,
+    "cache_creation_input_tokens": 458,
+    "cache_read_input_tokens": 4525
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_013iQ73uk8iqvwEktGQR9nkC",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03853
+}

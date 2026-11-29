@@ -1,0 +1,96 @@
+{
+ "task_id": "issue:62651",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 62652,
+  "confidence": "high",
+  "reason": "The commit title \"Preserve target-token scoring rows during DeepSeek-V4.1 replay\" matches the report exactly, and it was merged one day after the report was filed. I did not open the diff."
+ },
+ "failed": null,
+ "seconds": 8.31,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_017dVuN2VViJpNizX61jPdhw",
+     "name": "search_commits",
+     "args": {
+      "query": "decoder replay prompt_logprob_token_ids",
+      "after": "2026-09-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 90,
+    "cache_creation_input_tokens": 3384,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_017dVuN2VViJpNizX61jPdhw",
+     "name": "search_commits",
+     "content": "ffec22127  2026-10-12  [Bugfix][DSv4.1] Match decoder-replay input_ids dtype for FlashInfer MegaMoE (#61041)\n02d8a94e6  2026-10-07  [CI][ROCm] Skip DSv4.1 decoder replay graph test on ROCm (#60378)\n71f9a7492  2026-10-07  [CI][ROCm] Re-enable the DSv4.1 decoder replay graph test on ROCm (#60392)\nd295942d0  2026-10-29  [Spec Decode] Support trace replay with speculative decoding (#63275)\nad73a4740  2026-10-09  [Perf][DSv4.1] Trim the last KV-source layer in decoder replay (#59894)\neb2901b73  2026-10-05  [Perf][DSv4.1] Run decoder replay layers in CUDA graphs and trim in PIECEWISE graphs (#59532)\nd12d5460a  2026-10-15  [Bugfix][MoE] Keep routing rows during DeepSeek V4.1 decoder replay (#61643)\n4b2e1cfa7  2026-09-29  [Model] Decoder-side SWA bounded replay for DeepSeek-V4.1 (#58132)\n274a5e19a  2026-10-27  [Perf][DSv4.1] Capture the decoder replay graphs on the model graphs' stream (#63155)\nb389f03ff  2026-11-09  [Perf][DSv4.1] Replay one row for far prefill chunks (#65524)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01J9tbDVAsW2Ye53usoNPGWa",
+     "name": "search_commits",
+     "args": {
+      "query": "DSv4.1 decoder replay keep rows prompt logprobs candidate scoring",
+      "after": "2026-10-15"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 102,
+    "cache_creation_input_tokens": 624,
+    "cache_read_input_tokens": 3384
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01J9tbDVAsW2Ye53usoNPGWa",
+     "name": "search_commits",
+     "content": "d12d5460a  2026-10-15  [Bugfix][MoE] Keep routing rows during DeepSeek V4.1 decoder replay (#61643)\n16d667348  2026-11-02  [MRV2] Cap torch.topk rows in chunked prompt logprobs (#64914)\nb389f03ff  2026-11-09  [Perf][DSv4.1] Replay one row for far prefill chunks (#65524)\n85752a43c  2026-10-21  [Bugfix][Model] Preserve target-token scoring rows during DeepSeek-V4.1 replay (#62652)\n5fa7b7b01  2026-10-22  [Bugfix][Pooling] Keep the JinaVL score token when truncating score prompts (#62783)\n228b1e3d2  2026-10-27  [ROCm][DSV4.1][Perf] Single-launch DSA decode candidate mask (#59668)\n7b5492075  2026-11-03  [Spec Decode][Perf] Fuse DFlash2 candidate edge scoring into a Triton kernel (#64916)\n3a092abe9  2026-11-09  [Rust Frontend] Keep special tokens' spelling in logprob tokens (#66477)\nd7710bf05  2026-11-09  [ROCm][Bugfix] Build DSv4.1 replay builders at warmup and the DSv4/DSv4.1 mono runner at load (#66397)\n42258ca4a  2026-10-31  [ModelRunner V2] Reduce peak memory of chunked prompt logprobs (#64841)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01V6cpGtxCtkq7yoM6MnGTR5",
+     "name": "submit",
+     "args": {
+      "pr_number": 62652,
+      "confidence": "high",
+      "reason": "The commit title \"Preserve target-token scoring rows during DeepSeek-V4.1 replay\" matches the report exactly, and it was merged one day after the report was filed. I did not open the diff."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 374,
+    "cache_creation_input_tokens": 635,
+    "cache_read_input_tokens": 4008
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01V6cpGtxCtkq7yoM6MnGTR5",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03605
+}

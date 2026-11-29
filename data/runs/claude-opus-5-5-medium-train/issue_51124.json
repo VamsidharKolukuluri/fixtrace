@@ -1,0 +1,190 @@
+{
+ "task_id": "issue:51124",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 51131,
+  "confidence": "medium",
+  "reason": "PR #51131 changes the exact padding condition in KimiMoE.__init__ (vllm/models/kimi_k3/nvidia/model.py) to skip padding when expert parallel is enabled. That should avoid the unguarded moe_config write that crashes deep_gemm_mega_moe at TP>=16 in the report's EP reproduction, and remove the TP-scaled memory floor. It was merged the day the report was filed. It does not change the non-EP path."
+ },
+ "failed": null,
+ "seconds": 19.61,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Xkow67eFwuuuA1zXeHsnkc",
+     "name": "search_commits",
+     "args": {
+      "query": "Kimi-K3 MoE padding intermediate size tp mega moe",
+      "after": "2026-07-06"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 97,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4272
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Xkow67eFwuuuA1zXeHsnkc",
+     "name": "search_commits",
+     "content": "eb290ab67  2026-07-27  [Bugfix][CPU] Zero-pad MoE intermediate size for grouped-gemm TP alignment (#49591)\n4e1182a3a  2026-09-30  [ROCm][MoE] Pad the AITER MoE intermediate size at allocation time, and round the expert-group count to a kernel that exists (#55368)\n2feedbe8d  2026-10-26  [Perf][MoE] Size the DeepGEMM MegaMoE symmetric buffer for one sequence-parallel shard (#63541)\n2d69083c4  2026-10-10  [ROCm][MXFP4] Align the AITER W4A4 MoE intermediate size to 128 (#55104)\n2bd895762  2026-07-15  [Bugfix][NVFP4 MoE] Pad gated intermediate to 64 for FlashInfer TRT-LLM shuffle (M%128) (#46880)\n3b33a845c  2026-11-08  [ROCm][Test] Cover the MXFP4 W4A16 intermediate pad that reaches AITER (#66206)\n8176238c9  2026-11-06  [ROCm][Bugfix] Stop declaring the MXFP4 MoE intermediate padding to AITER (#61816)\nfaa9860db  2026-10-03  [ROCm][CI][AiterExperts] Add test coverage for hidden/intermediate padding correctness (#59333)\nd31de3c42  2026-08-04  [Kimi K3 Perf] option to shard the shared expert for non mega case, 16.98 GiB memory/GPU saved (#50912)\nde53c2dee  2026-11-02  [Bugfix][ROCm] Fix Kimi K3 online quantization with padded projections (#61950)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01DRTgognzKnzts3HYELgRXJ",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/models/kimi_k3/nvidia/model.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 89,
+    "cache_creation_input_tokens": 703,
+    "cache_read_input_tokens": 4272
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01DRTgognzKnzts3HYELgRXJ",
+     "name": "file_history",
+     "content": "b936e1427  2026-11-09  [Spec Decode][PP] Centralize auxiliary hidden-state relay (#66177)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n9c345f095  2026-11-07  [Model] Kimi K3.1: model files and NVIDIA specialized decode (Kimi K3.1 split 1/5) (#66030)\n26d198bd5  2026-11-02  [Model Loader] Refill weight-derived tensors in place on every post-load rerun (#64692)\n2feedbe8d  2026-10-26  [Perf][MoE] Size the DeepGEMM MegaMoE symmetric buffer for one sequence-parallel shard (#63541)\nae0659186  2026-10-24  [Kimi K3] KDA RecoverSSM: CuTe verify and commit kernels, records outside the KV cache (#63045)\n9c66703ee  2026-10-22  [Bugfix] Support online quantization of Kimi K3 NVIDIA projections (#62980)\n642c18d64  2026-10-15  [Perf] Kimi K3 Specialized Decode: CuTeDSL Optimized GB300 (1.5-2x) (#61867)\n4d58fa254  2026-10-15  [MoE] Unify DeepGEMM MegaMoE experts behind one feature-matrix layer; add NVFP4 (#61538)\n253e02b95  2026-10-13  [Perf] Warm up DeepGEMM MegaMoE kernels before serving (#60468)\nc5bda658d  2026-10-13  [Model][MoE] Load MegaMoE experts directly into the DeepGEMM layout (#60096)\n2c99ee933  2026-10-09  [Chore] Remove vendored code made redundant by Transformers 5.16.1 (#60623)\n8674a794c  2026-10-08  [Perf] Enable Kimi K3 shared expert sharding with DeepEP v2 (#56875)\n81198e97b  2026-10-08  [Refactor] Abstract DeepGemm MegaMOE backend (#58053)\n0e468adb4  2026-10-05  [Model] Extend device-side mm normalization to Kimi K2.5 / K3 (#59278)\nf92b78f6e  2026-09-22  [Kernel][DSV4.1] Fuse MXFP8 wo_b GEMM with sequence-parallel reduce-scatter (#57428)\n382970ee6  2026-09-21  [Kimi-K3][AMD] Return KDA and MLA projection outputs directly (#50592)\n76d517fd1  2026-09-18  [Quantization] Support kimi-k3 routed expert quant (#57430)\nac2f0ea82  2026-09-17  [MoE][Bugfix] Skip SP padded rows in grouped MoE routing (#56079)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n8263ea12b  2026-09-15  [Build] Move DeepGEMM pin to the vLLM fork and update the Mega MoE call convention (#56876)\n73fb19151  2026-09-10  [Fast Start] Support fp4 (#55465)\n442d36031  2026-09-10  [MM][CG] Enable encoder CUDA Graph for MiniCPM-V (#42785)\nf998862d4  2026-09-08  [Bugfix] Fix Kimi K3 loading with interleaved weight streams (#53379)\na69402aaa  2026-09-07  [Perf] Integrate FlashInfer KDA kernels (#55364)\nd87a440f8  2026-09-05  [Core][MRV2] Support eagle3 spec decode with pipeline parallel (#50514)\n16328c7a7  2026-09-05  [Perf] Kimi K3 nvfp4 Align in_proj weights by 128 to avoid elementwise copy (#55242)\n3ba9907a1  2026-09-02  [Kimi-K3] Overlap low-M TP8 KDA projections (#54697)\n6ec92bcbc  2026-08-27  [Kimi-K3] Merge MLA gate into QKV-A projection (#54015)\n2785c72a1  2026-08-21  [Kimi-K3] Extend GEMM-RS to GEMM-AR (#53053)\n4f6885fff  2026-08-20  [DSV4][Kernel] Fuse shared experts into MegaMoE (#53040)\nf0c14b4f7  2026-08-20  Fix weight tying (#51665)\n70afdedc1  2026-08-17  [K3] support recoverssm for K3 (#51855)\ned0f4750f  2026-08-15  [Bugfix][Model] Kimi-K3 MegaMoE: pass situ_beta/situ_linear_beta to fp8_fp4_mega_moe (#52445)\n03a8d0b1e  2026-08-14  [Model][Spec Decode] Tap the pre-norm AttnRes mixture as the Kimi K3 DFlash aux state (#50487)\n83d4c6196  2026-08-13  [Bugfix] Declare SupportsEagle3 on KimiLinearForCausalLM (#52171)\n6014f9e67  2026-08-13  [Kimi-K3] Add GEMM-RS for sequence parallelism (#52079)\n4eef91c03  2026-08-12  [Model] Support R3 capture with DeepGEMM MegaMoE (#51831)\n5fba75aef  2026-08-06  [Bugfix][Model] Add missing fused_qkv_a_proj to Kimi-Linear packed_modules_mapping (#51249)\nf85c1d2f8  2026-08-06  K3: remove the add operation for megamoe path (#51146)\n... 11 older commits not shown"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01XD6DjsULMEUbhUZ9WrF6tK",
+     "name": "search_commits",
+     "args": {
+      "query": "Kimi K3 min_moe_intermediate_per_partition padding moe_config AttributeError",
+      "after": "2026-08-04"
+     }
+    },
+    {
+     "id": "toolu_0196xLuAhG9qozCn88X6UBH2",
+     "name": "search_commits",
+     "args": {
+      "query": "Kimi K3 padding expert parallel TP 16 memory",
+      "after": "2026-08-04",
+      "path": "kimi_k3"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 238,
+    "cache_creation_input_tokens": 2106,
+    "cache_read_input_tokens": 4975
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01XD6DjsULMEUbhUZ9WrF6tK",
+     "name": "search_commits",
+     "content": "de53c2dee  2026-11-02  [Bugfix][ROCm] Fix Kimi K3 online quantization with padded projections (#61950)\nbeca88e59  2026-08-05  [BugFix][K3] Skip moe_intermediate padding when EP is enabled (#51131)\nf3aa88d23  2026-09-17  [Kimi K3 Bug] Fix kimi k3 reasoning parser (#57098)\na9bf45ed8  2026-10-21  [ROCm][Perf][Kimi-K3] Specialized decode for Kimi-K3 on MI355X (#60683)\n9c345f095  2026-11-07  [Model] Kimi K3.1: model files and NVIDIA specialized decode (Kimi K3.1 split 1/5) (#66030)\ndc05b1455  2026-10-23  [ROCm][Kimi-K3] Support BF16 KDA recurrent state (#58743)\n015497965  2026-10-02  [ROCm][Perf] Kimi-K3 enable prefill checkpoints on ROCm (#58344)\nae0659186  2026-10-24  [Kimi K3] KDA RecoverSSM: CuTe verify and commit kernels, records outside the KV cache (#63045)\n458ba2edf  2026-10-08  [ROCm][Kimi-K3] Fuse AttnRes output with per-token FP8 input quantization (#59069)\n9c66703ee  2026-10-22  [Bugfix] Support online quantization of Kimi K3 NVIDIA projections (#62980)"
+    },
+    {
+     "id": "toolu_0196xLuAhG9qozCn88X6UBH2",
+     "name": "search_commits",
+     "content": "d31de3c42  2026-08-04  [Kimi K3 Perf] option to shard the shared expert for non mega case, 16.98 GiB memory/GPU saved (#50912)\n8674a794c  2026-10-08  [Perf] Enable Kimi K3 shared expert sharding with DeepEP v2 (#56875)\nde53c2dee  2026-11-02  [Bugfix][ROCm] Fix Kimi K3 online quantization with padded projections (#61950)\nc416f1571  2026-08-05  [Model] Fix Kimi-K3 MLA with disabled context parallelism (#50404)\n6014f9e67  2026-08-13  [Kimi-K3] Add GEMM-RS for sequence parallelism (#52079)\n76d517fd1  2026-09-18  [Quantization] Support kimi-k3 routed expert quant (#57430)\nbeca88e59  2026-08-05  [BugFix][K3] Skip moe_intermediate padding when EP is enabled (#51131)\nb2863c0de  2026-10-06  [Kimi-K3] Use the fused K/V pack kernel on the decode-context-parallel prefill path (#56881)\nbfb443a6b  2026-09-08  [Kimi Bug] Fix kda ima `Triton Error [CUDA]: an illegal memory access was encountered` (#55924)\nd848c4ed3  2026-10-01  [ROCm][Triton] Migrate Kimi-K3 kernels from make_block_ptr to tensor \u2026 (#58769)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01RyABQyLLxviaAcyXH7DFto",
+     "name": "show_commit",
+     "args": {
+      "ref": "beca88e59"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 106,
+    "cache_creation_input_tokens": 1345,
+    "cache_read_input_tokens": 7081
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01RyABQyLLxviaAcyXH7DFto",
+     "name": "show_commit",
+     "content": "commit beca88e59\nmerged 2026-08-05T09:22:55Z\nauthor Ziming Huang\nsubject [BugFix][K3] Skip moe_intermediate padding when EP is enabled (#51131)\n\n\n\nfiles changed (1):\n  vllm/models/kimi_k3/nvidia/model.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_016JLKNzSX3tetYzHjMrG7uC",
+     "name": "show_commit",
+     "args": {
+      "ref": "beca88e59",
+      "diff_path": "vllm/models/kimi_k3/nvidia/model.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 130,
+    "cache_creation_input_tokens": 211,
+    "cache_read_input_tokens": 8426
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_016JLKNzSX3tetYzHjMrG7uC",
+     "name": "show_commit",
+     "content": "commit beca88e59\nmerged 2026-08-05T09:22:55Z\nauthor Ziming Huang\nsubject [BugFix][K3] Skip moe_intermediate padding when EP is enabled (#51131)\n\n\n\nfiles changed (1):\n  vllm/models/kimi_k3/nvidia/model.py\n\ndiff of vllm/models/kimi_k3/nvidia/model.py:\ndiff --git a/vllm/models/kimi_k3/nvidia/model.py b/vllm/models/kimi_k3/nvidia/model.py\nindex 7e06e2310..a008d17cb 100644\n--- a/vllm/models/kimi_k3/nvidia/model.py\n+++ b/vllm/models/kimi_k3/nvidia/model.py\n@@ -494,7 +494,7 @@ class KimiMoE(nn.Module):\n         min_moe_intermediate_per_partition = getattr(\n             config, \"min_moe_intermediate_per_partition\", 256\n         )\n-        if self.tp_size > 1:\n+        if self.tp_size > 1 and not vllm_config.parallel_config.enable_expert_parallel:\n             moe_intermediate_per_partition = moe_intermediate_size // self.tp_size\n             if moe_intermediate_per_partition < min_moe_intermediate_per_partition:\n                 self.padded_moe_intermediate_size = (\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01RznLDPCSh6VNnr985DkMfn",
+     "name": "submit",
+     "args": {
+      "pr_number": 51131,
+      "confidence": "medium",
+      "reason": "PR #51131 changes the exact padding condition in KimiMoE.__init__ (vllm/models/kimi_k3/nvidia/model.py) to skip padding when expert parallel is enabled. That should avoid the unguarded moe_config write that crashes deep_gemm_mega_moe at TP>=16 in the report's EP reproduction, and remove the TP-scaled memory floor. It was merged the day the report was filed. It does not change the non-EP path."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 784,
+    "cache_creation_input_tokens": 595,
+    "cache_read_input_tokens": 8637
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01RznLDPCSh6VNnr985DkMfn",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.06127
+}

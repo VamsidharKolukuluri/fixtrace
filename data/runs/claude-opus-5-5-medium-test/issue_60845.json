@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:60845",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 61284,
+  "confidence": "medium",
+  "reason": "Merged after the report, this fix disables the shared-expert aux stream in shared_experts.py when fully-sharded LoRA is on. With that stream active, the LoRA collectives can run out of order across ranks under CUDA graphs and deadlock, which fits the reported MoE + fully-sharded + cudagraph hang."
+ },
+ "failed": null,
+ "seconds": 7.34,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01VcmyVyLPfdqNS6E3PURR24",
+     "name": "search_commits",
+     "args": {
+      "query": "fully sharded fused moe lora cuda graph deadlock",
+      "after": "2026-09-09"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 93,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4464
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01VcmyVyLPfdqNS6E3PURR24",
+     "name": "search_commits",
+     "content": "7bac28707  2026-10-22  [Bugfix][LoRA] Disable shared-expert aux stream with fully-sharded LoRA (#61284)\nc03d46c7a  2026-11-05  [Bugfix][LoRA] Align GPT-OSS MXFP4 LoRA TP shards with base weights (#65825)\n89f0c8c66  2026-10-26  [MoE][Model] Gemma 4: skip CUDA-graph padding rows in the routing kernel (#62525)\n2f1cb151f  2026-10-26  [Bugfix] Preserve fp16 in legacy fused MoE LoRA (#59931)\n8c60714da  2026-10-02  [Bugfix][LoRA] Fall back for high-rank MoE LoRA (#55161)\nef2f382fd  2026-10-27  [Bugfix][LoRA] Avoid double rounding in fused MoE expand (#63894)\n837e87e1c  2026-10-17  [Feature][LoRA][MoE] Expert LoRA for FlashInfer TRTLLM MXFP4 experts (#61979)\n042f30f6e  2026-10-31  [Perf][LoRA][MoE] Use the shrink/expand kernels for MoE-LoRA batches of up to 64 tokens (#64653)\n116025c68  2026-11-08  [CI][KV Connector] Shard the NIXL PD accuracy core sweep and use decode-only CUDA graphs (#66412)\n7dc44a001  2026-10-24  [Bugfix][LoRA][MoE] Process reloaded weights of LoRA-wrapped MoE layers (#63319)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_013oUTsmt7pe8692x7E4Qw4q",
+     "name": "show_commit",
+     "args": {
+      "ref": "61284"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 50,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 5124
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_013oUTsmt7pe8692x7E4Qw4q",
+     "name": "show_commit",
+     "content": "commit 7bac28707\nmerged 2026-10-22T10:59:22+08:00\nauthor Yizheng Jiao\nsubject [Bugfix][LoRA] Disable shared-expert aux stream with fully-sharded LoRA (#61284)\n\nSigned-off-by: Yizheng Jiao <jyizheng@gmail.com>\nCo-authored-by: linitra24 <renshuang.zhou@daocloud.io>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (1):\n  vllm/model_executor/layers/fused_moe/runner/shared_experts.py"
+    }
+   ]
+  },
+  {
+   "text": "I found the fix: PR #61284, which disables the shared-expert aux stream when fully-sharded LoRA is enabled.",
+   "calls": [
+    {
+     "id": "toolu_01B7mFCqxN9yHiLC9FxGMwGn",
+     "name": "submit",
+     "args": {
+      "pr_number": 61284,
+      "confidence": "medium",
+      "reason": "Merged after the report, this fix disables the shared-expert aux stream in shared_experts.py when fully-sharded LoRA is on. With that stream active, the LoRA collectives can run out of order across ranks under CUDA graphs and deadlock, which fits the reported MoE + fully-sharded + cudagraph hang."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 293,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 5386
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01B7mFCqxN9yHiLC9FxGMwGn",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.01175
+}

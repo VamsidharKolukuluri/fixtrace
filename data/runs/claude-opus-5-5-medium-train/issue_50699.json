@@ -1,0 +1,108 @@
+{
+ "task_id": "issue:50699",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 51953,
+  "confidence": "high",
+  "reason": "\"Fix DiffusionGemma runtime OOM via tiled logits projection\" changes diffusion_gemma.py and the GPU model runner to fix the runtime OOM described in the report."
+ },
+ "failed": null,
+ "seconds": 7.29,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01M1j3FAtZ2skd4bJfeUHL2j",
+     "name": "search_commits",
+     "args": {
+      "query": "diffusion gemma OOM sample step chunk",
+      "path": "diffusion_gemma"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 91,
+    "cache_creation_input_tokens": 2886,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01M1j3FAtZ2skd4bJfeUHL2j",
+     "name": "search_commits",
+     "content": "331382598  2026-10-06  [Bugfix][DiffusionGemma] Read the causal mask as int32 and compile the sample step (#59992)\n353e491ef  2026-09-25  [Perf] DiffusionGemma: one-pass sampler statistics kernel (#58226)\nab3de6edf  2026-09-24  [Perf] DiffusionGemma: constrained reads over the request's logprob_token_ids (#58216)\n63d9ad0a3  2026-09-18  [Model] DiffusionGemma: honor logprob_token_ids on the converging step (#57417)\n89a9a0371  2026-10-30  [Bugfix][MRV2] Fix DiffusionGemma runtime OOM via tiled logits projection (#51953)\n2c88fb131  2026-09-17  [Bugfix] DiffusionGemma: hand out stashed logprobs only on the committing step (#57414)\nfea3c5ecc  2026-11-09  [ROCm][Bugfix] Stash DiffusionGemma logprobs on device without host syncs (#66398)\n21fd9e85a  2026-07-26  [Model] Support top_k and top_p sampling for DiffusionGemma (#45429)\n1b3b88ec2  2026-09-22  [Core] structured generation mode for DiffusionGemma model (Jev-like) (#57250)\nde05fd1db  2026-11-06  [Model] Support data-parallel multimodal encoder for Gemma-4 (#60314)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01HXyNsdMCLdZtjN3CGSJLQ7",
+     "name": "search_commits",
+     "args": {
+      "query": "DiffusionGemma memory concurrent decode fp32 temporaries chunk requests",
+      "after": "2026-07-25"
+     }
+    },
+    {
+     "id": "toolu_01Cc5Ebz33S8aHRPuBhp9hJm",
+     "name": "show_commit",
+     "args": {
+      "ref": "51953"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 200,
+    "cache_creation_input_tokens": 602,
+    "cache_read_input_tokens": 2886
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01HXyNsdMCLdZtjN3CGSJLQ7",
+     "name": "search_commits",
+     "content": "94682b79f  2026-07-24  [multimodal] Make PyNvVideoCodec decoder concurrency configurable (#49753)\n1668e5976  2026-09-28  [CPU] Use accelerator memory API in DiffusionGemma (#58964)\n7488b5780  2026-09-21  [ROCm][Tests] Reduce host memory when downcasting FP32 HF references (#57869)\n372477d2d  2026-09-12  [Bugfix][Examples] Launch prefill and decode concurrently in NixlPushConnector demo (#55088)\n628c455e9  2026-11-02  [Bugfix][Attention] Bound SM100 decode indexer logits with query-row chunks (#64806)\n42258ca4a  2026-10-31  [ModelRunner V2] Reduce peak memory of chunked prompt logprobs (#64841)\nab3de6edf  2026-09-24  [Perf] DiffusionGemma: constrained reads over the request's logprob_token_ids (#58216)\nab0648617  2026-08-01  [Bugfix][Kernel] Fix dangling temporary in AWQ gemm torch::stable::sum dim arg (#46805)\n56058fd57  2026-08-30  [Bugfix][Kernel] Keep packed GDN decode beta in FP32 (#53877)\n2e8a5930f  2026-10-14  [Benchmark] Remove the temporary bench forward dummy loader (#61676)"
+    },
+    {
+     "id": "toolu_01Cc5Ebz33S8aHRPuBhp9hJm",
+     "name": "show_commit",
+     "content": "commit 89a9a0371\nmerged 2026-10-30T07:10:58Z\nauthor Guan-Ming Chiu\nsubject [Bugfix][MRV2] Fix DiffusionGemma runtime OOM via tiled logits projection (#51953)\n\nSigned-off-by: Guan-Ming (Wesley) Chiu <105915352+guan404ming@users.noreply.github.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (4):\n  tests/v1/worker/test_gpu_diffusion_sampler.py\n  vllm/model_executor/models/diffusion_gemma.py\n  vllm/v1/worker/gpu/model_runner.py\n  vllm/v1/worker/gpu/model_states/interface.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01GD82XUKZg2mLfdWTsxsmtg",
+     "name": "submit",
+     "args": {
+      "pr_number": 51953,
+      "confidence": "high",
+      "reason": "\"Fix DiffusionGemma runtime OOM via tiled logits projection\" changes diffusion_gemma.py and the GPU model runner to fix the runtime OOM described in the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 194,
+    "cache_creation_input_tokens": 1013,
+    "cache_read_input_tokens": 3488
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01GD82XUKZg2mLfdWTsxsmtg",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03351
+}

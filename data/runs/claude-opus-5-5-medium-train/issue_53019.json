@@ -1,0 +1,81 @@
+{
+ "task_id": "issue:53019",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 60272,
+  "confidence": "medium",
+  "reason": "PR #53020 \"Tie lm_head.weight for Nemotron Parse when checkpoint omits it\" fixes exactly this bug, but it was reverted (#59805). The reland, #60272, is the change that actually fixed it."
+ },
+ "failed": null,
+ "seconds": 5.82,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_014imn5uouD73RxY9brq3hqf",
+     "name": "search_commits",
+     "args": {
+      "query": "nemotron parse tie lm_head embed_tokens",
+      "after": "2026-07-20"
+     }
+    },
+    {
+     "id": "toolu_01WZX7iNY8M6TkVj3ZoeX4NE",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/models/nemotron_parse.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 154,
+    "cache_creation_input_tokens": 3440,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_014imn5uouD73RxY9brq3hqf",
+     "name": "search_commits",
+     "content": "83cadd65d  2026-10-01  [Bugfix] Tie lm_head.weight for Nemotron Parse when checkpoint omits it (#53020)\n7cfd23353  2026-10-02  Revert \"[Bugfix] Tie lm_head.weight for Nemotron Parse when checkpoint omits it\" (#53020) (#59805)\n775792f2d  2026-10-08  [Bugfix] Reland #53020: tie lm_head.weight for Nemotron Parse when checkpoint omits it (#60272)\nd1d8e6c09  2026-10-14  [Perf][Nemotron-Parse] Do image rescale/normalize on the device (#60500)\n52a65d7b1  2026-10-21  [Model] Add Nemotron Parse 3.5 serving and MTP support (#61651)\n9a0f9b45d  2026-10-29  [Bugfix][Pooling] Skip weight tying for omitted LM heads (#64019)\n40b2f6206  2026-09-01  [ROCm][CI] Stabilize the sqrt-softplus top-k tie oracle (#54403)\n7900d2eab  2026-10-12  [Test] Accept tied tokens at the k-th value in the Triton top-k test (#60726)\ne01d4acbb  2026-09-01  [ROCm][CI] Handle tied experts in softplus sqrt top-k test (#52679)\nde83f5584  2026-10-29  [ROCm][DSv4.1] Lift the skinny-GEMM cap in the gfx942 draft lm_head test (#64532)"
+    },
+    {
+     "id": "toolu_01WZX7iNY8M6TkVj3ZoeX4NE",
+     "name": "file_history",
+     "content": "d1d8e6c09  2026-10-14  [Perf][Nemotron-Parse] Do image rescale/normalize on the device (#60500)\n775792f2d  2026-10-08  [Bugfix] Reland #53020: tie lm_head.weight for Nemotron Parse when checkpoint omits it (#60272)\n7cfd23353  2026-10-02  Revert \"[Bugfix] Tie lm_head.weight for Nemotron Parse when checkpoint omits it\" (#53020) (#59805)\n83cadd65d  2026-10-01  [Bugfix] Tie lm_head.weight for Nemotron Parse when checkpoint omits it (#53020)\nd88181250  2026-09-24  [Chore] Use Transformers v5 names and drop redundant processor `use_fast` (#58550)\n8a5cf5438  2026-09-18  [Multimodal] Type dummy options per modality (#57576)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n0b19ebcac  2026-08-22  [MM] Simplify _apply_hf_processor_main (#53275)\nb00f475f0  2026-08-20  [MM] Remove text components from ProcessorInputs (#53093)\n0cf49a5d1  2026-08-03  [Refactor] Remove multiple dead codes (#50285)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01AR1eoYtx12eu97eqXQJKLE",
+     "name": "submit",
+     "args": {
+      "pr_number": 60272,
+      "confidence": "medium",
+      "reason": "PR #53020 \"Tie lm_head.weight for Nemotron Parse when checkpoint omits it\" fixes exactly this bug, but it was reverted (#59805). The reland, #60272, is the change that actually fixed it."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 352,
+    "cache_creation_input_tokens": 1213,
+    "cache_read_input_tokens": 3440
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01AR1eoYtx12eu97eqXQJKLE",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.0341
+}

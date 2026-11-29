@@ -1,0 +1,134 @@
+{
+ "task_id": "issue:51150",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 51161,
+  "confidence": "high",
+  "reason": "PR #51161, \"Handle chunked local attention in offloading scheduler\", changes offloading/scheduler.py, where get_sliding_window_size_in_blocks lives. It is by almogtavor, the person the report asked to fix it, and was merged 4 days after the report. I did not open the diff."
+ },
+ "failed": null,
+ "seconds": 8.8,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01K6aA5yaPcrRxbWEZywYwUf",
+     "name": "search_commits",
+     "args": {
+      "query": "offloading connector ChunkedLocalAttentionSpec"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 67,
+    "cache_creation_input_tokens": 2489,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01K6aA5yaPcrRxbWEZywYwUf",
+     "name": "search_commits",
+     "content": "e040899a0  2026-07-07  [KV Offloading] Add basic offloading metrics (#45958)\n2c4d34884  2026-07-31  [KV Connector] Add per-layer canonical KV page mappings for parallelism-agnostic offload (#48408)\na9531edfa  2026-07-16  [KV Offload] Define clean backend configuration boundary (#48150)\n1d3f05aad  2026-10-26  [Bugfix][KV Offload] Do not store sliding-window chunks with null blocks (#63652)\nfe5fe8ba5  2026-10-26  [KV Offload] Load small CPU-tier hits synchronously within the step (#61961)\n7eca0e1a6  2026-07-26  [KV Offload] Deduplicate replicated MLA KV in the shared CPU region (#48906)\n550c1cbb8  2026-10-21  [KV Offload] Preserve group classification on placeholder events (#59703)\n9854b580d  2026-09-17  [Bugfix][KV Offload] Compact canonical MLA rows (#56799)\n775fefa80  2026-10-14  [Metrics][KV Offload] Add vllm:kv_offload_config_info - generic info metrics for offloading the offloading connector (#56867)\n226104db5  2026-11-04  [KV Offload] Describe complete stores from request context (#63696)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_011tULjMV5ARwtf1youZ3WZX",
+     "name": "search_commits",
+     "args": {
+      "query": "chunked local attention offloading get_sliding_window_size_in_blocks Llama 4",
+      "after": "2026-08-01"
+     }
+    },
+    {
+     "id": "toolu_01KCX4ueGSLR2GaRg5eHdoLn",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/distributed/kv_transfer/kv_connector/v1/offloading",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 194,
+    "cache_creation_input_tokens": 535,
+    "cache_read_input_tokens": 2489
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_011tULjMV5ARwtf1youZ3WZX",
+     "name": "search_commits",
+     "content": "eb24bc38c  2026-08-09  [Bugfix][KV Offload] Handle chunked local attention in offloading scheduler (#51161)\n65bc69835  2026-10-25  [Bugfix][KV Offload] Reject misaligned chunked-local CPU suffix hits (#63266)\n8b286ac2b  2026-10-29  [Bugfix][KV Offload][P2P] Prefill locally while a peer handshake is pending (#64501)\n5dcc7fb26  2026-11-08  [Bugfix][KV Offload][P2P] Fail never-sent fetches locally (#64298)\n092334c82  2026-09-03  [Bugfix] Wait for offload keys before storing chunks (#52923)\ne45bb4398  2026-09-15  [Bugfix][KV Offload] Ignore pending chunks in invalid sliding windows (#56486)\n40b40d1d3  2026-09-17  [Bugfix][KV Offload] Register the offload region in chunks (#51081)\n5b62a2853  2026-11-05  [Bugfix][KV Offload] Keep whole-chunk max_load_tokens caps with sliding window groups (#65631)\n0beab6c25  2026-10-28  [KV Offload][Tiering] Let a tier fail a promotion and defer releasing its chunks (#63779)\n947bd30e0  2026-11-04  [Bugfix][Scheduler] Respect disabled chunked prefill for multimodal requests (#65399)"
+    },
+    {
+     "id": "toolu_01KCX4ueGSLR2GaRg5eHdoLn",
+     "name": "file_history",
+     "content": "9b38c833e  2026-11-10  [Bugfix][KV Offload] Preserve confirmed junction after lookup retry (#66544)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\nb022bb7a4  2026-11-08  [Bugfix][KV Offload] Refresh streaming request keys after preemption (#65640)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n5b62a2853  2026-11-05  [Bugfix][KV Offload] Keep whole-chunk max_load_tokens caps with sliding window groups (#65631)\n226104db5  2026-11-04  [KV Offload] Describe complete stores from request context (#63696)\n80ca61b6d  2026-11-03  [KV Offload] Refactor cpu offloading - calculate gpu pointers and introduce fs ABC (#56076)\n43067f6df  2026-11-03  [Bugfix][KV Offload] Preserve SWA null-page offsets after store retry (#65279)\n75be13842  2026-11-02  [KV Connector][Spec Decode] Support lookahead block hashes in KV connectors (#64096)\n01b6a05b7  2026-11-02  [Bugfix][KV Offload] Anchor the partial-tail lookup on the full-attention prefix (#58618)\nb8c04dd3b  2026-11-01  [Perf][KV Offload] Keep offload event metadata out of the cyclic GC (#63927)\ndfe4d99e4  2026-10-30  [Bugfix][KV Offload] Preserve stored event prefix order (#63249)\nfac2ce2eb  2026-10-30  [KV Offload] Emit self-describing events for recurrent state groups (#62613)\n55b677b2d  2026-10-29  [Bugfix][KV Offload] Deduplicate in-flight partial-tail loads (#64400)\n4440f0e26  2026-10-29  [Bugfix][KV Offload] Make reset_cache re-entrant (#59099)\n482e47325  2026-10-29  [Bugfix][KV Offload] Pin a shared-prefix junction when a sparse group cuts the offload hit (#63566)\nd0ab3ba9b  2026-10-29  [Perf][KV Offload] Avoid repeated hash-prefix scans (#59322)\n429eb2278  2026-10-29  [Bugfix][KV Offload] Do not offload the partially computed block of a request that finished with an error (#63937)\nfa3b9d137  2026-10-29  [Bugfix][AMD] A GPU-CPU KV transfer fault in OffloadingConnector takes the engine down instead of degrading the cache. (#52838)\ne1e77a279  2026-10-27  [Bugfix] Bound prefix cache reuse by the first requested prompt score (#60960)\nc13d4a5a4  2026-10-26  [KV Offload] Expose the processed prefix at request finalization (#57646)\n14aefcd4f  2026-10-26  [Bugfix][KV Offload] Hold promotions after a cache reset until jobs report (#62929)\na64fc9408  2026-10-26  [Bugfix][KV Offload] Preserve new loads during same-step resume (#60574)\n5b06b5f8e  2026-10-26  [Metrics][KV Offload] Fill vllm:kv_offload_config_info with the CPU cache capacity (#53902)\n1d3f05aad  2026-10-26  [Bugfix][KV Offload] Do not store sliding-window chunks with null blocks (#63652)\nfe5fe8ba5  2026-10-26  [KV Offload] Load small CPU-tier hits synchronously within the step (#61961)\n6f5143383  2026-10-25  [Bugfix][KV Offload] Reset the store cursor when a request restarts from token 0 (#63010)\n921ed7fa1  2026-10-25  [Bugfix][KV Offload] Reset a resumed streaming session's block table in OffloadingConnector and SimpleCPUOffloadConnector (#60810)\nfc0cfcdc0  2026-10-25  [Bugfix][KV Connector] Serve and store OffloadingConnector partial tails with EAGLE/MTP groups (#61019)\n550c1cbb8  2026-10-21  [KV Offload] Preserve group classification on placeholder events (#59703)\n6af9fc27f  2026-10-20  [Bugfix][KV Offload] Capture event metadata for pending promotions (#59855)\nc3de0b37e  2026-10-17  [Core][Spec Decode] Replace EAGLE group heuristics with explicit draft-layer tags (#61455)\nc5f8adc0b  2026-10-15  [KV Offload] Expose OffloadingManager.lock()/unlock() and service the tiering control plane off the scheduler thread (#58168)\nc67c69e65  2026-10-14  [Bugfix][KV Offload] Track allocated block IDs when num_external_tokens is 0 (#47046)\n775fefa80  2026-10-14  [Metrics][KV Offload] Add vllm:kv_offload_config_info - generic info metrics for offloading the offloading connector (#56867)\ne37e51dd2  2026-10-06  [Metrics] Expose cached prompt tokens by cache tier (#56318)\ncb6458c5c  2026-10-01  [Core] Remove deprecated mamba_cache_mode \"all\" (#58997)\n5463fe496  2026-09-30  [KV-Offloading][TP] : Expand replicated_layout detection to multi-group MLA  (#57652)\n765872e7e  2026-09-29  [Core][BugFix] Tag prefix-cache extra keys by source (#51899)\n70fc359d2  2026-09-24  [Bugfix][KV Offload] Retain offload event metadata through batch translation (#57453)\n... 58 older commits not shown"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01RDMyaZSFfuk8PAQTAyJPGr",
+     "name": "show_commit",
+     "args": {
+      "ref": "eb24bc38c"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 55,
+    "cache_creation_input_tokens": 2810,
+    "cache_read_input_tokens": 3024
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01RDMyaZSFfuk8PAQTAyJPGr",
+     "name": "show_commit",
+     "content": "commit eb24bc38c\nmerged 2026-08-09T10:25:57+03:00\nauthor Almog Tavor\nsubject [Bugfix][KV Offload] Handle chunked local attention in offloading scheduler (#51161)\n\nSigned-off-by: almogtavor <almogtavor@gmail.com>\nCo-authored-by: Or Ozeri <oro@il.ibm.com>\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>\n\nfiles changed (2):\n  tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py\n  vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Lb4tkiuKEGKHmdyW2t8QfH",
+     "name": "submit",
+     "args": {
+      "pr_number": 51161,
+      "confidence": "high",
+      "reason": "PR #51161, \"Handle chunked local attention in offloading scheduler\", changes offloading/scheduler.py, where get_sliding_window_size_in_blocks lives. It is by almogtavor, the person the report asked to fix it, and was merged 4 days after the report. I did not open the diff."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 446,
+    "cache_creation_input_tokens": 305,
+    "cache_read_input_tokens": 5834
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Lb4tkiuKEGKHmdyW2t8QfH",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.04824
+}

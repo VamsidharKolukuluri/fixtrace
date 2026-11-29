@@ -1,0 +1,107 @@
+{
+ "task_id": "issue:62865",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 64279,
+  "confidence": "high",
+  "reason": "Commit reverts #42129 to fix KV-cache corruption under whole-graph compile, exactly the reported root cause."
+ },
+ "failed": null,
+ "seconds": 7.01,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01UyeGyZgx5vdjKpczKvjxJB",
+     "name": "search_commits",
+     "args": {
+      "query": "FALLBACK_ALLOW_LIST needs_exact_strides inductor custom ops layout"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 80,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4363
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01UyeGyZgx5vdjKpczKvjxJB",
+     "name": "search_commits",
+     "content": "01e15bc94  2026-09-22  [Bugfix] Backport Inductor custom-op pattern matching fix (#58189)\n03e8300d2  2026-10-17  [Bugfix] Enable inductor batch-invariant mode under VLLM_BATCH_INVARIANT (#61118)\n442bd00d9  2026-09-25  [Perf][Distributed] Add low-SM multimem reduce-scatter for SM100/SM103 (#55072)\n82a24bb82  2026-10-18  [Bugfix][ROCm] Only set inductor batch_invariant when torch has it (#62274)\nde2b869ee  2026-10-15  [Bugfix][Kernel] Register int8 scaled_mm as a custom op (#57331)\nf3871c3cb  2026-10-24  [Bugfix][CPU] Match GPU conv-state layout in GDN spec decode (#63339)\nb9767299d  2026-10-07  [Bugfix] Respect Inductor deterministic mode in combo-kernel defaults (#59074)\n8e5cae09f  2026-10-18  [ROCm][CI] Pin Inductor pointwise configs in the MoRIIO dummy-weight P/D test (#62280)\n6674eedd2  2026-10-26  [XPU] Fix MLA cache op arguments (#63530)\n67ddac3ea  2026-09-24  [CPU][GDN] Support NIXL DS convolution-state layout (#53300)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01J9pCpwC9DzebKxrzy5D2BP",
+     "name": "search_commits",
+     "args": {
+      "query": "implicit fallback allow list strides compile mode transformers backend kv cache",
+      "after": "2026-10-15"
+     }
+    },
+    {
+     "id": "toolu_01HAG14U5ygUvVVLxT6GfkHQ",
+     "name": "search_commits",
+     "args": {
+      "query": "fallback allow list"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 147,
+    "cache_creation_input_tokens": 584,
+    "cache_read_input_tokens": 4363
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01J9pCpwC9DzebKxrzy5D2BP",
+     "name": "search_commits",
+     "content": "d1ad431de  2026-10-29  [Bugfix][Compile] Fix KV-cache corruption under whole-graph compile (revert #42129) (#64279)\n65de04f8b  2026-10-28  [Rust Frontend] Accept list-form chat templates like Transformers (#63963)\n507a3f7f1  2026-11-05  [HiSparse][Core] Move HiSparse hot-page stride alignment into its spec (#64562)\n8d3db204b  2026-11-03  [ROCm][Perf] Keep 32-bit buffer addressing for per-token-head KV and AITER cross-attention fallback (#64317)\n87cb835db  2026-10-31  [Misc] Allow weights mapper to transform weights (#64869)\n27aadb309  2026-10-20  [ROCm][Bugfix] Fix wrong output of the QK-norm + RoPE + KV-cache fusion on ROCM_ATTN (#62403)\n9957f7461  2026-10-29  [Bugfix] Add chat template fallback for OpenVLA (#64362)\n8084f0624  2026-10-29  [Bugfix][KV Connector][NIXL] Fix Mamba region stride on block-outermost layouts (#64582)\n011fa68ca  2026-10-15  [ROCm][Perf] Pad fp16/bf16 GEMM weight row stride for L2 cache (#55090)\n2a038794e  2026-10-22  [Bugfix][Attention] Fix FA4 FP8 descale strides for singleton KV heads (#58304)"
+    },
+    {
+     "id": "toolu_01HAG14U5ygUvVVLxT6GfkHQ",
+     "name": "search_commits",
+     "content": "d1ad431de  2026-10-29  [Bugfix][Compile] Fix KV-cache corruption under whole-graph compile (revert #42129) (#64279)\n24aa1191f  2026-10-13  [ROCm][Bugfix] Run the AITER AR+RMSNorm fallback test on the platform\u2026 (#61350)\n2534a96fc  2026-10-12  [Docs] List additional unauthenticated endpoints (#61081)\nc67dcaab6  2026-11-03  [Docs] List the Nemotron-3-Diarization plugin (#65199)\nf1dbfef79  2026-10-20  [Core] Don't apply spec decode async scheduling fallbacks with MRV2 (#62521)\n441a9755d  2026-11-06  [Doc] Add vllm-iluvatar core Gpu to the Vllm support list (#65557)\n72675c470  2026-09-22  [Bugfix][ROCm] Dispatch the QuantFP8 CUDA fallback on the class (#58136)\n8d10c38b7  2026-10-08  [Perf] Reduce fallback decode CPU by 69% at 32K (#60497)\n07f1ba2ec  2026-09-29  [Multimodal] Remove processsor fallback for fused input norm params resolve (#59073)\n92b1573ec  2026-11-05  [Bugfix] Granite4Vision: strip padding tiles for list pixel_values (#65412)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_0153wvfnVqVq5v1eACDUiA8R",
+     "name": "submit",
+     "args": {
+      "pr_number": 64279,
+      "confidence": "high",
+      "reason": "Commit reverts #42129 to fix KV-cache corruption under whole-graph compile, exactly the reported root cause."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 134,
+    "cache_creation_input_tokens": 1219,
+    "cache_read_input_tokens": 4947
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0153wvfnVqVq5v1eACDUiA8R",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.019
+}

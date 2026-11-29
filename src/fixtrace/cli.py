@@ -6,7 +6,6 @@ import json
 import os
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from dataclasses import asdict
 from pathlib import Path
 
 import typer
@@ -208,4 +207,20 @@ def report(split: str = "test") -> None:
     typer.echo(json.dumps(out, indent=1))
 
 
-_ = asdict  # re-exported for scripts
+@app.command()
+def serve(split: str = "test", port: int = 8000, build_only: bool = False) -> None:
+    """Build the results page from committed files and serve it on localhost."""
+    import http.server
+    import socketserver
+    from functools import partial
+
+    from .site import build
+
+    page = build(ROOT, split)
+    typer.echo(f"wrote {page}")
+    if build_only:
+        return
+    handler = partial(http.server.SimpleHTTPRequestHandler, directory=str(page.parent))
+    with socketserver.TCPServer(("127.0.0.1", port), handler) as httpd:
+        typer.echo(f"http://127.0.0.1:{httpd.server_address[1]}/  (Ctrl+C to stop)")
+        httpd.serve_forever()

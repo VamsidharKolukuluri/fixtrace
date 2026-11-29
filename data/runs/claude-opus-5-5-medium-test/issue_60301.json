@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:60301",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 60306,
+  "confidence": "high",
+  "reason": "Subject matches exactly: count unscheduled running requests toward max_loras, merged after report."
+ },
+ "failed": null,
+ "seconds": 3.6,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_012CvgGYoLx9waBZsnL2JTDz",
+     "name": "search_commits",
+     "args": {
+      "query": "scheduler max_loras pipeline parallel scheduled_loras",
+      "after": "2026-09-06"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 95,
+    "cache_creation_input_tokens": 3243,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_012CvgGYoLx9waBZsnL2JTDz",
+     "name": "search_commits",
+     "content": "3e58641d1  2026-10-22  [Bugfix][Core] Count unscheduled running requests toward max_loras (#60306)\n0f09cebe0  2026-11-05  [Rust Frontend] Add the max_lora label to vllm:lora_requests_info (#65850)\n9b0c92495  2026-11-03  [CI][Test] Skip multi-node-only pipeline-parallel cases at collection (#65443)\n213e64562  2026-11-04  [MiniMax-M3] Support sequence parallelism with pipeline parallelism (#65537)\n15166efab  2026-11-09  [DeepSeek-V4] Support sequence parallelism with pipeline parallelism for MegaMoE (#65766)\n6fd08c45e  2026-09-10  [XPU][Bugfix] Fix FalconH1 pipeline-parallel execution (#55913)\n3b7181e97  2026-11-04  [Step5] Allow MegaMoE with pipeline parallelism (#65504)\n0cbac6cd1  2026-10-02  [Model][Spec Decode] Enable EAGLE3/DSpark pipeline parallelism for Sarvam MLA (#55902)\n4e4eab73e  2026-10-12  [CI] Shard Model Executor and L4 Pipeline + Context Parallelism automatically (#61202)\na5b714eee  2026-09-11  [Bugfix] Fix Qwen3-VL and Cosmos3-Edge text architectures for CPU and pipeline parallelism (#53699)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Vnh3LUFmJofZ3Rf4R5S8Pi",
+     "name": "submit",
+     "args": {
+      "pr_number": 60306,
+      "confidence": "high",
+      "reason": "Subject matches exactly: count unscheduled running requests toward max_loras, merged after report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 124,
+    "cache_creation_input_tokens": 623,
+    "cache_read_input_tokens": 3243
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Vnh3LUFmJofZ3Rf4R5S8Pi",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02438
+}

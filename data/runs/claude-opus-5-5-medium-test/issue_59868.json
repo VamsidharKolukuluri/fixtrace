@@ -1,0 +1,80 @@
+{
+ "task_id": "issue:59868",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 60142,
+  "confidence": "high",
+  "reason": "Commit title matches exactly: it fixes the Qwen4Exp FP8 PLE pinned lookup kernel that would not compile below SM89. It was merged 2026-10-06, after the report was filed."
+ },
+ "failed": null,
+ "seconds": 3.39,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01NTLEEnvcn3YpUFkiTjhrM5",
+     "name": "search_commits",
+     "args": {
+      "query": "PLE pinned fp8 lookup sm_86 fp8e4nv"
+     }
+    },
+    {
+     "id": "toolu_01FSVrMQgfNENyez2NQifdm7",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/models/qwen4_exp/nvidia/ngram_embedding.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 143,
+    "cache_creation_input_tokens": 4146,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01NTLEEnvcn3YpUFkiTjhrM5",
+     "name": "search_commits",
+     "content": "b0b23a48d  2026-10-06  [Bugfix] Fix Qwen4Exp FP8 PLE pinned lookup kernel failing to compile below SM89 (#60142)\nbc3ddb198  2026-10-13  [Model][Qwen4Exp] FP8 QSA main KV cache on Ampere (sm_80, sm_86) (#60602)\n91dab0eb7  2026-09-30  [ROCm][Perf] Allocate the pinned PLE prefetch buffer lazily (#58797)\n48d8880d0  2026-09-25  [Bugfix][Qwen4Exp] Keep pinned PLE prefetch ids out of the CUDA graph pool (#58489)\nd4d703caf  2026-09-03  [Bugfix][Model] Fix FP8 PLE loading in mixed ModelOpt checkpoints (#54882)\n18f8f9602  2026-10-04  [Bugfix][KV Offload] Release pending CPU lookup pins on cache reset (#59862)\n32feecd91  2026-10-15  [CI] Pin DeepSeek-V4.1-Flash-NVFP4 eval to its FP8-Engram revision (#61763)\n54beee831  2026-10-31  [Kernel] Batch invariance: pin FlashInfer FP8 bmm and W4A16 NVFP4 kernels (#62192)\n28e605fb3  2026-09-05  [Bugfix][Qwen4Exp] fix state index strides in fused PLE conv (#55375)\n4d7230955  2026-11-05  [Perf][Qwen4Exp] Route the PLE shard copy through copy_weight_ (#65692)"
+    },
+    {
+     "id": "toolu_01FSVrMQgfNENyez2NQifdm7",
+     "name": "file_history",
+     "content": "931a0d5ba  2026-11-10  [Model][Core] Share the CPU-offloaded Qwen4Exp PLE table across co-located DP replicas (#60390)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\nb44a48cef  2026-10-30  [Qwen4Exp] PLE disk offload (#59958)\n494663940  2026-10-18  [Qwen4Exp] Clean up HC and PLE implementations for Qwen3.8-Flash-Next (#61454)\n4e0681ed5  2026-10-14  [Quantization] Support packed NVFP4 Qwen4Exp PLE embeddings (#56273)\nc75cb63cd  2026-10-12  [Qwen4Exp] support Sequence Parallelism for Qwen3.8-Flash-Next (#56322)\ne2414ec1d  2026-10-08  [ROCm][Qwen4Exp] Use fused PLE Triton kernels on the AMD backend (#60021)\ne3cae8d2a  2026-10-02  [Model] Use upstream GLM-5.3 and Qwen4-Exp configs and processor (#57387)\n48d8880d0  2026-09-25  [Bugfix][Qwen4Exp] Keep pinned PLE prefetch ids out of the CUDA graph pool (#58489)\n267eee54b  2026-09-24  [Qwen4Exp][ROCm] PLE n-gram table CPU offload (#57497)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n3116c5d06  2026-09-09  [Qwen4Exp] Support UVA PLE-offload and Engram tensor parallelism (#54371)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01JE1GMKoDhYYESYAxYAeYoX",
+     "name": "submit",
+     "args": {
+      "pr_number": 60142,
+      "confidence": "high",
+      "reason": "Commit title matches exactly: it fixes the Qwen4Exp FP8 PLE pinned lookup kernel that would not compile below SM89. It was merged 2026-10-06, after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 162,
+    "cache_creation_input_tokens": 1393,
+    "cache_read_input_tokens": 4146
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01JE1GMKoDhYYESYAxYAeYoX",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03465
+}

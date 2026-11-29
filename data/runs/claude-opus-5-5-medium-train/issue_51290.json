@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:51290",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 51292,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: it disables fuse_allreduce_rms under VLLM_BATCH_INVARIANT because the fused path is non-deterministic under TP."
+ },
+ "failed": null,
+ "seconds": 3.33,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01UwuPFgEx1Cm9oLKZTCwWZd",
+     "name": "search_commits",
+     "args": {
+      "query": "batch invariant disable fuse_allreduce_rms",
+      "after": "2026-07-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 91,
+    "cache_creation_input_tokens": 3471,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01UwuPFgEx1Cm9oLKZTCwWZd",
+     "name": "search_commits",
+     "content": "80771bbbd  2026-08-25  [Core] Disable fuse_allreduce_rms under VLLM_BATCH_INVARIANT (non-deterministic under TP) (#51292)\n0c87a197b  2026-09-26  [Bugfix] Disable sequence parallelism / async TP under batch invariance and add a TP regression test (#56377)\n61141ed26  2026-07-15  [Hardware][XPU] Register batch-invariant kernels for XPU (#41934)\n829902026  2026-11-06  [Bugfix] Register the aten::mm out_dtype overloads for batch invariance (#60047)\n6e517b15c  2026-10-02  [Docs] Add ERNIE 4.5 to batch invariance tested models (#58476)\n58ad1f3b8  2026-09-07  [Docs] Add OLMo 2 to batch-invariance tested models (#55691)\n87b9b5b8d  2026-08-30  [Test][VLM] Add batch-invariance tests for Qwen3-VL (#53531)\nf18d0ba90  2026-08-26  [Doc] Add Granite 3.1 series to batch invariance tested models (#53650)\na18dbe49a  2026-08-27  [Doc] Add EXAONE-4.0-1.2B to batch invariance tested models (#53839)\nffe3bb3c7  2026-09-02  [Hardware][XPU] Register matmul and linear batch-invariant kernels for XPU (#49209)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Fmnzv2Xs2rUenHqupaGGBU",
+     "name": "submit",
+     "args": {
+      "pr_number": 51292,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: it disables fuse_allreduce_rms under VLLM_BATCH_INVARIANT because the fused path is non-deterministic under TP."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 155,
+    "cache_creation_input_tokens": 600,
+    "cache_read_input_tokens": 3471
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Fmnzv2Xs2rUenHqupaGGBU",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02599
+}

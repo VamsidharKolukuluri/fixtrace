@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:64075",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 64091,
+  "confidence": "high",
+  "reason": "PR #64091's title says it fixes the zero-sum patch guard in _encode_local_features. It changes both deepseek_ocr.py and deepseek_ocr2.py, adds a DeepSeek-OCR test, and was merged the day after the report."
+ },
+ "failed": null,
+ "seconds": 7.09,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01UM4LRndkoFuX7Uwh8SULft",
+     "name": "search_commits",
+     "args": {
+      "query": "deepseek ocr zero sum local features patches",
+      "after": "2026-09-27"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 88,
+    "cache_creation_input_tokens": 2907,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01UM4LRndkoFuX7Uwh8SULft",
+     "name": "search_commits",
+     "content": "76c4ad2f1  2026-10-28  [Bugfix][Multimodal] Fix DeepSeek-OCR zero-sum patch guard in _encode\u2026 (#64091)\nc15672cfb  2026-10-02  [Security] Accept zero-sum DeepSeek-OCR pixel tensors (#59417)\ndfebb42d0  2026-11-07  [Perf][RL] Validate sparse weight patches in one pass (#66021)\n9cf087fd1  2026-10-02  [Perf] Tune MoE weighted-sum kernel launch configuration (#59731)\ned1a73079  2026-10-26  [Bugfix][ROCm][DSv4] Give zero and subnormal mono MXFP8 groups vLLM's scale code (#63689)\n5d88c034f  2026-10-14  [Security] Reject local verifier references in Speculators metadata (#61587)\n23f546eee  2026-10-23  [Bugfix] Fix DeepSeek-VL2 cache identity across cropping modes (#63120)\n28dd9c36b  2026-11-02  [Perf][Kernel][DSv4.1] Copy-based Q zero-pad for large eager mega-attention steps (#62632)\nda0b6ac22  2026-11-04  [Model] Add Unlimited-OCR-2 DASH attention support (#64016)\n3bf570ec0  2026-11-10  [ROCm][DSv4.1] Look up only local Engram hashes for peer-read tables (#66500)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01BTeBp9ZU3BPnP7UzrPc85M",
+     "name": "show_commit",
+     "args": {
+      "ref": "76c4ad2f1"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 56,
+    "cache_creation_input_tokens": 605,
+    "cache_read_input_tokens": 2907
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01BTeBp9ZU3BPnP7UzrPc85M",
+     "name": "show_commit",
+     "content": "commit 76c4ad2f1\nmerged 2026-10-28T09:22:33Z\nauthor nrenvo\nsubject [Bugfix][Multimodal] Fix DeepSeek-OCR zero-sum patch guard in _encode\u2026 (#64091)\n\nSigned-off-by: nrenvo <nrenvo@gmail.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (3):\n  tests/models/multimodal/generation/test_deepseek_ocr.py\n  vllm/model_executor/models/deepseek_ocr.py\n  vllm/model_executor/models/deepseek_ocr2.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_016ZwxN1ANQWAfC7ybfcQbZ3",
+     "name": "submit",
+     "args": {
+      "pr_number": 64091,
+      "confidence": "high",
+      "reason": "PR #64091's title says it fixes the zero-sum patch guard in _encode_local_features. It changes both deepseek_ocr.py and deepseek_ocr2.py, adds a DeepSeek-OCR test, and was merged the day after the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 518,
+    "cache_creation_input_tokens": 279,
+    "cache_read_input_tokens": 3512
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_016ZwxN1ANQWAfC7ybfcQbZ3",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03351
+}

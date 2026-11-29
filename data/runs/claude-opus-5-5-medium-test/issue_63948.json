@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:63948",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 63988,
+  "confidence": "high",
+  "reason": "The subject \"Drain unfetched P2P stores before cache reset\" describes this exact bug: P2P drain_jobs() leaves parked and unfetched stores out before reset_cache(). It was merged after the report was filed. I only had the subject line from search and did not open the diff."
+ },
+ "failed": null,
+ "seconds": 4.89,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01LnEysxETCndRXFB7oWEfvv",
+     "name": "search_commits",
+     "args": {
+      "query": "P2P drain_jobs unbound stores reset_cache",
+      "path": "kv_offload"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 91,
+    "cache_creation_input_tokens": 3028,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01LnEysxETCndRXFB7oWEfvv",
+     "name": "search_commits",
+     "content": "93d2cab35  2026-10-11  [Security] Fix P2P ZMQ socket exhaustion via unbounded peer sessions (#51504)\n7115b70c0  2026-10-14  [Bugfix][KV Offload][P2P] Drop a timed-out store job's blocks from the round's parked supply (#59329)\ne2aabc8b1  2026-10-14  [Bugfix][KV Offload][P2P] Keep store pins and AbortAck until NIXL transfers stop (#59790)\n8c8d25a96  2026-11-02  [Bugfix][KV Offload] Drain unfetched P2P stores before cache reset (#63988)\n71294c2e9  2026-10-26  [Bugfix][KV Offload][P2P] Exclude rc_gda lanes from the P2P NIXL agent (#63498)\n3f1bcfd82  2026-10-15  [Bugfix][KV Offload] Bound unanswered P2P lookup waits (#56836)\na2fb48273  2026-10-14  [KVConnector][P2P] Register peers off the scheduler thread (#57139)\na1cfd2c1b  2026-10-28  [Bugfix][KV Offload][P2P] Retain unconfirmed source WRITEs across session teardown (#64250)\n4bd75e952  2026-10-19  [Bugfix][KV Offload][P2P] Report NIXL submission failures and escalate persistent faults to session teardown (#60374)\nfc86a5fba  2026-11-02  [Bugfix][KV Offload][P2P] Avoid leaking failed IDs for finished requests (#64300)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01DLEGaaSM9E2h4ELbZbgrCj",
+     "name": "submit",
+     "args": {
+      "pr_number": 63988,
+      "confidence": "high",
+      "reason": "The subject \"Drain unfetched P2P stores before cache reset\" describes this exact bug: P2P drain_jobs() leaves parked and unfetched stores out before reset_cache(). It was merged after the report was filed. I only had the subject line from search and did not open the diff."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 183,
+    "cache_creation_input_tokens": 649,
+    "cache_read_input_tokens": 3028
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01DLEGaaSM9E2h4ELbZbgrCj",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02449
+}

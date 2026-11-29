@@ -1,0 +1,134 @@
+{
+ "task_id": "issue:60977",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 60978,
+  "confidence": "high",
+  "reason": "The report shows embedding_size = 512 while text_config.embedding_dim = 768. PR #60978 changes ModelConfig.embedding_size to read embedding_dim from hf_text_config first, so the dimensions check accepts 768. It also adds an EmbeddingGemma 2 test."
+ },
+ "failed": null,
+ "seconds": 8.61,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01AS2CjHQYDknTShgi7nHsnc",
+     "name": "search_commits",
+     "args": {
+      "query": "embeddinggemma matryoshka dimensions embedding_dim",
+      "after": "2026-09-10"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 95,
+    "cache_creation_input_tokens": 2870,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01AS2CjHQYDknTShgi7nHsnc",
+     "name": "search_commits",
+     "content": "fce61a05a  2026-11-06  [Bugfix][Pooling] Enable Matryoshka dimensions for EmbeddingGemma 2 (#64885)\n2c8ca1b38  2026-11-06  [Bugfix][Pooling] Use embedding_dim for pooling output size (#60978)\nb803edbc9  2026-10-07  [Model] Streamline EmbeddingGemma 2 config resolution and harmonize Triton prefill attention (#60289)\n5225f1bac  2026-09-30  [MyPy][3/N] Fix MyPy errors in test groups (part 3) (#55939)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_019dZzeJoRSx9FKQKQpptMLM",
+     "name": "show_commit",
+     "args": {
+      "ref": "60978"
+     }
+    },
+    {
+     "id": "toolu_01GPF3xo6TF7i6yxiipWTNz2",
+     "name": "show_commit",
+     "args": {
+      "ref": "64885"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 199,
+    "cache_creation_input_tokens": 312,
+    "cache_read_input_tokens": 2870
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_019dZzeJoRSx9FKQKQpptMLM",
+     "name": "show_commit",
+     "content": "commit 2c8ca1b38\nmerged 2026-11-06T12:38:23Z\nauthor Aaryan Pathak\nsubject [Bugfix][Pooling] Use embedding_dim for pooling output size (#60978)\n\nSigned-off-by: Aaryan Pathak <173354097+Neuro1729@users.noreply.github.com>\nSigned-off-by: wang.yuqi <yuqi.wang@daocloud.io>\nCo-authored-by: Aaryan Pathak <173354097+Neuro1729@users.noreply.github.com>\nCo-authored-by: wang.yuqi <yuqi.wang@daocloud.io>\n\nfiles changed (2):\n  tests/models/multimodal/pooling/test_embedding_gemma2.py\n  vllm/config/model.py"
+    },
+    {
+     "id": "toolu_01GPF3xo6TF7i6yxiipWTNz2",
+     "name": "show_commit",
+     "content": "commit fce61a05a\nmerged 2026-11-06T03:16:04Z\nauthor YAASHU DAVE\nsubject [Bugfix][Pooling] Enable Matryoshka dimensions for EmbeddingGemma 2 (#64885)\n\nSigned-off-by: Yaashu Dave <daveyaashu2411@gmail.com>\n\nfiles changed (2):\n  tests/models/multimodal/pooling/test_embedding_gemma2.py\n  vllm/model_executor/models/config.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Mvqvzj2vgbLZ9JHQBeqroj",
+     "name": "show_commit",
+     "args": {
+      "ref": "60978",
+      "diff_path": "vllm/config/model.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 136,
+    "cache_creation_input_tokens": 688,
+    "cache_read_input_tokens": 3182
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Mvqvzj2vgbLZ9JHQBeqroj",
+     "name": "show_commit",
+     "content": "commit 2c8ca1b38\nmerged 2026-11-06T12:38:23Z\nauthor Aaryan Pathak\nsubject [Bugfix][Pooling] Use embedding_dim for pooling output size (#60978)\n\nSigned-off-by: Aaryan Pathak <173354097+Neuro1729@users.noreply.github.com>\nSigned-off-by: wang.yuqi <yuqi.wang@daocloud.io>\nCo-authored-by: Aaryan Pathak <173354097+Neuro1729@users.noreply.github.com>\nCo-authored-by: wang.yuqi <yuqi.wang@daocloud.io>\n\nfiles changed (2):\n  tests/models/multimodal/pooling/test_embedding_gemma2.py\n  vllm/config/model.py\n\ndiff of vllm/config/model.py:\ndiff --git a/vllm/config/model.py b/vllm/config/model.py\nindex 3db9294a1..01e722379 100644\n--- a/vllm/config/model.py\n+++ b/vllm/config/model.py\n@@ -2166,10 +2166,14 @@ class ModelConfig:\n \n     @property\n     def embedding_size(self):\n-        # Check for embedding_size set by model config (e.g., Voyage models)\n-        override = getattr(self.hf_config, \"embedding_size\", None)\n-        if override is not None:\n-            return override\n+        # Check for embedding_size set by model config\n+        # (e.g., Voyage models, embedding gemma-2)\n+        emb_dim = getattr(self.hf_text_config, \"embedding_dim\", None)\n+        if emb_dim is None:\n+            emb_dim = getattr(self.hf_config, \"embedding_dim\", None)\n+        if isinstance(emb_dim, int) and emb_dim > 0:\n+            return emb_dim\n+\n         dense_modules = try_get_dense_modules(self.model, revision=self.revision)\n         if dense_modules is not None:\n             return dense_modules[-1][\"out_features\"]\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Q5SAoCCTw7Cj75GwY2uM1s",
+     "name": "submit",
+     "args": {
+      "pr_number": 60978,
+      "confidence": "high",
+      "reason": "The report shows embedding_size = 512 while text_config.embedding_dim = 768. PR #60978 changes ModelConfig.embedding_size to read embedding_dim from hf_text_config first, so the dimensions check accepts 768. It also adds an EmbeddingGemma 2 test."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 225,
+    "cache_creation_input_tokens": 815,
+    "cache_read_input_tokens": 3870
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Q5SAoCCTw7Cj75GwY2uM1s",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03855
+}

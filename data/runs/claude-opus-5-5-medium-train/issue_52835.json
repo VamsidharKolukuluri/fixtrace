@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:52835",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 53016,
+  "confidence": "high",
+  "reason": "\"Skip MM processor cache inserts larger than capacity\" merged 2026-08-20 to vllm/multimodal/cache.py matches the report exactly."
+ },
+ "failed": null,
+ "seconds": 4.35,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01PArD2isAo9XYZ5HSgBxf3m",
+     "name": "search_commits",
+     "args": {
+      "query": "multimodal cache oversized item value too large mm_processor_cache_gb",
+      "path": "vllm/multimodal/cache.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 104,
+    "cache_creation_input_tokens": 2949,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01PArD2isAo9XYZ5HSgBxf3m",
+     "name": "search_commits",
+     "content": "3f1af35e0  2026-09-03  [Bugfix][Multimodal] Handle prefix-covered items in SHM worker cache (#54994)\n7268f6e38  2026-09-21  [Security] Prefer fresh multimodal payloads over a stale receiver cache (#57833)\nde216b6e6  2026-08-20  [Bugfix] Skip MM processor cache inserts larger than capacity (#53016)\n396204230  2026-08-12  [Bugfix][V1][Multimodal] Recover from P0/P1 processor cache drift (#46747) (#46747)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01685bNhk2ffhwFwD8QoF14w",
+     "name": "submit",
+     "args": {
+      "pr_number": 53016,
+      "confidence": "high",
+      "reason": "\"Skip MM processor cache inserts larger than capacity\" merged 2026-08-20 to vllm/multimodal/cache.py matches the report exactly."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 146,
+    "cache_creation_input_tokens": 405,
+    "cache_read_input_tokens": 2949
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01685bNhk2ffhwFwD8QoF14w",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02238
+}

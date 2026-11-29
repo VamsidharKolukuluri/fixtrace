@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:60303",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 60308,
+  "confidence": "high",
+  "reason": "The PR title says it returns 400 for images rejected by Pillow's decompression-bomb check, and it changes vllm/multimodal/media/image.py (where ImageMediaIO.load_bytes lives) plus its test. Diff not inspected; the match is based on the title and the files changed."
+ },
+ "failed": null,
+ "seconds": 8.12,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Bp183GEZa3fTPg66GMRWZf",
+     "name": "search_commits",
+     "args": {
+      "query": "DecompressionBombError image 400",
+      "after": "2026-09-06"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 84,
+    "cache_creation_input_tokens": 2991,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Bp183GEZa3fTPg66GMRWZf",
+     "name": "search_commits",
+     "content": "49dbf7c44  2026-10-22  [Bugfix][Multimodal] Return 400 for structurally-corrupted PNG images (#62704)\nd81d6a93c  2026-10-27  [Bugfix][Multimodal] Return 400 for corrupt AVIF and BLP images (#63433)\n0bebae99a  2026-11-06  [Bugfix][Frontend] Return 400 for images rejected by Pillow's bomb check (#60308)\nc1249873a  2026-10-22  [CI] Expect 400 from /v1/embeddings for bge-m3 token_embed (#63067)\n114abd1c1  2026-09-09  [Bugfix][Frontend] Reject unsupported Responses API input items with 400 instead of 500 (#55974)\n9bf4e5103  2026-10-06  [Bugfix][Frontend] Malformed `$defs` in a tool schema should be a 400, not a 500 (#54850)\ndb7f2d7c4  2026-11-02  [Build] Fetch `triton_kernels` from a source tarball instead of a `git clone` (avoiding +400 MB pull) (#65162)\ne4d8b3596  2026-11-04  [Bugfix][Rust Frontend] Include error sources in HTTP 400 messages (#65144)\n40fe396b6  2026-10-27  [Bugfix][Multimodal] Return 400 when local media access is disabled (#64032)\n323a29d8f  2026-09-16  [Bugfix] Unreadable `prompt_embeds` payload should be a 400, not a 500 (#55451)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01B4ejfnCVn4AhZCmVZ5a2QX",
+     "name": "show_commit",
+     "args": {
+      "ref": "60308"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 50,
+    "cache_creation_input_tokens": 627,
+    "cache_read_input_tokens": 2991
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01B4ejfnCVn4AhZCmVZ5a2QX",
+     "name": "show_commit",
+     "content": "commit 0bebae99a\nmerged 2026-11-06T16:44:42-07:00\nauthor Sriraj\nsubject [Bugfix][Frontend] Return 400 for images rejected by Pillow's bomb check (#60308)\n\nSigned-off-by: sricursion <sricursion@gmail.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: Cyrus Leung <tlleungac@connect.ust.hk>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (2):\n  tests/multimodal/media/test_image.py\n  vllm/multimodal/media/image.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01F6sgDoRJ8h7HSRna8bfbXM",
+     "name": "submit",
+     "args": {
+      "pr_number": 60308,
+      "confidence": "high",
+      "reason": "The PR title says it returns 400 for images rejected by Pillow's decompression-bomb check, and it changes vllm/multimodal/media/image.py (where ImageMediaIO.load_bytes lives) plus its test. Diff not inspected; the match is based on the title and the files changed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 466,
+    "cache_creation_input_tokens": 279,
+    "cache_read_input_tokens": 3618
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01F6sgDoRJ8h7HSRna8bfbXM",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.03284
+}

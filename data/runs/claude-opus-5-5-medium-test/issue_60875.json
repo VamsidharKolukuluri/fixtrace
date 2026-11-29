@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:60875",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 60876,
+  "confidence": "high",
+  "reason": "The commit subject is \"Reject beam search with echo and logprobs in /v1/completions\", which is the fix the report proposes, and it was merged on 2026-10-09, the day the report was filed."
+ },
+ "failed": null,
+ "seconds": 3.77,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01P4qKo7XMB7a1yC7P3uPtcU",
+     "name": "search_commits",
+     "args": {
+      "query": "beam search echo logprobs completions validation",
+      "after": "2026-09-09"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 86,
+    "cache_creation_input_tokens": 2830,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01P4qKo7XMB7a1yC7P3uPtcU",
+     "name": "search_commits",
+     "content": "c81194313  2026-10-09  [Bugfix][Frontend] Reject beam search with echo and logprobs in /v1/completions (#60876)\n283d48f4e  2026-10-19  [Bugfix][Frontend] Preserve scheduling priority for online and offline beam search (#62253)\neb8de8d1a  2026-10-17  [Bugfix][OpenAI] Respect allowed_token_ids in beam search (#47630)\n10e8d5614  2026-09-14  [Bugfix][Beam Search] Respect skip_special_tokens during decoding (#56211)\nf02297596  2026-10-12  [Bugfix] Reject beam search in completion render (#61212)\nca67438c0  2026-09-15  [Bugfix][Frontend] Handle aborted requests in beam search (#56249)\nff01a6b14  2026-10-18  [Bugfix][Frontend] Stop beam search on generation config EOS tokens (#62072)\n7d5335936  2026-10-22  [Bugfix][Frontend] Normalize beam search scores by generated length (#62928)\n20f0890b6  2026-11-03  [Bugfix] Stop offline beam search at the context limit (#64728)\nd8a794579  2026-10-30  [Rust Frontend] Report prompt logprobs on streamed completions echo like Python (#64220)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_015sXFi4PEWDbk6hhGs6C3dD",
+     "name": "submit",
+     "args": {
+      "pr_number": 60876,
+      "confidence": "high",
+      "reason": "The commit subject is \"Reject beam search with echo and logprobs in /v1/completions\", which is the fix the report proposes, and it was merged on 2026-10-09, the day the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 265,
+    "cache_creation_input_tokens": 551,
+    "cache_read_input_tokens": 2830
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_015sXFi4PEWDbk6hhGs6C3dD",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02451
+}

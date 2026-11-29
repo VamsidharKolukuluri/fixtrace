@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:50957",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 50958,
+  "confidence": "high",
+  "reason": "\"Gemma3n/Gemma4: pad variable-length audio batches\" was merged 2026-08-05, the day after the report, and directly addresses ragged audio batches in these models."
+ },
+ "failed": null,
+ "seconds": 3.24,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01QToG7CQ9S76QZaJafLX6Eu",
+     "name": "search_commits",
+     "args": {
+      "query": "gemma4 audio ragged batch pad input_features concurrent",
+      "after": "2026-07-05"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 94,
+    "cache_creation_input_tokens": 4033,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01QToG7CQ9S76QZaJafLX6Eu",
+     "name": "search_commits",
+     "content": "eb3dce975  2026-08-05  [Bugfix][Model] Gemma3n/Gemma4: pad variable-length audio batches (#50958)\n133b71e0b  2026-09-19  [Bugfix] Take padded path for ragged decode batches in sparse_attn_indexer (#52500)\n426f3bd36  2026-10-13  [Bugfix][Model][Rust Frontend] Qwen3_ASR: Handle ragged Qwen audio batches from Rust frontend (#60979)\n90f4936d9  2026-10-07  [CI/Build] Widen the ragged prefill scoring tolerance, drop batch invariance (#60192)\nd39c2fb05  2026-10-14  [Bugfix][Gemma4] Quantize audio towers independently (#59935)\ne7e8deb86  2026-10-20  [Perf][Multimodal] Keep audio encoder padding masks broadcastable (#62469)\n793cf79c8  2026-07-14  [Bugfix][Security] Fix concurrent sparse invariant race bypassing CVE remediation (#48583)\n8697bbae4  2026-10-27  [Bugfix][Attention] Fix FlashInfer MLA DCP decode on ragged spec-decode batches (#59392)\ne7aad419d  2026-10-30  [Bugfix] Preserve batch audio handler error status codes (#61973)\n1e47ec00d  2026-09-15  [Bugfix][Gemma 4] Don't read fft_length when profiling unified audio (#56721)"
+    }
+   ]
+  },
+  {
+   "text": "I found the fix and am submitting it.",
+   "calls": [
+    {
+     "id": "toolu_01DT7vkaj4bXE51FbyFrr7oC",
+     "name": "submit",
+     "args": {
+      "pr_number": 50958,
+      "confidence": "high",
+      "reason": "\"Gemma3n/Gemma4: pad variable-length audio batches\" was merged 2026-08-05, the day after the report, and directly addresses ragged audio batches in these models."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 166,
+    "cache_creation_input_tokens": 623,
+    "cache_read_input_tokens": 4033
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01DT7vkaj4bXE51FbyFrr7oC",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02931
+}

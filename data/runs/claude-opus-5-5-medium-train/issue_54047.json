@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:54047",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 54052,
+  "confidence": "high",
+  "reason": "Commit 55aa766dc, \"Fix GraniteMoeHybrid per-expert quantized weight loading\", touches granitemoehybrid.py and was merged 2026-09-01, five days after the report."
+ },
+ "failed": null,
+ "seconds": 3.99,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Nxjj122aVwLajwkhrTBZaN",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/models/granitemoehybrid.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 67,
+    "cache_creation_input_tokens": 4152,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Nxjj122aVwLajwkhrTBZaN",
+     "name": "file_history",
+     "content": "690364833  2026-11-07  [Misc] Bump ruff to v0.17.2 and enable UP032, UP042, B007, F403 and F405 (#64528)\n2cc2e68d1  2026-10-13  [Core][Mamba] Remove leftovers of mamba_cache_mode=\"all\" (#60043)\n2c99ee933  2026-10-09  [Chore] Remove vendored code made redundant by Transformers 5.16.1 (#60623)\nd0d6e5f3a  2026-10-05  [Bugfix] Fix Mamba page size AssertionError with spec decoding on GraniteMoeHybrid, FalconH1 and Zamba2 (#59975)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n55aa766dc  2026-09-01  [Bugfix][Model] Fix GraniteMoeHybrid per-expert quantized weight loading (#54052)\n21fa2c5a2  2026-08-28  [Mypy] Fix mypy typing for model interfaces and H/I models (#54079)\n70021a008  2026-08-25  [Mypy Fix] Mypy fix for \"vllm/model_executor/models/[gG]\" (#53616)\n80d6d557f  2026-08-13  Standardise weight tying on `ParallelLMHead.tie_weights` (#52147)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Cj5H9hyhPanTuEKBF2yUzw",
+     "name": "submit",
+     "args": {
+      "pr_number": 54052,
+      "confidence": "high",
+      "reason": "Commit 55aa766dc, \"Fix GraniteMoeHybrid per-expert quantized weight loading\", touches granitemoehybrid.py and was merged 2026-09-01, five days after the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 162,
+    "cache_creation_input_tokens": 542,
+    "cache_read_input_tokens": 4152
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Cj5H9hyhPanTuEKBF2yUzw",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.0289
+}

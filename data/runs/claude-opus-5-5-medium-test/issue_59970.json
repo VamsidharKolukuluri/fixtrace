@@ -1,0 +1,107 @@
+{
+ "task_id": "issue:59970",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 59986,
+  "confidence": "high",
+  "reason": "PR #59986 \"Keep DSV4.1 sparse prefill out of FULL cudagraphs\" changes the DSV4.1 flashinfer_sparse, compressor and flashmla builders named in the report. It is the DSV4.1 follow-up to #59751."
+ },
+ "failed": null,
+ "seconds": 8.56,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01XJnQqdjYNEyCkm3F6GJhjV",
+     "name": "search_commits",
+     "args": {
+      "query": "DSV41 flashinfer sparse UNIFORM_BATCH cudagraph support",
+      "after": "2026-09-04"
+     }
+    },
+    {
+     "id": "toolu_01VWADPDGDmbKpNsKU6waHyk",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/models/deepseek_v41/nvidia/flashinfer_sparse.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 176,
+    "cache_creation_input_tokens": 3135,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01XJnQqdjYNEyCkm3F6GJhjV",
+     "name": "search_commits",
+     "content": "8977b13a1  2026-10-27  [Bugfix][Attention] Keep DSV4.1 sparse prefill out of FULL cudagraphs (#59986)\nc843f0cab  2026-09-23  [Bugfix][SM120][MLA] Support NoPE sparse MLA (GLM-5.3-Flash) on the FlashInfer SM120 backend (#55277)\n836bb3839  2026-09-15  [Bugfix] Prevent out-of-bounds access in FlashInfer SM90 sparse MLA mixed batches (#56969)\n4da2a82a2  2026-10-28  [Bugfix][Attention] FlashInfer sparse MLA: launch at most 65535 tokens per trtllm-gen call  (#63791)\nc8d7a7dd1  2026-09-27  [Perf][Attention] Remove D2H sync from FlashInfer SM90 sparse MLA plan under async scheduling (#58684)\n791f92135  2026-10-13  [Attention] Set ALWAYS cudagraph support for FA4 (#60908)\n30ab42823  2026-10-06  [Bugfix][Attention] Restrict FlashInfer sparse MLA FULL graphs to decode (#59751)\n45fc9fd04  2026-11-03  [Bugfix][MM] Keep FlashInfer cu_seqlens halves aligned in Qwen3-VL encoder CUDA graph replay (#64984)\n29e58d1bb  2026-11-04  [Bugfix][Attention] Keep FlashInfer TRTLLM prefill query offsets in a persistent buffer (#65598)\n80447d276  2026-09-17  [Bugfix][DSv4.1] Fix FlashInfer DSpark non-causal attention (#57432)"
+    },
+    {
+     "id": "toolu_01VWADPDGDmbKpNsKU6waHyk",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n7ecc83a98  2026-11-05  [Bugfix][DSv4.1] Declare 64-token kernel blocks for SM120 sparse backends (#60762)\n45d0ac9ee  2026-11-03  [Refactor][DSv4.1] Remove duplicated code (#64974)\n8977b13a1  2026-10-27  [Bugfix][Attention] Keep DSV4.1 sparse prefill out of FULL cudagraphs (#59986)\n36f397281  2026-10-12  [Spec Decode] Skip metadata build for dflash/dspark when all model backends support it (#60692)\na9eafde59  2026-09-26  [Perf][DSv4.1] Fuse small-batch WO-A with inverse RoPE and MXFP8 quant on SM100/SM103 (#58634)\n44bf011f4  2026-09-23  [Dependency] Upgrade FlashInfer version to 0.7.0 (#58069)\n4fb767ff0  2026-09-23  [Kernel] Resubmit PR 48666 - Gemma4 FP8 KV FA4 head dim 512 backend selection (#53175)\nf92b78f6e  2026-09-22  [Kernel][DSV4.1] Fuse MXFP8 wo_b GEMM with sequence-parallel reduce-scatter (#57428)\n1dc2d854c  2026-09-18  [Feat][Model] Support encoder-side SWA-bounded replay for DeepSeek-V4.1-Flash (#56227)\n80447d276  2026-09-17  [Bugfix][DSv4.1] Fix FlashInfer DSpark non-causal attention (#57432)\n9f9e1dac2  2026-09-16  [Bugfix][Model] Restore causal image SWA for DeepSeek V4.1 (#57152)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)\nd6a1677d5  2026-09-16  [Model][DSv4.1] FlashMLA mega attention and the NVFP4 compressed KV cache (#56935)\n... 1 older commits not shown"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01BpS7yPBU1dxj4tUvD9VdQR",
+     "name": "show_commit",
+     "args": {
+      "ref": "59986"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 50,
+    "cache_creation_input_tokens": 1675,
+    "cache_read_input_tokens": 3135
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01BpS7yPBU1dxj4tUvD9VdQR",
+     "name": "show_commit",
+     "content": "commit 8977b13a1\nmerged 2026-10-27T01:07:30-07:00\nauthor Yufeng He\nsubject [Bugfix][Attention] Keep DSV4.1 sparse prefill out of FULL cudagraphs (#59986)\n\nSigned-off-by: Yufeng He <40085740+he-yufeng@users.noreply.github.com>\nCo-authored-by: Kimi Code <kimi-code@moonshot.cn>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (5):\n  tests/v1/worker/test_attn_utils.py\n  vllm/models/deepseek_v41/compressor.py\n  vllm/models/deepseek_v41/nvidia/flashinfer_sparse.py\n  vllm/models/deepseek_v41/nvidia/flashmla.py\n  vllm/models/deepseek_v41/sparse_mla.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01Cy2ptubTAr3mv63eXT464m",
+     "name": "submit",
+     "args": {
+      "pr_number": 59986,
+      "confidence": "high",
+      "reason": "PR #59986 \"Keep DSV4.1 sparse prefill out of FULL cudagraphs\" changes the DSV4.1 flashinfer_sparse, compressor and flashmla builders named in the report. It is the DSV4.1 follow-up to #59751."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 499,
+    "cache_creation_input_tokens": 362,
+    "cache_read_input_tokens": 4810
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01Cy2ptubTAr3mv63eXT464m",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.04198
+}

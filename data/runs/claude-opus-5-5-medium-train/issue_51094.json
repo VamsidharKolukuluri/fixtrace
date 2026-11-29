@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:51094",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 51100,
+  "confidence": "high",
+  "reason": "The subject \"Fix Mamba all-mode CPU offload boundary alignment\" describes this exact bug, and it was merged on 2026-08-07, two days after the report."
+ },
+ "failed": null,
+ "seconds": 4.29,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01MY21vMZexucuqnQAGnS14V",
+     "name": "search_commits",
+     "args": {
+      "query": "resolve_mamba_align_size mamba_cache_mode all offloading",
+      "after": "2026-07-06"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 97,
+    "cache_creation_input_tokens": 2997,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01MY21vMZexucuqnQAGnS14V",
+     "name": "search_commits",
+     "content": "c810e5ee9  2026-08-07  [Bugfix] Fix Mamba all-mode CPU offload boundary alignment (#51100)\n4c58a0c39  2026-08-31  [Bugfix][KV Offload] Unlink /dev/shm region after all workers map it (barrier variant of #51317) (#52596)\n2cc2e68d1  2026-10-13  [Core][Mamba] Remove leftovers of mamba_cache_mode=\"all\" (#60043)\ncb6458c5c  2026-10-01  [Core] Remove deprecated mamba_cache_mode \"all\" (#58997)\ned871c91c  2026-10-18  [Bugfix][DSv4.1] Keep the Engram all-to-all buffers in one allocator (#62269)\n52be12cfa  2026-08-11  feat: allow shared expert overlapping for FlashInfer one-sided all-to-all (#50569)\n10c857426  2026-11-06  [ROCm][Perf] Use AITER's all-gather for small TP all-gathers (#63890)\n99013d77d  2026-08-29  [Bugfix][Distributed] Gate cross-node MNNVL custom all-reduce by group capability (#53253)\n101cfd100  2026-11-04  [Bugfix][Distributed] Keep cross-node MNNVL groups off CUDA IPC all-reduce (#55835)\n0834bcf6f  2026-11-02  [Bugfix][Distributed] Gate FlashInfer all-reduce on 16-byte row widths  (#63123)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01WR8Z6iUA2h8ZCaM3aPV8Aq",
+     "name": "submit",
+     "args": {
+      "pr_number": 51100,
+      "confidence": "high",
+      "reason": "The subject \"Fix Mamba all-mode CPU offload boundary alignment\" describes this exact bug, and it was merged on 2026-08-07, two days after the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 149,
+    "cache_creation_input_tokens": 629,
+    "cache_read_input_tokens": 2997
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01WR8Z6iUA2h8ZCaM3aPV8Aq",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02367
+}

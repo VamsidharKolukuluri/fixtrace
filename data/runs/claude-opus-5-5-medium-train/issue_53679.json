@@ -1,0 +1,161 @@
+{
+ "task_id": "issue:53679",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 53682,
+  "confidence": "high",
+  "reason": "#53682 points the global graph pool at the throwaway pool during profile_cudagraph_memory, so speculator (DFlash/DSpark) cudagraph managers that bind the pool lazily capture into it. It also drops those managers before teardown, which avoids the use_count>0 assert the comment explicitly cites."
+ },
+ "failed": null,
+ "seconds": 15.17,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01LTM57MvbBznYwU3EfxTTGV",
+     "name": "search_commits",
+     "args": {
+      "query": "profile cudagraph memory speculator DFlash pool",
+      "after": "2026-08-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 91,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4291
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01LTM57MvbBznYwU3EfxTTGV",
+     "name": "search_commits",
+     "content": "e6cc0899b  2026-08-25  [Bugfix][MRV2] Run cudagraph memory profiling in a throwaway graph pool (#53682)\n94d96e244  2026-08-27  [Bugfix] Release CUDA graph profiling memory before KV cache allocation (#53955)\nc4d424c2e  2026-09-22  [Bugfix][Spec Decode] Cap DFlash/DSpark profiling query batch (#56448)\nf352490fc  2026-11-03  [MRV2][Spec Decode] Refactor AR speculators and enable CUDA Graph for draft model (#60989)\n04730e827  2026-09-24  [DFlash] Capture the context K/V precompute in the draft CUDA graph (#57632)\n7128f568a  2026-10-26  [Bugfix][MRV2] Reserve encoder graph memory without decoder graphs (#58243)\n5e56e9af2  2026-10-04  [Feature] Release the CUDA graph pool on sleep (#59160)\n4135590ff  2026-10-26  [Bugfix][MRV2] Skip adaptive verification cost profiling in the CUDA graph memory-profiling pass (#63431)\nb383e1639  2026-08-30  [Bugfix] Reset cached Mamba align metadata on profiling teardown (#54044)\n9cede34a6  2026-10-15  [Bugfix] Create cuBLAS handles before memory profiling to avoid OOM (#61044)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01QQkQ8A9vKATiZzUpFziEzP",
+     "name": "show_commit",
+     "args": {
+      "ref": "94d96e244"
+     }
+    },
+    {
+     "id": "toolu_01ScS8M6Fhdb4E4twRCAZR6k",
+     "name": "show_commit",
+     "args": {
+      "ref": "e6cc0899b"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 179,
+    "cache_creation_input_tokens": 599,
+    "cache_read_input_tokens": 4291
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01QQkQ8A9vKATiZzUpFziEzP",
+     "name": "show_commit",
+     "content": "commit 94d96e244\nmerged 2026-08-27T01:35:59Z\nauthor Wei Zhao\nsubject [Bugfix] Release CUDA graph profiling memory before KV cache allocation (#53955)\n\nSigned-off-by: wzhao18 <wzhao18.sz@gmail.com>\n\nfiles changed (2):\n  tests/v1/worker/test_gpu_model_runner_v2_cudagraph_profiling.py\n  vllm/v1/worker/gpu/cudagraph_utils.py"
+    },
+    {
+     "id": "toolu_01ScS8M6Fhdb4E4twRCAZR6k",
+     "name": "show_commit",
+     "content": "commit e6cc0899b\nmerged 2026-08-25T18:52:15Z\nauthor Nick Hill\nsubject [Bugfix][MRV2] Run cudagraph memory profiling in a throwaway graph pool (#53682)\n\nSigned-off-by: Nick Hill <nickhill123@gmail.com>\n\nfiles changed (2):\n  tests/v1/worker/test_gpu_model_runner_v2_cudagraph_profiling.py\n  vllm/v1/worker/gpu/cudagraph_utils.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_014nAgZHAcCyRNMtFtSd9VyH",
+     "name": "show_commit",
+     "args": {
+      "ref": "94d96e244",
+      "diff_path": "vllm/v1/worker/gpu/cudagraph_utils.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 177,
+    "cache_creation_input_tokens": 582,
+    "cache_read_input_tokens": 4890
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_014nAgZHAcCyRNMtFtSd9VyH",
+     "name": "show_commit",
+     "content": "commit 94d96e244\nmerged 2026-08-27T01:35:59Z\nauthor Wei Zhao\nsubject [Bugfix] Release CUDA graph profiling memory before KV cache allocation (#53955)\n\nSigned-off-by: wzhao18 <wzhao18.sz@gmail.com>\n\nfiles changed (2):\n  tests/v1/worker/test_gpu_model_runner_v2_cudagraph_profiling.py\n  vllm/v1/worker/gpu/cudagraph_utils.py\n\ndiff of vllm/v1/worker/gpu/cudagraph_utils.py:\ndiff --git a/vllm/v1/worker/gpu/cudagraph_utils.py b/vllm/v1/worker/gpu/cudagraph_utils.py\nindex bb08241de..9311b966e 100644\n--- a/vllm/v1/worker/gpu/cudagraph_utils.py\n+++ b/vllm/v1/worker/gpu/cudagraph_utils.py\n@@ -753,7 +753,7 @@ def profile_cudagraph_memory(runner: \"GPUModelRunner\") -> int:\n         all_wrappers: list[Any] = []\n         original_pools: dict[int, Any] = {}\n         speculator = getattr(runner, \"speculator\", None)\n-        spec_managers: list[tuple[str, CudaGraphManager]] = []\n+        spec_manager_names: list[str] = []\n         try:\n             if not manager.needs_capture():\n                 return 0\n@@ -769,8 +769,8 @@ def profile_cudagraph_memory(runner: \"GPUModelRunner\") -> int:\n                 original_pools[id(wrapper)] = wrapper.graph_pool\n                 wrapper.graph_pool = throwaway_pool\n             if speculator is not None:\n-                spec_managers = [\n-                    (name, value)\n+                spec_manager_names = [\n+                    name\n                     for name, value in vars(speculator).items()\n                     if isinstance(value, CudaGraphManager)\n                 ]\n@@ -799,8 +799,11 @@ def profile_cudagraph_memory(runner: \"GPUModelRunner\") -> int:\n             # Drop the speculator's cudagraph managers; the real\n             # initialize_kv_cache re-creates them. Their profiling graphs\n             # release the throwaway pool here rather than after the real init.\n-            for name, _ in spec_managers:\n+            for name in spec_manager_names:\n                 setattr(speculator, name, None)\n+            # Drop local references before teardown detaches the runner's\n+            # manager and flushes the allocator.\n+            del manager\n             _teardown_profiling_state(runner)\n     finally:\n         platform_cls._global_graph_pool = saved_global_pool\n@@ -869,6 +872,7 @@ def _teardown_profiling_state(runner: \"GPUModelRunner\") -> None:\n             layer.kv_cache = (\n                 torch.tensor([]) if isinstance(kv_cache, torch.Tensor) else []\n             )\n+            del kv_cache\n     runner.cache_config.num_gpu_blocks = None\n     runner.maybe_remove_all_loras(runner.lora_config)\n     gc.collect()\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_0187zqeEzeaP8pLBCUNxbVm9",
+     "name": "show_commit",
+     "args": {
+      "ref": "e6cc0899b",
+      "diff_path": "vllm/v1/worker/gpu/cudagraph_utils.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 148,
+    "cache_creation_input_tokens": 1269,
+    "cache_read_input_tokens": 5472
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_0187zqeEzeaP8pLBCUNxbVm9",
+     "name": "show_commit",
+     "content": "commit e6cc0899b\nmerged 2026-08-25T18:52:15Z\nauthor Nick Hill\nsubject [Bugfix][MRV2] Run cudagraph memory profiling in a throwaway graph pool (#53682)\n\nSigned-off-by: Nick Hill <nickhill123@gmail.com>\n\nfiles changed (2):\n  tests/v1/worker/test_gpu_model_runner_v2_cudagraph_profiling.py\n  vllm/v1/worker/gpu/cudagraph_utils.py\n\ndiff of vllm/v1/worker/gpu/cudagraph_utils.py:\ndiff --git a/vllm/v1/worker/gpu/cudagraph_utils.py b/vllm/v1/worker/gpu/cudagraph_utils.py\nindex 0bce6bd68..7ae6d7481 100644\n--- a/vllm/v1/worker/gpu/cudagraph_utils.py\n+++ b/vllm/v1/worker/gpu/cudagraph_utils.py\n@@ -723,62 +723,84 @@ def profile_cudagraph_memory(runner: \"GPUModelRunner\") -> int:\n     gc.collect()\n     torch.accelerator.empty_cache()\n \n-    with set_current_vllm_config(runner.vllm_config):\n-        _init_minimal_kv_cache_for_profiling(runner)\n+    # Run the whole profiling phase against a throwaway CUDA graph pool by\n+    # pointing the global graph pool singleton at it: objects that bind the\n+    # pool lazily during profiling (speculator cudagraph managers, breakable\n+    # runners created mid-capture) then land on the throwaway pool too. Pools\n+    # bound before profiling (piecewise wrappers) are swapped explicitly in\n+    # the inner block. Profiling graphs captured into the persistent global\n+    # pool and then discarded would drop its use_count to 0, tripping the c10\n+    # allocator's create_or_incref_pool assert when the real capture reuses\n+    # that pool (\"use_count > 0 INTERNAL ASSERT FAILED\").\n+    platform_cls = type(current_platform)\n+    saved_global_pool = platform_cls._global_graph_pool\n+    throwaway_pool = current_platform.graph_pool_handle()\n+    platform_cls._global_graph_pool = throwaway_pool\n \n-    manager = runner.cudagraph_manager\n-    assert manager is not None\n-\n-    # Don't count profiling captures; the real capture_model() runs later.\n-    saved_num_cudagraph_captured = compilation_counter.num_cudagraph_captured\n-    saved_capture_triggers = compilation_counter.num_gpu_runner_capture_triggers\n-    all_wrappers: list[Any] = []\n-    original_pools: dict[int, Any] = {}\n     try:\n-        if not manager.needs_capture():\n-            return 0\n-        # Capture all profiling graphs into a throwaway pool so their memory\n-        # is reclaimed on teardown rather than retained by the persistent\n-        # global pool (which the real capture reuses). This must include the\n-        # piecewise wrappers, not just the FULL-graph manager pool: graphs\n-        # captured into the global pool and then discarded drop its use_count\n-        # to 0, and the real capture on the same pool trips the c10 allocator's\n-        # create_or_incref_pool assert (\"use_count > 0 INTERNAL ASSERT FAILED\").\n-        manager.pool = current_platform.graph_pool_handle()\n-        if manager.use_breakable_cg:\n-            # The breakable runner is otherwise created lazily during capture,\n-            # after the pool swap below, and would capture into the global\n-            # pool. Create it now so its pool gets swapped too.\n-            manager.init_breakable_cg_runner(runner.model)\n-        all_wrappers = list(CUDAGraphWrapper._all_instances) + list(\n-            BreakableCUDAGraphWrapper._all_instances\n-        )\n-        for wrapper in all_wrappers:\n-            original_pools[id(wrapper)] = wrapper.graph_pool\n-            wrapper.graph_pool = manager.pool\n-        manager._max_full_descs_to_capture = _FULL_GRAPH_PROFILING_SAMPLES\n-        mem_samples: list[int] = []\n-        manager._capture_mem_samples = mem_samples\n-\n-        measured = int(runner.capture_model())\n-\n-        # The measured delta covers PIECEWISE, encoder and speculator graphs\n-        # plus the sampled FULL graphs; swap the sampled FULL cost for the\n-        # extrapolated total. FULL and PIECEWISE share one pool here just as\n-        # they share the global pool at runtime, so the overlap is not\n-        # double-counted.\n-        num_full_graphs = len(manager._capture_descs.get(CUDAGraphMode.FULL, []))\n-        full_estimate = _extrapolate_full_graph_memory(mem_samples, num_full_graphs)\n-        return max(measured - sum(mem_samples) + full_estimate, 0)\n+        with set_current_vllm_config(runner.vllm_config):\n+            _init_minimal_kv_cache_for_profiling(runner)\n+\n+        manager = runner.cudagraph_manager\n+        assert manager is not None\n+\n+        # Don't count profiling captures; the real capture_model() runs later.\n+        saved_num_cudagraph_captured = compilation_counter.num_cudagraph_captured\n+        saved_capture_triggers = compilation_counter.num_gpu_runner_capture_triggers\n+        all_wrappers: list[Any] = []\n+        original_pools: dict[int, Any] = {}\n+        speculator = getattr(runner, \"speculator\", None)\n+        spec_managers: list[tuple[str, CudaGraphManager]] = []\n+        try:\n+            if not manager.needs_capture():\n+                return 0\n+            manager.pool = throwaway_pool\n+            if manager.use_breakable_cg:\n+                # Create the breakable runner before the wrapper pool swap so\n+                # its pool is covered as well.\n+                manager.init_breakable_cg_runner(runner.model)\n+            all_wrappers = list(CUDAGraphWrapper._all_instances) + list(\n+                BreakableCUDAGraphWrapper._all_instances\n+            )\n+            for wrapper\n... (diff truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01RMWuvvwoA4nrVZoUaWhLHG",
+     "name": "submit",
+     "args": {
+      "pr_number": 53682,
+      "confidence": "high",
+      "reason": "#53682 points the global graph pool at the throwaway pool during profile_cudagraph_memory, so speculator (DFlash/DSpark) cudagraph managers that bind the pool lazily capture into it. It also drops those managers before teardown, which avoids the use_count>0 assert the comment explicitly cites."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 762,
+    "cache_creation_input_tokens": 2348,
+    "cache_read_input_tokens": 6741
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01RMWuvvwoA4nrVZoUaWhLHG",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.05631
+}

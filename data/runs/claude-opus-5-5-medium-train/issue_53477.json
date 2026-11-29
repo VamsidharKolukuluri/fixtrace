@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:53477",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 54163,
+  "confidence": "high",
+  "reason": "The subject matches the report exactly: DFlash drops the last prefix-cache block, so under mamba align mode the context gets recomputed."
+ },
+ "failed": null,
+ "seconds": 4.12,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_015pHjto6eDCXwwWmN1rTHGK",
+     "name": "search_commits",
+     "args": {
+      "query": "dflash prefix caching",
+      "after": "2026-07-24"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 111,
+    "cache_creation_input_tokens": 2924,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_015pHjto6eDCXwwWmN1rTHGK",
+     "name": "search_commits",
+     "content": "0bfeb8d0e  2026-10-22  [Bugfix][Spec Decode] DFlash/DSpark no longer drop the last prefix-cache block (mamba align context recompute) (#54163)\nb1f9ebc0c  2026-09-16  [Test][Core] Add hybrid model prefix cache hit-rate coverage (#57127)\nf547c23ec  2026-09-15  [Bugfix][Kimi-K3] Keep transient checkpoints out of prefix-cache eviction (#56794)\n49ee12d74  2026-09-20  [Misc] Rename --enable-mamba-fine-grained-prefix-cache (#53945 follow-up) (#57382)\n2ba984a5d  2026-08-31  [ROCm][DSpark][DCP] Serve prefix cache hits under DCP for Kimi-K3 (#53598)\n708c2495c  2026-09-20  [Test][Core] Compute the expected hybrid prefix-cache hit instead of hard-coding it (#57467)\n8e958902e  2026-08-12  [Bugfix] Disable fine-grained prefix-cache hits for incompatible hybrid KV layouts (#51843)\n0db502c8d  2026-08-17  [Kimi-K3] support DCP partial prefix cache hit (#50493)\nd8fa463e2  2026-10-08  [Bugfix][Prefix caching] Fix inconsistent hybrid Mamba prefix cache boundaries (#60533)\n144e79c81  2026-09-06  [Kimi K3] Support internal prefix checkpoints with partial prefix caching and spec-decoding (#53614)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01TYAnfRJvKJpS1e9xNvAspS",
+     "name": "submit",
+     "args": {
+      "pr_number": 54163,
+      "confidence": "high",
+      "reason": "The subject matches the report exactly: DFlash drops the last prefix-cache block, so under mamba align mode the context gets recomputed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 138,
+    "cache_creation_input_tokens": 675,
+    "cache_read_input_tokens": 2924
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01TYAnfRJvKJpS1e9xNvAspS",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.02358
+}

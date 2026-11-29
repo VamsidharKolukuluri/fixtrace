@@ -1,0 +1,244 @@
+{
+ "task_id": "issue:53516",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 53529,
+  "confidence": "low",
+  "reason": "Merged a week after the report, this is the only commit about the Qwen3-VL DeepStack compile contract. It adds a test where the empty (zero-token) DeepStack payload is compiled first and a real payload is still applied afterwards. That suggests the post-#43617 behaviour was kept as correct and the guard was not restored. No other commit touches deepstack handling."
+ },
+ "failed": null,
+ "seconds": 21.07,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01ELRu8wDhWnTMTPZb3hjj2u",
+     "name": "search_commits",
+     "args": {
+      "query": "Qwen3-VL deepstack torch.compile",
+      "after": "2026-07-25"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 127,
+    "cache_creation_input_tokens": 3889,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01ELRu8wDhWnTMTPZb3hjj2u",
+     "name": "search_commits",
+     "content": "9debcd599  2026-08-31  [Test][Qwen3-VL] Cover compiled DeepStack input contract (#53529)\n7794b1e08  2026-08-05  [Bugfix] Skip Qwen3 deepstack buffers without vision (#49397)\n653ebb52d  2026-08-08  Add torch compile for qwen3_vl encoder (#40116)\n0ca531ba6  2026-10-20  [Perf][Model] Support torch.compile for the PaddleOCR-VL vision encoder (#61838)\n4f78a8fdd  2026-08-30  [Model] Honor cap_pixels_per_frame in Qwen3-VL memory profiling (#54380)\nb016ed8ea  2026-08-30  [Bugfix][Multimodal] Release Qwen2.5-VL and Qwen3-VL RoPE caches with the model (#54346)\n7d8d71e98  2026-09-10  [Bugfix] Qwen3-VL(-MoE): pass architectures to with_hf_config for pipeline parallelism (#43272)\ncba06764d  2026-08-19  [Platform] Fill in the missing backend parameter for torch.compile (#51781)\nc7cda53c8  2026-11-09  [CPU][recipes] Add Qwen3-VL-4B-Instruct support for Intel Xeon 6 (#66238)\n93477454f  2026-07-29  [torch.compile] Compile `CustomOp.forward_native` for ReLU^2 to avoid raw torch ops inside opaque custom ops (#50244)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01TuvzUAdrAKbS6Bmis4y1fH",
+     "name": "show_commit",
+     "args": {
+      "ref": "53529"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 50,
+    "cache_creation_input_tokens": 665,
+    "cache_read_input_tokens": 3889
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01TuvzUAdrAKbS6Bmis4y1fH",
+     "name": "show_commit",
+     "content": "commit 9debcd599\nmerged 2026-08-31T10:46:50Z\nauthor maithilijoshi20\nsubject [Test][Qwen3-VL] Cover compiled DeepStack input contract (#53529)\n\nSigned-off-by: maithilijoshi20 <97733343+maithilijoshi20@users.noreply.github.com>\n\nfiles changed (1):\n  tests/compile/test_deepstack_input_contract.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01MHtauf1PZneECXtgftUTcG",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/models/qwen3_vl.py",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 120,
+    "cache_creation_input_tokens": 196,
+    "cache_read_input_tokens": 4554
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01MHtauf1PZneECXtgftUTcG",
+     "name": "file_history",
+     "content": "b936e1427  2026-11-09  [Spec Decode][PP] Centralize auxiliary hidden-state relay (#66177)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n45fc9fd04  2026-11-03  [Bugfix][MM] Keep FlashInfer cu_seqlens halves aligned in Qwen3-VL encoder CUDA graph replay (#64984)\n61f084b5f  2026-10-11  [Bugfix][Multimodal] Fix per-video cache option reuse (#55203)\na98247ab4  2026-10-10  [Model] Drop the 4x M-RoPE cache headroom for Qwen3-VL, Qwen3.5 and Qwen3.8 (#59853)\n491f44adf  2026-09-29  [Model] Extend device-side mm normalization to Qwen3VL/Qwen3.5/Qwen4Next (#51289)\n295a0b8d6  2026-09-29  [Bugfix][Multimodal] Fix flat/scoped mm_processor_kwargs merge and resolution (#56372)\n5113cf9d1  2026-09-26  [Mypy] Fix mypy typing for Qwen and Qianfan models (#58046)\nd88181250  2026-09-24  [Chore] Use Transformers v5 names and drop redundant processor `use_fast` (#58550)\n8a5cf5438  2026-09-18  [Multimodal] Type dummy options per modality (#57576)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)\n0b9e018fb  2026-09-16  [MM] Further cleanup _apply_hf_processor_main (#53610)\n9d4d9aa5b  2026-09-14  [LoRA][Refactor] Unify multimodal LoRA token count hooks (#55071)\n7d8d71e98  2026-09-10  [Bugfix] Qwen3-VL(-MoE): pass architectures to with_hf_config for pipeline parallelism (#43272)\n442d36031  2026-09-10  [MM][CG] Enable encoder CUDA Graph for MiniCPM-V (#42785)\n8277c42e4  2026-09-04  [Perf] Ensure async h2d copies are pinned in more places (#55202)\n7292ee279  2026-08-31  [Bugfix][Multimodal] Honor modality-scoped mm_processor_kwargs (#53808)\n555ea65e8  2026-08-31  [Frontend] Add video embeds input support (#54242)\nb016ed8ea  2026-08-30  [Bugfix][Multimodal] Release Qwen2.5-VL and Qwen3-VL RoPE caches with the model (#54346)\n4f78a8fdd  2026-08-30  [Model] Honor cap_pixels_per_frame in Qwen3-VL memory profiling (#54380)\n21fa2c5a2  2026-08-28  [Mypy] Fix mypy typing for model interfaces and H/I models (#54079)\nebcd60646  2026-08-23  [MM] Simplify prompt updates: replace `PromptSeq` with `list[int]` (#53372)\n0b19ebcac  2026-08-22  [MM] Simplify _apply_hf_processor_main (#53275)\ne85d1b69c  2026-08-21  [Bugfix][LoRA] Use an explicit capability flag for tower connector LoRA (#53092)\n... 10 older commits not shown"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01WrKawSNRWkncUsPHyNVXVj",
+     "name": "search_commits",
+     "args": {
+      "query": "deepstack accuracy compiled eager mismatch",
+      "after": "2026-08-01"
+     }
+    },
+    {
+     "id": "toolu_016ccBiWnPR4UJpVqk4WPmx1",
+     "name": "search_commits",
+     "args": {
+      "query": "Qwen3-VL accuracy compile vs eager bugfix",
+      "after": "2026-08-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 231,
+    "cache_creation_input_tokens": 1401,
+    "cache_read_input_tokens": 4750
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01WrKawSNRWkncUsPHyNVXVj",
+     "name": "search_commits",
+     "content": "9debcd599  2026-08-31  [Test][Qwen3-VL] Cover compiled DeepStack input contract (#53529)\n604b96164  2026-10-29  [Bugfix] Avoid eager torch.compile in Kimi K2.5 vision helper (#53011)\n074d57fce  2026-09-24  [Bugfix] Keep JIT warmup under enforce-eager when fault tolerance is on (#58593)\n8729aad3a  2026-11-09  [Bugfix] Fix Granite 4.1 Vision deepstack handoff between pipeline stages (#65818)\n7794b1e08  2026-08-05  [Bugfix] Skip Qwen3 deepstack buffers without vision (#49397)\n5c3b61e9c  2026-09-22  [Core] Disable JIT warmup in eager mode (#58197)\n9df9b0b0a  2026-08-14  [ROCm]: Drop pybind11 from Dockerfile.rocm to prevent version mismatch (#52400)\na0d3e5c16  2026-09-03  [XPU] Add fused GemmaRMSNorm path for eager execution (#53678)\naeece10c0  2026-08-12  [Bugfix][XPU] Run GDN attention as eager break under breakable cudagraph (#51928)\n48f17b77b  2026-10-15  [Bugfix] Reject mismatched float16/bfloat16 KV cache dtype (#60885)"
+    },
+    {
+     "id": "toolu_016ccBiWnPR4UJpVqk4WPmx1",
+     "name": "search_commits",
+     "content": "9debcd599  2026-08-31  [Test][Qwen3-VL] Cover compiled DeepStack input contract (#53529)\n604b96164  2026-10-29  [Bugfix] Avoid eager torch.compile in Kimi K2.5 vision helper (#53011)\nb016ed8ea  2026-08-30  [Bugfix][Multimodal] Release Qwen2.5-VL and Qwen3-VL RoPE caches with the model (#54346)\n7d8d71e98  2026-09-10  [Bugfix] Qwen3-VL(-MoE): pass architectures to with_hf_config for pipeline parallelism (#43272)\n074d57fce  2026-09-24  [Bugfix] Keep JIT warmup under enforce-eager when fault tolerance is on (#58593)\n45fc9fd04  2026-11-03  [Bugfix][MM] Keep FlashInfer cu_seqlens halves aligned in Qwen3-VL encoder CUDA graph replay (#64984)\n4f78a8fdd  2026-08-30  [Model] Honor cap_pixels_per_frame in Qwen3-VL memory profiling (#54380)\n93dc587bd  2026-10-26  [Bugfix] Fix Qwen3-VL reranker crash on missing tie_word_embeddings in text config (#59989)\na5b714eee  2026-09-11  [Bugfix] Fix Qwen3-VL and Cosmos3-Edge text architectures for CPU and pipeline parallelism (#53699)\nee406adf0  2026-10-08  [Bugfix] Fix ZeroDivisionError in Qwen3-VL video sampling when the source fps is unknown (#60501)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01FYpvrD2HPEup2MdsBpbVDU",
+     "name": "show_commit",
+     "args": {
+      "ref": "53529",
+      "diff_path": "tests/compile/test_deepstack_input_contract.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 159,
+    "cache_creation_input_tokens": 1365,
+    "cache_read_input_tokens": 6151
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01FYpvrD2HPEup2MdsBpbVDU",
+     "name": "show_commit",
+     "content": "commit 9debcd599\nmerged 2026-08-31T10:46:50Z\nauthor maithilijoshi20\nsubject [Test][Qwen3-VL] Cover compiled DeepStack input contract (#53529)\n\nSigned-off-by: maithilijoshi20 <97733343+maithilijoshi20@users.noreply.github.com>\n\nfiles changed (1):\n  tests/compile/test_deepstack_input_contract.py\n\ndiff of tests/compile/test_deepstack_input_contract.py:\ndiff --git a/tests/compile/test_deepstack_input_contract.py b/tests/compile/test_deepstack_input_contract.py\nnew file mode 100644\nindex 000000000..2ac539dd5\n--- /dev/null\n+++ b/tests/compile/test_deepstack_input_contract.py\n@@ -0,0 +1,71 @@\n+# SPDX-License-Identifier: Apache-2.0\n+# SPDX-FileCopyrightText: Copyright contributors to the vLLM project\n+\n+import torch\n+from torch import nn\n+\n+from vllm.compilation.decorators import support_torch_compile\n+from vllm.config import (\n+    CompilationConfig,\n+    CompilationMode,\n+    VllmConfig,\n+    set_current_vllm_config,\n+)\n+from vllm.forward_context import set_forward_context\n+from vllm.model_executor.models.qwen3_vl import (\n+    Qwen3VLForConditionalGeneration,\n+)\n+from vllm.sequence import IntermediateTensors\n+\n+\n+@support_torch_compile(\n+    dynamic_arg_dims={\"x\": 0, \"deepstack_input_embeds\": 0},\n+)\n+class _DeepStackDecoder(nn.Module):\n+    def __init__(self, *, vllm_config: VllmConfig, prefix: str = \"\") -> None:\n+        super().__init__()\n+\n+    def forward(\n+        self,\n+        x: torch.Tensor,\n+        deepstack_input_embeds: IntermediateTensors | None,\n+    ) -> torch.Tensor:\n+        if deepstack_input_embeds is not None:\n+            x = x + deepstack_input_embeds[\"deepstack_input_embeds_0\"]\n+        return x\n+\n+\n+def _run_contract(\n+    deepstack_buffer: Qwen3VLForConditionalGeneration,\n+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:\n+    config = VllmConfig(\n+        compilation_config=CompilationConfig(mode=CompilationMode.VLLM_COMPILE)\n+    )\n+    with set_current_vllm_config(config):\n+        model = _DeepStackDecoder(vllm_config=config).eval().cuda()\n+\n+    x = torch.arange(8, dtype=torch.float32, device=\"cuda\").reshape(2, 4)\n+    with torch.inference_mode(), set_forward_context(None, vllm_config=config):\n+        empty_payload = deepstack_buffer._get_deepstack_input_embeds(num_tokens=2)\n+        first = model(x, empty_payload)\n+\n+        payload = torch.full((1, 2, 4), 7.0, device=\"cuda\")\n+        deepstack_buffer._set_deepstack_input_embeds(payload)\n+        active_payload = deepstack_buffer._get_deepstack_input_embeds(num_tokens=2)\n+        assert active_payload is not None\n+        second = model(x, active_payload)\n+\n+    return x.cpu(), first.cpu(), second.cpu()\n+\n+\n+def test_qwen3_vl_deepstack_payload_after_empty_compile(monkeypatch):\n+    monkeypatch.setenv(\"VLLM_DISABLE_COMPILE_CACHE\", \"1\")\n+\n+    deepstack_buffer = object.__new__(Qwen3VLForConditionalGeneration)\n+    deepstack_buffer.deepstack_input_embeds = [torch.zeros(2, 4, device=\"cuda\")]\n+    deepstack_buffer.deepstack_input_embeds_num_tokens = 0\n+    deepstack_buffer.deepstack_num_level = 1\n+\n+    x, first, second = _run_contract(deepstack_buffer)\n+    torch.testing.assert_close(first, x)\n+    torch.testing.assert_close(second, x + 7)\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01WaSmqvKYLNjifbjuR2KG1H",
+     "name": "search_commits",
+     "args": {
+      "query": "restore deepstack num_tokens early return None",
+      "after": "2026-08-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 149,
+    "cache_creation_input_tokens": 1651,
+    "cache_read_input_tokens": 7516
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01WaSmqvKYLNjifbjuR2KG1H",
+     "name": "search_commits",
+     "content": "8c34a3723  2026-09-10  [Refactor] Extract maybe_run_omni() and defer CLI imports past omni early-return (#56103)\n9debcd599  2026-08-31  [Test][Qwen3-VL] Cover compiled DeepStack input contract (#53529)\n8729aad3a  2026-11-09  [Bugfix] Fix Granite 4.1 Vision deepstack handoff between pipeline stages (#65818)\n94848eda6  2026-09-09  [Bugfix] Fix unreachable None guard in Molmo2 get_candidate_target_fps (#55893)\nbacbbe187  2026-10-09  [Bugfix][NIXL] Guard record_transfer against None telemetry (#57734)\naa0c433a3  2026-10-14  [Frontend] Accept `--reasoning-parser none` as the unset default (#61525)\n903285fbc  2026-09-16  [Bugfix] Let an optional Literal flag accept the None it advertises (#52370)\ncaec40bce  2026-11-04  [Rust Frontend] Drop tool calls under tool_choice=none for split tool parsers (#65377)\n14617c2b6  2026-08-20  [Bugfix] DeepEP-V2: expert_tokens_meta must be None on the decode/cudagraph path (empty recv_expert_num_tokens) (#52632)\n2adf4b9e2  2026-08-21  [Rust Frontend] Fix Kimi K3 reasoning_effort=\"none\" handling (#53043)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_013bYL3usbf28GQVCCDejmtQ",
+     "name": "search_commits",
+     "args": {
+      "query": "deepstack",
+      "after": "2026-08-20",
+      "limit": 20
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 183,
+    "cache_creation_input_tokens": 672,
+    "cache_read_input_tokens": 9167
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_013bYL3usbf28GQVCCDejmtQ",
+     "name": "search_commits",
+     "content": "9debcd599  2026-08-31  [Test][Qwen3-VL] Cover compiled DeepStack input contract (#53529)\n8729aad3a  2026-11-09  [Bugfix] Fix Granite 4.1 Vision deepstack handoff between pipeline stages (#65818)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01MeBB3JtMwCyUDn3jdi11hJ",
+     "name": "submit",
+     "args": {
+      "pr_number": 53529,
+      "confidence": "low",
+      "reason": "Merged a week after the report, this is the only commit about the Qwen3-VL DeepStack compile contract. It adds a test where the empty (zero-token) DeepStack payload is compiled first and a real payload is still applied afterwards. That suggests the post-#43617 behaviour was kept as correct and the guard was not restored. No other commit touches deepstack handling."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 232,
+    "cache_creation_input_tokens": 288,
+    "cache_read_input_tokens": 9839
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01MeBB3JtMwCyUDn3jdi11hJ",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.0849
+}

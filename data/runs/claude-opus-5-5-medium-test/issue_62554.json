@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:62554",
+ "backend": "claude-opus-5-5@medium",
+ "answer": {
+  "pr_number": 62555,
+  "confidence": "high",
+  "reason": "Subject matches exactly: fixes cross-stream reuse of packed NCCL receive buffers, merged 3 days after report."
+ },
+ "failed": null,
+ "seconds": 4.11,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01BjSthoGjBZy5BEELXeGQFX",
+     "name": "search_commits",
+     "args": {
+      "query": "packed NCCL layerwise reload buffer reuse stream",
+      "after": "2026-09-19"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 93,
+    "cache_creation_input_tokens": 3941,
+    "cache_read_input_tokens": 0
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01BjSthoGjBZy5BEELXeGQFX",
+     "name": "search_commits",
+     "content": "c723f6d3e  2026-10-22  [Bugfix][RL] Fix cross-stream reuse of packed NCCL receive buffers (#62555)\nfce64bc5c  2026-10-20  [RL] Send NCCL weight metadata once and reuse it (#35911)\n1e10a92d1  2026-10-27  [Bugfix][ROCm] Wait on per-slot events in packed NCCL consumer (#63833)\nd254f6a9b  2026-11-06  [RL][Model Loader] Load plan: plan_loads and TraceTensor (#65235)\nebc97ad8d  2026-11-08  [Multimodal] Refactor encoder cuda graph to support share graph buffer reuse (#65084)\n4611c2c3d  2026-10-08  [BugFix][DiffusionGemma][CPU] Copy async output snapshots instead of aliasing reused buffers (#59829)\n36e0ae2df  2026-10-18  [Bugfix][MoE] Keep DeepEP high-throughput buffers alive across DBO streams (#60735)\n6f75cc7d5  2026-10-04  [Bugfix][Responses API] Reuse streamed item ids in final harmony response (#59859)\n9aaef4296  2026-10-01  [Bugfix][Frontend] Check reused prompt token ids against the vocab before streaming (#59555)\nd6fe5dca6  2026-10-07  [Bugfix][Parser] Emit buffered post-reasoning text when no tool parser is configured (#58911)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "toolu_01DerPgd5nbzZeidUosEP8rz",
+     "name": "submit",
+     "args": {
+      "pr_number": 62555,
+      "confidence": "high",
+      "reason": "Subject matches exactly: fixes cross-stream reuse of packed NCCL receive buffers, merged 3 days after report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 136,
+    "cache_creation_input_tokens": 620,
+    "cache_read_input_tokens": 3941
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "toolu_01DerPgd5nbzZeidUosEP8rz",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ],
+ "cost_usd": 0.0282
+}
