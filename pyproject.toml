@@ -19,6 +19,9 @@ fixtrace = "fixtrace.cli:app"
 [project.optional-dependencies]
 claude = ["anthropic>=2.8.0"]
 local = ["mlx-lm>=0.32.2"]
+mcp = [
+    "mcp>=1.2",
+]
 
 [dependency-groups]
 dev = ["pytest>=8.2", "ruff>=0.5"]

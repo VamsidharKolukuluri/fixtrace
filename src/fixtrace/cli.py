@@ -237,3 +237,11 @@ def serve(split: str = "test", port: int = 8000, build_only: bool = False, live:
     with httpd:
         typer.echo(f"http://127.0.0.1:{httpd.server_address[1]}/  (Ctrl+C to stop)")
         httpd.serve_forever()
+
+
+@app.command()
+def mcp() -> None:
+    """Serve the git-history tools over the Model Context Protocol on stdin/stdout."""
+    from .mcp_server import serve_stdio
+
+    serve_stdio(history())

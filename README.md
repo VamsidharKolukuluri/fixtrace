@@ -68,6 +68,22 @@ bug report (title + body)
 - **Ground truth** is the pull request GitHub recorded as closing the issue. The first release is
   derived from git tags.
 
+## Use the tools from any MCP client
+
+The five read-only tools are also an [MCP](https://modelcontextprotocol.io) server
+([`mcp_server.py`](src/fixtrace/mcp_server.py)): the same code and schemas the agent uses,
+served over stdin/stdout, with `submit` left out because the client does the reasoning. Any MCP
+client (Claude Code, Claude Desktop, an IDE) can then answer "which PR fixed this, and in which
+release?" against the vLLM history.
+
+```bash
+uv run fixtrace mcp                                         # speaks MCP on stdin/stdout
+claude mcp add fixtrace -- uv run --directory "$PWD" fixtrace mcp   # register it with Claude Code
+```
+
+The tests drive it with a real MCP client: list the tools, search, look up the release, and
+check that bad calls come back as tool errors.
+
 ## What makes the numbers trustworthy
 
 - **Leak guards.** The agent sees only the report as its author wrote it: no comments (they
@@ -98,8 +114,8 @@ bug report (title + body)
 
 ```bash
 git clone https://github.com/VamsidharKolukuluri/fixtrace.git && cd fixtrace
-uv sync --extra claude
-uv run pytest                      # 17 offline tests
+uv sync --extra claude --extra mcp
+uv run pytest                      # 20 offline tests
 
 # Re-score everything from the committed traces (needs the vLLM history for release lookup):
 git clone --bare --filter=blob:none https://github.com/vllm-project/vllm.git data/vllm.git
@@ -124,7 +140,8 @@ The task files in `data/tasks/` were built from the issue snapshot of the compan
 
 ```
 src/fixtrace/   repo.py (history index, search)   env.py (tools, leak guard)   agent.py (LangGraph loop)
-                backends/claude.py   baselines.py   evals.py   site.py (results page)   cli.py
+                backends/claude.py   baselines.py   evals.py   site.py (results page)   live.py
+                mcp_server.py (tools over MCP)   cli.py
 data/tasks/     train and test reports with their true fix
 data/runs/      one JSON trace per report per system
 results/        summary-test.json, summary-train.json
